@@ -1,0 +1,4 @@
+牌桌江山图
+
+public/art/battlefield.webp 为本项目使用 OpenAI 图像生成工具创作的原创环境底图。
+原图按本项目构图要求生成，发布文件为 1600 × 900 像素 WebP。

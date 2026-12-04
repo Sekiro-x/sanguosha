@@ -1,0 +1,130 @@
+import { battleView } from './battle.js';
+
+const modes = { identity: '身份场', landlord: '斗地主', duel: '单挑' };
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function button(label, onClick, className = '') {
+  const node = el('button', 'sgt-button ' + className, label);
+  node.type = 'button';
+  node.addEventListener('click', onClick);
+  return node;
+}
+
+function nameAt(view, seat) {
+  return view.names[seat] || ('座位 ' + (seat + 1));
+}
+
+function playerLabel(view, seat) {
+  const name = nameAt(view, seat);
+  return seat === view.seat ? name + '（你）' : name;
+}
+
+function titleBar(view, hooks) {
+  const head = el('header', 'sgt-header');
+  const title = el('div', 'sgt-title');
+  title.append(el('h1', '', modes[view.mode] || '三国牌桌'), el('span', 'sgt-room', '房间 ' + view.code));
+  head.append(title, button('离开房间', hooks.leave, 'sgt-quiet'));
+  return head;
+}
+
+function waiting(view, hooks) {
+  const panel = el('section', 'sgt-wait');
+  const invite = el('div', 'sgt-invite');
+  const count = view.names.filter(Boolean).length;
+  invite.append(
+    el('h2', '', '等待玩家入座'),
+    el('p', '', '好友连接同一局域网后，即可用房间号或邀请链接加入。'),
+    el('span', 'sgt-caption', '房间号'),
+    el('strong', 'sgt-code', view.code),
+    button('复制邀请链接', hooks.copyInvite, 'sgt-primary'),
+  );
+  const roster = el('section', 'sgt-wait-roster');
+  roster.append(el('h3', '', '入座 ' + count + ' / ' + view.capacity));
+  const list = el('ol', 'sgt-seat-list');
+  for (let seat = 0; seat < view.capacity; seat++) {
+    const row = el('li', view.names[seat] ? '' : 'sgt-vacant');
+    row.append(
+      el('span', 'sgt-seat-number', String(seat + 1).padStart(2, '0')),
+      el('span', '', view.names[seat] ? playerLabel(view, seat) : '待入座'),
+    );
+    if (seat === 0 && view.names[seat]) row.append(el('span', 'sgt-small-tag', '房主'));
+    list.append(row);
+  }
+  roster.append(list, el('p', 'sgt-help', '坐满后自动开局。'));
+  panel.append(invite, roster);
+  return panel;
+}
+
+function results(view, send) {
+  const panel = el('section', 'sgt-result');
+  const winners = view.game.winners;
+  const agreed = view.rematch[view.seat];
+  const votes = view.rematch.filter(Boolean).length;
+  panel.append(
+    el('h2', '', winners.length ? (winners.includes(view.seat) ? '此战告捷' : '此战惜败') : '本局平局'),
+    el('p', '', winners.length ? '胜方 · ' + winners.map(seat => playerLabel(view, seat)).join('、') : '本局无人获胜。'),
+  );
+  const controls = el('div', 'sgt-result-actions');
+  const again = button(agreed ? '已同意再战' : '再战一局', () => send({ type: 'rematch' }), 'sgt-primary');
+  again.disabled = agreed;
+  controls.append(again, el('span', '', '已同意 ' + votes + ' / ' + view.capacity));
+  panel.append(controls);
+  return panel;
+}
+
+export function renderTable(container, view, hooks) {
+  const focused = container.contains(document.activeElement) && document.activeElement?.dataset.control;
+  const previousDialog = container.querySelector('.battle-inspect[open]');
+  const panel = previousDialog?.dataset.panel;
+  const oldHand = container.querySelector('[data-scroll="hand"]');
+  const scrollLeft = oldHand?.scrollLeft || 0;
+  const logScroll = previousDialog?.scrollTop || 0;
+  const root = el('div', 'sgt-root');
+  let table;
+
+  const error = el('p', 'sgt-error');
+  error.setAttribute('role', 'alert');
+  let busy = false;
+  async function send(payload) {
+    if (busy) return;
+    busy = true;
+    root.setAttribute('aria-busy', 'true');
+    error.textContent = '';
+    try {
+      await hooks.action(payload);
+    } catch (cause) {
+      error.textContent = cause?.message || '操作失败，请重试。';
+    } finally {
+      root.removeAttribute('aria-busy');
+      busy = false;
+    }
+  }
+  if (view.status === 'closed') {
+    const panel = el('section', 'sgt-result');
+    panel.append(el('h2', '', '房间已关闭'), el('p', '', '有玩家离开了牌桌。'), button('返回大厅', hooks.back, 'sgt-primary'));
+    root.append(panel);
+  } else if (view.game) {
+    table = battleView(view, hooks, send, results);
+    root.append(table.node);
+  } else {
+    root.append(titleBar(view, hooks), waiting(view, hooks));
+  }
+  root.append(error);
+  container.replaceChildren(root);
+  const handRow = root.querySelector('[data-scroll="hand"]');
+  if (handRow) handRow.scrollLeft = scrollLeft;
+  if (panel && table) {
+    table.openInspector(panel);
+    root.querySelector('.battle-inspect').scrollTop = logScroll;
+  }
+  if (focused) {
+    for (const control of root.querySelectorAll('[data-control]')) {
+      if (control.dataset.control === focused) control.focus({ preventScroll: true });
+    }
+  }
+}

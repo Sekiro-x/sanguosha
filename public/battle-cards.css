@@ -1,0 +1,130 @@
+@font-face {
+  font-family: BattleCardScript;
+  src: url('./art/cards/card-names.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+}
+
+.bcard {
+  --bc-w: var(--battle-card-width, clamp(83px, 8.15vw, 109px));
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 14% minmax(0, 1fr);
+  width: var(--bc-w);
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 var(--bc-w);
+  aspect-ratio: 0.62;
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  appearance: none;
+  border: 1px solid #725e42;
+  border-radius: 5px;
+  background: #e5d4af url('./art/cards/paper.webp') center / 109px 107px;
+  box-shadow: 0 2px 4px #0b0b06a8;
+  color: #2c241b;
+  color-scheme: light;
+  text-align: center;
+  line-height: 1;
+}
+.bcard--public { --bc-w: var(--battle-public-card-width, clamp(68px, 6.6vw, 92px)); }
+.bcard--playable {
+  cursor: pointer;
+  border-color: #f4d497;
+  box-shadow: 0 0 0 1px #d2a35c, 0 3px 6px #11140fb8;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+@media (hover: hover) {
+  .bcard--playable:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 2px #f0c77a, 0 5px 8px #11140fb8;
+  }
+}
+.bcard--playable:focus-visible { outline: 2px solid #ffda81; outline-offset: 2px; }
+.bcard--playable:active { transform: translateY(1px); }
+.bcard-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 5%;
+  background: linear-gradient(#fff4db, #e5d2ae);
+  border-bottom: 1px solid #957c53;
+  pointer-events: none;
+}
+.bcard-corner {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  color: #201c16;
+  font: 700 14px/.96 Georgia, 'Times New Roman', serif;
+  font-size: clamp(11px, 17cqi, 18px);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.bcard-corner--red { color: #a0201e; }
+.bcard-suit { font-family: Georgia, 'Times New Roman', 'DejaVu Sans', serif; }
+.bcard-type {
+  color: #645037;
+  font: 600 9px/1 var(--serif, serif);
+  font-size: clamp(8px, 9.6cqi, 10px);
+  white-space: nowrap;
+}
+.bcard-body {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bcard-art { display: none; }
+.bcard-body--face .bcard-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bcard-body--face .bcard-name { display: none; }
+.bcard-body--illustration {
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 3% 3% 5%;
+}
+.bcard-body--illustration .bcard-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bcard-name {
+  box-sizing: border-box;
+  display: block;
+  max-width: 100%;
+  padding: 4% 2%;
+  color: #332a20;
+  text-shadow: 0 1px #fff4d6;
+  font: 400 17px/1.15 BattleCardScript, 'Kaiti SC', KaiTi, var(--serif, serif);
+  font-size: clamp(12px, 22cqi, 24px);
+  overflow-wrap: anywhere;
+}
+.bcard-name--extended { font-size: clamp(11px, 17cqi, 19px); }
+.bcard-body:not(.bcard-body--face):not(.bcard-body--illustration) {
+  margin: 6%;
+  border: 3px double #a38d69;
+}
+.bcard-body:not(.bcard-body--face):not(.bcard-body--illustration) .bcard-name {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  letter-spacing: .05em;
+}
+@container (max-width: 63px) {
+  .bcard-type { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bcard--playable { transition: none; }
+  .bcard--playable:hover, .bcard--playable:active { transform: none; }
+}

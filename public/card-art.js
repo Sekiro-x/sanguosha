@@ -1,0 +1,69 @@
+const wiki = 'https://wiki.biligame.com/sgs/';
+const clientCards = 'https://web.sanguosha.com/10/pc/res/assets/cards/normal/card.png';
+
+// Full faces include the printed title. Standalone illustrations need a caption.
+const entries = [
+  ['sha', '杀', 'face'],
+  ['firesha', '火杀', 'face'],
+  ['thundersha', '雷杀', 'face'],
+  ['shan', '闪', 'face'],
+  ['tao', '桃', 'face'],
+  ['jiu', '酒', 'face', clientCards],
+  ['juedou', '决斗', 'face'],
+  ['nanman', '南蛮入侵', 'face'],
+  ['wanjian', '万箭齐发', 'face'],
+  ['wugu', '五谷丰登', 'face'],
+  ['taoyuan', '桃园结义', 'face', clientCards],
+  ['wuzhong', '无中生有', 'face'],
+  ['guohe', '过河拆桥', 'face'],
+  ['shunshou', '顺手牵羊', 'face'],
+  ['jiedao', '借刀杀人', 'face'],
+  ['wuxie', '无懈可击', 'face'],
+  ['huogong', '火攻', 'face'],
+  ['tiesuo', '铁索连环', 'face'],
+  ['lebu', '乐不思蜀', 'face'],
+  ['bingliang', '兵粮寸断', 'face'],
+  ['shandian', '闪电', 'face', clientCards],
+  ['zhuge', '诸葛连弩', 'illustration'],
+  ['cixiong', '雌雄双股剑', 'illustration'],
+  ['qinggang', '青釭剑', 'illustration'],
+  ['qinglong', '青龙偃月刀', 'illustration'],
+  ['zhangba', '丈八蛇矛', 'illustration'],
+  ['guanshi', '贯石斧', 'illustration'],
+  ['fangtian', '方天画戟', 'illustration'],
+  ['qilin', '麒麟弓', 'illustration'],
+  ['hanbing', '寒冰剑', 'illustration'],
+  ['guding', '古锭刀', 'illustration'],
+  ['zhuque', '朱雀羽扇', 'illustration', 'https://wiki.biligame.com/sgs/index.php?curid=6500'],
+  ['bagua', '八卦阵', 'illustration'],
+  ['renwang', '仁王盾', 'illustration'],
+  ['tengjia', '藤甲', 'illustration'],
+  ['baiyin', '白银狮子', 'illustration'],
+  ['chitu', '赤兔', 'face', clientCards],
+  ['dayuan', '大宛', 'face', clientCards],
+  ['zixing', '紫骍', 'face', clientCards],
+  ['jueying', '绝影', 'face', clientCards],
+  ['dilu', '的卢', 'face', clientCards],
+  ['zhuahuang', '爪黄飞电', 'face', clientCards],
+  ['hualiu', '骅骝', 'face', clientCards],
+];
+
+export const CARD_ART = Object.fromEntries(entries.map(([key, name, format, source]) =>
+  [key, {name, format, source: source ?? wiki + encodeURIComponent('文件:' + name + '.png')}]));
+
+const byName = new Map(entries.map(([key, name]) => [name, key]));
+const aliases = {
+  zhugeliannu: 'zhuge', zhuahuangfeidian: 'zhuahuang', baiyinshizi: 'baiyin', qinggangjian: 'qinggang',
+  fireSha: 'firesha', thunderSha: 'thundersha',
+};
+
+export function cardArtKey(card) {
+  if (!card) return null;
+  if (!card.kind) return byName.get(card.name) ?? null;
+  let key = Object.hasOwn(aliases, card.kind) ? aliases[card.kind] : card.kind;
+  if (key === 'sha') {
+    if (card.nature === 'fire') key = 'firesha';
+    else if (card.nature === 'thunder') key = 'thundersha';
+  }
+  return Object.hasOwn(CARD_ART, key) ? key : null;
+}

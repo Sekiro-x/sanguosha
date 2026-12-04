@@ -1,0 +1,12 @@
+{
+  "name": "sanguosha-lan",
+  "version": "2.8.0",
+  "private": true,
+  "type": "module",
+  "description": "身份场、斗地主和面杀单挑的局域网三国杀",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

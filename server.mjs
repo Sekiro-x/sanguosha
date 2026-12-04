@@ -1,0 +1,380 @@
+import { createServer } from 'node:http';
+import { randomBytes, randomInt } from 'node:crypto';
+import { networkInterfaces } from 'node:os';
+import { createReadStream, readdirSync, statSync } from 'node:fs';
+import { stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createGame, gameView, act, modeSizes } from './game.mjs';
+import { referenceGuide } from './reference.mjs';
+
+export { modeSizes };
+
+const publicDirectory = fileURLToPath(new URL('./public/', import.meta.url));
+const roomLifetime = 24 * 60 * 60 * 1000;
+const contentTypes = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml',
+  '.mp3':'audio/mpeg', '.ogg':'audio/ogg', '.wav':'audio/wav', '.m4a':'audio/mp4',
+  '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.woff': 'font/woff',
+};
+
+class RequestError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function json(res, status, data) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.end(JSON.stringify(data));
+}
+
+async function readObject(req) {
+  if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') {
+    throw new RequestError(415, '请使用 JSON 格式发送请求');
+  }
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > 16 * 1024) throw new RequestError(413, '请求内容过大');
+    chunks.push(chunk);
+  }
+  try {
+    const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+  } catch {}
+  throw new RequestError(400, '请求内容格式有误');
+}
+
+function playerName(value) {
+  if (typeof value !== 'string' || !value.trim() || [...value.trim()].length > 16) {
+    throw new RequestError(400, '请输入 1 到 16 个字的昵称');
+  }
+  return value.trim();
+}
+
+function roomSettings(body) {
+  const mode = body.mode === undefined ? 'duel' : body.mode;
+  if (typeof mode !== 'string' || !Object.hasOwn(modeSizes, mode)) {
+    throw new RequestError(400, '请选择身份场、斗地主或单挑模式');
+  }
+  const sizes = modeSizes[mode];
+  const capacity = body.capacity === undefined ? sizes[sizes.length - 1] : body.capacity;
+  if (!sizes.includes(capacity)) {
+    throw new RequestError(400, '该模式支持的人数为 ' + sizes.join(' 或 ') + ' 人');
+  }
+  return { mode, capacity };
+}
+
+function requestKey(req) {
+  const key = req.headers['idempotency-key'];
+  if (key === undefined) return null;
+  if (typeof key !== 'string' || key.length > 128 || !key.trim()) {
+    throw new RequestError(400, '请求标识格式有误');
+  }
+  return key;
+}
+
+function lanUrls(port) {
+  const addresses = new Set();
+  for (const entry of Object.values(networkInterfaces()).flat()) {
+    if (entry && !entry.internal && (entry.family === 'IPv4' || entry.family === 4)) {
+      addresses.add('http://' + entry.address + ':' + port);
+    }
+  }
+  return [...addresses];
+}
+
+function view(room, seat) {
+  return {
+    code: room.code, seat, mode: room.mode, capacity: room.capacity, names: room.names, status: room.status,
+    game: room.game && room.status !== 'closed' ? gameView(room.game, seat) : null,
+    revision: room.revision, rematch: room.rematch,
+  };
+}
+
+function grant(room, seat) {
+  return { code: room.code, token: room.tokens[seat], view: view(room, seat) };
+}
+
+function tokenFrom(req) {
+  return /^Bearer (\S+)$/i.exec(req.headers.authorization ?? '')?.[1];
+}
+
+function authenticate(room, token) {
+  const seat = token ? room.tokens.indexOf(token) : -1;
+  if (seat === -1) throw new RequestError(401, '座位凭证无效，请重新加入房间');
+  return seat;
+}
+
+function applyAction(room, seat, action) {
+  // Rematch votes commute as long as they refer to this game's final result.
+  const sameResult = action.type === 'rematch' && room.status === 'over' &&
+    Number.isInteger(action.revision) && action.revision >= room.endRevision && action.revision <= room.revision;
+  if (action.revision !== undefined && action.revision !== room.revision && !sameResult) {
+    throw new RequestError(409, '牌桌状态已更新，请刷新牌桌后重试');
+  }
+  if (room.status === 'closed') throw new RequestError(409, '房间已关闭');
+  if (action.type === 'leave') {
+    const canVacate = room.status === 'waiting' && seat !== 0;
+    if (action.onlyVacate && !canVacate) {
+      throw new RequestError(409, '对局已经开始，此时离开将关闭房间，请重新确认');
+    }
+    if (canVacate) {
+      room.names[seat] = null;
+      room.tokens[seat] = null;
+      room.requests[seat].clear();
+    } else {
+      room.status = 'closed';
+      room.game = null;
+    }
+    return;
+  }
+  if (action.type === 'rematch') {
+    if (room.status !== 'over') throw new RequestError(409, '请在本局结束后再战');
+    if (room.rematch.every((v, i) => v || i === seat)) {
+      room.game = createGame(room.mode, room.capacity);
+      room.status = 'playing';
+      room.endRevision = null;
+      room.rematch.fill(false);
+    } else {
+      room.rematch[seat] = true;
+    }
+    return;
+  }
+  if (room.status !== 'playing') throw new RequestError(409, '当前没有进行中的对局');
+  if (action.type !== 'choose' || typeof action.value !== 'string') {
+    throw new RequestError(400, '请选择牌桌提供的操作');
+  }
+  try {
+    act(room.game, seat, { type: 'choose', value: action.value });
+  } catch (error) {
+    throw new RequestError(400, error.message || '当前不能进行这个操作');
+  }
+  if (room.game.over) {
+    room.status = 'over';
+    room.endRevision = room.revision + 1;
+  }
+}
+
+async function serveFile(req, res, pathname) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') throw new RequestError(405, '不支持此请求方式');
+  let decoded;
+  try { decoded = decodeURIComponent(pathname); }
+  catch { throw new RequestError(400, '页面地址格式有误'); }
+  const filename = path.resolve(publicDirectory, '.' + (decoded === '/' ? '/index.html' : decoded));
+  if (!filename.startsWith(publicDirectory) || filename.includes('\0')) throw new RequestError(404, '页面不存在');
+  const info = await stat(filename).catch(() => null);
+  if (!info?.isFile()) throw new RequestError(404, '页面不存在');
+  const type = contentTypes[path.extname(filename).toLowerCase()] || 'application/octet-stream';
+  const headers = {'Content-Type':type, 'Content-Length':info.size, 'X-Content-Type-Options':'nosniff', 'Cache-Control':'no-cache'};
+  if (pathname.startsWith('/art/')) {
+    headers.ETag = 'W/"' + info.size + '-' + Math.trunc(info.mtimeMs) + '"';
+    if (!req.headers.range && req.headers['if-none-match'] === headers.ETag) {
+      res.writeHead(304, {ETag:headers.ETag, 'Cache-Control':'no-cache'});
+      return res.end();
+    }
+  }
+  let range;
+  if (type.startsWith('audio/')) {
+    headers['Accept-Ranges'] = 'bytes';
+    const slice = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (slice && (slice[1] || slice[2])) {
+      const start = slice[1] ? Number(slice[1]) : Math.max(0, info.size - Number(slice[2]));
+      const end = slice[1] && slice[2] ? Math.min(info.size - 1, Number(slice[2])) : info.size - 1;
+      if (start > end || start >= info.size) {
+        res.writeHead(416, {'Content-Range':'bytes */' + info.size});
+        return res.end();
+      }
+      range = {start,end};
+      headers['Content-Length'] = end - start + 1;
+      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + info.size;
+    }
+  }
+  res.writeHead(range ? 206 : 200,headers);
+  if (req.method === 'HEAD') return res.end();
+  const source = createReadStream(filename,range);
+  source.on('error', () => res.destroy());
+  res.on('close', () => source.destroy());
+  source.pipe(res);
+}
+
+function localImages(directory) {
+  const folder = path.join(publicDirectory, 'art', directory);
+  if (!statSync(folder, {throwIfNoEntry: false})?.isDirectory()) return [];
+  return readdirSync(folder, {withFileTypes: true})
+    .filter(entry => entry.isFile() && entry.name.endsWith('.webp'))
+    .map(entry => path.basename(entry.name, '.webp'))
+    .sort();
+}
+
+export function createAppServer({ maxOpenRooms = 128 } = {}) {
+  const rooms = new Map();
+  const created = new Map();
+  const localMedia = {
+    portraits: localImages('wiki-portraits'),
+    fallbackPortraits: localImages('portraits'),
+    cards: localImages('wiki-cards'),
+    voices: statSync(path.join(publicDirectory, 'art', 'hero-media.json'), {throwIfNoEntry: false})?.isFile() ?? false,
+  };
+
+  function expireRooms() {
+    const cutoff = Date.now() - roomLifetime;
+    for (const [code, room] of rooms) {
+      if (room.lastSeen < cutoff) {
+        rooms.delete(code);
+        if (room.creationKey) created.delete(room.creationKey);
+      }
+    }
+  }
+
+  async function dispatch(req, res) {
+    const { pathname } = new URL(req.url, 'http://localhost');
+    if (!pathname.startsWith('/api/')) return serveFile(req, res, pathname);
+    if (pathname === '/api/info' && req.method === 'GET') {
+      return json(res, 200, { urls: lanUrls(req.socket.localPort) });
+    }
+    if (pathname === '/api/guide' && req.method === 'GET') {
+      return json(res, 200, referenceGuide());
+    }
+    if (pathname === '/api/local-media' && req.method === 'GET') {
+      return json(res, 200, localMedia);
+    }
+    if (pathname === '/api/rooms' && req.method === 'POST') {
+      const body = await readObject(req);
+      const name = playerName(body.name);
+      const { mode, capacity } = roomSettings(body);
+      const key = requestKey(req);
+      const existing = key && created.get(key);
+      if (existing) {
+        if (existing.names[0] !== name || existing.mode !== mode || existing.capacity !== capacity) {
+          throw new RequestError(409, '请求标识已用于其他房间设置');
+        }
+        return json(res, 200, grant(existing, 0));
+      }
+      const openCount = [...rooms.values()].filter(room => room.status !== 'closed').length;
+      if (openCount >= maxOpenRooms) throw new RequestError(503, '可用房间已满，请稍后再试');
+      let code;
+      do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
+      const room = {
+        code, mode, capacity, creationKey: key, joins: new Map(), departures: new Map(),
+        names: Array(capacity).fill(null), tokens: Array(capacity).fill(null),
+        status: 'waiting', game: null, revision: 0, endRevision: null, rematch: Array(capacity).fill(false),
+        requests: Array.from({ length: capacity }, () => new Map()), lastSeen: Date.now(),
+      };
+      room.names[0] = name;
+      room.tokens[0] = randomBytes(32).toString('base64url');
+      rooms.set(code, room);
+      if (key) created.set(key, room);
+      return json(res, 201, grant(room, 0));
+    }
+    const route = /^\/api\/rooms\/(\d{6})(?:\/(join|action))?$/.exec(pathname);
+    if (!route) throw new RequestError(404, '找不到该房间或请求地址');
+    const room = rooms.get(route[1]);
+    if (!room) throw new RequestError(404, '房间不存在，请核对房间号');
+    if (route[2] === 'join' && req.method === 'POST') {
+      const body = await readObject(req);
+      const name = playerName(body.name);
+      const key = requestKey(req);
+      const joined = key && room.joins.get(key);
+      if (joined) {
+        if (joined.name !== name || joined.requestedSeat !== body.seat) {
+          throw new RequestError(409, '请求标识已用于其他入座操作');
+        }
+        if (room.tokens[joined.seat] !== joined.token) throw new RequestError(409, '此前的座位已退出，请重新加入');
+        return json(res, 200, grant(room, joined.seat));
+      }
+      if (room.status !== 'waiting') throw new RequestError(409, '房间已满或已关闭');
+      const seat = body.seat === undefined ? room.tokens.indexOf(null) : body.seat;
+      if (!Number.isInteger(seat) || seat < 1 || seat >= room.capacity) {
+        throw new RequestError(400, '请选择房间内的空闲客席');
+      }
+      if (room.tokens[seat]) throw new RequestError(409, '这个座位已有人加入');
+      const token = randomBytes(32).toString('base64url');
+      if (room.tokens.every((value, i) => value || i === seat)) {
+        room.game = createGame(room.mode, room.capacity);
+        room.status = 'playing';
+      }
+      room.names[seat] = name;
+      room.tokens[seat] = token;
+      if (key) room.joins.set(key, { name, seat, token, requestedSeat: body.seat });
+      room.revision++;
+      room.lastSeen = Date.now();
+      return json(res, 200, grant(room, seat));
+    }
+    const token = tokenFrom(req);
+    if (!route[2] && req.method === 'GET') {
+      const seat = authenticate(room, token);
+      room.lastSeen = Date.now();
+      return json(res, 200, { view: view(room, seat) });
+    }
+    if (route[2] === 'action' && req.method === 'POST') {
+      const action = await readObject(req);
+      const key = requestKey(req);
+      const signature = JSON.stringify(action);
+      const departed = token && room.departures.get(token);
+      if (departed && key && departed.key === key && departed.signature === signature) {
+        return json(res, 200, { view: departed.view });
+      }
+      // Authenticate after reading the body: the seat could have changed hands while awaiting input.
+      const seat = authenticate(room, token);
+      room.lastSeen = Date.now();
+      const previous = key && room.requests[seat].get(key);
+      if (previous) {
+        if (previous !== signature) throw new RequestError(409, '请求标识已用于其他操作');
+        return json(res, 200, { view: view(room, seat) });
+      }
+      applyAction(room, seat, action);
+      room.revision++;
+      if (room.tokens[seat] === null) {
+        const left = { ...view(room, seat), names: [...room.names], rematch: [...room.rematch], status: 'closed' };
+        if (key) room.departures.set(token, { key, signature, view: left });
+        return json(res, 200, { view: left });
+      }
+      if (key) room.requests[seat].set(key, signature);
+      return json(res, 200, { view: view(room, seat) });
+    }
+    throw new RequestError(405, '不支持此请求方式');
+  }
+
+  const server = createServer((req, res) => {
+    dispatch(req, res).catch((error) => {
+      if (res.headersSent || res.destroyed) return;
+      json(res, error.status || 500, { error: error.status ? error.message : '服务暂时无法处理请求' });
+    });
+  });
+  const cleanup = setInterval(expireRooms, 15 * 60 * 1000);
+  cleanup.unref();
+  server.on('close', () => clearInterval(cleanup));
+  return server;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const args = process.argv.slice(2);
+  const portIndex = args.indexOf('--port');
+  const rawPort = portIndex >= 0 ? args[portIndex + 1] : args.find((arg) => arg.startsWith('--port='))?.slice(7) ?? process.env.PORT ?? 3000;
+  const port = Number(rawPort);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    console.error('端口无效，请设置 0 到 65535 之间的整数');
+    process.exit(1);
+  }
+  const server = createAppServer();
+  server.on('error', (error) => {
+    console.error('无法启动房间服务：' + error.message);
+    process.exitCode = 1;
+  });
+  server.listen(port, '0.0.0.0', () => {
+    const actualPort = server.address().port;
+    console.log('本机打开 http://localhost:' + actualPort);
+    for (const url of lanUrls(actualPort)) console.log('同一局域网的玩家打开 ' + url);
+  });
+}
