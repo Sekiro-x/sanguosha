@@ -1,5 +1,5 @@
 import { rulesets, awakeningRulesets } from './packs.mjs';
-import * as standard from './standard/rules.mjs';
+import * as standard from './biaozhun/rules.mjs';
 
 export { HEROES, generalName, currentSkills, skillAvailableForRole, skillTexts } from './roster.mjs';
 

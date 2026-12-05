@@ -1,9 +1,9 @@
 import { randomInt } from 'node:crypto';
 import { cardInfo, damage, isRed, judge, playable, useCard } from '../../../cards.mjs';
-import { 曹操 } from '../rulers/variants.mjs';
-import { 司马懿, 郭嘉, 华佗 } from '../strategists/variants.mjs';
-import { 夏侯惇, 张辽, 许褚, 吕布 } from '../warriors/variants.mjs';
-import { 甄姬, 貂蝉 } from '../heroines/variants.mjs';
+import { 曹操 } from '../xianjunmingzhu/variants.mjs';
+import { 司马懿, 郭嘉, 华佗 } from '../lingxinhuixing/variants.mjs';
+import { 夏侯惇, 张辽, 许褚, 吕布 } from '../yongguansanjun/variants.mjs';
+import { 甄姬, 貂蝉 } from '../guosetianxiang/variants.mjs';
 
 // 魏、群共用此规则模块，保持两组既有的技能结算顺序。
 export const variants = { 曹操, 司马懿, 夏侯惇, 张辽, 许褚, 郭嘉, 甄姬, 华佗, 吕布, 貂蝉 };

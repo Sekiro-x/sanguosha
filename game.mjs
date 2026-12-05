@@ -1,8 +1,8 @@
-import {effectiveCard, freeSlash, ignoresSlashRange, responseChoices, rulesets} from './heroes/packs.mjs';
+import {effectiveCard, freeSlash, ignoresSlashRange, responseChoices, rulesets} from './wujiang/packs.mjs';
 import { randomInt, randomUUID } from 'node:crypto';
 import { createDeck } from './decks.mjs';
 import * as cards from './cards.mjs';
-import { HEROES, generalName, activeSkills, useSkill, heroHook, skillAvailableForRole, currentSkills, skillTexts } from './heroes/index.mjs';
+import { HEROES, generalName, activeSkills, useSkill, heroHook, skillAvailableForRole, currentSkills, skillTexts } from './wujiang/index.mjs';
 import { setup, onDeath, checkVictory, modeJudge, modeShaBonus, modeDrawBonus } from './modes.mjs';
 
 export const modeSizes = Object.freeze({duel:[2], landlord:[3], identity:[5,8]});

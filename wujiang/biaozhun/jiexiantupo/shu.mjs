@@ -1,8 +1,8 @@
 import {cardInfo, isRed, judge, playable, useCard} from '../../../cards.mjs';
-import { 刘备 } from '../rulers/variants.mjs';
-import { 诸葛亮 } from '../strategists/variants.mjs';
-import { 黄月英 } from '../heroines/variants.mjs';
-import { 关羽, 张飞, 赵云, 马超 } from '../shu-tigers/variants.mjs';
+import { 刘备 } from '../xianjunmingzhu/variants.mjs';
+import { 诸葛亮 } from '../lingxinhuixing/variants.mjs';
+import { 黄月英 } from '../guosetianxiang/variants.mjs';
+import { 关羽, 张飞, 赵云, 马超 } from '../shuhanhujiang/variants.mjs';
 
 export const variants = { 刘备, 关羽, 张飞, 诸葛亮, 赵云, 马超, 黄月英 };
 

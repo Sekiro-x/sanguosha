@@ -2,7 +2,7 @@
 // Omit instance IDs and never inspect a live room's shuffled deck.
 import { createDeck } from './decks.mjs';
 import { cardInfo } from './cards.mjs';
-import { heroGuide } from './heroes/guide.mjs';
+import { heroGuide } from './wujiang/guide.mjs';
 
 let guide;
 export function referenceGuide() {

@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { HEROES, generalName, skillAvailableForRole } from './heroes/index.mjs';
+import { HEROES, generalName, skillAvailableForRole } from './wujiang/index.mjs';
 
 const identityRoles = {
   5: ['主公', '忠臣', '反贼', '反贼', '内奸'],

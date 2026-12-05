@@ -1,18 +1,18 @@
-import * as wind from './myth/wind/rules.mjs';
-import * as fire from './myth/fire/rules.mjs';
-import * as forest from './myth/forest/rules.mjs';
-import * as mountain from './myth/mountain/rules.mjs';
-import * as yin from './myth/yin/rules.mjs';
-import * as thunder from './myth/thunder/rules.mjs';
-import * as gods from './myth/divine-rules.mjs';
-import * as jieWei from './standard/breakthrough/wei.mjs';
-import * as jieShu from './standard/breakthrough/shu.mjs';
-import * as jieWu from './standard/breakthrough/wu.mjs';
+import * as wind from './shenhuazailin/feng/rules.mjs';
+import * as fire from './shenhuazailin/huo/rules.mjs';
+import * as forest from './shenhuazailin/lin/rules.mjs';
+import * as mountain from './shenhuazailin/shan/rules.mjs';
+import * as yin from './shenhuazailin/yin/rules.mjs';
+import * as thunder from './shenhuazailin/lei/rules.mjs';
+import * as gods from './shenhuazailin/divine-rules.mjs';
+import * as jieWei from './biaozhun/jiexiantupo/wei.mjs';
+import * as jieShu from './biaozhun/jiexiantupo/shu.mjs';
+import * as jieWu from './biaozhun/jiexiantupo/wu.mjs';
 
-import * as annualEarly from './annual/early-rules.mjs';
-import * as annualLate from './annual/late-rules.mjs';
-import * as starsFirst from './stars/first-rules.mjs';
-import * as starsLast from './stars/last-rules.mjs';
+import * as annualEarly from './yijiangchengming/early-rules.mjs';
+import * as annualLate from './yijiangchengming/late-rules.mjs';
+import * as starsFirst from './xinghuoliaoyuan/first-rules.mjs';
+import * as starsLast from './xinghuoliaoyuan/last-rules.mjs';
 
 export const packs = [
   {name:'神话再临-风包', rules:wind}, {name:'神话再临-火包', rules:fire},

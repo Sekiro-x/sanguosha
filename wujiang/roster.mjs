@@ -1,6 +1,6 @@
-import { heroes as standardHeroes } from './standard/roster.mjs';
-import { heroes as annualHeroes } from './annual/roster.mjs';
-import { heroes as starHeroes } from './stars/roster.mjs';
+import { heroes as standardHeroes } from './biaozhun/roster.mjs';
+import { heroes as annualHeroes } from './yijiangchengming/roster.mjs';
+import { heroes as starHeroes } from './xinghuoliaoyuan/roster.mjs';
 import { packs, rulesets, variantRules } from './packs.mjs';
 
 export const HEROES = {...standardHeroes};

@@ -1,8 +1,8 @@
-import * as rulers from './rulers/roster.mjs';
-import * as strategists from './strategists/roster.mjs';
-import * as warriors from './warriors/roster.mjs';
-import * as heroines from './heroines/roster.mjs';
-import * as shuTigers from './shu-tigers/roster.mjs';
+import * as rulers from './xianjunmingzhu/roster.mjs';
+import * as strategists from './lingxinhuixing/roster.mjs';
+import * as warriors from './yongguansanjun/roster.mjs';
+import * as heroines from './guosetianxiang/roster.mjs';
+import * as shuTigers from './shuhanhujiang/roster.mjs';
 
 // The guide and character draws share the original order across the five packs.
 const entries = [rulers, strategists, warriors, heroines, shuTigers].flatMap(({pack, heroes}) =>

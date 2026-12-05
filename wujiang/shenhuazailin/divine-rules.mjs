@@ -2,7 +2,7 @@ import { randomInt } from 'node:crypto';
 import { cardInfo, damage, isRed } from '../../cards.mjs';
 
 export {divineHeroes as yinHeroes} from './yin/roster.mjs';
-export {divineHeroes as thunderHeroes} from './thunder/roster.mjs';
+export {divineHeroes as thunderHeroes} from './lei/roster.mjs';
 
 const slots = {weapon:'武器栏',armor:'防具栏',offhorse:'进攻坐骑栏',defhorse:'防御坐骑栏',treasure:'宝物栏'};
 const pass = {value:'pass',label:'不发动'};

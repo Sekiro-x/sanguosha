@@ -1,8 +1,8 @@
 import {cardInfo, isRed, playable, useCard} from '../../../cards.mjs';
-import { 孙权 } from '../rulers/variants.mjs';
-import { 吕蒙, 周瑜, 陆逊 } from '../strategists/variants.mjs';
-import { 甘宁, 黄盖 } from '../warriors/variants.mjs';
-import { 大乔, 孙尚香 } from '../heroines/variants.mjs';
+import { 孙权 } from '../xianjunmingzhu/variants.mjs';
+import { 吕蒙, 周瑜, 陆逊 } from '../lingxinhuixing/variants.mjs';
+import { 甘宁, 黄盖 } from '../yongguansanjun/variants.mjs';
+import { 大乔, 孙尚香 } from '../guosetianxiang/variants.mjs';
 
 export const variants = { 孙权, 甘宁, 吕蒙, 黄盖, 周瑜, 大乔, 陆逊, 孙尚香 };
 
