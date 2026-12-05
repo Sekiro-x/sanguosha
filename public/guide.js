@@ -2,11 +2,11 @@ import {loadHeroMedia, previewLine, stopPreview} from './hero-media.js';
 import {CARD_ART, cardArtKey} from './card-art.js';
 import {cardImageUrl, portraitImage} from './local-media.js';
 
-const modes = {identity:'身份场', landlord:'斗地主', duel:'1V1 面杀'};
+const modes = {identity:'身份场', landlord:'斗地主', duel:'1V1'};
 const rules = {
   identity:'5 人或 8 人。主公亮明身份并先选将，其他玩家的身份保密。主忠消灭所有反贼和内奸获胜。主公阵亡时，若只剩内奸则内奸独胜，否则反贼阵营获胜。击败反贼摸三张；主公误杀忠臣，弃掉所有手牌和装备。',
   landlord:'3 人先叫分再选将。地主一人对抗两名农民，阵营共同胜负。地主体力上限加一，可用飞扬弃两张手牌清空判定区，跋扈在准备阶段生效，使本回合摸牌阶段多摸一张、出牌阶段可多用一张杀。',
-  duel:'本桌采用单将面杀规则。两人各从三个候选武将中选一名。一号位忠臣先行，二号位反贼后行，击败对手即胜。本地采用四张起手、首个回合少摸一张。'
+  duel:'两名玩家各从三名候选武将中选择一名。一号位忠臣先行，二号位反贼后行，击败对手即胜。本地采用四张起手、首个回合少摸一张。'
 };
 const types = {basic:'基本牌',trick:'普通锦囊',delay:'延时锦囊',equip:'装备'};
 const suits = {spade:'♠',heart:'♥',club:'♣',diamond:'♦'};
@@ -140,7 +140,7 @@ function appendVoices(parent,lines,audio,source) {
   parent.append(status);
 }
 
-function heroEntry(hero,audio) {
+function heroEntry(hero,skillNames,audio) {
   const entry = element('details');
   entry.className = 'guide-hero';
   entry.name = 'guide-selected-hero';
@@ -149,6 +149,9 @@ function heroEntry(hero,audio) {
   const caption = element('span');
   const hp = hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力';
   caption.append(element('strong',hero.name),element('small',hero.kingdom + '势力 · ' + hp));
+  const skills = element('span',skillNames.join(' · '));
+  skills.className = 'guide-skill-names';
+  caption.append(skills);
   summary.append(thumb,caption);
   entry.append(summary);
 
@@ -192,7 +195,7 @@ function heroEntry(hero,audio) {
     entry.append(detail);
     try {
       const media = (await loadHeroMedia())[hero.portrait];
-      if (!entry.isConnected || !media) return;
+      if (!media) return;
       if (media.art) {
         if (media.art.variant) credit.append(element('span',media.art.variant));
         if (media.art.artist) credit.append(element('span','画师 · ' + media.art.artist));
@@ -206,32 +209,129 @@ function heroEntry(hero,audio) {
   return entry;
 }
 
+let lastSeries = '';
 let lastPack = '';
 
-export async function showGuide(modal, request, activeMode) {
-  modal('<h2 id="dialog-title">游戏规则与图鉴</h2><div class="guide-filters"><label>查看<select id="guide-tab"><option value="rules">玩法规则</option><option value="deck">完整牌表</option><option value="heroes">武将图鉴</option></select></label><label>玩法<select id="guide-mode"><option value="identity">身份场</option><option value="landlord">斗地主</option><option value="duel">1V1 面杀</option></select></label><label hidden>武将包<select id="guide-pack"><option value="">全部武将包</option></select></label></div><div id="guide-body"></div><button class="cta secondary" type="button" data-dismiss>关闭</button>');
+function createHeroCatalog(filters, body, heroes, audio) {
+  const series = filters.querySelector('#guide-series');
+  const pack = filters.querySelector('#guide-pack');
+  const search = filters.querySelector('#guide-search');
+  const reset = filters.querySelector('#guide-reset');
+  const count = filters.querySelector('[role="status"]');
+  const results = element('div');
+  const empty = element('p','没有找到符合条件的武将。');
+  const packs = new Map();
+
+  for (const hero of heroes) {
+    if (!packs.has(hero.pack)) {
+      const section = element('section');
+      section.className = 'guide-pack';
+      const heading = element('h3');
+      section.append(heading);
+      results.append(section);
+      packs.set(hero.pack,{series:hero.series, section, heading, entries:[]});
+    }
+    const group = packs.get(hero.pack);
+    const skillNames = hero.skills.map(text => text.split('：',1)[0]);
+    const names = [hero.name, hero.portrait, ...skillNames].map(name => name.toLowerCase());
+    const row = heroEntry(hero,skillNames,audio);
+    group.section.append(row);
+    group.entries.push({names,row});
+  }
+  results.append(empty);
+  for (const name of new Set(heroes.map(hero => hero.series))) series.add(new Option(name,name));
+  series.value = lastSeries;
+
+  function updatePacks() {
+    pack.replaceChildren(new Option('全部扩展包',''));
+    pack.disabled = !series.value;
+    for (const [name,group] of packs) {
+      if (group.series === series.value) {
+        const label = name.startsWith(group.series + '-') ? name.slice(group.series.length + 1) : name;
+        pack.add(new Option(label,name));
+      }
+    }
+  }
+
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    let total = 0;
+    for (const [name,group] of packs) {
+      const inPack = (!series.value || group.series === series.value) && (!pack.value || pack.value === name);
+      let matches = 0;
+      for (const {names,row} of group.entries) {
+        row.hidden = !inPack || !names.some(value => value.includes(query));
+        if (row.hidden && row.open) { audio.stop(row); row.open = false; }
+        if (!row.hidden) matches++;
+      }
+      group.section.hidden = matches === 0;
+      group.heading.textContent = name + ' · ' + matches + ' 名';
+      total += matches;
+    }
+    count.textContent = '共 ' + total + ' 名武将';
+    empty.hidden = total > 0;
+    reset.disabled = !series.value && !search.value;
+    lastSeries = series.value;
+    lastPack = pack.value;
+    body.scrollTop = 0;
+  }
+
+  updatePacks();
+  if (packs.get(lastPack)?.series === series.value) pack.value = lastPack;
+  series.onchange = () => { updatePacks(); filter(); };
+  pack.onchange = search.oninput = filter;
+  reset.onclick = () => {
+    series.value = search.value = '';
+    updatePacks();
+    filter();
+    search.focus();
+  };
+  filter();
+  return results;
+}
+
+export async function showGuide(modal, request, activeMode, initialTab = 'rules') {
+  const heroesOnly = initialTab === 'heroes';
+  modal(`<h2 id="dialog-title">${heroesOnly ? '武将' : '游戏规则与图鉴'}</h2>
+    <div class="guide-filters" ${heroesOnly ? 'hidden' : ''}>
+      <label>查看<select id="guide-tab"><option value="rules">玩法规则</option><option value="deck">完整牌表</option><option value="heroes">武将图鉴</option></select></label>
+      <label>玩法<select id="guide-mode"></select></label>
+    </div>
+    <div id="guide-hero-filters" hidden>
+      <div class="guide-hero-fields">
+        <label>系列<select id="guide-series"><option value="">全部系列</option></select></label>
+        <label>扩展包<select id="guide-pack"></select></label>
+        <label>搜索<input type="search" id="guide-search" placeholder="武将名或技能名" autocomplete="off"></label>
+      </div>
+      <div class="guide-result-bar"><span role="status"></span><button type="button" id="guide-reset">重置筛选</button></div>
+    </div>
+    <div id="guide-body"></div><button class="cta secondary" type="button" data-dismiss>关闭</button>`);
   const selector = document.querySelector('#guide-mode');
   const tab = document.querySelector('#guide-tab');
-  const pack = document.querySelector('#guide-pack');
+  const filters = document.querySelector('#guide-hero-filters');
   const body = document.querySelector('#guide-body');
-  const groups = new Map();
   const audio = guideAudio();
-  body.closest('dialog')?.addEventListener('close',()=>audio.stop(),{once:true});
+  let catalog, loadError;
+  body.closest('dialog').addEventListener('close',()=>audio.stop(),{once:true});
+  for (const [id,name] of Object.entries(modes)) selector.add(new Option(name,id));
   selector.value = activeMode;
+  tab.value = initialTab;
   function render() {
     audio.stop();
     body.replaceChildren();
-    body.classList.toggle('guide-catalog',tab.value === 'heroes');
+    body.scrollTop = 0;
+    const showHeroes = tab.value === 'heroes';
+    body.classList.toggle('guide-catalog',showHeroes);
     const mode = selector.value;
-    selector.parentElement.hidden = tab.value === 'heroes';
-    pack.parentElement.hidden = tab.value !== 'heroes';
+    selector.parentElement.hidden = showHeroes;
+    filters.hidden = !showHeroes || !cached;
     if (tab.value === 'rules') {
       body.append(element('h3',modes[mode]),element('p',rules[mode]),element('p','每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段；体力降到零或更低时，从当前回合角色开始依次求桃。'));
     } else if (!cached) {
-      body.append(element('p','正在读入本地游戏资料…'));
+      body.append(element('p',loadError || '正在读入本地游戏资料…'));
     } else if (tab.value === 'deck') {
       const deck = cached.decks[mode];
-      body.append(element('h3',modes[mode] + ' · ' + deck.total + ' 张'),element('p',mode==='duel' ? '本地双人牌表从军争牌堆中固定移除 51 张。' : '身份场与普通斗地主共用标准包 108 张（含 EX）和军争篇 52 张。'));
+      body.append(element('h3',modes[mode] + ' · ' + deck.total + ' 张'),element('p',mode==='duel' ? '1V1 牌表从军争牌堆中固定移除 51 张。' : '身份场与斗地主共用标准包 108 张（含 EX）和军争篇 52 张。'));
       for (const [key,name] of Object.entries(types)) {
         const cards = deck.cards.filter(c => c.type === key);
         if (!cards.length) continue;
@@ -244,46 +344,18 @@ export async function showGuide(modal, request, activeMode) {
         body.append(section);
       }
     } else {
-      if (!groups.size) {
-        const series = new Map();
-        for (const hero of cached.heroes) {
-          if (!series.has(hero.series)) {
-            const section = element('optgroup');
-            section.label = hero.series;
-            series.set(hero.series,section);
-            pack.append(section);
-          }
-          if (!groups.has(hero.pack)) {
-            groups.set(hero.pack,[]);
-            series.get(hero.series).append(new Option(hero.pack,hero.pack));
-          }
-          groups.get(hero.pack).push(hero);
-        }
-        if (groups.has(lastPack)) pack.value = lastPack;
-      }
-      lastPack = pack.value;
-      if (!pack.value) {
-        body.append(element('h3','武将图鉴 · ' + cached.heroes.length + ' 名'),element('p','有界限突破版本的武将使用界版技能，其余使用经典版。'));
-      }
-      for (const [name,heroes] of groups) {
-        if (pack.value && pack.value !== name) continue;
-        const group = element('section');
-        group.className = 'guide-pack';
-        group.append(element(pack.value ? 'h3' : 'h4',name + ' · ' + heroes.length + ' 名'));
-        for (const hero of heroes) group.append(heroEntry(hero,audio));
-        body.append(group);
-      }
+      catalog ??= createHeroCatalog(filters,body,cached.heroes,audio);
+      body.append(catalog);
     }
   }
-  selector.onchange = tab.onchange = pack.onchange = render;
+  selector.onchange = tab.onchange = render;
   render();
   if (!cached) {
     try {
       cached = await request('/api/guide');
-      render();
     } catch (error) {
-      if (tab.value !== 'rules') body.textContent = error.message;
-      tab.onchange = () => { render(); if (!cached && tab.value!=='rules') body.textContent=error.message; };
+      loadError = error.message;
     }
+    if (body.isConnected) render();
   }
 }

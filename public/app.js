@@ -84,7 +84,7 @@ function entryForm(mode, code = '') {
   const joining = mode === 'join';
   const title = joining ? '加入房间' : '创建房间';
   modal('<h2 id="dialog-title">' + title + '</h2><p>' + (joining ? '连接房主所在的 Wi-Fi，输入六位房间号入座。' : '房间创建后，将邀请链接或房间号发给好友。') +
-    '</p><form id="room-form">' + (joining ? '<label>房间号<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="六位数字" required></label>' : '<label>玩法与人数<select name="gameMode"><option value="duel">1V1 面杀 · 2 人</option><option value="landlord">斗地主 · 3 人</option><option value="identity5">身份场 · 5 人</option><option value="identity8">身份场 · 8 人</option></select></label>') +
+    '</p><form id="room-form">' + (joining ? '<label>房间号<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="六位数字" required></label>' : '<label>玩法与人数<select name="gameMode"><option value="duel">1V1 · 2 人</option><option value="landlord">斗地主 · 3 人</option><option value="identity5">身份场 · 5 人</option><option value="identity8">身份场 · 8 人</option></select></label>') +
     '<label>你的昵称<input name="nickname" maxlength="16" autocomplete="nickname" placeholder="选填，默认使用' + (joining ? '访客' : '房主') + '"></label><p class="error" role="alert"></p><button class="cta ' + (joining ? 'secondary' : 'primary') + '" type="submit">' + title + '</button></form>');
   const form = $('#room-form');
   form.elements.nickname.value = safeName();
@@ -258,6 +258,7 @@ async function copyInvite() {
 
 $('#host').onclick = () => entryForm('host');
 $('#join').onclick = () => entryForm('join');
+$('#nav-heroes').onclick = () => showGuide(modal, request, currentView?.mode || 'identity', 'heroes');
 $('#nav-rules').onclick = showRules;
 $('#nav-hall').onclick = () => { if (dialog.open) dialog.close(); window.scrollTo({top:0, behavior:'auto'}); };
 $('#dialog-close').onclick = () => dialog.close();

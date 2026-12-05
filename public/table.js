@@ -1,6 +1,6 @@
 import { battleView } from './battle.js';
 
-const modes = { identity: '身份场', landlord: '斗地主', duel: '单挑' };
+const modes = { identity: '身份场', landlord: '斗地主', duel: '1V1' };
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;

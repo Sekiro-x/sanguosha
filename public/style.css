@@ -89,6 +89,20 @@ dialog::backdrop{background:#060b0acc;backdrop-filter:blur(4px)}
 .guide-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .guide-filters label{margin:0 0 12px}
 .guide-filters label[hidden]{display:none}
+.guide-hero-fields{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px}
+.guide-hero-fields label{min-width:0;margin:0}
+.guide-hero-fields select:disabled{opacity:.6}
+.guide-result-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 4px;color:var(--muted);font-size:.86rem}
+#guide-reset{border:0;background:none;color:var(--gold);padding:5px 2px}
+.guide-skill-names{color:#d2bd94;font-size:.8rem;line-height:1.45}
+@media(max-width:600px){
+  .guide-hero-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+  .guide-hero-fields label:last-child{grid-column:1/-1}
+}
+@media(max-width:400px){
+  .topbar-inner,.topbar nav{gap:9px}
+  .nav-btn svg{display:none}
+}
 #guide-body{max-height:min(52dvh,34rem);overflow:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-color:#736b50 #202b24}
 #guide-body h3{font:600 1.1rem var(--serif);color:var(--gold);margin:8px 0}
 #guide-body p{margin:.5rem 0}
@@ -125,7 +139,10 @@ dialog::backdrop{background:#060b0acc;backdrop-filter:blur(4px)}
 .guide-sources{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px}
 .guide-sources a{color:#d9be89;font-size:.84rem;text-underline-offset:3px}
 #dialog:has(.guide-catalog){width:min(770px,calc(100vw - 28px))}
-#guide-body.guide-catalog{max-height:min(64dvh,44rem)}
+#dialog:has(.guide-catalog) .dialog-wrap{display:flex;flex-direction:column;max-height:calc(88dvh - 2px)}
+#dialog:has(.guide-catalog) #dialog-content{display:flex;flex-direction:column;min-height:0}
+#dialog:has(.guide-catalog) #dialog-content>:not(#guide-body){flex:none}
+#guide-body.guide-catalog{min-height:3em;max-height:min(64dvh,44rem)}
 .guide-hero[open]>summary{border-bottom:1px solid #424d40}
 .guide-hero-detail{display:grid;grid-template-columns:minmax(165px,38%) minmax(0,1fr);gap:clamp(12px,2.5vw,23px);padding:14px 0 17px;align-items:start}
 .guide-hero-detail figure{margin:0}

@@ -3,7 +3,7 @@ import { cardImageUrl, hasVoiceCatalog, portraitImage } from './local-media.js';
 import { battleCard, publicCardFace } from './battle-cards.js';
 import { cardArtKey } from './card-art.js';
 
-const modeNames = { duel: '1V1 面杀', landlord: '斗地主', identity: '身份场' };
+const modeNames = { duel: '1V1', landlord: '斗地主', identity: '身份场' };
 const factions = { 魏: 'wei', 蜀: 'shu', 吴: 'wu', 群: 'qun', 神: 'divine' };
 const roles = { 主公: 'lord', 忠臣: 'loyal', 反贼: 'rebel', 内奸: 'spy', 地主: 'lord', 农民: 'rebel' };
 const suits = { spade: '♠', heart: '♥', club: '♣', diamond: '♦' };

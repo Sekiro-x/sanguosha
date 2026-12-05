@@ -91,7 +91,7 @@ export function createDeck(mode) {
       const excludedFace = mode === 'duel' ? duelCuts[suit][index] : null;
       if (excludedFace !== null) {
         const cut = cards.indexOf(excludedFace);
-        if (cut === -1) throw new Error('单挑移除清单与军争牌表不一致。');
+        if (cut === -1) throw new Error('1V1 牌堆移除清单与军争牌表不一致。');
         cards.splice(cut, 1);
       }
       for (const face of cards) {

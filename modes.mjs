@@ -67,7 +67,7 @@ export function* setup(ctx) {
     g.first = roles.indexOf('主公');
     ctx.log(ctx.name(g.first) + ' 亮出主公身份。');
   } else if (g.mode === 'duel') {
-    if (seats !== 2) throw new Error('面杀单挑需要两位玩家。');
+    if (seats !== 2) throw new Error('1V1 需要两位玩家。');
     setRoles(ctx, ['忠臣', '反贼']);
     g.first = 0;
   } else {

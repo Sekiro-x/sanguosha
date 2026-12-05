@@ -65,7 +65,7 @@ function playerName(value) {
 function roomSettings(body) {
   const mode = body.mode === undefined ? 'duel' : body.mode;
   if (typeof mode !== 'string' || !Object.hasOwn(modeSizes, mode)) {
-    throw new RequestError(400, '请选择身份场、斗地主或单挑模式');
+    throw new RequestError(400, '请选择身份场、斗地主或 1V1');
   }
   const sizes = modeSizes[mode];
   const capacity = body.capacity === undefined ? sizes[sizes.length - 1] : body.capacity;
