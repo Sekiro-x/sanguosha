@@ -1,4 +1,4 @@
-// The server inventories optional files on startup. Never probe for individual assets.
+// The host provides the skin catalog and inventories any locally installed artwork.
 async function readInventory() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 4000);
@@ -19,11 +19,15 @@ const fallbackPortraits = files('fallbackPortraits');
 const cards = files('cards');
 export const hasVoiceCatalog = inventory?.voices === true;
 
+export function skinChoices(hero) {
+  return inventory.skinOptions?.[hero] || [{id:'classic',name:'经典形象'}];
+}
+
 export function cardImageUrl(key) {
   return cards.has(key) ? '/art/wiki-cards/' + encodeURIComponent(key) + '.webp' : null;
 }
 
-export function portraitImage(name, {lazy = false, label = '', onLoad} = {}) {
+export function portraitImage(name, {skinId = 'classic', lazy = false, label = '', onLoad} = {}) {
   const holder = document.createElement('span');
   holder.className = 'hero-likeness';
   holder.dataset.seal = Array.from(name || '将').slice(-2).join('');
@@ -35,8 +39,13 @@ export function portraitImage(name, {lazy = false, label = '', onLoad} = {}) {
   }
   const filename = encodeURIComponent(name) + '.webp';
   const sources = [];
-  if (portraits.has(name)) sources.push({url:'/art/wiki-portraits/' + filename, wiki:true});
-  if (fallbackPortraits.has(name)) sources.push({url:'/art/portraits/' + filename, wiki:false});
+  if (skinId === 'classic' && portraits.has(name)) {
+    sources.push({url:'/art/wiki-portraits/' + filename, wiki:true});
+  } else if (inventory.skinOptions?.[name]) {
+    const query = new URLSearchParams({hero:name,skin:skinId,file:'portrait'});
+    sources.push({url:'/api/skin-asset?' + query, wiki:true});
+  }
+  if (skinId === 'classic' && fallbackPortraits.has(name)) sources.push({url:'/art/portraits/' + filename, wiki:false});
   if (!sources.length) return holder;
 
   const img = document.createElement('img');

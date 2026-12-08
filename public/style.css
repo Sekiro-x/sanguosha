@@ -146,10 +146,18 @@ dialog::backdrop{background:#060b0acc;backdrop-filter:blur(4px)}
 .guide-hero[open]>summary{border-bottom:1px solid #424d40}
 .guide-hero-detail{display:grid;grid-template-columns:minmax(165px,38%) minmax(0,1fr);gap:clamp(12px,2.5vw,23px);padding:14px 0 17px;align-items:start}
 .guide-hero-detail figure{margin:0}
-.guide-hero-detail figure>a{display:block;cursor:zoom-in;background:#101915;border:1px solid #786b50}
+.skin-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:0 0 9px;color:#c5b99e;font:.8rem/1.5 var(--sans)}
+.skin-picker strong{color:#ebd7b0;font:600 1rem/1.5 var(--serif)}
+.skin-picker select{width:100%;min-width:0;min-height:38px;padding:5px 9px;border:1px solid #7a735a;border-radius:2px;background:#18251e;color:#f2e5ca;font:500 .94rem var(--sans)}
+.skin-picker select:focus-visible{outline:2px solid #e5bf7d;outline-offset:2px}
+.guide-hero-detail .skin-picker{margin:0 0 9px}
+.guide-skin-frame>a{display:block;cursor:zoom-in;background:#101915;border:1px solid #786b50}
 .guide-hero-detail figure .hero-likeness{width:100%;aspect-ratio:574/761}
 .guide-hero-detail figure img{object-fit:contain}
 .guide-hero-detail figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:.78rem;color:#c6c1ad}
+.guide-skin-source{display:flex;gap:3px 10px;align-items:baseline;flex-wrap:wrap;color:#c6c1ad;font-size:.78rem}
+.guide-skin-source:not(:empty){margin-top:4px}
+.guide-skin-source small{font-size:inherit}
 .guide-hero-detail a{color:#dbc397;text-underline-offset:3px}
 .guide-hero-copy>div:first-child{color:#bdb5a0;font-size:.78rem}
 .guide-hero-copy h4{font:600 1.07rem/1.5 var(--serif);color:#f0d6a4;margin:9px 0 5px}

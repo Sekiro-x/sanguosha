@@ -1,6 +1,7 @@
-import {loadHeroMedia, previewLine, stopPreview} from './hero-media.js';
+import {loadSkin, previewLine, stopPreview} from './hero-media.js';
 import {CARD_ART, cardArtKey} from './card-art.js';
-import {cardImageUrl, portraitImage} from './local-media.js';
+import {cardImageUrl, portraitImage, skinChoices} from './local-media.js';
+import {skinPicker} from './skin-picker.js';
 
 const modes = {identity:'身份场', landlord:'斗地主', duel:'1V1'};
 const rules = {
@@ -97,19 +98,18 @@ function guideAudio() {
   return {stop,play};
 }
 
-function appendVoices(parent,lines,audio,source) {
-  if (!lines?.length) return;
+function appendVoices(parent,lines,audio) {
+  if (!lines?.some(line => line.text || line.audio)) return;
   const heading = element('div');
   heading.className = 'guide-voice-heading';
   heading.append(element('h4','武将台词'));
-  if (source) heading.append(sourceLink('台词出处 ↗',source));
   parent.append(heading);
   const status = element('div');
   status.setAttribute('role','status');
   status.className = 'guide-audio-status';
   const groups = new Map();
   for (const line of lines) {
-    if (!line.text) continue;
+    if (!line.text && !line.audio) continue;
     const name = line.skill || '台词';
     if (!groups.has(name)) {
       const list = element('ul');
@@ -119,7 +119,8 @@ function appendVoices(parent,lines,audio,source) {
     }
     const list = groups.get(name);
     const row = element('li');
-    row.append(element('span',line.text));
+    const title = line.text || '第' + (list.childElementCount + 1) + '段录音';
+    row.append(element('span',title));
     if (line.audio) {
       const button = element('button','试听');
       button.className = 'guide-listen';
@@ -131,8 +132,8 @@ function appendVoices(parent,lines,audio,source) {
       row.append(button);
     }
     if (line.audioSource) {
-      const link = sourceLink('音源 ↗',line.audioSource);
-      link.setAttribute('aria-label','打开「' + line.text + '」的原声文件');
+      const link = sourceLink('录音出处 ↗',line.audioSource);
+      link.setAttribute('aria-label','查看「' + title + '」的录音出处');
       row.append(link);
     }
     list.append(row);
@@ -145,7 +146,7 @@ function heroEntry(hero,skillNames,audio) {
   entry.className = 'guide-hero';
   entry.name = 'guide-selected-hero';
   const summary = element('summary');
-  const thumb = portraitImage(hero.portrait,{lazy:true});
+  let thumb = portraitImage(hero.portrait,{lazy:true});
   const caption = element('span');
   const hp = hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力';
   caption.append(element('strong',hero.name),element('small',hero.kingdom + '势力 · ' + hp));
@@ -156,7 +157,7 @@ function heroEntry(hero,skillNames,audio) {
   entry.append(summary);
 
   let built = false;
-  entry.addEventListener('toggle',async () => {
+  entry.addEventListener('toggle',() => {
     if (!entry.open) { audio.stop(entry); return; }
     if (built) return;
     built = true;
@@ -164,18 +165,59 @@ function heroEntry(hero,skillNames,audio) {
     detail.className = 'guide-hero-detail';
     const figure = element('figure');
     const credit = element('figcaption');
-    credit.hidden = true;
-    const full = portraitImage(hero.portrait,{
-      label:hero.name,
-      onLoad:({url,wiki}) => {
-        const enlarge = sourceLink('',url);
-        enlarge.setAttribute('aria-label','在新窗口查看' + hero.name + '的原尺寸立绘');
-        full.replaceWith(enlarge);
-        enlarge.append(full);
-        credit.hidden = !wiki;
+    const source = element('div');
+    source.className = 'guide-skin-source';
+    const frame = element('div');
+    frame.className = 'guide-skin-frame';
+    const skins = skinChoices(hero.portrait);
+    const voices = element('div');
+    let selected;
+    let selection = 0;
+    async function showSkin(skinId) {
+      if (selected === skinId) return;
+      const request = ++selection;
+      const skin = skins.find(item => item.id === skinId);
+      if (selected !== undefined) {
+        const nextThumb = portraitImage(hero.portrait,{skinId,lazy:true});
+        thumb.replaceWith(nextThumb);
+        thumb = nextThumb;
       }
-    });
-    figure.append(full,credit);
+      selected = skinId;
+      audio.stop(entry);
+      credit.replaceChildren();
+      credit.hidden = true;
+      source.replaceChildren();
+      voices.replaceChildren();
+      const full = portraitImage(hero.portrait,{
+        skinId, label:hero.name + ' · ' + skin.name,
+        onLoad:({url,wiki}) => {
+          if (request !== selection) return;
+          const enlarge = sourceLink('',url);
+          enlarge.setAttribute('aria-label','在新窗口查看' + hero.name + '的原尺寸立绘');
+          enlarge.append(full);
+          frame.replaceChildren(enlarge);
+          credit.hidden = !wiki;
+        }
+      });
+      frame.replaceChildren(full);
+      try {
+        const media = await loadSkin(hero.portrait,skinId);
+        if (request !== selection || media?.id !== skinId) return;
+        if (media.art?.variant) credit.append(element('span',media.art.variant));
+        if (media.art?.artist) credit.append(element('span','画师 · ' + media.art.artist));
+        if (media.art?.filePage) credit.append(sourceLink('画作出处 ↗',media.art.filePage));
+        if (media.source) source.append(sourceLink('皮肤资料 ↗',media.source));
+        if (media.officialSource) source.append(sourceLink('游卡图鉴 ↗',media.officialSource));
+        if (media.editionNote) source.append(element('small',media.editionNote));
+        appendVoices(voices,media.lines,audio);
+        if (skinId !== 'classic' && !media.lines.some(line => line.audio)) {
+          voices.append(element('small','这款皮肤暂未收录可试听的配音。'));
+        }
+      } catch {
+        if (request === selection) voices.append(element('small','皮肤资料暂时无法读取。'));
+      }
+    }
+    figure.append(skinPicker(skins,'classic',showSkin),frame,source,credit);
     const info = element('section');
     info.className = 'guide-hero-copy';
     info.append(element('div',hero.edition + ' · ' + hero.pack),element('h4','武将技能'));
@@ -190,21 +232,10 @@ function heroEntry(hero,skillNames,audio) {
     sources.className = 'guide-sources';
     sources.append(sourceLink('BWIKI 武将页 ↗',hero.source));
     if (hero.skillPage) sources.append(sourceLink(hero.skillPage + '技能页 ↗','https://wiki.biligame.com/sgs/' + encodeURIComponent(hero.skillPage) + '/' + encodeURIComponent(hero.name)));
-    info.append(sources);
+    info.append(sources,voices);
     detail.append(figure,info);
     entry.append(detail);
-    try {
-      const media = (await loadHeroMedia())[hero.portrait];
-      if (!media) return;
-      if (media.art) {
-        if (media.art.variant) credit.append(element('span',media.art.variant));
-        if (media.art.artist) credit.append(element('span','画师 · ' + media.art.artist));
-        if (media.art.filePage) credit.append(sourceLink('原图文件页 ↗',media.art.filePage));
-      }
-      appendVoices(info,media.lines,audio,media.source);
-    } catch {
-      info.append(element('small','立绘与台词资料暂时无法读取。'));
-    }
+    void showSkin('classic');
   });
   return entry;
 }

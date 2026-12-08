@@ -1,0 +1,1313 @@
+{
+  "夏侯渊": {
+    "classic": {
+      "name": "夏侯渊",
+      "source": "https://wiki.biligame.com/sgs/夏侯渊#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:夏侯渊-经典形象.png",
+        "artist": "KayaK",
+        "url": "https://patchwiki.biligame.com/images/sgs/f/f6/jptxqguths4b39o8565v0mat3mp97p5.png"
+      },
+      "lines": [
+        {"skill": "神速", "text": "取汝首级，如探囊取物。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell73_1.mp3"},
+        {"skill": "神速", "text": "吾善于千里袭人。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell73_2.mp3"},
+        {"skill": "阵亡", "text": "竟然，比我还，快。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_28.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "306a670bc7d8be54",
+        "skinName": "所向无前",
+        "source": "https://x.sanguosha.com/hero/29.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/202901.png"
+        },
+        "lines": [
+          {"skill": "神速", "text": "取汝首级，犹如探囊取物！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell73_1.mp3"},
+          {"skill": "神速", "text": "吾善于千里袭人！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell73_2.mp3"}
+        ]
+      },
+      {
+        "id": "82dc4d63c98322cb",
+        "skinName": "虎步关右",
+        "source": "https://x.sanguosha.com/hero/29.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/202902.png"
+        },
+        "lines": [
+          {"skill": "神速", "text": "取汝首级，犹如探囊取物！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell73_1.mp3"},
+          {"skill": "神速", "text": "吾善于千里袭人！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell73_2.mp3"}
+        ]
+      },
+      {
+        "id": "759fecdb3e4b9998",
+        "skinName": "绝尘妙才",
+        "source": "https://x.sanguosha.com/hero/29.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/302901.png"
+        },
+        "lines": [
+          {"skill": "神速", "text": "你已经死啦。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan01/XiaHouYuan_ShenSu2016_01.mp3"},
+          {"skill": "神速", "text": "神速进击，攻敌不备。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan01/XiaHouYuan_ShenSu2016_02.mp3"}
+        ]
+      },
+      {
+        "id": "d2a655cf46811a2f",
+        "skinName": "疾行猎豹",
+        "source": "https://x.sanguosha.com/hero/29.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/302902.png"
+        },
+        "lines": [
+          {"skill": "神速", "text": "你已经死啦。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan01/XiaHouYuan_ShenSu2016_01.mp3"},
+          {"skill": "神速", "text": "神速进击，攻敌不备。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan01/XiaHouYuan_ShenSu2016_02.mp3"}
+        ]
+      },
+      {
+        "id": "26e27d6f7fb1ceed",
+        "skinName": "用兵奇疾",
+        "source": "https://x.sanguosha.com/hero/29.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/302903.png"
+        },
+        "lines": [
+          {"skill": "神速", "text": "你已经死啦。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan01/XiaHouYuan_ShenSu2016_01.mp3"},
+          {"skill": "神速", "text": "神速进击，攻敌不备。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan01/XiaHouYuan_ShenSu2016_02.mp3"}
+        ]
+      },
+      {
+        "id": "6fbf6dd2b247ff29",
+        "skinName": "神速破敌",
+        "source": "https://x.sanguosha.com/hero/29.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/402901.png"
+        },
+        "lines": [
+          {"skill": "神速", "text": "急速行军，一蹴而就。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan05/XiaHouYuan_ShenSu_01.mp3"},
+          {"skill": "神速", "text": "兵贵神速，吾当连夜突袭！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan05/XiaHouYuan_ShenSu_02.mp3"}
+        ]
+      },
+      {
+        "id": "f4a9797cba69f36a",
+        "skinName": "曜武宣威",
+        "source": "https://wiki.biligame.com/sgs/%E6%9B%9C%E6%AD%A6%E5%AE%A3%E5%A8%81*%E5%A4%8F%E4%BE%AF%E6%B8%8A",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/a/a9/i9tyl2s5jhgymjldsz893w023tvsfe5.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%9B%9C%E6%AD%A6%E5%AE%A3%E5%A8%81-%E5%A4%8F%E4%BE%AF%E6%B8%8A-%E9%9D%99%E6%80%81.png",
+          "artist": "凡果"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/29.html",
+        "lines": [
+          {"skill": "神速", "text": "急速行军，一蹴而就。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan05/XiaHouYuan_ShenSu_01.mp3"},
+          {"skill": "神速", "text": "兵贵神速，吾当连夜突袭！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan05/XiaHouYuan_ShenSu_02.mp3"},
+          {"skill": "阵亡", "text": "来者，何人。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan05/XiaHouYuan_Dead.mp3"}
+        ]
+      },
+      {
+        "id": "dd841b7acaa5f3c5",
+        "skinName": "闪光速行",
+        "source": "https://wiki.biligame.com/sgs/%E9%97%AA%E5%85%89%E9%80%9F%E8%A1%8C*%E5%A4%8F%E4%BE%AF%E6%B8%8A",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/e/ee/8xftmgdtjup5hs9ak5dk7j3fylpvkva.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%97%AA%E5%85%89%E9%80%9F%E8%A1%8C-%E5%A4%8F%E4%BE%AF%E6%B8%8A-%E9%9D%99%E6%80%81.png",
+          "artist": "福州明暗交界"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/29.html",
+        "lines": [
+          {"skill": "神速", "text": "神出鬼没，防不胜防。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan02/XiaHouYuan_ShenSu_01.mp3"},
+          {"skill": "神速", "text": "速度决定一切。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan02/XiaHouYuan_ShenSu_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "无悔，葬身此地。"
+          }
+        ]
+      },
+      {
+        "id": "a11bb48f4639629f",
+        "skinName": "立马远戎",
+        "source": "https://wiki.biligame.com/sgs/%E7%AB%8B%E9%A9%AC%E8%BF%9C%E6%88%8E*%E5%A4%8F%E4%BE%AF%E6%B8%8A",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/8/8f/587e47uxgmv9q23gdmjoehmsifwyh01.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%AB%8B%E9%A9%AC%E8%BF%9C%E6%88%8E-%E5%A4%8F%E4%BE%AF%E6%B8%8A-%E9%9D%99%E6%80%81.png",
+          "artist": "墨心绘意"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/29.html",
+        "lines": [
+          {"skill": "神速", "text": "奔行如风，似白羽穿林、角弓迅声。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan03/XiaHouYuan_ShenSu_01.mp3"},
+          {"skill": "神速", "text": "袭掠以疾，如乌龙绝尘、惊蛟万里。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan03/XiaHouYuan_ShenSu_02.mp3"},
+          {"skill": "阵亡", "text": "纵神速加身，亦难逃一死。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan03/XiaHouYuan_Dead.mp3"}
+        ]
+      }
+    ]
+  },
+  "曹仁": {
+    "classic": {
+      "name": "曹仁",
+      "source": "https://wiki.biligame.com/sgs/曹仁#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:曹仁-经典形象.png",
+        "artist": "Ccat",
+        "url": "https://patchwiki.biligame.com/images/sgs/e/e0/t74bunmizhxgz752y5qlpwmdc6v4s87.png"
+      },
+      "lines": [
+        {"skill": "据守", "text": "坚守此地，不退半步！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell370_2.mp3"},
+        {"skill": "据守", "text": "兵精粮足，守土一方！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell370_1.mp3"},
+        {"skill": "解围", "text": "坚壁清野，以挫敌锐！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell371_2.mp3"},
+        {"skill": "解围", "text": "化守为攻，出奇制胜！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell371_1.mp3"},
+        {"skill": "阵亡", "text": "长江以南，再无王土矣！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_29.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "1ab0f5fea0d0ecf6",
+        "skinName": "力抵万钧",
+        "source": "https://x.sanguosha.com/hero/30.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/303001.png"
+        },
+        "lines": [
+          {"skill": "据守", "text": "固若金汤，坚如磐石。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren01/CaoRen_JuShou_01.mp3"},
+          {"skill": "据守", "text": "放马过来吧！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren01/CaoRen_JuShou_02.mp3"},
+          {"skill": "解围", "text": "以守为攻，伺机而动。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren01/CaoRen_JieWei_01.mp3"},
+          {"skill": "解围", "text": "援军已到，转守为攻。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren01/CaoRen_JieWei_02.mp3"}
+        ]
+      },
+      {
+        "id": "b2a0339fb11bc845",
+        "skinName": "神勇撼敌",
+        "source": "https://x.sanguosha.com/hero/30.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/303002.png"
+        },
+        "lines": [
+          {"skill": "据守", "text": "固若金汤，坚如磐石。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren01/CaoRen_JuShou_01.mp3"},
+          {"skill": "据守", "text": "放马过来吧！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren01/CaoRen_JuShou_02.mp3"},
+          {"skill": "解围", "text": "以守为攻，伺机而动。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren01/CaoRen_JieWei_01.mp3"},
+          {"skill": "解围", "text": "援军已到，转守为攻。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren01/CaoRen_JieWei_02.mp3"}
+        ]
+      },
+      {
+        "id": "29fdae86a44260e2",
+        "skinName": "据守樊城",
+        "source": "https://x.sanguosha.com/hero/30.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/403001.png"
+        },
+        "lines": [
+          {"skill": "据守", "text": "守城是我长项，哈哈哈。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren04/CaoRen_JuShou_01.mp3"},
+          {"skill": "据守", "text": "吾等守城，无人可破。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren04/CaoRen_JuShou_02.mp3"},
+          {"skill": "解围", "text": "上马，出城。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren04/CaoRen_JieWei_01.mp3"},
+          {"skill": "解围", "text": "尔等莫慌，吾来也。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren04/CaoRen_JieWei_02.mp3"}
+        ]
+      },
+      {
+        "id": "1be397341930c041",
+        "skinName": "坚石铁壁",
+        "source": "https://wiki.biligame.com/sgs/%E5%9D%9A%E7%9F%B3%E9%93%81%E5%A3%81*%E6%9B%B9%E4%BB%81",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/2/22/8m46ecjqukpeu7c8r1cfdjzpkfljfmd.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%9D%9A%E7%9F%B3%E9%93%81%E5%A3%81-%E6%9B%B9%E4%BB%81-%E9%9D%99%E6%80%81.png",
+          "artist": "biou09"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/30.html",
+        "lines": [
+          {"skill": "据守", "text": "以不变，应万变。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren03/CaoRen_JuShou_01.mp3"},
+          {"skill": "据守", "text": "吾自有办法。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren03/CaoRen_JuShou_02.mp3"},
+          {"skill": "解围", "text": "坚持住，援兵即刻就到。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren03/CaoRen_JieWei_01.mp3"},
+          {"skill": "解围", "text": "困局即刻得解，稍安勿躁。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoren03/CaoRen_JieWei_02.mp3"}
+        ]
+      }
+    ]
+  },
+  "黄忠": {
+    "classic": {
+      "name": "黄忠",
+      "source": "https://wiki.biligame.com/sgs/黄忠#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:黄忠-经典形象.png",
+        "artist": "KayaK",
+        "url": "https://patchwiki.biligame.com/images/sgs/b/b3/a050x751rcx21tj9pmeppr649wrh5ah.png"
+      },
+      "lines": [
+        {"skill": "烈弓", "text": "百步穿杨！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell71_1.mp3"},
+        {"skill": "烈弓", "text": "中！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell71_2.mp3"},
+        {"skill": "阵亡", "text": "不得不服老啊！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_26.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "ebc0b6245a3d3838",
+        "skinName": "老而弥坚",
+        "source": "https://x.sanguosha.com/hero/27.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/202701.png"
+        },
+        "lines": [
+          {"skill": "烈弓", "text": "百步穿杨！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell71_1.mp3"},
+          {"skill": "烈弓", "text": "中！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell71_2.mp3"}
+        ]
+      },
+      {
+        "id": "102b52908e6d04a3",
+        "skinName": "摧峰登难",
+        "source": "https://x.sanguosha.com/hero/27.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/202702.png"
+        },
+        "lines": [
+          {"skill": "烈弓", "text": "百步穿杨！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell71_1.mp3"},
+          {"skill": "烈弓", "text": "中！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell71_2.mp3"}
+        ]
+      },
+      {
+        "id": "bedc823130fa7769",
+        "skinName": "神武老将",
+        "source": "https://x.sanguosha.com/hero/27.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/302701.png"
+        },
+        "lines": [
+          {"skill": "烈弓", "text": "穿杨射柳，百发百中！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong02/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "烈弓之下，片甲不存！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong02/HuangZhong_LieGong_02.mp3"}
+        ]
+      },
+      {
+        "id": "b82d8bbe452549d1",
+        "skinName": "勇冠三军",
+        "source": "https://x.sanguosha.com/hero/27.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/302702.png"
+        },
+        "lines": [
+          {"skill": "烈弓", "text": "穿杨射柳，百发百中！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong02/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "烈弓之下，片甲不存！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong02/HuangZhong_LieGong_02.mp3"}
+        ]
+      },
+      {
+        "id": "38e3f2bc7fb9aa5a",
+        "skinName": "回杀箭飞",
+        "source": "https://x.sanguosha.com/hero/27.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/302703.png"
+        },
+        "lines": [
+          {"skill": "烈弓", "text": "穿杨射柳，百发百中！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong02/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "烈弓之下，片甲不存！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong02/HuangZhong_LieGong_02.mp3"}
+        ]
+      },
+      {
+        "id": "4a1107d640adc87b",
+        "skinName": "老当益壮",
+        "source": "https://x.sanguosha.com/hero/27.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/402701.png"
+        },
+        "lines": [
+          {"skill": "烈弓", "text": "看是你快，还是我的箭快！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong04/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "老夫箭下，插翅难逃！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong04/HuangZhong_LieGong_02.mp3"}
+        ]
+      },
+      {
+        "id": "1c246fdf60bc1e59",
+        "skinName": "威镇定军",
+        "source": "https://x.sanguosha.com/hero/27.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/402702.png"
+        },
+        "lines": [
+          {"skill": "烈弓", "text": "看是你快，还是我的箭快！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong04/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "老夫箭下，插翅难逃！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong04/HuangZhong_LieGong_02.mp3"}
+        ]
+      },
+      {
+        "id": "dc9b6337b755e929",
+        "skinName": "没金饮羽",
+        "source": "https://x.sanguosha.com/hero/27.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/502701.png"
+        },
+        "lines": [
+          {"skill": "烈弓", "text": "箭阵开道！所向无敌！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong06/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "哪里逃！看箭！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong06/HuangZhong_LieGong_02.mp3"}
+        ]
+      },
+      {
+        "id": "b0a91247f0d2c485",
+        "skinName": "佻身飞镞",
+        "source": "https://wiki.biligame.com/sgs/%E4%BD%BB%E8%BA%AB%E9%A3%9E%E9%95%9E*%E9%BB%84%E5%BF%A0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/b8/pxkl33qqnpuejmfp3j0kr7kl8ukeixu.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E4%BD%BB%E8%BA%AB%E9%A3%9E%E9%95%9E-%E9%BB%84%E5%BF%A0-%E9%9D%99%E6%80%81.png",
+          "artist": "枭瞳"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/27.html",
+        "lines": [
+          {"skill": "烈弓", "text": "搭箭在弦，三军失色！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong07/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "弹指之间，例无虚发！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong07/HuangZhong_LieGong_02.mp3"},
+          {"skill": "阵亡", "text": "年老气衰矣！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong07/HuangZhong_Dead.mp3"}
+        ]
+      },
+      {
+        "id": "a9216b7db9c0c003",
+        "skinName": "箭行雷厉",
+        "source": "https://wiki.biligame.com/sgs/%E7%AE%AD%E8%A1%8C%E9%9B%B7%E5%8E%89*%E9%BB%84%E5%BF%A0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/0/06/0dx0qyboyxkvii535w4p4oelkxankca.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%AE%AD%E8%A1%8C%E9%9B%B7%E5%8E%89-%E9%BB%84%E5%BF%A0-%E9%9D%99%E6%80%81.png",
+          "artist": "凡果"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/27.html",
+        "lines": [
+          {"skill": "烈弓", "text": "善射之士可挽朽弓，距百步而穿杨。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong08/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "神射之将可执强弩，隔万军而取首。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong08/HuangZhong_LieGong_02.mp3"},
+          {"skill": "阵亡", "text": "年老力衰，五石难开。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong08/HuangZhong_Dead.mp3"}
+        ]
+      },
+      {
+        "id": "beacfc8dc42cbe89",
+        "skinName": "战场荣耀",
+        "source": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E8%8D%A3%E8%80%80*%E9%BB%84%E5%BF%A0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/8/88/dpii66nnqpgcat52s07716fnyovrp2o.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%88%98%E5%9C%BA%E8%8D%A3%E8%80%80-%E9%BB%84%E5%BF%A0-%E9%9D%99%E6%80%81.png",
+          "artist": "君桓文化"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/27.html",
+        "lines": [
+          {"skill": "烈弓", "text": "负箭纵横数十载，断缨不知数!", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong09/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "弓开如满月，箭去似流星!", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong09/HuangZhong_LieGong_02.mp3"},
+          {"skill": "阵亡", "text": "终是不敌，这岁月催人老。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong09/HuangZhong_Dead.mp3"}
+        ]
+      },
+      {
+        "id": "b8628b7a80916f39",
+        "skinName": "武动乾坤",
+        "source": "https://wiki.biligame.com/sgs/%E6%AD%A6%E5%8A%A8%E4%B9%BE%E5%9D%A4*%E9%BB%84%E5%BF%A0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/8/8a/rq7a880ux89m3ytvs9ns5svpom1fz1k.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%AD%A6%E5%8A%A8%E4%B9%BE%E5%9D%A4-%E9%BB%84%E5%BF%A0-%E9%9D%99%E6%80%81.png",
+          "artist": "光域"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/27.html",
+        "lines": [
+          {"skill": "烈弓", "text": "如箭在弦，势在必行。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong05/HuangZhong_LieGong_01.mp3"},
+          {"skill": "烈弓", "text": "一箭上垛，百举百捷。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huangzhong05/HuangZhong_LieGong_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "我居然也有，不能上阵杀敌的一天！"
+          }
+        ]
+      }
+    ]
+  },
+  "魏延": {
+    "classic": {
+      "name": "魏延",
+      "source": "https://wiki.biligame.com/sgs/魏延#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:魏延-经典形象.png",
+        "artist": "SoniaTang",
+        "url": "https://patchwiki.biligame.com/images/sgs/4/4c/fyqf4m3thl0ecizq5pinp6d43znj778.png"
+      },
+      "lines": [
+        {"skill": "狂骨", "text": "哼，也不看看我是何人？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell295_2.mp3"},
+        {"skill": "狂骨", "text": "哈哈哈哈哈，赢你，还不容易？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell295_1.mp3"},
+        {"skill": "奇谋", "text": "成王败寇，怎可有勇无谋？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell296_1.mp3"},
+        {"skill": "奇谋", "text": "且不要因为暂时的得失而胆怯。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell296_2.mp3"},
+        {"skill": "阵亡", "text": "奸贼，害我……", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_27.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "ca663f2591fb7eda",
+        "skinName": "镇军治戎",
+        "source": "https://x.sanguosha.com/hero/28.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/202801.png"
+        },
+        "lines": [
+          {"skill": "狂骨", "text": "嗯哈哈哈哈哈！赢你还不容易！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell295_1.mp3"},
+          {"skill": "狂骨", "text": "哼！也不看看我是何人！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell295_2.mp3"},
+          {"skill": "奇谋", "text": "成王败寇，怎可有勇无谋？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell296_1.mp3"},
+          {"skill": "奇谋", "text": "且不要因为暂时的得失而胆怯！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell296_2.mp3"}
+        ]
+      },
+      {
+        "id": "bae364e35ffe7315",
+        "skinName": "狂傲不羁",
+        "source": "https://x.sanguosha.com/hero/28.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/302801.png"
+        },
+        "lines": [
+          {"skill": "狂骨", "text": "狂骨豪情，方尽显将军本色！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan03/WeiYan_KuangGu_01.mp3"},
+          {"skill": "狂骨", "text": "隽狂傲骨，所向披靡！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan03/WeiYan_KuangGu_02.mp3"},
+          {"skill": "奇谋", "text": "听我的，准没错！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan03/WeiYan_QiMou_01.mp3"},
+          {"skill": "奇谋", "text": "怯而无谋，是兵家大忌！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan03/WeiYan_QiMou_02.mp3"}
+        ]
+      },
+      {
+        "id": "9c71b144d3a8e657",
+        "skinName": "嗜血独狼",
+        "source": "https://x.sanguosha.com/hero/28.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/302802.png"
+        },
+        "lines": [
+          {"skill": "狂骨", "text": "十万之众至，请为大王拒之！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan01/WeiYan_KuangGu_01.mp3"},
+          {"skill": "狂骨", "text": "魏延在此，汝辈何敢乃尔？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan01/WeiYan_KuangGu_02.mp3"},
+          {"skill": "奇谋", "text": "攻其无备，出其不意，此乃奇谋！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan01/WeiYan_QiMou_01.mp3"},
+          {"skill": "奇谋", "text": "奇谋既出，胜负已定！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan01/WeiYan_QiMou_02.mp3"}
+        ]
+      },
+      {
+        "id": "affcaf3462206a22",
+        "skinName": "破阵烈屠",
+        "source": "https://wiki.biligame.com/sgs/%E7%A0%B4%E9%98%B5%E7%83%88%E5%B1%A0*%E9%AD%8F%E5%BB%B6",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/a/ad/7e96nf7oam8mnm4nblp49n73i9pym4z.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%A0%B4%E9%98%B5%E7%83%88%E5%B1%A0-%E9%AD%8F%E5%BB%B6-%E9%9D%99%E6%80%81.png",
+          "artist": "梦回唐朝"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/28.html",
+        "lines": [
+          {"skill": "狂骨", "text": "天下将领，我定有一席之地。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan02/WeiYan_KuangGu_01.mp3"},
+          {"skill": "狂骨", "text": "我的实力，便是我狂妄的资本。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan02/WeiYan_KuangGu_02.mp3"},
+          {"skill": "奇谋", "text": "若用子午谷奇谋，不会如此。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan02/WeiYan_QiMou_01.mp3"},
+          {"skill": "奇谋", "text": "有勇有谋，获胜轻而易举。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan02/WeiYan_QiMou_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "死于小人之手，吾不甘。"
+          }
+        ]
+      },
+      {
+        "id": "a29a92e518ad5a4b",
+        "skinName": "战场绝版",
+        "source": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88*%E9%AD%8F%E5%BB%B6",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/be/955g96i49tnalfczw5vd5x6cmlz42hu.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88-%E9%AD%8F%E5%BB%B6-%E9%9D%99%E6%80%81.png",
+          "artist": "秋呆呆"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/28.html",
+        "lines": [
+          {"skill": "狂骨", "text": "沙场狂飙，锐不可当。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan04/WeiYan_KuangGu_01.mp3"},
+          {"skill": "狂骨", "text": "忘战必危，好战必胜。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan04/WeiYan_KuangGu_02.mp3"},
+          {"skill": "奇谋", "text": "将者临战，当于沙场豪赌。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan04/WeiYan_QiMou_01.mp3"},
+          {"skill": "奇谋", "text": "予我三千骑，兵出子午谷。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan04/WeiYan_QiMou_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "皆言我反，我何曾反?"
+          }
+        ]
+      },
+      {
+        "id": "75d3427dc98f4033",
+        "skinName": "战酣雄豪",
+        "source": "https://wiki.biligame.com/sgs/%E6%88%98%E9%85%A3%E9%9B%84%E8%B1%AA*%E9%AD%8F%E5%BB%B6",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/0/02/qbm2klk1c97gv20f6zbcf4rqk83oniz.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%88%98%E9%85%A3%E9%9B%84%E8%B1%AA-%E9%AD%8F%E5%BB%B6-%E9%9D%99%E6%80%81.png",
+          "artist": "biou09"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/28.html",
+        "lines": [
+          {"skill": "狂骨", "text": "生前何虑身后事，我自引刀笑孔明！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan05/WeiYan_KuangGu_01.mp3"},
+          {"skill": "狂骨", "text": "提枪跃马八千里，飞扬跋扈三十秋！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan05/WeiYan_KuangGu_02.mp3"},
+          {"skill": "奇谋", "text": "兵行死地方建功，敢笑诸葛不丈夫！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan05/WeiYan_QiMou_01.mp3"},
+          {"skill": "奇谋", "text": "战机稍纵即逝，怎可犹豫不前！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan05/WeiYan_QiMou_02.mp3"},
+          {"skill": "阵亡", "text": "忠心可鉴，何来反骨！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan05/WeiYan_Dead.mp3"}
+        ]
+      },
+      {
+        "id": "e50d71f24f2c399c",
+        "skinName": "骁勇金衔",
+        "source": "https://wiki.biligame.com/sgs/%E9%AA%81%E5%8B%87%E9%87%91%E8%A1%94*%E9%AD%8F%E5%BB%B6",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/b7/b0s0s7wa4wymmc8zdy6p3rroae686s2.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%AA%81%E5%8B%87%E9%87%91%E8%A1%94-%E9%AD%8F%E5%BB%B6-%E9%9D%99%E6%80%81.png",
+          "artist": "第七个桔子"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/28.html",
+        "lines": [
+          {"skill": "狂骨", "text": "傲骨凌霜，笑赴龙潭虎穴、不畏万马千军！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan06/WeiYan_KuangGu_01.mp3"},
+          {"skill": "狂骨", "text": "我性狷狂，敢拒天下之兵、敢吞十万之众！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan06/WeiYan_KuangGu_02.mp3"},
+          {"skill": "奇谋", "text": "领偏师、出子午，长安一击则天下定！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan06/WeiYan_QiMou_01.mp3"},
+          {"skill": "奇谋", "text": "献长沙、平广汉，所当皆破且勒石功！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan06/WeiYan_QiMou_02.mp3"},
+          {"skill": "阵亡", "text": "吾君在南，宁南还死，勿北降生！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiyan06/WeiYan_Dead.mp3"}
+        ]
+      }
+    ]
+  },
+  "小乔": {
+    "classic": {
+      "name": "小乔",
+      "source": "https://wiki.biligame.com/sgs/小乔#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:小乔-经典形象.png",
+        "artist": "KayaK",
+        "url": "https://patchwiki.biligame.com/images/sgs/8/8f/lt2z48u7olbipj5o4bct8zpp74mf1qk.png"
+      },
+      "lines": [
+        {"skill": "天香", "text": "接着哦～", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell75_1.mp3"},
+        {"skill": "天香", "text": "替我挡着～", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell75_2.mp3"},
+        {"skill": "阵亡", "text": "公瑾，我先走一步。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_30.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "eb76d40368825a1b",
+        "skinName": "武将列传",
+        "source": "https://x.sanguosha.com/hero/31.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/203102.png"
+        },
+        "lines": [
+          {"skill": "天香", "text": "接着哦。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell75_1.mp3"},
+          {"skill": "天香", "text": "替我挡着！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell75_2.mp3"}
+        ]
+      },
+      {
+        "id": "8dd83f63b13af559",
+        "skinName": "人比花娇",
+        "source": "https://x.sanguosha.com/hero/31.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/303101.png"
+        },
+        "lines": [
+          {"skill": "天香", "text": "乐鸣不歇，天香空虚。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao04/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "时闻天香，不见其踪。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao04/XiaoQiao_TianXiang_02.mp3"}
+        ]
+      },
+      {
+        "id": "be910778f0485608",
+        "skinName": "月上柳梢",
+        "source": "https://x.sanguosha.com/hero/31.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/303102.png"
+        },
+        "lines": [
+          {"skill": "天香", "text": "若有若无，美人香。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao03/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "弦音袅袅，花香阵阵。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao03/XiaoQiao_TianXiang_02.mp3"}
+        ]
+      },
+      {
+        "id": "4f7785102d5a935d",
+        "skinName": "翩舞星灵",
+        "source": "https://x.sanguosha.com/hero/31.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/403101.png"
+        },
+        "lines": [
+          {"skill": "天香", "text": "盈盈一笑，娇花照水。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao06/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "玉容花貌，难自弃。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao06/XiaoQiao_TianXiang_02.mp3"}
+        ]
+      },
+      {
+        "id": "87c423b57f157ec3",
+        "skinName": "新春贺岁",
+        "source": "https://x.sanguosha.com/hero/31.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/403102.png"
+        },
+        "lines": [
+          {"skill": "天香", "text": "馨香满园，待君赏。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao02/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "云香花海，难寻踪迹。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao02/XiaoQiao_TianXiang_02.mp3"}
+        ]
+      },
+      {
+        "id": "cf3044d12b66c8f0",
+        "skinName": "梦蝶飞花",
+        "source": "https://wiki.biligame.com/sgs/%E6%A2%A6%E8%9D%B6%E9%A3%9E%E8%8A%B1*%E5%B0%8F%E4%B9%94",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/8/8e/cy9proujidfnhy65xdre9lgusvzpt9h.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%A2%A6%E8%9D%B6%E9%A3%9E%E8%8A%B1-%E5%B0%8F%E4%B9%94-%E9%9D%99%E6%80%81.png",
+          "artist": "SHEO"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/31.html",
+        "lines": [
+          {"skill": "天香", "text": "馨香满园，待君赏。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao02/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "云香花海，难寻踪迹。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao02/XiaoQiao_TianXiang_02.mp3"}
+        ]
+      },
+      {
+        "id": "d11e49196e96fc67",
+        "skinName": "矫情之花",
+        "source": "https://x.sanguosha.com/hero/31.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/503101.png"
+        },
+        "lines": [
+          {"skill": "天香", "text": "帘幕燕双双，绿杨低映窗。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao05/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "叫你再直勾勾看着我。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao05/XiaoQiao_TianXiang_02.mp3"}
+        ]
+      },
+      {
+        "id": "a4baebac4a9b31e4",
+        "skinName": "比翼连枝",
+        "source": "https://wiki.biligame.com/sgs/%E6%AF%94%E7%BF%BC%E8%BF%9E%E6%9E%9D*%E5%B0%8F%E4%B9%94",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/5/50/dddt4w4isyjy1xcnqpl6hx7l0p3o4h1.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%AF%94%E7%BF%BC%E8%BF%9E%E6%9E%9D-%E5%B0%8F%E4%B9%94-%E9%9D%99%E6%80%81.png",
+          "artist": "alien"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/31.html",
+        "lines": [
+          {"skill": "天香", "text": "香灯花前，与君偕老。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao08/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "天香之美，唯有君知。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao08/XiaoQiao_TianXiang_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "红颜催香沉，不知君何处。"
+          }
+        ]
+      },
+      {
+        "id": "b871a4a9f4440ec9",
+        "skinName": "软语香花",
+        "source": "https://wiki.biligame.com/sgs/%E8%BD%AF%E8%AF%AD%E9%A6%99%E8%8A%B1*%E5%B0%8F%E4%B9%94",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/8/81/26pjkfccqsmzo66s90em9oqpk182b4p.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%BD%AF%E8%AF%AD%E9%A6%99%E8%8A%B1-%E5%B0%8F%E4%B9%94-%E9%9D%99%E6%80%81.png",
+          "artist": "biou09"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/31.html",
+        "lines": [
+          {"skill": "天香", "text": "花香四溢，醉满人间。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao09/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "蕉下美人香，月下伊人娇。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao09/XiaoQiao_TianXiang_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "花香依旧不是伊。"
+          }
+        ]
+      },
+      {
+        "id": "8fc88345a250a47d",
+        "skinName": "战场绝版",
+        "source": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88*%E5%B0%8F%E4%B9%94",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/7/7f/jwv1tagi0tnznyoh8etv0vl1thg6lml.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88-%E5%B0%8F%E4%B9%94-%E9%9D%99%E6%80%81.png",
+          "artist": "匠人绘"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/31.html",
+        "lines": [
+          {"skill": "天香", "text": "芙蓉如面柳如眉，腮凝新荔鼻腻脂。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao10/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "秀靥比花娇，玉颜胜春红。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao10/XiaoQiao_TianXiang_02.mp3"},
+          {
+            "skill": "天香",
+            "text": "柳腰春风过，百鸟随香走。"
+          },
+          {
+            "skill": "天香",
+            "text": "秀色空绝世，软香为谁传？"
+          },
+          {
+            "skill": "阵亡",
+            "text": "过尽千帆皆不是，魂断庐江口。"
+          }
+        ]
+      },
+      {
+        "id": "5cfeba40abe039ed",
+        "skinName": "蝶恋芳华",
+        "source": "https://wiki.biligame.com/sgs/%E8%9D%B6%E6%81%8B%E8%8A%B3%E5%8D%8E*%E5%B0%8F%E4%B9%94",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/2/2c/saq3j3gpequq7ar6nxrehi736u38dt8.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%9D%B6%E6%81%8B%E8%8A%B3%E5%8D%8E-%E5%B0%8F%E4%B9%94-%E9%9D%99%E6%80%81.png",
+          "artist": "匠人绘"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/31.html",
+        "lines": [
+          {"skill": "天香", "text": "脉脉眼中波，盈盈花盛处。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao01/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "芸芸众人赞，飘飘仙子舞。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao01/XiaoQiao_TianXiang_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "公瑾，公瑾。"
+          }
+        ]
+      },
+      {
+        "id": "efefe5500b800c90",
+        "skinName": "花好月圆",
+        "source": "https://wiki.biligame.com/sgs/%E8%8A%B1%E5%A5%BD%E6%9C%88%E5%9C%86*%E5%B0%8F%E4%B9%94",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/3/3f/dxom6mkoneh9v3s903ay8l6apv2fxw2.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%8A%B1%E5%A5%BD%E6%9C%88%E5%9C%86-%E5%B0%8F%E4%B9%94-%E9%9D%99%E6%80%81.png",
+          "artist": "depp"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/31.html",
+        "lines": [
+          {"skill": "天香", "text": "心中有邪，怎能懂得花香？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao07/XiaoQiao_TianXiang_01.mp3"},
+          {"skill": "天香", "text": "弯弯明月，也不及我美。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiaoqiao07/XiaoQiao_TianXiang_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "想看那片，花海……"
+          }
+        ]
+      }
+    ]
+  },
+  "周泰": {
+    "classic": {
+      "name": "周泰",
+      "source": "https://wiki.biligame.com/sgs/周泰#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:周泰-经典形象.png",
+        "artist": "Thinking",
+        "url": "https://patchwiki.biligame.com/images/sgs/4/4e/43n923jeyr9px94cmstzkak9d32pscf.png"
+      },
+      "lines": [
+        {"skill": "不屈", "text": "战如熊虎，不惜躯命！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell466_2.mp3"},
+        {"skill": "不屈", "text": "哼！这点小伤算什么？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell466_1.mp3"},
+        {"skill": "奋激", "text": "百战之身，奋勇趋前！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell467_1.mp3"},
+        {"skill": "奋激", "text": "两肋插刀，愿付此躯！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell467_2.mp3"},
+        {"skill": "阵亡", "text": "已经尽力啦。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_31.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "6b2b49ffefd1df54",
+        "skinName": "勇者无惧",
+        "source": "https://x.sanguosha.com/hero/32.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/203202.png"
+        },
+        "lines": [
+          {"skill": "不屈", "text": "哼！这点小伤算什么？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell466_1.mp3"},
+          {"skill": "不屈", "text": "战如熊虎，不惜躯命！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell466_2.mp3"},
+          {"skill": "奋激", "text": "百战之身，奋勇趋前！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell467_1.mp3"},
+          {"skill": "奋激", "text": "两肋插刀，愿付此躯！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell467_2.mp3"}
+        ]
+      },
+      {
+        "id": "6bdbe732181fcff8",
+        "skinName": "舍身护主",
+        "source": "https://x.sanguosha.com/hero/32.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/203203.png"
+        },
+        "lines": [
+          {"skill": "不屈", "text": "哼！这点小伤算什么？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell466_1.mp3"},
+          {"skill": "不屈", "text": "战如熊虎，不惜躯命！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell466_2.mp3"},
+          {"skill": "奋激", "text": "百战之身，奋勇趋前！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell467_1.mp3"},
+          {"skill": "奋激", "text": "两肋插刀，愿付此躯！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell467_2.mp3"}
+        ]
+      },
+      {
+        "id": "4b4c4d0c90c8e5eb",
+        "skinName": "血战不屈",
+        "source": "https://x.sanguosha.com/hero/32.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/303201.png"
+        },
+        "lines": [
+          {"skill": "不屈", "text": "历战之躯，岂能倒下？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai06/XinZhouTai_BuQuXin_01.mp3"},
+          {"skill": "不屈", "text": "休想过我这关！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai06/XinZhouTai_BuQuXin_02.mp3"},
+          {"skill": "奋激", "text": "先过我这关！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai06/XinZhouTai_FenJi_01.mp3"},
+          {"skill": "奋激", "text": "浴血奋战，至死方休！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai06/XinZhouTai_FenJi_02.mp3"}
+        ]
+      },
+      {
+        "id": "cc3eb55a2f8b46f2",
+        "skinName": "不惜躯命",
+        "source": "https://x.sanguosha.com/hero/32.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/303202.png"
+        },
+        "lines": [
+          {"skill": "不屈", "text": "历战之躯，岂能倒下？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai03/XinZhouTai_BuQuXin_01.mp3"},
+          {"skill": "不屈", "text": "休想过我这关！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai03/XinZhouTai_BuQuXin_02.mp3"},
+          {"skill": "奋激", "text": "先过我这关！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai03/XinZhouTai_FenJi_01.mp3"},
+          {"skill": "奋激", "text": "浴血奋战，至死方休！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai03/XinZhouTai_FenJi_02.mp3"}
+        ]
+      },
+      {
+        "id": "2c86711b16f1c229",
+        "skinName": "豪饮鲸吞",
+        "source": "https://x.sanguosha.com/hero/32.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/403201.png"
+        },
+        "lines": [
+          {"skill": "不屈", "text": "勇者，岂惧皮肉之伤！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai04/XinZhouTai_BuQuXin_01.mp3"},
+          {"skill": "不屈", "text": "满身伤痕！皆为吾主而留。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai04/XinZhouTai_BuQuXin_02.mp3"},
+          {"skill": "奋激", "text": "拼死还可以战，谁敢再犯！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai04/XinZhouTai_FenJi_01.mp3"},
+          {"skill": "奋激", "text": "这刀，我来替你挡着！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai04/XinZhouTai_FenJi_02.mp3"}
+        ]
+      },
+      {
+        "id": "bb9d46fedd3383bf",
+        "skinName": "护主周全",
+        "source": "https://x.sanguosha.com/hero/32.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/503201.png"
+        },
+        "lines": [
+          {"skill": "不屈", "text": "谁在上前一步，我教他血溅当场。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai07/XinZhouTai_BuQuXin_01.mp3"},
+          {"skill": "不屈", "text": "化身成盾，护卫吾主。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai07/XinZhouTai_BuQuXin_02.mp3"},
+          {"skill": "奋激", "text": "重整旗鼓，奋兵再战。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai07/XinZhouTai_FenJi_01.mp3"},
+          {"skill": "奋激", "text": "汝等护主公快走，吾还可一战。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhoutai07/XinZhouTai_FenJi_02.mp3"}
+        ]
+      }
+    ]
+  },
+  "张角": {
+    "classic": {
+      "name": "张角",
+      "source": "https://wiki.biligame.com/sgs/张角#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:张角-经典形象.png",
+        "artist": "LiuHeng",
+        "url": "https://patchwiki.biligame.com/images/sgs/a/ad/i1zdweyepx90ltfusq9d0761gf5by0v.png"
+      },
+      "lines": [
+        {"skill": "雷击", "text": "成为黄天之世的祭品吧。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_LeiJi_01.mp3"},
+        {"skill": "雷击", "text": "呼风唤雨，驱雷策电。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_LeiJi_02.mp3"},
+        {"skill": "鬼道", "text": "道施所向，皆由我控。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_GuiDao_01.mp3"},
+        {"skill": "鬼道", "text": "哼哼，天意如此。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_GuiDao_02.mp3"},
+        {"skill": "黄天", "text": "苍天不覆，黄天交替。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_HuangTian_01.mp3"},
+        {"skill": "黄天", "text": "黄天立，民心顺，天下平。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_HuangTian_02.mp3"},
+        {"skill": "阵亡", "text": "黄天既覆，苍生何存……", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_Dead.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "913bb0f92319b808",
+        "skinName": "轰雷掣电",
+        "source": "https://x.sanguosha.com/hero/33.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/203301.png"
+        },
+        "lines": [
+          {"skill": "鬼道", "text": "道势所向，皆由我控！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "哼哼！天意如此！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "苍天不复，黄天将替！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "黄天立，民心顺，天下平！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_HuangTian_02.mp3"},
+          {"skill": "雷击", "text": "成为黄天之誓的祭品吧！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_LeiJi_01.mp3"},
+          {"skill": "雷击", "text": "呼风唤雨，驱雷策电！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_LeiJi_02.mp3"}
+        ]
+      },
+      {
+        "id": "1ecac937d861c000",
+        "skinName": "驱雷策电",
+        "source": "https://x.sanguosha.com/hero/33.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/203302.png"
+        },
+        "lines": [
+          {"skill": "鬼道", "text": "道势所向，皆由我控！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "哼哼！天意如此！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "苍天不复，黄天将替！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "黄天立，民心顺，天下平！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_HuangTian_02.mp3"},
+          {"skill": "雷击", "text": "成为黄天之誓的祭品吧！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_LeiJi_01.mp3"},
+          {"skill": "雷击", "text": "呼风唤雨，驱雷策电！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao08/XinZhangJiao_LeiJi_02.mp3"}
+        ]
+      },
+      {
+        "id": "50612e63f0755a4b",
+        "skinName": "雷鸣天启",
+        "source": "https://x.sanguosha.com/hero/33.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/303301.png"
+        },
+        "lines": [
+          {"skill": "鬼道", "text": "大道既隐，鬼道替之。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao07/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "鬼道若幻，人心汇天。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao07/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "黄天当立，苍天死。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao07/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "黄天得助，吾得天佑。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao07/XinZhangJiao_HuangTian_02.mp3"},
+          {"skill": "雷击", "text": "风雷之变，异象灾变。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao07/XinZhangJiao_LeiJi_01.mp3"},
+          {"skill": "雷击", "text": "落雷惊雨，可毁心智。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao07/XinZhangJiao_LeiJi_02.mp3"}
+        ]
+      },
+      {
+        "id": "4d08cc078e552c49",
+        "skinName": "天公将军",
+        "source": "https://x.sanguosha.com/hero/33.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/303302.png"
+        },
+        "lines": [
+          {"skill": "鬼道", "text": "鬼道莫测，诡变无穷！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao03/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "看着吧，这改变乱世的力量！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao03/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "众星熠熠，不若一日之明也。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao03/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "当以善道，教化天下！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao03/XinZhangJiao_HuangTian_02.mp3"},
+          {"skill": "雷击", "text": "聚天之气，行天之道！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao03/XinZhangJiao_LeiJi_01.mp3"},
+          {"skill": "雷击", "text": "雷公电母，听我号令！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao03/XinZhangJiao_LeiJi_02.mp3"}
+        ]
+      },
+      {
+        "id": "a2ce057fe6921d58",
+        "skinName": "道法行雷",
+        "source": "https://wiki.biligame.com/sgs/%E9%81%93%E6%B3%95%E8%A1%8C%E9%9B%B7*%E5%BC%A0%E8%A7%92",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/4/43/5vkgso9klz6m9bt1iswxig0aannij3a.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%81%93%E6%B3%95%E8%A1%8C%E9%9B%B7-%E5%BC%A0%E8%A7%92-%E9%9D%99%E6%80%81.png",
+          "artist": "梦回唐朝"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/33.html",
+        "lines": [
+          {"skill": "雷击", "text": "雷公助我！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_leiji_01.mp3"},
+          {"skill": "雷击", "text": "以我之真气，合天地之造化。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_leiji_02.mp3"},
+          {"skill": "鬼道", "text": "哼哼哼哼哼。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "天下大势，为我所控。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "苍天已死，黄天当立。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "岁在甲子，天下大吉！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_HuangTian_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "黄天，也死了。"
+          }
+        ]
+      },
+      {
+        "id": "9c1e0ee78052e58f",
+        "skinName": "岁在甲子",
+        "source": "https://x.sanguosha.com/hero/33.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/403302.png"
+        },
+        "lines": [
+          {"skill": "鬼道", "text": "哼哼哼哼哼。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "天下大势，为我所控。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "苍天已死，黄天当立。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "岁在甲子，天下大吉！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_HuangTian_02.mp3"},
+          {"skill": "雷击", "text": "雷公助我！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_leiji_01.mp3"},
+          {"skill": "雷击", "text": "以我之真气，合天地之造化。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao02/XinZhangJiao_leiji_02.mp3"}
+        ]
+      },
+      {
+        "id": "afb0fae9350bd57f",
+        "skinName": "大贤良师",
+        "source": "https://wiki.biligame.com/sgs/%E5%A4%A7%E8%B4%A4%E8%89%AF%E5%B8%88*%E5%BC%A0%E8%A7%92",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/1/15/9lj67lqg0tpii9qf9olz94gcoglcgst.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A4%A7%E8%B4%A4%E8%89%AF%E5%B8%88-%E5%BC%A0%E8%A7%92-%E9%9D%99%E6%80%81.png",
+          "artist": "瞌瞌一休"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/33.html",
+        "lines": [
+          {"skill": "雷击", "text": "太平天数，一统天下！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao06/XinZhangJiao_LeiJi3_01.mp3"},
+          {"skill": "雷击", "text": "雷击电闪，天下大变！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao06/XinZhangJiao_LeiJi3_02.mp3"},
+          {"skill": "鬼道", "text": "电闪雷鸣，改天换日！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao06/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "鬼道大开，峰回路转！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao06/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "黄天在上，福佑万民！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao06/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "汝等当日积善言善行！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao06/XinZhangJiao_HuangTian_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "逆天而行，必遭天谴呐！"
+          }
+        ]
+      },
+      {
+        "id": "662d737f2b64a984",
+        "skinName": "励战年兽",
+        "source": "https://x.sanguosha.com/hero/33.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/503302.png"
+        },
+        "lines": [
+          {"skill": "鬼道", "text": "鬼道，才是你要遵循的命运。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao01/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "跪服在，鬼道的威力之下吧！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao01/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "黄巾的力量，需要你们的维护。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao01/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "黄天挥军，四海皆应。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao01/XinZhangJiao_HuangTian_02.mp3"},
+          {"skill": "雷击", "text": "雷声轰鸣，可击千军。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao01/XinZhangJiao_LeiJi3_01.mp3"},
+          {"skill": "雷击", "text": "迅雷烈风，威力无边。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao01/XinZhangJiao_LeiJi3_02.mp3"}
+        ]
+      },
+      {
+        "id": "4a216ee100b36b27",
+        "skinName": "天书出世",
+        "source": "https://wiki.biligame.com/sgs/%E5%A4%A9%E4%B9%A6%E5%87%BA%E4%B8%96*%E5%BC%A0%E8%A7%92",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/f/fc/n0go70w7wodpufpm2psl85te6bchsp8.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A4%A9%E4%B9%A6%E5%87%BA%E4%B8%96-%E5%BC%A0%E8%A7%92-%E9%9D%99%E6%80%81.png",
+          "artist": "墨心绘意"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/33.html",
+        "lines": [
+          {"skill": "雷击", "text": "追云逐电，雷动九天。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao04/XinZhangJiao_LeiJi3_02.mp3"},
+          {"skill": "鬼道", "text": "窥晓阴阳，偷天换日。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao04/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "逆天为鬼，黄天为道。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao04/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "救苍生于水火，平天下于乱世。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao04/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "顺天应命，为我黄天。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao04/XinZhangJiao_HuangTian_02.mp3"},
+          {"skill": "雷击", "text": "拦我天公者，天诛之。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao04/XinZhangJiao_LeiJi3_01.mp3"},
+          {
+            "skill": "雷击",
+            "text": "拦我天工者，天诛之。"
+          },
+          {
+            "skill": "阵亡",
+            "text": "黄天竟不助我。"
+          }
+        ]
+      },
+      {
+        "id": "a51cd8a62933058c",
+        "skinName": "黄天当立",
+        "source": "https://wiki.biligame.com/sgs/%E9%BB%84%E5%A4%A9%E5%BD%93%E7%AB%8B*%E5%BC%A0%E8%A7%92",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/8/8c/57sm888w8csay9werhsol689zinn5qa.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%BB%84%E5%A4%A9%E5%BD%93%E7%AB%8B-%E5%BC%A0%E8%A7%92-%E9%9D%99%E6%80%81.png",
+          "artist": "墨心绘意"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/33.html",
+        "lines": [
+          {"skill": "雷击", "text": "袭击雷赴，汝等难逃。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao05/XinZhangJiao_LeiJi3_01.mp3"},
+          {"skill": "雷击", "text": "掀雷决电，一击千军。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao05/XinZhangJiao_LeiJi3_02.mp3"},
+          {"skill": "鬼道", "text": "人道酬善，鬼道聚民。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao05/XinZhangJiao_GuiDao_01.mp3"},
+          {"skill": "鬼道", "text": "以道御术，以法灭阵。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao05/XinZhangJiao_GuiDao_02.mp3"},
+          {"skill": "黄天", "text": "太平道法，天书详记。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao05/XinZhangJiao_HuangTian_01.mp3"},
+          {"skill": "黄天", "text": "天书既出，太平可期。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinzhangjiao05/XinZhangJiao_HuangTian_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "黄巾基业，毁于一旦啊。"
+          }
+        ]
+      }
+    ]
+  },
+  "于吉": {
+    "classic": {
+      "name": "于吉",
+      "source": "https://wiki.biligame.com/sgs/于吉#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:于吉-经典形象.png",
+        "artist": "魔鬼鱼",
+        "url": "https://patchwiki.biligame.com/images/sgs/c/ca/44rkjjxp5t3vht0rv5kgfcf5i66upox.png"
+      },
+      "lines": [
+        {"skill": "蛊惑", "text": "道法玄机，变幻莫测！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji04/YuJi_GuHuo_01.mp3"},
+        {"skill": "蛊惑", "text": "如真似幻，扑朔迷离！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji04/YuJi_GuHuo_02.mp3"},
+        {"skill": "阵亡", "text": "幻化之物，终是算不得真呐。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_2068.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "bbf85e29c12ae3a0",
+        "skinName": "琅琊道士",
+        "source": "https://wiki.biligame.com/sgs/%E7%90%85%E7%90%8A%E9%81%93%E5%A3%AB*%E4%BA%8E%E5%90%89",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/5/53/fzlnqp98b0rq5s1y389s81wyna49jz2.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%90%85%E7%90%8A%E9%81%93%E5%A3%AB-%E4%BA%8E%E5%90%89-%E9%9D%99%E6%80%81.png",
+          "artist": "LiuHeng"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/34.html",
+        "lines": [
+          {"skill": "蛊惑", "text": "道法玄机，变幻莫测！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji04/YuJi_GuHuo_01.mp3"},
+          {"skill": "蛊惑", "text": "如真似幻，扑朔迷离！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji04/YuJi_GuHuo_02.mp3"},
+          {"skill": "阵亡", "text": "幻化之物，终是算不得真呐。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_2068.mp3"}
+        ]
+      },
+      {
+        "id": "97a4def174bcc9ef",
+        "skinName": "幻惑众心",
+        "source": "https://wiki.biligame.com/sgs/%E5%B9%BB%E6%83%91%E4%BC%97%E5%BF%83*%E4%BA%8E%E5%90%89",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/e/e2/bfexhhpaghmn0e7mv8jp4fwpz5m0w4i.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%B9%BB%E6%83%91%E4%BC%97%E5%BF%83-%E4%BA%8E%E5%90%89-%E9%9D%99%E6%80%81.png",
+          "artist": "视域-郡主"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/34.html",
+        "lines": [
+          {"skill": "蛊惑", "text": "治的了病，治不了心呐！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji01/YuJi_GuHuo_01.mp3"},
+          {"skill": "蛊惑", "text": "大道之行，为国为民。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji01/YuJi_GuHuo_02.mp3"},
+          {
+            "skill": "千幻",
+            "text": "浮云千幻，风雨自来！"
+          },
+          {
+            "skill": "千幻",
+            "text": "天道有常，岂容你胡作非为？"
+          },
+          {
+            "skill": "阵亡",
+            "text": "幻化自常在。"
+          }
+        ]
+      },
+      {
+        "id": "6c7026f13f4f9e45",
+        "skinName": "符水道人",
+        "source": "https://wiki.biligame.com/sgs/%E7%AC%A6%E6%B0%B4%E9%81%93%E4%BA%BA*%E4%BA%8E%E5%90%89",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/1/16/4u5rsxdlpxcz981aihwki52ab3d0ihg.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%AC%A6%E6%B0%B4%E9%81%93%E4%BA%BA-%E4%BA%8E%E5%90%89-%E9%9D%99%E6%80%81.png",
+          "artist": "biou09"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/34.html",
+        "lines": [
+          {"skill": "蛊惑", "text": "虚者实之，实者虚之。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji03/YuJi_GuHuo_01.mp3"},
+          {"skill": "蛊惑", "text": "亦真亦假，如虚如幻。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji03/YuJi_GuHuo_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "气数至此，恐不能逃。"
+          }
+        ]
+      },
+      {
+        "id": "010989c3207a154c",
+        "skinName": "变幻万相",
+        "source": "https://wiki.biligame.com/sgs/%E5%8F%98%E5%B9%BB%E4%B8%87%E7%9B%B8*%E4%BA%8E%E5%90%89",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/8/85/nkhgckdhyq3iyfwtgma0g59t921dd9b.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%8F%98%E5%B9%BB%E4%B8%87%E7%9B%B8-%E4%BA%8E%E5%90%89-%E9%9D%99%E6%80%81.png",
+          "artist": "猎枭"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/34.html",
+        "lines": [
+          {"skill": "蛊惑", "text": "镜花水月，且辨真假！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji02/YuJi_GuHuo_01.mp3"},
+          {"skill": "蛊惑", "text": "你可猜得透这人心？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji02/YuJi_GuHuo_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "大限终焉，皆归虚妄。"
+          }
+        ]
+      },
+      {
+        "id": "2f65d7da90f06f06",
+        "skinName": "虚拟天团",
+        "source": "https://wiki.biligame.com/sgs/%E8%99%9A%E6%8B%9F%E5%A4%A9%E5%9B%A2*%E4%BA%8E%E5%90%89",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/5/58/hhjxi8qjvegln6yh5ac0l5s0b4o8hj8.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%99%9A%E6%8B%9F%E5%A4%A9%E5%9B%A2-%E4%BA%8E%E5%90%89-%E9%9D%99%E6%80%81.png",
+          "artist": "枭瞳"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/34.html",
+        "lines": [
+          {"skill": "蛊惑", "text": "色善蛊惑，以乱视听。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji05/YuJi_GuHuo_01.mp3"},
+          {"skill": "蛊惑", "text": "徒信贵人骄妒之议，独用苟媚蛊惑之言。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuji05/YuJi_GuHuo_02.mp3"},
+          {
+            "skill": "阵亡",
+            "text": "法术已破，此地不宜久留。"
+          }
+        ]
+      }
+    ]
+  },
+  "神关羽": {
+    "classic": {
+      "name": "神关羽",
+      "source": "https://wiki.biligame.com/sgs/神关羽#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:神关羽-经典形象.png",
+        "artist": "KayaK",
+        "url": "https://patchwiki.biligame.com/images/sgs/0/0f/quwjl88mkp8kbnlh3b49v197exwkv4u.png"
+      },
+      "lines": [
+        {"skill": "武神", "text": "取汝狗头，犹如探囊取物！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu03/shenguanyu_wushen_01.mp3"},
+        {"skill": "武神", "text": "还不速速领死！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu03/shenguanyu_wushen_02.mp3"},
+        {"skill": "武魂", "text": "拿命来！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu03/shenguanyu_wuhun_01.mp3"},
+        {"skill": "武魂", "text": "谁来与我同去？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu03/shenguanyu_wuhun_02.mp3"},
+        {"skill": "阵亡", "text": "大仇得报，可以离开了……", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu03/shenguanyu_dead.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "fd6662dee5ef1c73",
+        "skinName": "刀炽炼狱",
+        "source": "https://x.sanguosha.com/hero/201.html",
+        "art": {
+          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/420101.png"
+        },
+        "lines": [
+          {"skill": "武神", "text": "千里追魂，一刀索命。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu01/shenguanyu_wushen_01.mp3"},
+          {"skill": "武神", "text": "鬼龙斩月刀！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu01/shenguanyu_wushen_02.mp3"},
+          {"skill": "武魂", "text": "还我头来！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu01/shenguanyu_wuhun_01.mp3"},
+          {"skill": "武魂", "text": "不杀此人，何以雪恨？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu01/shenguanyu_wuhun_02.mp3"}
+        ]
+      },
+      {
+        "id": "bb9df1b13f95a941",
+        "skinName": "链狱鬼神",
+        "source": "https://wiki.biligame.com/sgs/%E9%93%BE%E7%8B%B1%E9%AC%BC%E7%A5%9E*%E7%A5%9E%E5%85%B3%E7%BE%BD",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/a/a6/bumu9hbqlnw2g70tqbxrk2s49y4hyug.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%93%BE%E7%8B%B1%E9%AC%BC%E7%A5%9E-%E7%A5%9E%E5%85%B3%E7%BE%BD-%E9%9D%99%E6%80%81.png",
+          "artist": "DH"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/201.html",
+        "lines": [
+          {"skill": "武神", "text": "追你到天涯海角！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu02/shenguanyu_wushen_01.mp3"},
+          {"skill": "武神", "text": "我看你怎么跑！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu02/shenguanyu_wushen_02.mp3"},
+          {"skill": "武魂", "text": "生当啖汝之肉！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu02/shenguanyu_wuhun_01.mp3"},
+          {"skill": "武魂", "text": "死当追汝之魂！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu02/shenguanyu_wuhun_02.mp3"},
+          {"skill": "阵亡", "text": "我还会回来的。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenguanyu02/shenguanyu_dead.mp3"}
+        ]
+      }
+    ]
+  },
+  "神吕蒙": {
+    "classic": {
+      "name": "神吕蒙",
+      "source": "https://wiki.biligame.com/sgs/神吕蒙#经典版本",
+      "art": {
+        "filePage": "https://wiki.biligame.com/sgs/文件:神吕蒙-经典形象.png",
+        "artist": "KayaK",
+        "url": "https://patchwiki.biligame.com/images/sgs/9/99/f2d2qy13dnw3n1ativ3b0k5d0b8xyor.png"
+      },
+      "lines": [
+        {"skill": "涉猎", "text": "什么都略懂一点儿，生活更多彩一些。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell303_2.mp3"},
+        {"skill": "涉猎", "text": "略懂，略懂。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell303_1.mp3"},
+        {"skill": "攻心", "text": "攻城为下，攻心为上。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell304_1.mp3"},
+        {"skill": "攻心", "text": "我替施主把把脉。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell304_2.mp3"},
+        {"skill": "阵亡", "text": "劫数难逃，我们别无选择。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_202.mp3"}
+      ]
+    },
+    "outfits": [
+      {
+        "id": "900c2e027daf2d42",
+        "skinName": "风神超迈",
+        "source": "https://wiki.biligame.com/sgs/%E9%A3%8E%E7%A5%9E%E8%B6%85%E8%BF%88*%E7%A5%9E%E5%90%95%E8%92%99",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/5/5f/s3kdk09jii5w5wpdni4dcp2y1z45113.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%A3%8E%E7%A5%9E%E8%B6%85%E8%BF%88-%E7%A5%9E%E5%90%95%E8%92%99-%E9%9D%99%E6%80%81.png",
+          "artist": "biou09"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/202.html",
+        "lines": [
+          {"skill": "涉猎", "text": "还有什么我不知道的。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen02/LvMengShen_SheLie_01.mp3"},
+          {"skill": "涉猎", "text": "书读五车，云开见日。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen02/LvMengShen_SheLie_02.mp3"},
+          {"skill": "攻心", "text": "心里如何想的，我已知八九。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen02/LvMengShen_GongXin_01.mp3"},
+          {"skill": "攻心", "text": "在我的眼中，你没有秘密。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen02/LvMengShen_GongXin_02.mp3"},
+          {"skill": "阵亡", "text": "而我，又何去何从。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen02/LvMengShen_Dead.mp3"}
+        ]
+      },
+      {
+        "id": "35afb85566941178",
+        "skinName": "白衣渡江",
+        "source": "https://wiki.biligame.com/sgs/%E7%99%BD%E8%A1%A3%E6%B8%A1%E6%B1%9F*%E7%A5%9E%E5%90%95%E8%92%99",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/1/1b/qo0r81s113rx463c70brvsapqdeuejk.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%99%BD%E8%A1%A3%E6%B8%A1%E6%B1%9F-%E7%A5%9E%E5%90%95%E8%92%99-%E9%9D%99%E6%80%81.png",
+          "artist": "魔奇士"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/202.html",
+        "lines": [
+          {"skill": "涉猎", "text": "从主之劝，博览群书。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen01/LvMengShen_SheLie_01.mp3"},
+          {"skill": "涉猎", "text": "为将者，自当识天晓地。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen01/LvMengShen_SheLie_02.mp3"},
+          {"skill": "攻心", "text": "一眼看透你的心事。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen01/LvMengShen_GongXin_01.mp3"},
+          {"skill": "攻心", "text": "你心中的防线已失陷，还不速速退走？", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen01/LvMengShen_GongXin_02.mp3"},
+          {"skill": "阵亡", "text": "终是逃不开，追魂索命之咒。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen01/LvMengShen_Dead.mp3"}
+        ]
+      },
+      {
+        "id": "8d0dd69b49774443",
+        "skinName": "兼资文武",
+        "source": "https://wiki.biligame.com/sgs/%E5%85%BC%E8%B5%84%E6%96%87%E6%AD%A6*%E7%A5%9E%E5%90%95%E8%92%99",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/f/f9/04j5patb35q1csyroh8ph2eiu078bqf.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%85%BC%E8%B5%84%E6%96%87%E6%AD%A6-%E7%A5%9E%E5%90%95%E8%92%99-%E9%9D%99%E6%80%81.png",
+          "artist": "小牛"
+        },
+        "officialSource": "https://x.sanguosha.com/hero/202.html",
+        "lines": [
+          {"skill": "涉猎", "text": "尘世之间，岂有吾所未闻之事。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen03/LvMengShen_SheLie_01.mp3"},
+          {"skill": "涉猎", "text": "往事皆知，未来尽料。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen03/LvMengShen_SheLie_02.mp3"},
+          {"skill": "攻心", "text": "敌将虽有破军之勇，然未必有弑神之心。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen03/LvMengShen_GongXin_01.mp3"},
+          {"skill": "攻心", "text": "知敌所欲为，则此战已尽在掌握。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen03/LvMengShen_GongXin_02.mp3"},
+          {"skill": "阵亡", "text": "吾能已通神，却难逆天命啊。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvmengshen03/LvMengShen_Dead.mp3"}
+        ]
+      }
+    ]
+  }
+}

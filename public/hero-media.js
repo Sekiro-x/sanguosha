@@ -1,23 +1,19 @@
 import { hasVoiceCatalog } from './local-media.js';
 
-let mediaRequest;
-let hasRecordings = false;
-export function loadHeroMedia() {
-  if (!hasVoiceCatalog) return Promise.resolve({});
-  if (!mediaRequest) {
-    mediaRequest = fetch('/art/hero-media.json').then(response => {
-      if (!response.ok) throw new Error('未能读取武将立绘与台词。');
+const skinRequests = new Map();
+export function loadSkin(hero,skinId = 'classic') {
+  const query = new URLSearchParams({hero,skin:skinId}).toString();
+  if (!skinRequests.has(query)) {
+    const request = fetch('/api/hero-media?' + query).then(response => {
+      if (!response.ok) throw new Error('未能读取这款皮肤的立绘和台词。');
       return response.json();
-    }).then(media => {
-      hasRecordings = Object.values(media).some(entry => entry.lines?.some(line => line.audio));
-      paint();
-      return media;
     }).catch(error => {
-      mediaRequest = null;
+      skinRequests.delete(query);
       throw error;
     });
+    skinRequests.set(query,request);
   }
-  return mediaRequest;
+  return skinRequests.get(query);
 }
 
 const soundKey = 'sanguosha.voice.enabled';
@@ -27,6 +23,7 @@ let blocked = false;
 let player, playback;
 let gameKey, cursor = 0;
 let current, pending = [], timer;
+let loadingCues = Promise.resolve();
 
 function paint() {
   const caption = document.querySelector('#battle-subtitle');
@@ -37,7 +34,7 @@ function paint() {
   }
   const toggle = document.querySelector('[data-control="tool-voice"]');
   if (toggle) {
-    toggle.hidden = !hasRecordings;
+    toggle.hidden = !hasVoiceCatalog;
     const label = enabled && !blocked ? '语音开' : '语音关';
     toggle.querySelector('span').textContent = label;
     toggle.setAttribute('aria-pressed', String(enabled && !blocked));
@@ -102,7 +99,8 @@ function nextCue() {
   timer = setTimeout(nextCue, readingTime);
   if (!enabled || blocked || !cue.audio || playback?.mode === 'preview') return;
   clearTimeout(timer);
-  timer = setTimeout(nextCue, 15000);
+  // The host may still be fetching this recording for the first time.
+  timer = setTimeout(nextCue, 45000);
   playClip(cue.audio, 'battle', status => {
     if (current !== cue) return;
     clearTimeout(timer);
@@ -134,6 +132,7 @@ function chooseLine(entry, event, key) {
 
 export function resetBattleVoice() {
   gameKey = undefined;
+  loadingCues = Promise.resolve();
   cursor = 0;
   pending = [];
   current = null;
@@ -151,17 +150,19 @@ export function updateBattleVoice(view) {
     resetBattleVoice();
     gameKey = key;
     cursor = events.at(-1)?.id || 0;
-    loadHeroMedia().catch(() => {});
     return;
   }
   paint();
   const fresh = events.filter(event => event.id > cursor);
   if (!fresh.length) return;
   cursor = fresh.at(-1).id;
-  loadHeroMedia().then(media => {
+  loadingCues = loadingCues.then(async () => {
     if (gameKey !== key) return;
-    for (const event of fresh) {
-      const entry = media[event.hero];
+    const skins = await Promise.all(fresh.map(event =>
+      loadSkin(event.hero,event.skinId ?? 'classic').catch(() => null)));
+    if (gameKey !== key) return;
+    for (const [i,event] of fresh.entries()) {
+      const entry = skins[i];
       const line = chooseLine(entry, event, key);
       if (line) pending.push({...line,caption:entry.name + ' · ' + event.skill + '　' + line.text});
     }

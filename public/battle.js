@@ -1,5 +1,6 @@
 import { toggleBattleSound } from './hero-media.js';
-import { cardImageUrl, hasVoiceCatalog, portraitImage } from './local-media.js';
+import { cardImageUrl, hasVoiceCatalog, portraitImage, skinChoices } from './local-media.js';
+import { skinPicker } from './skin-picker.js';
 import { battleCard, publicCardFace } from './battle-cards.js';
 import { cardArtKey } from './card-art.js';
 
@@ -47,10 +48,10 @@ function who(view, seat) {
   return player?.hero || view.names[seat] || (seat + 1) + '号位';
 }
 
-function portrait(name) {
+function portrait(name, skinId = 'classic') {
   const box = el('span', 'portrait-art');
   if (name) {
-    box.append(portraitImage(name));
+    box.append(portraitImage(name,{skinId}));
   } else {
     box.classList.add('concealed');
     box.append(el('span', '', '将'));
@@ -88,7 +89,7 @@ function fighter(view, player, target, send, inspect) {
   const hand = el('span', 'fighter-count');
   hand.append(icon('cards'), document.createTextNode(String(player.handCount)));
   hand.setAttribute('aria-label', '手牌 ' + player.handCount + ' 张');
-  frame.append(portrait(player.portrait || player.hero), badge, roleBadge(player.role), nameplate, hand);
+  frame.append(portrait(player.portrait || player.hero,player.skinId), badge, roleBadge(player.role), nameplate, hand);
   if (player.maxHp) frame.append(life(player.hp, player.maxHp));
   if (!player.alive) frame.append(el('strong', 'fallen-seal', '阵亡'));
   const flags = [];
@@ -161,7 +162,7 @@ function visibleCards(cards) {
   return list;
 }
 
-function infoPanel(view, key) {
+function infoPanel(view, key, send) {
   if (key === 'log') return {title:'对局战报', body:journal(view.game)};
   if (key === 'choices') {
     const body = el('div');
@@ -178,6 +179,25 @@ function infoPanel(view, key) {
   const stat = el('p', 'general-stats');
   stat.textContent = [view.names[seat], player.pack, player.kingdom && player.kingdom + '势力', player.role || '身份未明', player.maxHp ? '体力 ' + player.hp + '/' + player.maxHp : '等待选将', '手牌 ' + player.handCount + ' 张'].filter(Boolean).join('　');
   body.append(stat);
+  if (player.portrait) {
+    const appearance = el('div','inspect-appearance');
+    const current = player.skinId || 'classic';
+    const canChange = seat === view.seat && view.status === 'playing';
+    const change = async (skinId, select) => {
+      if (skinId === current) return;
+      select.disabled = true;
+      try {
+        await send({type:'skin',hero:player.portrait,skinId,gameId:view.game.voiceGameId});
+      } finally {
+        // A confirmed change replaces this panel with the latest room view.
+        select.value = current;
+        select.disabled = false;
+      }
+    };
+    appearance.append(portraitImage(player.portrait,{skinId:current}),
+      skinPicker(skinChoices(player.portrait),current,canChange ? change : null));
+    body.append(appearance);
+  }
   if (player.marks?.length) {
     const list = el('ul', 'general-marks');
     for (const mark of player.marks) list.append(el('li','',mark));
@@ -196,12 +216,12 @@ function infoPanel(view, key) {
   return {title:player.hero || '待选武将', body};
 }
 
-function createInspector(view) {
+function createInspector(view, send) {
   const dialog = el('dialog','battle-inspect');
   dialog.setAttribute('aria-labelledby','battle-inspect-title');
   dialog.addEventListener('click',e=>{ if(e.target === dialog) dialog.close(); });
   function open(key) {
-    const {title,body} = infoPanel(view,key);
+    const {title,body} = infoPanel(view,key,send);
     const sheet = el('div','inspect-sheet');
     const heading = el('h2','',title);
     heading.id = 'battle-inspect-title';
@@ -213,32 +233,44 @@ function createInspector(view) {
   return {dialog,open};
 }
 
-function candidates(options, send) {
+let draftState;
+function candidates(options, send, gameId) {
+  if (!draftState || draftState.gameId !== gameId) draftState = {gameId,skins:new Map()};
   const panel = el('section','draft-panel');
   const title = el('h2','','选择出战武将');
   const list = el('div','draft-list');
   const description = el('p','draft-description');
   description.setAttribute('aria-live','polite');
-  const picks = [];
-  let selected;
+  const picks = new Map();
+  const actions = el('div','draft-actions');
+  const appearance = el('div','draft-appearance');
   function select(option) {
-    selected = option;
-    for (const item of picks) item.setAttribute('aria-pressed', String(item.dataset.hero === option.value));
+    const hero = option.value;
+    draftState.hero = hero;
+    for (const [id,item] of picks) item.setAttribute('aria-pressed', String(id === hero));
     description.textContent = [option.pack, option.detail].flat().filter(Boolean).join('　');
+    appearance.replaceChildren(skinPicker(skinChoices(hero),draftState.skins.get(hero) || 'classic',skinId => {
+      draftState.skins.set(hero,skinId);
+      picks.get(hero).querySelector('.hero-likeness').replaceWith(portraitImage(hero,{skinId}));
+    }));
   }
   for (const option of options) {
     const [name, kingdom, hp] = option.label.split(' · ');
     const item = button(null,'draft-choice ' + (factions[kingdom] || ''),()=>select(option),'hero-' + option.value);
     item.dataset.hero = option.value;
     item.setAttribute('aria-label',[option.label,option.pack].filter(Boolean).join(' · '));
-    const face = portrait(option.value);
+    const face = portrait(option.value,draftState.skins.get(option.value));
     face.append(el('b','draft-faction',kingdom),el('strong','draft-name',name));
     item.append(face,el('span','draft-stats',hp));
-    picks.push(item);list.append(item);
+    picks.set(option.value,item);list.append(item);
   }
-  select(options[0]);
-  const confirm = button('选定武将','battle-btn primary-action',()=>send({type:'choose',value:selected.value}),'confirm-hero');
-  panel.append(title,list,description,confirm);
+  select(options.find(option => option.value === draftState.hero) || options[0]);
+  const confirm = button('选定武将','battle-btn primary-action',() => {
+    const value = draftState.hero, skinId = draftState.skins.get(value);
+    return send(skinId ? {type:'choose',value,skinId,gameId} : {type:'choose',value});
+  },'confirm-hero');
+  actions.append(appearance,confirm);
+  panel.append(title,list,description,actions);
   return panel;
 }
 
@@ -320,6 +352,9 @@ function handDock(view, direct, target, send, inspect) {
     const summary = me.skills.map(s=>s.split('：')[0]).join(' · ');
     top.append(button(summary,'skill-shortcut',()=>inspect('seat-' + seat),'my-skills'));
   }
+  if (view.status === 'playing' && me.portrait && skinChoices(me.portrait).length > 1) {
+    top.append(button('换肤','skill-shortcut skin-shortcut',()=>inspect('seat-' + seat),'my-skin'));
+  }
   const row = el('div','hand-row');
   row.dataset.scroll = 'hand';
   for (const card of game.hand) row.append(battleCard(card,direct.get(card.id),send));
@@ -333,7 +368,7 @@ export function battleView(view, hooks, send, resultPanel) {
   const {game} = view;
   const container = el('section','battle-view');
   container.setAttribute('aria-label','对战牌桌');
-  const inspector = createInspector(view);
+  const inspector = createInspector(view,send);
   const options = game.actor === view.seat && view.status === 'playing' ? game.options : [];
   const prompts = new Map();
   for (const option of options) if (option.card) {
@@ -382,7 +417,7 @@ export function battleView(view, hooks, send, resultPanel) {
   subtitle.setAttribute('role','status');
   subtitle.hidden = true;
   field.append(upper,middle,subtitle);
-  if (drafting) {field.classList.add('drafting');field.append(candidates(options,send));}
+  if (drafting) {field.classList.add('drafting');field.append(candidates(options,send,game.voiceGameId));}
   const phaseTrack = el('div','phase-track');
   if (game.round) {
     phaseTrack.setAttribute('aria-label','回合阶段');

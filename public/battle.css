@@ -115,6 +115,10 @@
 .handheld-top {display:flex;align-items:center;gap:8px;min-height:27px}
 .hand-total {font-size:.8rem;color:#b5bba7}
 .skill-shortcut {margin-left:auto;padding:1px 6px;color:#e4c88e;background:transparent;border:1px solid #69674a;font:.84rem/1.55 var(--serif);border-radius:2px}
+.skin-shortcut {flex:none}
+.skill-shortcut+.skin-shortcut {margin-left:0}
+.handheld-top>h2,.hand-total {flex:none}
+.handheld-top .skill-shortcut:not(.skin-shortcut) {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hand-row {display:flex;align-items:center;gap:5px;min-height:90px;padding:8px 2px 3px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#6f7255 #203228}
 .hand-row>* {flex:none}
 .empty-hand {margin:20px auto;color:#aab4a4;font:1rem/1.6 var(--serif)}
@@ -135,6 +139,11 @@
 .draft-stats {text-align:center;font-size:.78rem;line-height:1.6}
 .draft-description {max-width:min(90%,720px);max-height:5em;overflow:auto;padding:3px 10px;color:#f8efd7;background:#192a24ed;font-size:.88rem;line-height:1.5}
 .draft-panel .battle-btn {min-height:32px}
+.draft-actions {display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%}
+.draft-appearance {min-width:0}
+.draft-appearance .skin-picker {display:flex;align-items:center;gap:5px;margin:0}
+.draft-appearance .skin-picker>span {white-space:nowrap}
+.draft-appearance select {width:auto;max-width:10em;min-height:32px}
 .center-space .sgt-result {width:min(100%,495px);margin:0;padding:clamp(8px,1.5vw,22px);text-align:center;background:#192a21f2}
 .center-space .sgt-result h2 {font-size:clamp(1.35rem,2.5vw,2.2rem)}
 .center-space .sgt-result-actions {justify-content:center}
@@ -144,6 +153,9 @@
 .inspect-close {position:absolute;top:18px;right:18px}
 .inspect-sheet h3 {color:#e1c797;font:600 1rem/1.6 var(--serif);margin:14px 0 3px}
 .inspect-sheet p {font-size:.94rem;line-height:1.6;overflow-wrap:anywhere}
+.inspect-appearance {display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;margin:12px 0}
+.inspect-appearance>.hero-likeness {width:64px;height:76px;border:1px solid #827253}
+.inspect-appearance>.skin-picker {margin:0}
 .general-stats {margin:9px 0;color:#c6d0be}
 .general-marks,.general-pile {display:flex;flex-wrap:wrap;gap:5px;padding:0;list-style:none}
 .general-marks li,.general-pile li {display:inline-flex;gap:5px;align-items:center;padding:3px 8px;font-size:.88rem}
@@ -188,6 +200,7 @@
  .command-options {max-width:100%;gap:4px}.battle-btn {min-height:34px;padding:3px 9px;font-size:.84rem}
  .hand-dock {padding:5px 8px 8px;grid-template-columns:minmax(0,1fr) var(--unit);gap:6px;align-items:center}
  .equipment-bay {display:none}.handheld-top {min-height:23px;gap:4px}.handheld-top h2 {font-size:.84rem}.skill-shortcut {font-size:.76rem}
+ .skin-shortcut {min-height:32px;padding-inline:8px}
  .hand-dock .fighter-frame {height:var(--portrait-h)}.hand-dock .fighter-caption {height:19px}
  .hand-row {min-height:73px;padding:5px 2px;gap:3px}
  .draft-panel {inset:8px 7px 13px;gap:6px}.draft-list {gap:4px}.draft-choice {width:min(18%,94px)}

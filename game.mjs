@@ -3,6 +3,7 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { createDeck } from './decks.mjs';
 import * as cards from './cards.mjs';
 import { HEROES, generalName, activeSkills, useSkill, heroHook, skillAvailableForRole, currentSkills, skillTexts } from './wujiang/index.mjs';
+import { hasSkin } from './wujiang/pifu/index.mjs';
 import { setup, onDeath, checkVictory, modeJudge, modeShaBonus, modeDrawBonus } from './modes.mjs';
 
 export const modeSizes = Object.freeze({duel:[2], landlord:[3], identity:[5,8]});
@@ -185,12 +186,13 @@ export function makeContext(g) {
       if (g.log.length > 160) g.log.shift();
     },
     voice(seat,skill) {
-      const hero=ctx.p(seat)?.hero;
+      const player=ctx.p(seat);
+      const hero=player?.hero;
       const label=skillTexts[skill]?.split('：')[0] || skill;
       if (!hero || g.started===false || !voiceLabels.has(label)) return;
       const events=g.voiceEvents ??= [];
       const id=g.voiceSeq=(g.voiceSeq||0)+1;
-      events.push({id,seat,hero,skill:label});
+      events.push({id,seat,hero,skill:label,skinId:player.skinId ?? 'classic'});
       if (events.length>64) events.shift();
     },
     recordPublicCard(event, seat, card) {
@@ -664,7 +666,7 @@ function advance(g, value) {
 export function createGame(mode='duel', capacity=mode === 'identity' ? 8 : mode === 'landlord' ? 3 : 2) {
   if (!Object.hasOwn(modeSizes,mode) || !modeSizes[mode].includes(capacity)) throw new Error('模式与人数不匹配');
   const players = Array.from({length:capacity},(_,seat) => ({
-    seat, alive:true, hp:0, maxHp:0, hand:[], equip:[], judges:[], stored:[], hero:null, role:null, linked:false, flipped:false, marks:{}, turnMarks:{}, piles:{}, extraSkills:[], disabledSkills:[]
+    seat, alive:true, hp:0, maxHp:0, hand:[], equip:[], judges:[], stored:[], hero:null, skinId:'classic', role:null, linked:false, flipped:false, marks:{}, turnMarks:{}, piles:{}, extraSkills:[], disabledSkills:[]
   }));
   const g = {mode,players,voiceGameId:randomUUID(),deck:shuffle(createDeck(mode)),discard:[],turn:null,first:null,round:0,phase:phaseNames.setup,
     started:false,over:false,inPlay:false,winners:[],log:[],prompt:null};
@@ -677,9 +679,28 @@ export function createGame(mode='duel', capacity=mode === 'identity' ? 8 : mode 
 
 export function act(g, seat, action) {
   if (g.over || !g.prompt) throw new Error('牌局已结束');
+  if (action?.type === 'skin') {
+    const player = g.players[seat];
+    if (!player?.hero) throw new Error('请先选定出战武将');
+    if (action.hero !== player.hero) throw new Error('只能更换自己出战武将的皮肤');
+    setSkin(g, seat, player.hero, action);
+    return;
+  }
   if (g.prompt.seat !== seat) throw new Error('当前应由其他座位操作');
   if (action?.type !== 'choose' || !g.prompt.options.some(o => o.value === action.value)) throw new Error('该选项已失效或不合法');
+  if (action.skinId !== undefined) {
+    if (g.setupStage !== 'heroes' || g.players[seat].hero) throw new Error('只有选将时可以随选项提交皮肤');
+    // The final pick can immediately trigger game-start skills in advance().
+    setSkin(g, seat, action.value, action);
+  }
   advance(g, action.value);
+}
+
+function setSkin(g, seat, hero, action) {
+  if (typeof action.gameId !== 'string' || action.gameId !== g.voiceGameId) throw new Error('牌局已变更，请刷新牌桌后重试');
+  if (action.seat !== undefined && action.seat !== seat) throw new Error('只能更换自己的皮肤');
+  if (typeof action.skinId !== 'string' || !hasSkin(hero, action.skinId)) throw new Error('该武将没有这款皮肤');
+  g.players[seat].skinId = action.skinId;
 }
 
 function publicGeneralState(g,player,viewer) {
@@ -730,7 +751,7 @@ export function gameView(g, seat) {
     const skills = showHero ? Object.entries(currentSkills(p)).filter(([id]) => skillAvailableForRole(id, p.role)).map(([,label]) => label) : [];
     if (p.role === '地主') skills.push('飞扬：判定阶段可弃两张手牌，弃置判定区所有牌。','跋扈：摸牌阶段多摸一张，出牌阶段可多出一张杀。');
     const state = showHero ? publicGeneralState(g,p,seat) : {marks:[],piles:[]};
-    return {...state,seat:p.seat,position:seatPosition(g,p.seat),hero:showHero?generalName(p.hero):null,portrait:showHero?p.hero:null,kingdom:showHero?(p.kingdom || HEROES[p.hero]?.kingdom || null):null,role:showRole?p.role:null,skills,hp:showHero?p.hp:0,maxHp:showHero?p.maxHp:0,alive:p.alive,
+    return {...state,seat:p.seat,position:seatPosition(g,p.seat),hero:showHero?generalName(p.hero):null,portrait:showHero?p.hero:null,skinId:showHero && p.hero ? (p.skinId ?? 'classic') : null,kingdom:showHero?(p.kingdom || HEROES[p.hero]?.kingdom || null):null,role:showRole?p.role:null,skills,hp:showHero?p.hp:0,maxHp:showHero?p.maxHp:0,alive:p.alive,
       handCount:p.hand.length,equip:p.equip.map(card => ({...visibleCard(card), slot:cards.cardInfo(card.kind)?.slot})),judges:p.judges.map(visibleCard),linked:p.linked,flipped:p.flipped};
   });
   const ownPrompt = g.prompt?.seat === seat ? g.prompt : null;

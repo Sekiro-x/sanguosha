@@ -7,6 +7,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGame, gameView, act, modeSizes } from './game.mjs';
 import { referenceGuide } from './reference.mjs';
+import { getSkin, skinDetails, skinOptions } from './wujiang/pifu/index.mjs';
+import { createAssetResolver } from './wujiang/pifu/assets.mjs';
 
 export { modeSizes };
 
@@ -117,10 +119,14 @@ function authenticate(room, token) {
 }
 
 function applyAction(room, seat, action) {
-  // Rematch votes commute as long as they refer to this game's final result.
-  const sameResult = action.type === 'rematch' && room.status === 'over' &&
-    Number.isInteger(action.revision) && action.revision >= room.endRevision && action.revision <= room.revision;
-  if (action.revision !== undefined && action.revision !== room.revision && !sameResult) {
+  // Cosmetic updates leave the current prompt valid. A stale tab may not
+  // overwrite a newer skin choice by the same seat.
+  let oldestRevision = room.revision;
+  if (action.type === 'choose') oldestRevision = room.playRevision;
+  if (action.type === 'skin') oldestRevision = room.skinRevisions[seat];
+  if (action.type === 'rematch' && room.status === 'over') oldestRevision = room.endRevision;
+  if (action.revision !== undefined && (!Number.isInteger(action.revision) ||
+      action.revision < oldestRevision || action.revision > room.revision)) {
     throw new RequestError(409, '牌桌状态已更新，请刷新牌桌后重试');
   }
   if (room.status === 'closed') throw new RequestError(409, '房间已关闭');
@@ -146,17 +152,18 @@ function applyAction(room, seat, action) {
       room.status = 'playing';
       room.endRevision = null;
       room.rematch.fill(false);
+      room.skinRevisions.fill(0);
     } else {
       room.rematch[seat] = true;
     }
     return;
   }
   if (room.status !== 'playing') throw new RequestError(409, '当前没有进行中的对局');
-  if (action.type !== 'choose' || typeof action.value !== 'string') {
+  if (action.type !== 'skin' && (action.type !== 'choose' || typeof action.value !== 'string')) {
     throw new RequestError(400, '请选择牌桌提供的操作');
   }
   try {
-    act(room.game, seat, { type: 'choose', value: action.value });
+    act(room.game, seat, action);
   } catch (error) {
     throw new RequestError(400, error.message || '当前不能进行这个操作');
   }
@@ -173,11 +180,14 @@ async function serveFile(req, res, pathname) {
   catch { throw new RequestError(400, '页面地址格式有误'); }
   const filename = path.resolve(publicDirectory, '.' + (decoded === '/' ? '/index.html' : decoded));
   if (!filename.startsWith(publicDirectory) || filename.includes('\0')) throw new RequestError(404, '页面不存在');
+  return sendFile(req,res,filename,contentTypes[path.extname(filename).toLowerCase()] || 'application/octet-stream',pathname.startsWith('/art/'));
+}
+
+async function sendFile(req,res,filename,type,cacheable) {
   const info = await stat(filename).catch(() => null);
   if (!info?.isFile()) throw new RequestError(404, '页面不存在');
-  const type = contentTypes[path.extname(filename).toLowerCase()] || 'application/octet-stream';
   const headers = {'Content-Type':type, 'Content-Length':info.size, 'X-Content-Type-Options':'nosniff', 'Cache-Control':'no-cache'};
-  if (pathname.startsWith('/art/')) {
+  if (cacheable) {
     headers.ETag = 'W/"' + info.size + '-' + Math.trunc(info.mtimeMs) + '"';
     if (!req.headers.range && req.headers['if-none-match'] === headers.ETag) {
       res.writeHead(304, {ETag:headers.ETag, 'Cache-Control':'no-cache'});
@@ -217,14 +227,16 @@ function localImages(directory) {
     .sort();
 }
 
-export function createAppServer({ maxOpenRooms = 128 } = {}) {
+export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(publicDirectory,'../.media-cache') } = {}) {
   const rooms = new Map();
   const created = new Map();
+  const resolveAsset = createAssetResolver(publicDirectory,cacheDir);
   const localMedia = {
     portraits: localImages('wiki-portraits'),
     fallbackPortraits: localImages('portraits'),
     cards: localImages('wiki-cards'),
-    voices: statSync(path.join(publicDirectory, 'art', 'hero-media.json'), {throwIfNoEntry: false})?.isFile() ?? false,
+    voices: true,
+    skinOptions,
   };
 
   function expireRooms() {
@@ -238,7 +250,7 @@ export function createAppServer({ maxOpenRooms = 128 } = {}) {
   }
 
   async function dispatch(req, res) {
-    const { pathname } = new URL(req.url, 'http://localhost');
+    const { pathname, searchParams } = new URL(req.url, 'http://localhost');
     if (!pathname.startsWith('/api/')) return serveFile(req, res, pathname);
     if (pathname === '/api/info' && req.method === 'GET') {
       return json(res, 200, { urls: lanUrls(req.socket.localPort) });
@@ -248,6 +260,21 @@ export function createAppServer({ maxOpenRooms = 128 } = {}) {
     }
     if (pathname === '/api/local-media' && req.method === 'GET') {
       return json(res, 200, localMedia);
+    }
+    if (pathname === '/api/hero-media' || pathname === '/api/skin-asset') {
+      const asset = pathname === '/api/skin-asset';
+      if (req.method !== 'GET' && !(asset && req.method === 'HEAD')) throw new RequestError(405,'不支持此请求方式');
+      const hero = searchParams.get('hero');
+      const skin = getSkin(hero,searchParams.get('skin') ?? 'classic');
+      if (!skin) throw new RequestError(404,'没有这个武将或皮肤');
+      if (!asset) return json(res,200,skinDetails(hero,skin));
+      const file = searchParams.get('file') ?? '';
+      if (file !== 'portrait' && !/^(0|[1-9]\d{0,3})$/.test(file)) throw new RequestError(404,'没有这项皮肤素材');
+      const media = await resolveAsset(hero,skin,file).catch(() => {
+        throw new RequestError(503,'主机暂时无法读取此素材，请稍后重试');
+      });
+      if (!media) throw new RequestError(404,'没有这项皮肤素材');
+      return sendFile(req,res,media.filename,media.type,true);
     }
     if (pathname === '/api/rooms' && req.method === 'POST') {
       const body = await readObject(req);
@@ -269,6 +296,7 @@ export function createAppServer({ maxOpenRooms = 128 } = {}) {
         code, mode, capacity, creationKey: key, joins: new Map(), departures: new Map(),
         names: Array(capacity).fill(null), tokens: Array(capacity).fill(null),
         status: 'waiting', game: null, revision: 0, endRevision: null, rematch: Array(capacity).fill(false),
+        playRevision: 0, skinRevisions: Array(capacity).fill(0),
         requests: Array.from({ length: capacity }, () => new Map()), lastSeen: Date.now(),
       };
       room.names[0] = name;
@@ -308,6 +336,7 @@ export function createAppServer({ maxOpenRooms = 128 } = {}) {
       room.tokens[seat] = token;
       if (key) room.joins.set(key, { name, seat, token, requestedSeat: body.seat });
       room.revision++;
+      room.playRevision = room.revision;
       room.lastSeen = Date.now();
       return json(res, 200, grant(room, seat));
     }
@@ -335,6 +364,8 @@ export function createAppServer({ maxOpenRooms = 128 } = {}) {
       }
       applyAction(room, seat, action);
       room.revision++;
+      if (action.type === 'skin') room.skinRevisions[seat] = room.revision;
+      else room.playRevision = room.revision;
       if (room.tokens[seat] === null) {
         const left = { ...view(room, seat), names: [...room.names], rematch: [...room.rematch], status: 'closed' };
         if (key) room.departures.set(token, { key, signature, view: left });
