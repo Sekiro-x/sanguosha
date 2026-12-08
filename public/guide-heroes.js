@@ -23,8 +23,8 @@ function guideAudio() {
     button.setAttribute('aria-label','试听' + button.dataset.voiceLine);
     button.setAttribute('aria-pressed','false');
   }
-  function stop(within) {
-    if (!current || (within && !within.contains(current))) return;
+  function stop() {
+    if (!current) return;
     const previous = current;
     current = null;
     reset(previous);
@@ -95,137 +95,115 @@ function appendVoices(parent,lines,audio,skinId) {
   parent.append(status);
 }
 
-function heroEntry(hero,skillNames,audio) {
-  const entry = element('details');
-  entry.className = 'guide-hero';
-  entry.name = 'guide-selected-hero';
-  const summary = element('summary');
-  let thumb = portraitImage(hero.portrait,{lazy:true});
-  const caption = element('span');
-  caption.className = 'guide-hero-caption';
-  const hp = hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力';
-  const title = element('strong', hero.name);
-  const stats = element('small', hero.kingdom + ' · ' + hp);
-  caption.append(title, stats);
-  entry.dataset.kingdom = hero.kingdom;
-  const skills = element('span',skillNames.join(' · '));
-  skills.className = 'guide-skill-names';
-  caption.append(skills);
-  summary.append(thumb,caption);
-  entry.append(summary);
-
-  let built = false;
-  entry.addEventListener('toggle',() => {
-    if (!entry.open) { audio.stop(entry); return; }
-    if (built) return;
-    built = true;
-    const detail = element('div');
-    detail.className = 'guide-hero-detail';
-    const figure = element('figure');
-    const credit = element('figcaption');
-    const source = element('div');
-    source.className = 'guide-skin-source';
-    const frame = element('div');
-    frame.className = 'guide-skin-frame';
-    const skins = skinChoices(hero.portrait);
-    const voices = element('section');
-    voices.className = 'guide-voices';
-    let selected;
-    let selection = 0;
-    async function showSkin(skinId) {
-      if (selected === skinId) return;
-      const request = ++selection;
-      const skin = skins.find(item => item.id === skinId);
-      if (selected !== undefined) {
-        const nextThumb = portraitImage(hero.portrait,{skinId,lazy:true});
-        thumb.replaceWith(nextThumb);
-        thumb = nextThumb;
-      }
-      selected = skinId;
-      audio.stop(entry);
+export function renderHeroDetail(body,hero) {
+  const audio = guideAudio();
+  const detail = element('div');
+  detail.className = 'guide-hero-detail';
+  const figure = element('figure');
+  const credit = element('figcaption');
+  const source = element('div');
+  source.className = 'guide-skin-source';
+  const frame = element('div');
+  frame.className = 'guide-skin-frame';
+  const skins = skinChoices(hero.portrait);
+  const voices = element('section');
+  voices.className = 'guide-voices';
+  let selected;
+  let selection = 0;
+  async function showSkin(skinId) {
+    if (selected === skinId) return;
+    const request = ++selection;
+    const skin = skins.find(item => item.id === skinId);
+    selected = skinId;
+    audio.stop();
+    credit.replaceChildren();
+    credit.hidden = true;
+    source.replaceChildren();
+    voices.replaceChildren();
+    const details = loadSkin(hero.portrait,skinId);
+    voices.setAttribute('aria-busy','true');
+    async function showCredit(picture) {
       credit.replaceChildren();
-      credit.hidden = true;
-      source.replaceChildren();
-      voices.replaceChildren();
-      const details = loadSkin(hero.portrait,skinId);
-      voices.setAttribute('aria-busy','true');
-      async function showCredit(picture) {
-        credit.replaceChildren();
-        credit.hidden = false;
-        if (!picture.wiki) {
-          credit.textContent = '本地备用肖像';
-          return;
-        }
-        if (picture.skinId !== skinId) credit.append(element('span','经典形象立绘'));
-        try {
-          let media = await details.catch(() => null);
-          if ((media?.art?.skinId ?? media?.id) !== picture.skinId) {
-            media = await loadSkin(hero.portrait,picture.skinId);
-          }
-          if (request !== selection || !media?.art) return;
-          const art = media.art;
-          if (art.variant) credit.append(element('span',art.variant));
-          if (art.artist) credit.append(element('span','画师 · ' + art.artist));
-          if (art.filePage || art.url) credit.append(sourceLink('画作出处 ↗',art.filePage || art.url));
-        } catch { /* A loaded portrait can still be enlarged when credits are unavailable. */ }
+      credit.hidden = false;
+      if (!picture.wiki) {
+        credit.textContent = '本地备用肖像';
+        return;
       }
-      const full = portraitImage(hero.portrait,{
-        skinId, label:hero.name + ' · ' + skin.name,
-        onLoad:picture => {
-          if (request !== selection) return;
-          const enlarge = sourceLink('',picture.url);
-          enlarge.setAttribute('aria-label','在新窗口查看' + hero.name + '的原尺寸立绘');
-          enlarge.append(full);
-          frame.replaceChildren(enlarge);
-          void showCredit(picture);
-        },
-        onUnavailable:() => {
-          if (request !== selection) return;
-          credit.hidden = false;
-          credit.textContent = '武将名印';
-        }
-      });
-      frame.replaceChildren(full);
+      if (picture.skinId !== skinId) credit.append(element('span','经典形象立绘'));
       try {
-        const media = await details;
-        if (request !== selection || media?.id !== skinId) return;
-        if (media.source) source.append(sourceLink('皮肤资料 ↗',media.source));
-        if (media.officialSource) source.append(sourceLink('游卡图鉴 ↗',media.officialSource));
-        if (media.editionNote) source.append(element('small',media.editionNote));
-        appendVoices(voices,media.lines,audio,skinId);
-        if (skinId !== 'classic' && !media.lines?.some(line => line.audio)) {
-          voices.append(element('small','这款皮肤暂未收录可试听的配音。'));
+        let media = await details.catch(() => null);
+        if ((media?.art?.skinId ?? media?.id) !== picture.skinId) {
+          media = await loadSkin(hero.portrait,picture.skinId);
         }
-      } catch {
-        if (request === selection) voices.append(element('small','皮肤资料暂时无法读取。'));
-      } finally {
-        if (request === selection) voices.removeAttribute('aria-busy');
+        if (request !== selection || !media?.art) return;
+        const art = media.art;
+        if (art.variant) credit.append(element('span',art.variant));
+        if (art.artist) credit.append(element('span','画师 · ' + art.artist));
+        if (art.filePage || art.url) credit.append(sourceLink('画作出处 ↗',art.filePage || art.url));
+      } catch { /* A loaded portrait can still be enlarged when credits are unavailable. */ }
+    }
+    const full = portraitImage(hero.portrait,{
+      skinId, label:hero.name + ' · ' + skin.name,
+      onLoad:picture => {
+        if (request !== selection) return;
+        const enlarge = sourceLink('',picture.url);
+        enlarge.setAttribute('aria-label','在新窗口查看' + hero.name + '的原尺寸立绘');
+        enlarge.append(full);
+        frame.replaceChildren(enlarge);
+        void showCredit(picture);
+      },
+      onUnavailable:() => {
+        if (request !== selection) return;
+        credit.hidden = false;
+        credit.textContent = '武将名印';
       }
+    });
+    frame.replaceChildren(full);
+    try {
+      const media = await details;
+      if (request !== selection || media?.id !== skinId) return;
+      if (media.source) source.append(sourceLink('皮肤资料 ↗',media.source));
+      if (media.officialSource) source.append(sourceLink('游卡图鉴 ↗',media.officialSource));
+      if (media.editionNote) source.append(element('small',media.editionNote));
+      appendVoices(voices,media.lines,audio,skinId);
+      if (skinId !== 'classic' && !media.lines?.some(line => line.audio)) {
+        voices.append(element('small','这款皮肤暂未收录可试听的配音。'));
+      }
+    } catch {
+      if (request === selection) voices.append(element('small','皮肤资料暂时无法读取。'));
+    } finally {
+      if (request === selection) voices.removeAttribute('aria-busy');
     }
-    figure.append(skinPicker(skins,'classic',showSkin),frame,credit,source);
-    const info = element('section');
-    info.className = 'guide-hero-copy';
-    const edition = element('div', hero.edition + ' · ' + hero.pack);
-    edition.className = 'guide-edition';
-    info.append(edition,element('h4','武将技能'));
-    for (const text of hero.skills) {
-      const line = element('p');
-      line.className = 'guide-hero-skill';
-      const split = text.indexOf('：');
-      if (split >= 0) line.append(element('b',text.slice(0,split + 1)),document.createTextNode(text.slice(split + 1)));
-      else line.textContent = text;
-      info.append(line);
-    }
-    const sources = element('div');
-    sources.className = 'guide-sources';
-    sources.append(sourceLink('BWIKI 武将页 ↗',hero.source));
-    if (hero.skillPage) sources.append(sourceLink(hero.skillPage + '技能页 ↗','https://wiki.biligame.com/sgs/' + encodeURIComponent(hero.skillPage) + '/' + encodeURIComponent(hero.name)));
-    info.append(sources,voices);
-    detail.append(figure,info);
-    entry.append(detail);
-    void showSkin('classic');
-  });
-  return entry;
+  }
+  figure.append(skinPicker(skins,'classic',showSkin),frame,credit,source);
+  const info = element('section');
+  info.className = 'guide-hero-copy';
+  const edition = element('div', hero.edition + ' · ' + hero.pack);
+  edition.className = 'guide-edition';
+  const hp = hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力';
+  const stats = element('p',hero.kingdom + '势力 · ' + hp);
+  stats.className = 'guide-hero-stats';
+  info.append(edition,stats,element('h4','武将技能'));
+  for (const text of hero.skills) {
+    const line = element('p');
+    line.className = 'guide-hero-skill';
+    const split = text.indexOf('：');
+    if (split >= 0) line.append(element('b',text.slice(0,split + 1)),document.createTextNode(text.slice(split + 1)));
+    else line.textContent = text;
+    info.append(line);
+  }
+  const sources = element('div');
+  sources.className = 'guide-sources';
+  sources.append(sourceLink('BWIKI 武将页 ↗',hero.source));
+  if (hero.skillPage) sources.append(sourceLink(hero.skillPage + '技能页 ↗','https://wiki.biligame.com/sgs/' + encodeURIComponent(hero.skillPage) + '/' + encodeURIComponent(hero.name)));
+  info.append(sources,voices);
+  detail.append(figure,info);
+  body.replaceChildren(detail);
+  void showSkin('classic');
+  return () => {
+    selection++;
+    audio.stop();
+  };
 }
 
 let lastSeries = '';
@@ -261,46 +239,37 @@ function filterFields(filters) {
   return {search,series,pack,count,reset};
 }
 
-export function renderHeroes(filters,body,heroes) {
-  const audio = guideAudio();
+export function renderHeroes(filters,body,heroes,openHero) {
   const {search,series,pack,count,reset} = filterFields(filters);
-  const results = element('div');
-  results.className = 'guide-hero-results';
+  const grid = element('div');
+  grid.className = 'guide-hero-grid';
   const empty = element('p','没有找到符合条件的武将。');
   empty.className = 'guide-hero-empty';
   const packs = new Map();
-
-  for (const hero of heroes) {
-    if (!packs.has(hero.pack)) {
-      const section = element('section');
-      section.className = 'guide-pack';
-      const heading = element('h3',hero.pack);
-      const matchCount = element('small');
-      heading.append(matchCount);
-      const list = element('div');
-      list.className = 'guide-hero-grid';
-      section.append(heading,list);
-      results.append(section);
-      packs.set(hero.pack,{series:hero.series,section,matchCount,list,entries:[]});
-    }
-    const group = packs.get(hero.pack);
+  const entries = heroes.map(hero => {
+    packs.set(hero.pack,hero.series);
+    const button = element('button');
+    button.type = 'button';
+    button.className = 'guide-hero';
+    const name = element('span',hero.name);
+    name.className = 'guide-hero-name';
+    button.append(portraitImage(hero.portrait,{skinId:'classic',lazy:true}),name);
+    button.onclick = () => openHero(hero,button);
+    grid.append(button);
     const skillNames = hero.skills.map(text => text.split('：',1)[0]);
-    const names = [hero.name,hero.portrait,...skillNames].map(name => name.toLowerCase());
-    const row = heroEntry(hero,skillNames,audio);
-    group.list.append(row);
-    group.entries.push({names,row});
-  }
-  results.append(empty);
-  body.replaceChildren(results);
-  for (const name of new Set(heroes.map(hero => hero.series))) series.add(new Option(name,name));
+    const names = [hero.name,hero.portrait,...skillNames].map(value => value.toLowerCase());
+    return {hero,button,names};
+  });
+  body.replaceChildren(grid,empty);
+  for (const name of new Set(packs.values())) series.add(new Option(name,name));
   series.value = lastSeries;
 
   function updatePacks() {
     pack.replaceChildren(new Option('全部扩展包',''));
     pack.disabled = !series.value;
-    for (const [name,group] of packs) {
-      if (group.series === series.value) {
-        const label = name.startsWith(group.series + '-') ? name.slice(group.series.length + 1) : name;
+    for (const [name,packSeries] of packs) {
+      if (packSeries === series.value) {
+        const label = name.startsWith(packSeries + '-') ? name.slice(packSeries.length + 1) : name;
         pack.add(new Option(label,name));
       }
     }
@@ -309,17 +278,10 @@ export function renderHeroes(filters,body,heroes) {
   function filter() {
     const query = search.value.trim().toLowerCase();
     let total = 0;
-    for (const [name,group] of packs) {
-      const inPack = (!series.value || group.series === series.value) && (!pack.value || pack.value === name);
-      let matches = 0;
-      for (const {names,row} of group.entries) {
-        row.hidden = !inPack || !names.some(value => value.includes(query));
-        if (!row.hidden) matches++;
-        else if (row.open) { audio.stop(row); row.open = false; }
-      }
-      group.section.hidden = matches === 0;
-      group.matchCount.textContent = matches + ' 名';
-      total += matches;
+    for (const {hero,button,names} of entries) {
+      const inPack = (!series.value || hero.series === series.value) && (!pack.value || hero.pack === pack.value);
+      button.hidden = !inPack || !names.some(value => value.includes(query));
+      if (!button.hidden) total++;
     }
     count.textContent = '共 ' + total + ' 名武将';
     empty.hidden = total > 0;
@@ -330,7 +292,7 @@ export function renderHeroes(filters,body,heroes) {
   }
 
   updatePacks();
-  if (packs.get(lastPack)?.series === series.value) pack.value = lastPack;
+  if (packs.get(lastPack) === series.value) pack.value = lastPack;
   series.addEventListener('change',() => { updatePacks(); filter(); });
   pack.addEventListener('change',filter);
   search.addEventListener('input',filter);
@@ -341,5 +303,4 @@ export function renderHeroes(filters,body,heroes) {
     search.focus();
   });
   filter();
-  return () => audio.stop();
 }

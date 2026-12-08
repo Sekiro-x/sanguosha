@@ -1,4 +1,4 @@
-import {renderHeroes} from './guide-heroes.js';
+import {renderHeroes, renderHeroDetail} from './guide-heroes.js';
 import {renderDeck} from './guide-deck.js';
 import {publicCardFace} from './battle-cards.js';
 import {portraitImage} from './local-media.js';
@@ -57,15 +57,23 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
   }
   dialog.addEventListener('close',cleanup,{once:true});
 
+  function setHeading(page,title,backLabel,onBack) {
+    shell.dataset.page = page;
+    heading.textContent = title;
+    back.hidden = page === 'home';
+    back.lastChild.textContent = backLabel;
+    back.onclick = onBack;
+  }
+
   function navigate(page, from) {
     cleanup();
-    shell.dataset.page = page;
     pageArea.replaceChildren();
-    heading.textContent = titles[page];
-    back.hidden = page === 'home';
     const returnToDeck = page === 'rules' && from === 'deck';
-    back.lastChild.textContent = returnToDeck ? '返回牌表' : '返回图鉴';
-    back.onclick = () => navigate(returnToDeck ? 'deck' : 'home', page);
+    function sectionHeading() {
+      setHeading(page,titles[page],returnToDeck ? '返回牌表' : '返回图鉴',
+        () => navigate(returnToDeck ? 'deck' : 'home', page));
+    }
+    sectionHeading();
     if (page === 'home') {
       const menu = document.createElement('nav');
       menu.className = 'guide-menu';
@@ -95,6 +103,25 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
     heading.focus();
     let data;
 
+    function openHero(hero,cover) {
+      const scroll = body.scrollTop;
+      const dialogScroll = dialog.scrollTop;
+      const detail = document.createElement('div');
+      detail.id = 'guide-body';
+      pageArea.replaceChildren(detail);
+      setHeading('hero', hero.name, '返回武将列表', () => {
+        cleanup();
+        sectionHeading();
+        pageArea.replaceChildren(filters,body);
+        body.scrollTop = scroll;
+        dialog.scrollTop = dialogScroll;
+        cover.focus({preventScroll:true});
+      });
+      stopAudio = renderHeroDetail(detail,hero);
+      dialog.scrollTop = 0;
+      heading.focus({preventScroll:true});
+    }
+
     function display() {
       body.scrollTop = 0;
       if (page === 'rules') {
@@ -106,7 +133,7 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
       } else if (data && page === 'deck') {
         renderDeck(body,data.decks[mode]);
       } else if (data) {
-        stopAudio = renderHeroes(filters,body,data.heroes);
+        renderHeroes(filters,body,data.heroes,openHero);
       }
     }
 

@@ -150,7 +150,7 @@
   overscroll-behavior: contain;
   scrollbar-color: #756f54 #202d24;
 }
-.guide-shell:is([data-page="deck"],[data-page="heroes"]) .guide-page {height: min(69dvh, 670px)}
+.guide-shell:is([data-page="deck"],[data-page="heroes"],[data-page="hero"]) .guide-page {height: min(69dvh, 670px)}
 .guide-shell[data-page="rules"] #guide-body p {margin: 0 0 .75em}
 @media(max-width: 520px) {
   #dialog:has(.guide-shell) {width: calc(100vw - 16px); max-height: calc(100dvh - 16px)}
@@ -161,11 +161,11 @@
   .guide-entry button {font-size: 1.06rem}
   .guide-entry button span {padding: 6px 12px}
   .guide-entry button span::after {width: 6px; height: 6px}
-  .guide-shell:is([data-page="deck"],[data-page="heroes"]) .guide-page {height: 74dvh}
+  .guide-shell:is([data-page="deck"],[data-page="heroes"],[data-page="hero"]) .guide-page {height: 74dvh}
 }
 @media(max-height: 590px) {
   .guide-shell {max-height: none}
   .guide-heading {padding-block: 6px}
-  .guide-shell:is([data-page="deck"],[data-page="heroes"]) .guide-page {height: auto}
+  .guide-shell:is([data-page="deck"],[data-page="heroes"],[data-page="hero"]) .guide-page {height: auto}
   #guide-body {max-height: 65dvh; min-height: 5em}
 }
