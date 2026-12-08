@@ -27,7 +27,7 @@ export function cardImageUrl(key) {
   return cards.has(key) ? '/art/wiki-cards/' + encodeURIComponent(key) + '.webp' : null;
 }
 
-export function portraitImage(name, {skinId = 'classic', lazy = false, label = '', onLoad} = {}) {
+export function portraitImage(name, {skinId = 'classic', lazy = false, label = '', onLoad, onUnavailable} = {}) {
   const holder = document.createElement('span');
   holder.className = 'hero-likeness';
   holder.dataset.seal = Array.from(name || '将').slice(-2).join('');
@@ -39,14 +39,29 @@ export function portraitImage(name, {skinId = 'classic', lazy = false, label = '
   }
   const filename = encodeURIComponent(name) + '.webp';
   const sources = [];
-  if (skinId === 'classic' && portraits.has(name)) {
-    sources.push({url:'/art/wiki-portraits/' + filename, wiki:true});
-  } else if (inventory.skinOptions?.[name]) {
-    const query = new URLSearchParams({hero:name,skin:skinId,file:'portrait'});
-    sources.push({url:'/api/skin-asset?' + query, wiki:true});
+  const options = inventory.skinOptions?.[name];
+  const skin = options?.find(option => option.id === skinId);
+  const artId = skin?.portraitSkinId ?? skin?.id ?? 'classic';
+  function addRemote(id) {
+    const query = new URLSearchParams({hero:name,skin:id,file:'portrait'});
+    sources.push({url:'/api/skin-asset?' + query, wiki:true, skinId:id});
   }
-  if (skinId === 'classic' && fallbackPortraits.has(name)) sources.push({url:'/art/portraits/' + filename, wiki:false});
-  if (!sources.length) return holder;
+  if (artId !== 'classic') addRemote(artId);
+  if (portraits.has(name)) {
+    sources.push({url:'/art/wiki-portraits/' + filename, wiki:true, skinId:'classic'});
+  }
+  if (options) addRemote('classic');
+  if (fallbackPortraits.has(name)) {
+    sources.push({url:'/art/portraits/' + filename, wiki:false, skinId:null});
+  }
+  function showSeal() {
+    if (label) holder.setAttribute('aria-label',label + '，显示武将名印');
+    onUnavailable?.();
+  }
+  if (!sources.length) {
+    showSeal();
+    return holder;
+  }
 
   const img = document.createElement('img');
   img.alt = '';
@@ -54,12 +69,19 @@ export function portraitImage(name, {skinId = 'classic', lazy = false, label = '
   if (lazy) img.loading = 'lazy';
   let index = 0;
   img.onload = () => {
+    const picture = sources[index];
     holder.classList.add('has-image');
-    onLoad?.(sources[index]);
+    if (label && picture.skinId !== skinId) {
+      holder.setAttribute('aria-label',label + (picture.wiki ? '，显示经典形象立绘' : '，显示本地备用肖像'));
+    }
+    onLoad?.(picture);
   };
   img.onerror = () => {
     if (++index < sources.length) img.src = sources[index].url;
-    else img.remove();
+    else {
+      img.remove();
+      showSeal();
+    }
   };
   holder.append(img);
   img.src = sources[0].url;

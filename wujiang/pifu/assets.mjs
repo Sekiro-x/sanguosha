@@ -24,7 +24,7 @@ export function createAssetResolver(publicDirectory,cacheDir) {
     const url = portrait ? skin.art.url : skin.lines[file]?.audioSource;
     if (!url) return null;
     const local = portrait
-      ? skin.id === 'classic' && path.join(publicDirectory,'art','wiki-portraits',hero + '.webp')
+      ? skin.portraitSkinId === 'classic' && path.join(publicDirectory,'art','wiki-portraits',hero + '.webp')
       : localAudio.get(url);
     if (local && (await stat(local).catch(() => null))?.isFile()) {
       return {filename:local, type:portrait ? 'image/webp' : 'audio/mpeg'};

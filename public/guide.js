@@ -98,7 +98,7 @@ function guideAudio() {
   return {stop,play};
 }
 
-function appendVoices(parent,lines,audio) {
+function appendVoices(parent,lines,audio,skinId) {
   if (!lines?.some(line => line.text || line.audio)) return;
   const heading = element('div');
   heading.className = 'guide-voice-heading';
@@ -120,22 +120,23 @@ function appendVoices(parent,lines,audio) {
     const list = groups.get(name);
     const row = element('li');
     const title = line.text || '第' + (list.childElementCount + 1) + '段录音';
+    const classicVoice = skinId !== 'classic' && line.voiceSkinId === 'classic';
     row.append(element('span',title));
     if (line.audio) {
       const button = element('button','试听');
       button.className = 'guide-listen';
       button.type = 'button';
-      button.dataset.voiceLine = name + '第' + (list.childElementCount + 1) + '句';
+      button.dataset.voiceLine = name + '第' + (list.childElementCount + 1) + '句' + (classicVoice ? '（经典配音）' : '');
       button.setAttribute('aria-label','试听' + button.dataset.voiceLine);
       button.setAttribute('aria-pressed','false');
       button.addEventListener('click',()=>audio.play(line,button,status));
       row.append(button);
     }
     if (line.audioSource) {
-      const link = sourceLink('录音出处 ↗',line.audioSource);
-      link.setAttribute('aria-label','查看「' + title + '」的录音出处');
+      const link = sourceLink(classicVoice ? '经典配音 ↗' : '录音出处 ↗',line.audioSource);
+      link.setAttribute('aria-label','查看「' + title + '」的' + (classicVoice ? '经典配音' : '录音') + '出处');
       row.append(link);
-    }
+    } else if (classicVoice) row.append(element('small','经典配音'));
     list.append(row);
   }
   parent.append(status);
@@ -188,28 +189,50 @@ function heroEntry(hero,skillNames,audio) {
       credit.hidden = true;
       source.replaceChildren();
       voices.replaceChildren();
+      const details = loadSkin(hero.portrait,skinId);
+      async function showCredit(picture) {
+        credit.hidden = false;
+        if (!picture.wiki) {
+          credit.textContent = '本地备用肖像';
+          return;
+        }
+        if (picture.skinId !== skinId) credit.append(element('span','经典形象立绘'));
+        try {
+          let media = await details.catch(() => null);
+          if ((media?.art?.skinId ?? media?.id) !== picture.skinId) {
+            media = await loadSkin(hero.portrait,picture.skinId);
+          }
+          if (request !== selection || !media?.art) return;
+          const art = media.art;
+          if (art.variant) credit.append(element('span',art.variant));
+          if (art.artist) credit.append(element('span','画师 · ' + art.artist));
+          if (art.filePage || art.url) credit.append(sourceLink('画作出处 ↗',art.filePage || art.url));
+        } catch { /* A loaded portrait can still be enlarged when credits are unavailable. */ }
+      }
       const full = portraitImage(hero.portrait,{
         skinId, label:hero.name + ' · ' + skin.name,
-        onLoad:({url,wiki}) => {
+        onLoad:picture => {
           if (request !== selection) return;
-          const enlarge = sourceLink('',url);
+          const enlarge = sourceLink('',picture.url);
           enlarge.setAttribute('aria-label','在新窗口查看' + hero.name + '的原尺寸立绘');
           enlarge.append(full);
           frame.replaceChildren(enlarge);
-          credit.hidden = !wiki;
+          void showCredit(picture);
+        },
+        onUnavailable:() => {
+          if (request !== selection) return;
+          credit.hidden = false;
+          credit.textContent = '武将名印';
         }
       });
       frame.replaceChildren(full);
       try {
-        const media = await loadSkin(hero.portrait,skinId);
+        const media = await details;
         if (request !== selection || media?.id !== skinId) return;
-        if (media.art?.variant) credit.append(element('span',media.art.variant));
-        if (media.art?.artist) credit.append(element('span','画师 · ' + media.art.artist));
-        if (media.art?.filePage) credit.append(sourceLink('画作出处 ↗',media.art.filePage));
         if (media.source) source.append(sourceLink('皮肤资料 ↗',media.source));
         if (media.officialSource) source.append(sourceLink('游卡图鉴 ↗',media.officialSource));
         if (media.editionNote) source.append(element('small',media.editionNote));
-        appendVoices(voices,media.lines,audio);
+        appendVoices(voices,media.lines,audio,skinId);
         if (skinId !== 'classic' && !media.lines.some(line => line.audio)) {
           voices.append(element('small','这款皮肤暂未收录可试听的配音。'));
         }

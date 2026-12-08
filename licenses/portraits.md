@@ -2,7 +2,7 @@
 
 仓库包含项目自制的牌桌背景、卡牌纹理和 65 幅备用武将肖像。标题和牌名字体是 Ma Shan Zheng 的子集，授权条款见同目录的 `Ma-Shan-Zheng-OFL.txt`。
 
-武将包归属、武将及技能资料参考《三国杀一将成名》BWIKI。各扩展包的 `pifu.json` 收录对应武将的经典形象、可换皮肤、台词与素材来源。立绘优先采用 BWIKI 文件页，其余来自游卡《三国杀一将成名》武将图鉴。语音按具体皮肤与台词对应到游卡录音。部分皮肤在来源页共用录音。[BWIKI 武将图鉴](https://wiki.biligame.com/sgs/武将图鉴) · [BWIKI 皮肤资料](https://wiki.biligame.com/sgs/皮肤) · [游卡武将图鉴](https://x.sanguosha.com/hero/index.html)
+武将包归属、武将及技能资料参考《三国杀一将成名》BWIKI。各扩展包的 `pifu.json` 收录对应武将的经典形象、可换皮肤、台词与素材来源。皮肤立绘取自 BWIKI。BWIKI 未收录某款立绘时，使用该武将当前版本的经典形象，例如界陆逊使用界限突破版的基础立绘。语音按所选皮肤查找，每个技能和阵亡台词分别匹配。缺少对应录音时，图鉴和牌局使用同一武将当前版本的经典录音和字幕。部分皮肤在来源页共用录音。[BWIKI 武将图鉴](https://wiki.biligame.com/sgs/武将图鉴) · [BWIKI 皮肤资料](https://wiki.biligame.com/sgs/皮肤) · [游卡武将图鉴](https://x.sanguosha.com/hero/index.html)
 
 ## 查看皮肤和试听
 
