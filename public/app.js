@@ -70,14 +70,15 @@ function notify(message, persist = false) {
 function modal(html) {
   content.innerHTML = html;
   if (!dialog.open) dialog.showModal();
+  return content;
 }
 
 function showRules() {
-  showGuide(modal, request, currentView?.mode || 'identity');
+  showGuide(modal, request, currentView?.mode || 'identity', 'rules');
 }
 
 function openCatalog() {
-  showGuide(modal, request, currentView?.mode || 'identity', 'heroes');
+  showGuide(modal, request, currentView?.mode || 'identity');
 }
 
 const modes = {

@@ -1,0 +1,171 @@
+#dialog:has(.guide-shell) {
+  width: min(960px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  border-color: #a38c61;
+  background: #1b2822;
+}
+#dialog:has(.guide-shell[data-page="home"]) {width: min(670px, calc(100vw - 32px))}
+#dialog:has(.guide-shell[data-page="rules"]) {width: min(570px, calc(100vw - 32px))}
+#dialog:has(.guide-shell) .dialog-wrap {padding: 0}
+#dialog:has(.guide-shell) .close {z-index: 2; right: 12px; top: 12px}
+.guide-shell {
+  --guide-inset: clamp(14px, 2.5vw, 30px);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 36px);
+  padding: 0 var(--guide-inset) var(--guide-inset);
+  background: linear-gradient(135deg, #26372b70, transparent 50%);
+}
+.guide-heading {
+  flex: none;
+  padding: 18px 36px 13px 0;
+  border-bottom: 1px solid #89795877;
+}
+.guide-heading h2 {margin: 0; color: #f3ddad; font-size: clamp(1.4rem, 2.4vw, 1.8rem)}
+.guide-heading h2:focus {outline: none}
+.guide-back, .guide-retry, .guide-rules-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #d9c8a4;
+  font-size: .85rem;
+}
+.guide-back span {font: 1.4rem/1 var(--serif)}
+.guide-back:hover, .guide-retry:hover, .guide-rules-link:hover {color: #ffe4a9; text-decoration: underline}
+.guide-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.guide-menu {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  padding-top: var(--guide-inset);
+}
+.guide-entry {
+  --label-height: 52px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: var(--label-height);
+  border: 1px solid #827753;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 50% 86%,#67765b 0,#3c5243 43%,#2b3a32 85%);
+}
+.guide-entry-deck {background: radial-gradient(ellipse at 50% 86%,#a38760 0,#594d3c 48%,#38372e 85%)}
+.guide-entry button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4dfb4;
+  font: 600 1.27rem/1.4 var(--serif);
+}
+.guide-entry button span {
+  display: flex;
+  width: 100%;
+  min-height: var(--label-height);
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 18px;
+  border-top: 1px solid #af986f;
+  background: #1a2921;
+}
+.guide-entry button span::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid #d8bf8f;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.guide-entry:focus-within, .guide-entry:hover {border-color: #edd498}
+.guide-entry:has(button:focus-visible) {outline: 2px solid #edd498; outline-offset: 2px}
+.guide-entry:focus-within button span, .guide-entry:hover button span {background: #304032}
+.guide-cover {
+  position: relative;
+  --cover-width: clamp(58px, 12vw, 94px);
+  --battle-public-card-width: var(--cover-width);
+  height: clamp(105px, 22vw, 168px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.guide-cover > * {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: var(--cover-width);
+  transform-origin: center 90%;
+}
+.guide-cover > :nth-child(1) {transform: translateX(-84%) rotate(-19deg)}
+.guide-cover > :nth-child(2) {transform: translateX(-16%) rotate(19deg)}
+.guide-cover > :nth-child(3) {transform: translate(-50%, -5%) rotate(-3deg)}
+.guide-cover .hero-likeness {
+  aspect-ratio: .69;
+  border: 2px solid #bcab7b;
+  border-radius: 2px;
+  box-shadow: 0 3px 8px #15231acc;
+}
+.guide-cover img {object-position: 50% 23%}
+.guide-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-block: 12px;
+}
+.guide-shell[data-page="heroes"] .guide-page {padding-top: 12px}
+.guide-modes {
+  display: flex;
+  align-self: start;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #696851;
+  border-radius: 3px;
+  background: #141f1a;
+}
+.guide-modes button {
+  padding: 6px 15px;
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #cdc7b3;
+  font: 600 .9rem/1.35 var(--sans);
+}
+.guide-modes button[aria-pressed="true"] {border-color: #9b8960; background: #3f4938; color: #ffe6b3}
+#guide-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #756f54 #202d24;
+}
+.guide-shell:is([data-page="deck"],[data-page="heroes"]) .guide-page {height: min(69dvh, 670px)}
+.guide-shell[data-page="rules"] #guide-body p {margin: 0 0 .75em}
+@media(max-width: 520px) {
+  #dialog:has(.guide-shell) {width: calc(100vw - 16px); max-height: calc(100dvh - 16px)}
+  .guide-shell {max-height: calc(100dvh - 20px)}
+  .guide-heading {padding-block: 12px 9px}
+  .guide-menu {gap: 10px}
+  .guide-entry {--label-height: 43px}
+  .guide-entry button {font-size: 1.06rem}
+  .guide-entry button span {padding: 6px 12px}
+  .guide-entry button span::after {width: 6px; height: 6px}
+  .guide-shell:is([data-page="deck"],[data-page="heroes"]) .guide-page {height: 74dvh}
+}
+@media(max-height: 590px) {
+  .guide-shell {max-height: none}
+  .guide-heading {padding-block: 6px}
+  .guide-shell:is([data-page="deck"],[data-page="heroes"]) .guide-page {height: auto}
+  #guide-body {max-height: 65dvh; min-height: 5em}
+}
