@@ -4,7 +4,7 @@
 }
 .sgt-root :is(h1,h2,h3,p,ol,ul) { margin: 0; }
 .sgt-root :is(h1,h2,h3) { font-family: var(--serif); line-height: 1.4; }
-.sgt-header,.sgt-title,.sgt-result-actions {
+.sgt-header,.sgt-title,.sgt-header-actions,.sgt-result-actions {
   display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem;
 }
 .sgt-header { justify-content: space-between; margin: .2rem 0 1.2rem; }

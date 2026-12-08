@@ -15,56 +15,25 @@
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-swords" viewBox="0 0 24 24"><path d="m3 3 4.7 1.1 9.8 10.4-2.7 2.7L4.1 7.3 3 3Zm17 0-4.3 1-3.2 3.6m-3.6 4-2.8 3m-1.6 1.2 3.3 3.3m-4.3 1L6.8 17M14 18.6l4.7-4.7m-2.1 2.5 4 4"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.7C9.5 4.5 5.8 4.4 3 5.3v13c3.4-1.1 6-.6 9 1.4 3-2 5.6-2.5 9-1.4v-13c-2.8-.9-6.5-.8-9 1.4Zm0 0v13"/></symbol>
-    <symbol id="i-network" viewBox="0 0 24 24"><path d="M3 8.5a14 14 0 0 1 18 0M6.4 12a9.2 9.2 0 0 1 11.2 0m-8 3.4a4 4 0 0 1 4.8 0"/><circle cx="12" cy="19" r=".9" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-1c0-3 2.5-5 6-5s6 2 6 5v1m0-14a3 3 0 0 1 0 5.9m2 2.6c2.5.6 4 2.4 4 5"/></symbol>
     <symbol id="i-cards" viewBox="0 0 24 24"><path d="m7 6-4 1 3.5 13 5-1"/><rect x="9" y="3" width="11" height="16" rx="1.5"/><path d="m14.5 8 2 3-2 3-2-3z"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m1 1c5-3 7 3 14 0l-2 4 2 3c-6.5 3.5-9-3-14 0"/></symbol>
     <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h13a2 2 0 0 1 2 2v2h-5V6a2 2 0 0 1 2-2M6 4a2 2 0 0 0-2 2v12m0 0H2v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M4 18h8v1a2 2 0 0 0 2 2M7 9h5M7 13h5"/></symbol>
-    <symbol id="i-gate" viewBox="0 0 24 24"><path d="M3 6c4 0 7-1.3 9-3 2 1.7 5 3 9 3M4 8h16M6 9v11m12-11v11M4 20h4m8 0h4M8 10h8m-8 3h8"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
     <symbol id="i-door" viewBox="0 0 24 24"><path d="M13 4h6v16h-6M3 12h11m-4-4 4 4-4 4"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </defs></svg>
-  <header class="topbar"><div class="topbar-inner">
-    <div class="brand" aria-label="三国杀"><span class="brand-stamp" aria-hidden="true">杀</span><span>三国杀</span></div>
-    <nav aria-label="主导航">
-      <button type="button" id="nav-hall" class="nav-btn current"><svg><use href="#i-swords"/></svg><span>对战大厅</span></button>
-      <button type="button" id="nav-heroes" class="nav-btn"><svg><use href="#i-users"/></svg><span>武将</span></button>
-      <button type="button" id="nav-rules" class="nav-btn"><svg><use href="#i-book"/></svg><span>游戏规则</span></button>
-    </nav>
-    <span class="net-mode"><svg><use href="#i-network"/></svg>局域网模式</span>
-  </div></header>
   <main class="shell">
-    <div id="lobby">
-      <section class="hero" aria-labelledby="battle-title">
-        <div class="hero-shade"></div><div class="hero-frame"></div>
-        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-        <div class="hero-copy">
-          <div class="hero-kicker"><span></span>局域网牌桌</div>
-          <h1 id="battle-title">赤壁之战</h1>
-          <p>身份场、斗地主、1V1，选一桌和好友开局。</p>
-          <div class="hero-meta"><span><svg><use href="#i-users"/></svg>2 / 3 / 5 / 8 人</span><span><svg><use href="#i-cards"/></svg>标准＋风火林山 · 军争牌</span></div>
-        </div>
-      </section>
-      <section class="entry" aria-labelledby="hall-title">
-        <div class="section-title"><i class="diamond" aria-hidden="true"></i><h2 id="hall-title">对战大厅</h2><span class="divider"></span></div>
-        <div class="entry-grid">
-          <article class="entry-card host-card"><svg class="watermark"><use href="#i-flag"/></svg>
-            <div class="entry-intro"><div class="entry-icon"><svg><use href="#i-flag"/></svg></div><div><h3>创建房间</h3><p>开设牌桌，邀请好友入座对战。</p></div></div>
-            <button type="button" id="host" class="cta primary"><svg><use href="#i-plus"/></svg>创建房间</button>
-          </article>
-          <article class="entry-card join-card"><svg class="watermark"><use href="#i-gate"/></svg>
-            <div class="entry-intro"><div class="entry-icon"><svg><use href="#i-gate"/></svg></div><div><h3>加入房间</h3><p>输入好友的房间号，加入对局。</p></div></div>
-            <button type="button" id="join" class="cta secondary"><svg><use href="#i-door"/></svg>加入房间</button>
-          </article>
-        </div>
-      </section>
-      <section class="quick" aria-label="基本牌速览">
-        <div class="quick-heading"><svg><use href="#i-cards"/></svg>基本牌速览</div>
-        <div><b class="chip sha">杀</b><span>攻击对手</span></div><div><b class="chip shan">闪</b><span>抵消来杀</span></div><div><b class="chip tao">桃</b><span>回复体力</span></div>
-      </section>
-    </div>
+    <section id="lobby" aria-labelledby="menu-title">
+      <div class="main-menu">
+        <h1 id="menu-title">三国杀</h1>
+        <nav class="menu-buttons" aria-label="主菜单">
+          <button type="button" data-mode="identity"><svg aria-hidden="true"><use href="#i-flag"/></svg>身份场</button>
+          <button type="button" data-mode="landlord"><svg aria-hidden="true"><use href="#i-cards"/></svg>斗地主</button>
+          <button type="button" data-mode="duel"><svg aria-hidden="true"><use href="#i-swords"/></svg>1V1</button>
+          <button type="button" id="open-guide"><svg aria-hidden="true"><use href="#i-book"/></svg>图鉴</button>
+        </nav>
+      </div>
+    </section>
     <div id="table" hidden></div>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-wrap">

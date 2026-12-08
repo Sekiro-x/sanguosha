@@ -1,6 +1,5 @@
 /* The live table fills the screen; the lobby and waiting room use their own layout. */
 .in-battle {background:#111b19}
-.in-battle>.topbar {display:none}
 .in-battle .shell {width:100%;max-width:none;padding:0}
 .in-battle #table {margin:0}
 .in-battle .sgt-error:not(:empty) {position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;padding:8px 18px;background:#3e2522;border:1px solid #aa6c55}

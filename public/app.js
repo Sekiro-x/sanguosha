@@ -75,17 +75,46 @@ function showRules() {
   showGuide(modal, request, currentView?.mode || 'identity');
 }
 
+function openCatalog() {
+  showGuide(modal, request, currentView?.mode || 'identity', 'heroes');
+}
+
 const modes = {
-  duel: {mode:'duel', capacity:2}, landlord:{mode:'landlord', capacity:3},
-  identity5:{mode:'identity', capacity:5}, identity8:{mode:'identity', capacity:8}
+  identity: {name:'身份场', seats:[5,8]},
+  landlord: {name:'斗地主', seats:[3]},
+  duel: {name:'1V1', seats:[2]}
 };
 
-function entryForm(mode, code = '') {
-  const joining = mode === 'join';
+function openMode(mode) {
+  modal(`<h2 id="dialog-title">${modes[mode].name}</h2>
+    <div class="dialog-actions">
+      <button class="cta primary" type="button" id="host">创建房间</button>
+      <button class="cta secondary" type="button" id="join">加入房间</button>
+    </div>`);
+  $('#host').onclick = () => entryForm({hostMode:mode});
+  $('#join').onclick = () => entryForm();
+}
+
+function entryForm({hostMode, code = ''} = {}) {
+  const mode = modes[hostMode];
+  const joining = !mode;
   const title = joining ? '加入房间' : '创建房间';
-  modal('<h2 id="dialog-title">' + title + '</h2><p>' + (joining ? '连接房主所在的 Wi-Fi，输入六位房间号入座。' : '房间创建后，将邀请链接或房间号发给好友。') +
-    '</p><form id="room-form">' + (joining ? '<label>房间号<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="六位数字" required></label>' : '<label>玩法与人数<select name="gameMode"><option value="duel">1V1 · 2 人</option><option value="landlord">斗地主 · 3 人</option><option value="identity5">身份场 · 5 人</option><option value="identity8">身份场 · 8 人</option></select></label>') +
-    '<label>你的昵称<input name="nickname" maxlength="16" autocomplete="nickname" placeholder="选填，默认使用' + (joining ? '访客' : '房主') + '"></label><p class="error" role="alert"></p><button class="cta ' + (joining ? 'secondary' : 'primary') + '" type="submit">' + title + '</button></form>');
+  let roomField = '';
+  if (joining) {
+    roomField = '<label>房间号<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="六位数字" required></label>';
+  } else if (mode.seats.length > 1) {
+    const options = mode.seats.map(n => `<option value="${n}">${n} 人</option>`).join('');
+    roomField = `<label>房间人数<select name="capacity">${options}</select></label>`;
+  }
+  const heading = joining ? title : mode.name + ' · ' + title;
+  const hint = joining ? '连接房主所在的局域网，输入六位房间号入座。'
+    : mode.seats.length === 1 ? mode.seats[0] + ' 人局' : '';
+  modal(`<h2 id="dialog-title">${heading}</h2>${hint ? '<p>' + hint + '</p>' : ''}
+    <form id="room-form">${roomField}
+      <label>你的昵称<input name="nickname" maxlength="16" autocomplete="nickname" placeholder="选填，默认使用${joining ? '访客' : '房主'}"></label>
+      <p class="error" role="alert"></p>
+      <button class="cta ${joining ? 'secondary' : 'primary'}" type="submit">${title}</button>
+    </form>`);
   const form = $('#room-form');
   form.elements.nickname.value = safeName();
   if (joining) form.elements.code.value = code;
@@ -98,7 +127,7 @@ function entryForm(mode, code = '') {
     const roomCode = joining ? form.elements.code.value.trim() : '';
     const name = form.elements.nickname.value.trim() || (joining ? '访客' : '房主');
     const path = joining ? '/api/rooms/' + roomCode + '/join' : '/api/rooms';
-    const data = joining ? {name} : {name, ...modes[form.elements.gameMode.value]};
+    const data = joining ? {name} : {name, mode:hostMode, capacity:Number(form.elements.capacity?.value || mode.seats[0])};
     const intent = path + JSON.stringify(data);
     if (lastIntent !== intent) { lastIntent = intent; requestId = key(); }
     entering = true;
@@ -137,7 +166,6 @@ function lobby() {
   $('#table').replaceChildren();
   $('#table').hidden = true;
   $('#lobby').hidden = false;
-  $('#nav-hall span').textContent = '对战大厅';
   document.title = '三国杀 · 对战大厅';
 }
 
@@ -147,9 +175,8 @@ function draw(view) {
   document.body.classList.toggle('in-battle', !!view.game && view.status !== 'closed');
   $('#lobby').hidden = true;
   $('#table').hidden = false;
-  $('#nav-hall span').textContent = '对战牌桌';
   document.title = '三国杀 · 房间 ' + view.code;
-  renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules});
+  renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog});
   updateBattleVoice(view);
 }
 
@@ -166,7 +193,7 @@ async function refresh() {
       startupInvite = '';
       history.replaceState(null, '', location.pathname);
       if (code !== active.code) {
-        if (view.status === 'closed') { lobby(); entryForm('join', code); }
+        if (view.status === 'closed') { lobby(); entryForm({code}); }
         else confirmLeave(code);
       }
     }
@@ -177,7 +204,7 @@ async function refresh() {
       const code = startupInvite;
       startupInvite = '';
       lobby();
-      if (code) entryForm('join', code);
+      if (code) entryForm({code});
       notify('原房间已失效，请重新入座。');
     }
     else if (!connectionLost) { connectionLost = true; notify('与房主的连接中断，正在重连…', true); }
@@ -193,12 +220,12 @@ async function action(payload, nextRoom = '') {
     const {view} = await request('/api/rooms/' + active.code + '/action', {token:active.token, data, requestId:key()});
     if (active !== session) {
       // A poll may notice the departed guest before its successful POST returns.
-      if (nextRoom && !session) entryForm('join', nextRoom);
+      if (nextRoom && !session) entryForm({code:nextRoom});
       return;
     }
     if (payload.type === 'leave') {
       lobby();
-      if (nextRoom) entryForm('join', nextRoom);
+      if (nextRoom) entryForm({code:nextRoom});
     } else draw(view);
   } catch (error) {
     notify(error.message);
@@ -256,11 +283,10 @@ async function copyInvite() {
   };
 }
 
-$('#host').onclick = () => entryForm('host');
-$('#join').onclick = () => entryForm('join');
-$('#nav-heroes').onclick = () => showGuide(modal, request, currentView?.mode || 'identity', 'heroes');
-$('#nav-rules').onclick = showRules;
-$('#nav-hall').onclick = () => { if (dialog.open) dialog.close(); window.scrollTo({top:0, behavior:'auto'}); };
+for (const button of document.querySelectorAll('#lobby [data-mode]')) {
+  button.onclick = () => openMode(button.dataset.mode);
+}
+$('#open-guide').onclick = openCatalog;
 $('#dialog-close').onclick = () => dialog.close();
 dialog.addEventListener('cancel', event => { if (entering) event.preventDefault(); });
 dialog.addEventListener('click', event => {
@@ -275,7 +301,7 @@ if (session) {
   $('#table').textContent = '正在连接原来的牌桌…';
   refresh();
 } else if (startupInvite) {
-  entryForm('join', startupInvite);
+  entryForm({code:startupInvite});
   startupInvite = '';
 }
 setInterval(() => { if (!document.hidden) refresh(); }, 850);

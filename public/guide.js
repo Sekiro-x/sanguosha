@@ -345,10 +345,9 @@ function createHeroCatalog(filters, body, heroes, audio) {
 }
 
 export async function showGuide(modal, request, activeMode, initialTab = 'rules') {
-  const heroesOnly = initialTab === 'heroes';
-  modal(`<h2 id="dialog-title">${heroesOnly ? '武将' : '游戏规则与图鉴'}</h2>
-    <div class="guide-filters" ${heroesOnly ? 'hidden' : ''}>
-      <label>查看<select id="guide-tab"><option value="rules">玩法规则</option><option value="deck">完整牌表</option><option value="heroes">武将图鉴</option></select></label>
+  modal(`<h2 id="dialog-title">图鉴</h2>
+    <div class="guide-filters">
+      <label>查看<select id="guide-tab"><option value="heroes">武将图鉴</option><option value="deck">完整牌表</option><option value="rules">玩法规则</option></select></label>
       <label>玩法<select id="guide-mode"></select></label>
     </div>
     <div id="guide-hero-filters" hidden>

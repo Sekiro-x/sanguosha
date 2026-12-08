@@ -28,7 +28,9 @@ function titleBar(view, hooks) {
   const head = el('header', 'sgt-header');
   const title = el('div', 'sgt-title');
   title.append(el('h1', '', modes[view.mode] || '三国牌桌'), el('span', 'sgt-room', '房间 ' + view.code));
-  head.append(title, button('离开房间', hooks.leave, 'sgt-quiet'));
+  const actions = el('div', 'sgt-header-actions');
+  actions.append(button('图鉴', hooks.guide, 'sgt-quiet'), button('离开房间', hooks.leave, 'sgt-quiet'));
+  head.append(title, actions);
   return head;
 }
 
