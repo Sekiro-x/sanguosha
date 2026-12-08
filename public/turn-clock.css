@@ -1,0 +1,38 @@
+.turn-clock {
+  --clock-ink: #f2dba2;
+  --clock-fill: #d7ad5d;
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 75px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  padding: 3px 6px 5px;
+  border: 1px solid #978058;
+  border-radius: 3px;
+  background: #212822;
+  color: var(--clock-ink);
+  white-space: nowrap;
+  line-height: 1;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+.turn-clock strong {font: 700 1.12rem/1.1 var(--serif)}
+.turn-clock small {font: 500 .75rem/1.1 sans-serif}
+.turn-clock::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  content: "";
+  background: var(--clock-fill);
+  transform: scaleX(var(--clock-left, 1));
+  transform-origin: left;
+}
+.turn-clock.urgent {
+  --clock-ink: #ffe5d2;
+  --clock-fill: #f49170;
+  border-color: #c58468;
+  background: #472b24;
+}

@@ -325,7 +325,7 @@ export function* slash(ctx,source,target,card,opts={}) {
   const nature=card.nature || 'normal';
   if(armor(ctx,source,'cixiong') && genderOf(ctx,source) && genderOf(ctx,target) && genderOf(ctx,source)!==genderOf(ctx,target) &&
       (yield* optional(ctx,source,'雌雄双股剑 · 是否发动？'))) {
-    const selected=defender.hand.length?yield* ctx.choose(target,'弃一张手牌，或令对方摸一张牌',[...optionsFor(ctx,defender.hand),{value:'draw',label:'令对方摸牌'}]):'draw';
+    const selected=defender.hand.length?yield* ctx.choose(target,'弃一张手牌，或令对方摸一张牌',[...optionsFor(ctx,defender.hand),{value:'draw',label:'令对方摸牌'}],{timeoutValue:'draw'}):'draw';
     if(selected==='draw') {
       ctx.draw(source,1);
       if(ctx.flush) yield* ctx.flush();

@@ -36,6 +36,7 @@ body:not(.in-battle) #table{width:min(1220px,calc(100% - clamp(28px,9vw,148px)))
   color:#f3e3bd;font:600 clamp(1.05rem,2.2vw,1.25rem)/1.4 var(--serif);letter-spacing:.06em;
 }
 .menu-buttons svg{color:#d2b274;width:1.15em;height:1.15em}
+#open-join{grid-column:1/-1}
 @media(hover:hover){
   .menu-buttons button:hover{background:#3b3830;border-color:#e4c58d}
 }

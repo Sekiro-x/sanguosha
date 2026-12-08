@@ -1,6 +1,7 @@
 import { resetBattleVoice, updateBattleVoice } from './hero-media.js';
 import { renderTable } from './table.js';
 import { showGuide } from './guide.js';
+import { syncTurnClock } from './turn-clock.js';
 
 const $ = (selector) => document.querySelector(selector);
 const dialog = $('#dialog');
@@ -155,6 +156,7 @@ function entryForm({hostMode, code = ''} = {}) {
 }
 
 function lobby() {
+  syncTurnClock(null,null);
   resetBattleVoice();
   document.body.classList.remove('in-battle');
   session = null;
@@ -170,13 +172,19 @@ function lobby() {
 }
 
 function draw(view) {
-  if (!session || view.code !== session.code || (currentView && currentView.revision >= view.revision)) return;
+  if (!session || view.code !== session.code || (currentView && currentView.revision > view.revision)) return;
+  if (currentView?.revision === view.revision) {
+    syncTurnClock($('#table .turn-clock-slot'),view.game,refresh);
+    return;
+  }
+  const previous = currentView;
   currentView = view;
   document.body.classList.toggle('in-battle', !!view.game && view.status !== 'closed');
   $('#lobby').hidden = true;
   $('#table').hidden = false;
   document.title = '三国杀 · 房间 ' + view.code;
-  renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog});
+  renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog}, previous);
+  syncTurnClock($('#table .turn-clock-slot'),view.game,refresh);
   updateBattleVoice(view);
 }
 
@@ -287,6 +295,7 @@ for (const button of document.querySelectorAll('#lobby [data-mode]')) {
   button.onclick = () => openMode(button.dataset.mode);
 }
 $('#open-guide').onclick = openCatalog;
+$('#open-join').onclick = () => entryForm();
 $('#dialog-close').onclick = () => dialog.close();
 dialog.addEventListener('cancel', event => { if (entering) event.preventDefault(); });
 dialog.addEventListener('click', event => {

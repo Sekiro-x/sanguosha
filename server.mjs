@@ -5,7 +5,7 @@ import { createReadStream, readdirSync, statSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createGame, gameView, act, modeSizes } from './game.mjs';
+import { createGame, gameView, act, modeSizes, decisionTimeoutMs, timeoutChoice } from './game.mjs';
 import { referenceGuide } from './reference.mjs';
 import { getSkin, skinDetails, skinOptions } from './wujiang/pifu/index.mjs';
 import { createAssetResolver } from './wujiang/pifu/assets.mjs';
@@ -97,9 +97,16 @@ function lanUrls(port) {
 }
 
 function view(room, seat) {
+  advanceExpiredDecision(room, Date.now());
+  const game = room.game && room.status !== 'closed' ? gameView(room.game, seat) : null;
+  if (game) {
+    const timer = room.timer;
+    game.timer = timer ? { seat: timer.seat, deadline: timer.deadline, durationMs: timer.durationMs } : null;
+    game.serverNow = Date.now();
+  }
   return {
     code: room.code, seat, mode: room.mode, capacity: room.capacity, names: room.names, status: room.status,
-    game: room.game && room.status !== 'closed' ? gameView(room.game, seat) : null,
+    game,
     revision: room.revision, rematch: room.rematch,
   };
 }
@@ -118,7 +125,7 @@ function authenticate(room, token) {
   return seat;
 }
 
-function applyAction(room, seat, action) {
+function applyAction(room, seat, action, context) {
   // Cosmetic updates leave the current prompt valid. A stale tab may not
   // overwrite a newer skin choice by the same seat.
   let oldestRevision = room.revision;
@@ -163,13 +170,64 @@ function applyAction(room, seat, action) {
     throw new RequestError(400, '请选择牌桌提供的操作');
   }
   try {
-    act(room.game, seat, action);
+    act(room.game, seat, action, context);
   } catch (error) {
     throw new RequestError(400, error.message || '当前不能进行这个操作');
   }
   if (room.game.over) {
     room.status = 'over';
     room.endRevision = room.revision + 1;
+  }
+}
+
+function clearDecisionTimer(room) {
+  if (!room.timer) return;
+  clearTimeout(room.timer.handle);
+  room.timer = null;
+}
+
+function syncDecisionTimer(room) {
+  const prompt = room.status === 'playing' ? room.game.prompt : null;
+  if (prompt && room.timer?.prompt === prompt) return;
+  clearDecisionTimer(room);
+  if (!prompt) return;
+  const durationMs = decisionTimeoutMs(room.game);
+  const timer = { prompt, seat: prompt.seat, deadline: Date.now() + durationMs, durationMs };
+  room.timer = timer;
+  function onDecisionDeadline() {
+    if (room.timer !== timer) return;
+    const now = Date.now();
+    if (now < timer.deadline) {
+      timer.handle = setTimeout(onDecisionDeadline, timer.deadline - now).unref();
+      return;
+    }
+    advanceExpiredDecision(room, now);
+  }
+  timer.handle = setTimeout(onDecisionDeadline, durationMs).unref();
+}
+
+function commitAction(room, seat, action, context) {
+  applyAction(room, seat, action, context);
+  room.revision++;
+  if (action.type === 'skin') room.skinRevisions[seat] = room.revision;
+  else room.playRevision = room.revision;
+  syncDecisionTimer(room);
+}
+
+function advanceExpiredDecision(room, now) {
+  const timer = room.timer;
+  if (!timer || now < timer.deadline) return;
+  // This check and both action paths run synchronously, so the same choice
+  // can only be settled once, even if the timer and an HTTP request are ready.
+  try {
+    commitAction(room, timer.seat, { type: 'choose', value: timeoutChoice(room.game) }, { timedOut: true });
+    room.hasTimedOut = true;
+  } catch (error) {
+    console.error('房间 ' + room.code + ' 的超时结算失败', error);
+    clearDecisionTimer(room);
+    room.status = 'closed';
+    room.game = null;
+    room.playRevision = ++room.revision;
   }
 }
 
@@ -243,6 +301,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
     const cutoff = Date.now() - roomLifetime;
     for (const [code, room] of rooms) {
       if (room.lastSeen < cutoff) {
+        clearDecisionTimer(room);
         rooms.delete(code);
         if (room.creationKey) created.delete(room.creationKey);
       }
@@ -296,7 +355,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
         code, mode, capacity, creationKey: key, joins: new Map(), departures: new Map(),
         names: Array(capacity).fill(null), tokens: Array(capacity).fill(null),
         status: 'waiting', game: null, revision: 0, endRevision: null, rematch: Array(capacity).fill(false),
-        playRevision: 0, skinRevisions: Array(capacity).fill(0),
+        playRevision: 0, skinRevisions: Array(capacity).fill(0), timer: null, hasTimedOut: false,
         requests: Array.from({ length: capacity }, () => new Map()), lastSeen: Date.now(),
       };
       room.names[0] = name;
@@ -311,6 +370,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
     if (!room) throw new RequestError(404, '房间不存在，请核对房间号');
     if (route[2] === 'join' && req.method === 'POST') {
       const body = await readObject(req);
+      if (rooms.get(room.code) !== room) throw new RequestError(404, '房间已过期');
       const name = playerName(body.name);
       const key = requestKey(req);
       const joined = key && room.joins.get(key);
@@ -338,6 +398,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       room.revision++;
       room.playRevision = room.revision;
       room.lastSeen = Date.now();
+      syncDecisionTimer(room);
       return json(res, 200, grant(room, seat));
     }
     const token = tokenFrom(req);
@@ -348,6 +409,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
     }
     if (route[2] === 'action' && req.method === 'POST') {
       const action = await readObject(req);
+      if (rooms.get(room.code) !== room) throw new RequestError(404, '房间已过期');
       const key = requestKey(req);
       const signature = JSON.stringify(action);
       const departed = token && room.departures.get(token);
@@ -362,10 +424,11 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
         if (previous !== signature) throw new RequestError(409, '请求标识已用于其他操作');
         return json(res, 200, { view: view(room, seat) });
       }
-      applyAction(room, seat, action);
-      room.revision++;
-      if (action.type === 'skin') room.skinRevisions[seat] = room.revision;
-      else room.playRevision = room.revision;
+      advanceExpiredDecision(room, Date.now());
+      if (action.type === 'choose' && room.hasTimedOut && action.revision === undefined) {
+        throw new RequestError(409, '牌桌已经超时推进，请刷新并提交最新的牌桌版本');
+      }
+      commitAction(room, seat, action);
       if (room.tokens[seat] === null) {
         const left = { ...view(room, seat), names: [...room.names], rematch: [...room.rematch], status: 'closed' };
         if (key) room.departures.set(token, { key, signature, view: left });
@@ -385,7 +448,10 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
   });
   const cleanup = setInterval(expireRooms, 15 * 60 * 1000);
   cleanup.unref();
-  server.on('close', () => clearInterval(cleanup));
+  server.on('close', () => {
+    clearInterval(cleanup);
+    for (const room of rooms.values()) clearDecisionTimer(room);
+  });
   return server;
 }
 

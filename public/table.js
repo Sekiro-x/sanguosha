@@ -79,7 +79,7 @@ function results(view, send) {
   return panel;
 }
 
-export function renderTable(container, view, hooks) {
+export function renderTable(container, view, hooks, previous) {
   const focused = container.contains(document.activeElement) && document.activeElement?.dataset.control;
   const previousDialog = container.querySelector('.battle-inspect[open]');
   const panel = previousDialog?.dataset.panel;
@@ -120,7 +120,10 @@ export function renderTable(container, view, hooks) {
   container.replaceChildren(root);
   const handRow = root.querySelector('[data-scroll="hand"]');
   if (handRow) handRow.scrollLeft = scrollLeft;
-  if (panel && table) {
+  const decisionPanel = panel === 'choices' || panel?.startsWith('card-') || panel?.startsWith('target-');
+  const sameDecision = view.game?.timer && view.game.timer.seat === previous?.game?.timer?.seat
+    && view.game.timer.deadline === previous?.game?.timer?.deadline;
+  if (panel && table && view.game.voiceGameId === previous?.game?.voiceGameId && (!decisionPanel || sameDecision)) {
     table.openInspector(panel);
     root.querySelector('.battle-inspect').scrollTop = logScroll;
   }

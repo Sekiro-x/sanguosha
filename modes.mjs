@@ -34,7 +34,7 @@ function* auction(ctx, frames) {
       options.push({ value: String(score), label: '叫 ' + score + ' 分' });
     }
     const privateNames = frames[seat].map(generalName).join('、');
-    const score = Number(yield* ctx.choose(seat, '叫地主。你的备选武将有' + privateNames + '。', options));
+    const score = Number(yield* ctx.choose(seat, '叫地主。你的备选武将有' + privateNames + '。', options, {timeoutValue:'0'}));
     if (score) { landlord = seat; highest = score; }
     ctx.log(ctx.name(seat) + (score ? ' 叫 ' + score + ' 分。' : ' 不叫。'));
     if (score === 3) break;
@@ -88,7 +88,7 @@ export function* setup(ctx) {
     } else {
       options = pool.splice(0, 3);
     }
-    const name = yield* ctx.choose(seat, '选择你的出战武将', options.map(name => heroOption(name, player.role)));
+    const name = yield* ctx.choose(seat, '选择你的出战武将', options.map(name => heroOption(name, player.role)), {kind:'heroSelection'});
     player.hero = name;
     player.maxHp = HEROES[name].hp + Number(lord || player.role === '地主');
     player.hp = (HEROES[name].startHp ?? HEROES[name].hp) + Number(lord || player.role === '地主');

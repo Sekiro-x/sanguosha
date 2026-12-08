@@ -420,14 +420,14 @@ export function makeContext(g) {
         yield* ctx.hook(type, seat, type==='lostHand' ? {card,count:first.count} : {card});
       }
     },
-    *choose(seat, prompt, options) {
+    *choose(seat, prompt, options, {kind = 'action', timeoutValue} = {}) {
       if (g.over) throw closed;
       if (!Number.isInteger(seat) || (!ctx.p(seat)?.alive && !deathChoices.has(seat)) || !Array.isArray(options) || !options.length) {
         throw new Error('牌局生成了无效选择：' + prompt);
       }
       const safe = options.map(option => ({...option, value:String(option.value)}));
       if (safe.length !== new Set(safe.map(o => o.value)).size) throw new Error('牌局生成了重复选项：' + prompt);
-      return yield {seat, prompt, options:safe};
+      return yield {seat, prompt, options:safe, kind, timeoutValue};
     },
     *kill(target, source) {
       const p = ctx.p(target);
@@ -663,6 +663,21 @@ function advance(g, value) {
   }
 }
 
+export function decisionTimeoutMs(g) {
+  return g.prompt?.kind === 'heroSelection' ? 60_000 : 10_000;
+}
+
+export function timeoutChoice(g) {
+  const prompt = g.prompt;
+  if (g.over || !prompt?.options.length) return null;
+  const values = prompt.options.map(option => option.value);
+  for (const value of [prompt.timeoutValue, 'end', 'pass', 'no', 'done', 'cancel']) {
+    if (values.includes(value)) return value;
+  }
+  // A required target, card or faction must advance the current selection.
+  return values.find(value => value !== 'back' && value !== 'undo') ?? values[0];
+}
+
 export function createGame(mode='duel', capacity=mode === 'identity' ? 8 : mode === 'landlord' ? 3 : 2) {
   if (!Object.hasOwn(modeSizes,mode) || !modeSizes[mode].includes(capacity)) throw new Error('模式与人数不匹配');
   const players = Array.from({length:capacity},(_,seat) => ({
@@ -677,7 +692,7 @@ export function createGame(mode='duel', capacity=mode === 'identity' ? 8 : mode 
   return g;
 }
 
-export function act(g, seat, action) {
+export function act(g, seat, action, {timedOut = false} = {}) {
   if (g.over || !g.prompt) throw new Error('牌局已结束');
   if (action?.type === 'skin') {
     const player = g.players[seat];
@@ -693,7 +708,18 @@ export function act(g, seat, action) {
     // The final pick can immediately trigger game-start skills in advance().
     setSkin(g, seat, action.value, action);
   }
-  advance(g, action.value);
+  if (!timedOut) return advance(g, action.value);
+  const position = seatPosition(g, seat);
+  const seatLabel = position == null ? '房间座位' + (seat + 1) : position + '号位';
+  // The timeout precedes resulting battle events, and a failed resolution is not reported.
+  const previousLog = g.log.slice();
+  try {
+    sessions.get(g).ctx.log(seatLabel + '操作超时，系统已自动处理。');
+    advance(g, action.value);
+  } catch (error) {
+    g.log.splice(0, g.log.length, ...previousLog);
+    throw error;
+  }
 }
 
 function setSkin(g, seat, hero, action) {
