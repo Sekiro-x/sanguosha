@@ -46,17 +46,9 @@ button.guide-hero {
 .guide-hero-detail figure {margin:0;min-width:0}
 .guide-hero-detail .skin-picker {margin:0 0 8px}
 .guide-skin-frame {max-width:100%;background:#15231b;border:1px solid #776f53}
-.guide-skin-frame>a {display:block;cursor:zoom-in}
 .guide-skin-frame .hero-likeness {width:100%}
 .guide-skin-frame .hero-likeness:not(.has-image) {aspect-ratio:574/761}
 .guide-skin-frame img {height:auto;object-fit:contain}
-.guide-skin-source,.guide-hero-detail figcaption,.guide-sources {
-  display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;
-  color:#c1c5b0;font-size:.77rem;line-height:1.55;
-}
-.guide-skin-source small {font:inherit}
-.guide-skin-source:not(:empty),.guide-hero-detail figcaption:not(:empty) {margin-top:5px}
-.guide-hero-detail a {color:#e1c58f;text-underline-offset:3px;text-decoration-color:#93845f}
 .guide-hero-copy {min-width:0}
 .guide-hero-stats {
   margin:0 0 8px;color:#d8c69e;font:500 .88rem/1.55 var(--sans);overflow-wrap:anywhere;
@@ -68,7 +60,6 @@ button.guide-hero {
   color:#e0e3d0;font:.91rem/1.65 var(--sans);overflow-wrap:anywhere;
 }
 .guide-hero-skill b {color:#ecd19b}
-.guide-sources {margin:7px 0 2px}
 .guide-voices {margin-top:15px}
 .guide-voices:empty {display:none}
 .guide-voice-heading {border-top:1px solid #687153;padding-top:10px}
@@ -79,7 +70,6 @@ button.guide-hero {
   border-bottom:1px solid #3c4a3b;color:#d9dece;font:.88rem/1.55 var(--sans);
 }
 .guide-lines li>span {flex:1;min-width:0;overflow-wrap:anywhere}
-.guide-lines li>a,.guide-lines li>small {flex:none;font-size:.75rem}
 .guide-listen {
   flex:none;min-width:46px;min-height:33px;padding:3px 8px;
   border:1px solid #8c7c59;border-radius:2px;background:#31402f;color:#f1d8a6;font:.82rem var(--sans);
@@ -87,7 +77,7 @@ button.guide-hero {
 .guide-listen[aria-pressed=true] {background:#77503a;border-color:#cead79;color:#fff0c7}
 .guide-audio-status {color:#ecc09b;font-size:.82rem}
 .guide-audio-status:not(:empty) {margin-top:5px}
-.guide-hero:focus-visible,.guide-hero-detail :is(a,button):focus-visible,.guide-hero-fields :is(input,select):focus-visible,#guide-reset:focus-visible {
+.guide-hero:focus-visible,.guide-hero-detail button:focus-visible,.guide-hero-fields :is(input,select):focus-visible,#guide-reset:focus-visible {
   outline:2px solid #edca89;outline-offset:1px;
 }
 @media(hover:hover) {
@@ -103,13 +93,10 @@ button.guide-hero {
   .guide-hero-detail {grid-template-columns:minmax(0,1fr);gap:15px;padding:12px}
   .guide-hero-detail figure {
     display:grid;grid-template-columns:minmax(86px,34%) minmax(0,1fr);
-    grid-template-rows:auto auto 1fr;align-items:start;gap:4px 11px;
+    align-items:start;gap:11px;
   }
-  .guide-hero-detail .guide-skin-frame {grid-column:1;grid-row:1/4}
-  .guide-hero-detail .skin-picker,.guide-hero-detail figcaption,.guide-hero-detail .guide-skin-source {grid-column:2;margin:0}
-  .guide-hero-detail .skin-picker {grid-row:1}
+  .guide-hero-detail .guide-skin-frame {grid-column:1;grid-row:1}
+  .guide-hero-detail .skin-picker {grid-column:2;grid-row:1;margin:0}
   .guide-hero-detail .skin-picker select {font-size:.85rem;min-height:35px}
-  .guide-hero-detail figcaption {grid-row:2}
-  .guide-hero-detail .guide-skin-source {grid-row:3}
   .guide-listen {min-height:36px}
 }
