@@ -56,7 +56,8 @@
         "skinName": "奋力战吕",
         "source": "https://x.sanguosha.com/hero/35.html",
         "art": {
-          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/303502.png"
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A5%8B%E5%8A%9B%E6%88%98%E5%90%95-%E5%85%B8%E9%9F%A6-%E9%9D%99%E6%80%81.png",
+          "url": "https://patchwiki.biligame.com/images/sgs/9/96/rb910o791bu2wwbljh5f44tx7s2q668.png"
         },
         "lines": [
           {"skill": "强袭", "text": "铁戟双提八十斤，威风凛凛震乾坤！", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dianwei03/DianWei_QiangXi_01.mp3"},

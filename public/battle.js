@@ -50,10 +50,10 @@ function who(view, seat) {
   return player?.hero || view.names[seat] || (seat + 1) + '号位';
 }
 
-function portrait(name, skinId = 'classic') {
+function portrait(name, skinId = 'classic', noticeTarget) {
   const box = el('span', 'portrait-art');
   if (name) {
-    box.append(portraitImage(name,{skinId}));
+    box.append(portraitImage(name,{skinId,noticeTarget}));
   } else {
     box.classList.add('concealed');
     box.append(el('span', '', '将'));
@@ -87,12 +87,15 @@ function fighter(view, player, targets, send, inspect) {
     inspect((target ? 'target-' : 'seat-') + player.seat), chooseTarget ? 'choice-' + target.value : 'seat-' + player.seat);
   node.setAttribute('aria-label', (target ? target.label + '，选择目标，' : '查看') + pos + '号位 ' + name + '，' + (view.names[player.seat] || '') + (me ? '，你' : ''));
   const frame = el('span', 'fighter-frame');
+  const artNotice = el('small', 'battle-portrait-note');
+  artNotice.id = 'seat-portrait-note-' + player.seat;
+  node.setAttribute('aria-describedby',artNotice.id);
   const badge = el('span', 'faction-mark', player.kingdom || '将');
   const nameplate = el('strong', 'fighter-name', name);
   const hand = el('span', 'fighter-count');
   hand.append(icon('cards'), document.createTextNode(String(player.handCount)));
   hand.setAttribute('aria-label', '手牌 ' + player.handCount + ' 张');
-  frame.append(portrait(player.portrait || player.hero,player.skinId), badge, roleBadge(player.role), nameplate);
+  frame.append(portrait(player.portrait || player.hero,player.skinId,artNotice), badge, roleBadge(player.role), nameplate);
   const vitals = el('span','fighter-vitals');
   vitals.append(hand);
   if (player.maxHp) vitals.append(life(player.hp, player.maxHp));
@@ -108,7 +111,7 @@ function fighter(view, player, targets, send, inspect) {
   const caption = el('span', 'fighter-caption');
   caption.append(el('span', 'position', String(pos)), el('span','seat-label', (view.names[player.seat] || '玩家') + (me ? ' · 我' : '')));
   if (acting || target) caption.append(el('i', 'activity-pip'));
-  node.append(frame, vitals, caption);
+  node.append(frame, vitals, caption, artNotice);
   return node;
 }
 
@@ -219,8 +222,9 @@ function infoPanel(view, key, send, dismiss) {
         select.disabled = false;
       }
     };
-    appearance.append(portraitImage(player.portrait,{skinId:current}),
-      skinPicker(skinChoices(player.portrait),current,canChange ? change : null));
+    const artNotice = el('small','battle-portrait-note');
+    appearance.append(portraitImage(player.portrait,{skinId:current,noticeTarget:artNotice}),
+      skinPicker(skinChoices(player.portrait),current,canChange ? change : null),artNotice);
     body.append(appearance);
   }
   if (player.marks?.length) {
@@ -289,7 +293,11 @@ function candidates(options, send, gameId) {
     }
     appearance.replaceChildren(skinPicker(skinChoices(hero),draftState.skins.get(hero) || 'classic',skinId => {
       draftState.skins.set(hero,skinId);
-      picks.get(hero).querySelector('.hero-likeness').replaceWith(portraitImage(hero,{skinId}));
+      const item = picks.get(hero);
+      const oldNotice = item.querySelector('.battle-portrait-note');
+      const artNotice = oldNotice.cloneNode(false);
+      oldNotice.replaceWith(artNotice);
+      item.querySelector('.hero-likeness').replaceWith(portraitImage(hero,{skinId,noticeTarget:artNotice}));
     }));
   }
   for (const option of options) {
@@ -297,9 +305,12 @@ function candidates(options, send, gameId) {
     const item = button(null,'draft-choice ' + (factions[kingdom] || ''),()=>select(option),'hero-' + option.value);
     item.dataset.hero = option.value;
     item.setAttribute('aria-label',[option.label,option.pack].filter(Boolean).join(' · '));
-    const face = portrait(option.value,draftState.skins.get(option.value));
+    const artNotice = el('small','battle-portrait-note');
+    artNotice.id = 'draft-portrait-note-' + picks.size;
+    item.setAttribute('aria-describedby',artNotice.id);
+    const face = portrait(option.value,draftState.skins.get(option.value),artNotice);
     face.append(el('b','draft-faction',kingdom),el('strong','draft-name',name));
-    item.append(face,el('span','draft-stats',hp));
+    item.append(face,el('span','draft-stats',hp),artNotice);
     picks.set(option.value,item);list.append(item);
   }
   select(options.find(option => option.value === draftState.hero) || options[0]);

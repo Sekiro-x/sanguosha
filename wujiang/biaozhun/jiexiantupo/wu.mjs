@@ -37,15 +37,14 @@ function* pickCard(ctx,seat,cards,prompt) {
 }
 function delayCard(c) {return {...c,kind:'lebu',originalKind:c.kind,originalNature:c.nature,nature:undefined};}
 function guoseTargets(ctx,seat,c) {
-  const p=ctx.p(seat),stored=p.stored.includes(c);
   return other(ctx,seat).filter(i=>{
-    if(ctx.p(i).judges.some(d=>d.kind==='lebu'))return !stored;
+    if(ctx.p(i).judges.some(d=>d.kind==='lebu'))return true;
     return playable(ctx,seat,delayCard(c),{target:i});
   });
 }
 function guoseMaterials(ctx,seat) {
   const p=ctx.p(seat);
-  return [...personal(p),...p.stored].filter(c=>face(ctx,seat,c).suit==='diamond'&&guoseTargets(ctx,seat,c).length);
+  return personal(p).filter(c=>face(ctx,seat,c).suit==='diamond'&&guoseTargets(ctx,seat,c).length);
 }
 function jieyinCosts(ctx,seat,target) {
   const p=ctx.p(seat),options=p.hand.map(c=>({...cardOption(ctx,c),value:'discard:'+c.id,label:'弃置手牌 · '+ctx.label(c)}));

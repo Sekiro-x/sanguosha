@@ -68,7 +68,8 @@
         "skinName": "用兵奇疾",
         "source": "https://x.sanguosha.com/hero/29.html",
         "art": {
-          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/302903.png"
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%94%A8%E5%85%B5%E5%A5%87%E7%96%BE-%E5%A4%8F%E4%BE%AF%E6%B8%8A-%E9%9D%99%E6%80%81.png",
+          "url": "https://patchwiki.biligame.com/images/sgs/4/4e/qa66fh2fl1bznw692ao19av20959hg6.png"
         },
         "lines": [
           {"skill": "神速", "text": "你已经死啦。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouyuan01/XiaHouYuan_ShenSu2016_01.mp3"},

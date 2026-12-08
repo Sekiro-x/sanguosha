@@ -596,7 +596,8 @@
         "skinName": "箜灵寻音",
         "source": "https://x.sanguosha.com/hero/100.html",
         "art": {
-          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/410001.png"
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%AE%9C%E7%81%B5%E5%AF%BB%E9%9F%B3-%E5%91%A8%E5%A6%83-%E9%9D%99%E6%80%81.png",
+          "url": "https://patchwiki.biligame.com/images/sgs/4/44/40ighspg3qcq5phcfyyyd0no6oactdp.png"
         },
         "lines": [
           {"skill": "良姻", "text": "得遇郎君，才知相见恨晚。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoufei01/ZhouFei_LiangYin_1.mp3"},

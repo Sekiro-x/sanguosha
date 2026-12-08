@@ -1,4 +1,6 @@
-// The host provides the skin catalog and inventories any locally installed artwork.
+import {CARD_ART} from './card-art.js';
+
+// The host serves the skin catalog and resolves each image from local files or its cache.
 async function readInventory() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 4000);
@@ -13,77 +15,69 @@ async function readInventory() {
 }
 
 const inventory = await readInventory();
-const files = key => new Set(Array.isArray(inventory?.[key]) ? inventory[key] : []);
-const portraits = files('portraits');
-const fallbackPortraits = files('fallbackPortraits');
-const cards = files('cards');
+
 export const hasVoiceCatalog = inventory?.voices === true;
 
 export function skinChoices(hero) {
   return inventory.skinOptions?.[hero] || [{id:'classic',name:'经典形象'}];
 }
 
-export function cardImageUrl(key) {
-  return cards.has(key) ? '/art/wiki-cards/' + encodeURIComponent(key) + '.webp' : null;
+export function galleryClassicId(hero) {
+  return skinChoices(hero).find(skin => skin.id === 'classic-standard')?.id ?? 'classic';
 }
 
-export function portraitImage(name, {skinId = 'classic', lazy = false, label = '', onLoad, onUnavailable} = {}) {
+export function cardImageUrl(key) {
+  return Object.hasOwn(CARD_ART,key) ? '/api/card-image?key=' + encodeURIComponent(key) : null;
+}
+
+export function portraitImage(name, {skinId = 'classic', lazy = false, label = '', noticeTarget} = {}) {
   const holder = document.createElement('span');
   holder.className = 'hero-likeness';
   holder.dataset.seal = Array.from(name || '将').slice(-2).join('');
   if (label) {
-    holder.setAttribute('role', 'img');
-    holder.setAttribute('aria-label', label);
+    holder.setAttribute('role','img');
+    holder.setAttribute('aria-label',label);
   } else {
-    holder.setAttribute('aria-hidden', 'true');
+    holder.setAttribute('aria-hidden','true');
   }
-  const filename = encodeURIComponent(name) + '.webp';
-  const sources = [];
-  const options = inventory.skinOptions?.[name];
-  const skin = options?.find(option => option.id === skinId);
-  const artId = skin?.portraitSkinId ?? skin?.id ?? 'classic';
-  function addRemote(id) {
-    const query = new URLSearchParams({hero:name,skin:id,file:'portrait'});
-    sources.push({url:'/api/skin-asset?' + query, wiki:true, skinId:id});
-  }
-  if (artId !== 'classic') addRemote(artId);
-  if (portraits.has(name)) {
-    sources.push({url:'/art/wiki-portraits/' + filename, wiki:true, skinId:'classic'});
-  }
-  if (options) addRemote('classic');
-  if (fallbackPortraits.has(name)) {
-    sources.push({url:'/art/portraits/' + filename, wiki:false, skinId:null});
-  }
-  function showSeal() {
-    if (label) holder.setAttribute('aria-label',label + '，显示武将名印');
-    onUnavailable?.();
-  }
-  if (!sources.length) {
-    showSeal();
-    return holder;
-  }
-
+  const options = skinChoices(name);
+  const selected = options.find(skin => skin.id === skinId);
+  const artId = selected?.portraitSkinId ?? skinId;
+  // Try the selected portrait first, then the corresponding edition's classic art.
+  const candidates = [...new Set([artId,selected?.fallbackClassicId ?? 'classic','classic'])];
   const img = document.createElement('img');
   img.alt = '';
   img.draggable = false;
   if (lazy) img.loading = 'lazy';
   let index = 0;
+  function requestPortrait() {
+    const query = new URLSearchParams({hero:name,skin:candidates[index],file:'portrait'});
+    img.src = '/api/skin-asset?' + query;
+  }
+  function showNotice(message) {
+    const notice = noticeTarget || document.createElement('small');
+    notice.classList.add('portrait-notice');
+    notice.textContent = message;
+    if (!noticeTarget) holder.append(notice);
+    holder.title = message;
+    if (label) holder.setAttribute('aria-label',label + '，' + message);
+  }
   img.onload = () => {
-    const picture = sources[index];
     holder.classList.add('has-image');
-    if (label && picture.skinId !== skinId) {
-      holder.setAttribute('aria-label',label + (picture.wiki ? '，显示经典形象立绘' : '，显示本地备用肖像'));
+    const shownId = candidates[index];
+    if (shownId !== skinId) {
+      const shownName = options.find(skin => skin.id === shownId)?.name ?? '经典形象';
+      showNotice((selected?.portraitFallback && index === 0 ? '此款暂无立绘' : '立绘加载失败') + '，显示' + shownName);
     }
-    onLoad?.(picture);
   };
   img.onerror = () => {
-    if (++index < sources.length) img.src = sources[index].url;
+    if (++index < candidates.length) requestPortrait();
     else {
       img.remove();
-      showSeal();
+      showNotice('立绘暂时无法加载');
     }
   };
   holder.append(img);
-  img.src = sources[0].url;
+  requestPortrait();
   return holder;
 }

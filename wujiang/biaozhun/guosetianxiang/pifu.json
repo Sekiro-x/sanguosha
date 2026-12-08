@@ -1342,7 +1342,8 @@
         "skinName": "新春鑫舞",
         "source": "https://x.sanguosha.com/hero/25.html",
         "art": {
-          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/602503.png"
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%96%B0%E6%98%A5%E9%91%AB%E8%88%9E-%E8%B2%82%E8%9D%89-%E9%9D%99%E6%80%81.png",
+          "url": "https://patchwiki.biligame.com/images/sgs/a/a1/kkpruk2dcjzf63twe98j465eghuf527.png"
         },
         "lines": [
           {"skill": "闭月", "text": "彩带轻缠心，双眸欲掩月。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/diaochan02/DiaoChan_BiYue_01.mp3"},

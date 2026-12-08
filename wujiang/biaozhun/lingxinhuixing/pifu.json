@@ -552,7 +552,8 @@
         "skinName": "空城退敌",
         "source": "https://x.sanguosha.com/hero/4.html",
         "art": {
-          "url": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/userInfoStatic/500401.png"
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%A9%BA%E5%9F%8E%E9%80%80%E6%95%8C-%E8%AF%B8%E8%91%9B%E4%BA%AE-%E9%9D%99%E6%80%81.png",
+          "url": "https://patchwiki.biligame.com/images/sgs/c/c4/mkaleiyn0m6hia15apepxjvuyi4qijr.png"
         },
         "lines": [
           {"skill": "观星", "text": "观星定中原，毕其功于一役。", "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhugeliang05/ZhuGeLiang_GuanXing_01.mp3"},

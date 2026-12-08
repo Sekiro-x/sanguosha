@@ -47,7 +47,7 @@ export function makeContext(g) {
   const removedFromOutside = new Set();
   const deathChoices = new Set();
   function zones(player) {
-    return [player.hand,player.equip,player.judges,player.stored || [],player.stars || [],
+    return [player.hand,player.equip,player.judges,player.stars || [],
       player.marks?.buquCards || [], ...Object.values(player.piles || {})];
   }
   const recent = g.recent ??= [];
@@ -299,7 +299,7 @@ export function makeContext(g) {
     remove(card, source) {
       if (!card?.id) return;
       for (const p of g.players) {
-        for (const zone of ['hand','equip','judges','stored']) {
+        for (const zone of ['hand','equip','judges']) {
           const index = p[zone].findIndex(c => c.id === card.id);
           if (index < 0) continue;
           const [removed] = p[zone].splice(index, 1);
@@ -407,12 +407,6 @@ export function makeContext(g) {
           continue;
         }
         const p = ctx.p(seat);
-        if (type === 'lostEquipment' && card.kind === 'muniu' && p.stored.length) {
-          const newOwner = g.players.find(other => other.equip.some(c => c.id === card.id));
-          const cargo = p.stored.splice(0);
-          if (newOwner) newOwner.stored.push(...cargo);
-          else for (const stored of cargo) ctx.discard(stored);
-        }
         if (!p.alive) continue;
         if (type === 'lostEquipment' && card.kind === 'baiyin' && p.hp < p.maxHp && !cards.armorDisabled(ctx,seat)) {
           yield* ctx.recover(seat);
@@ -469,9 +463,9 @@ function* runPlay(ctx,seat,opts={}) {
       while (!stage.skip && !p.turnMarks.poxiEndPlay && !p.turnMarks.annualEndPlay && p.alive && !g.over) {
         yield* ctx.flush();
         if (!p.alive || g.over) break;
-        const accessible = [...p.hand.map(c=>ctx.cardFace(seat,c)),...p.stored];
+        const accessible = p.hand.map(c=>ctx.cardFace(seat,c));
         const options = accessible.filter(c => cards.playable(ctx,seat,c)).map(c => ({value:'card:'+c.id, label:ctx.label(c), card:c.id}));
-        options.push(...activeSkills(ctx,seat), ...(cards.equipmentActions?.(ctx,seat) || []), {value:'end',label:'结束出牌'});
+        options.push(...activeSkills(ctx,seat), ...cards.equipmentActions(ctx,seat), {value:'end',label:'结束出牌'});
         const pick = yield* ctx.choose(seat,'选择要使用的牌或技能',options);
         if (pick === 'end') break;
         if (pick.startsWith('card:')) {
@@ -681,7 +675,7 @@ export function timeoutChoice(g) {
 export function createGame(mode='duel', capacity=mode === 'identity' ? 8 : mode === 'landlord' ? 3 : 2) {
   if (!Object.hasOwn(modeSizes,mode) || !modeSizes[mode].includes(capacity)) throw new Error('模式与人数不匹配');
   const players = Array.from({length:capacity},(_,seat) => ({
-    seat, alive:true, hp:0, maxHp:0, hand:[], equip:[], judges:[], stored:[], hero:null, skinId:'classic', role:null, linked:false, flipped:false, marks:{}, turnMarks:{}, piles:{}, extraSkills:[], disabledSkills:[]
+    seat, alive:true, hp:0, maxHp:0, hand:[], equip:[], judges:[], hero:null, skinId:'classic', role:null, linked:false, flipped:false, marks:{}, turnMarks:{}, piles:{}, extraSkills:[], disabledSkills:[]
   }));
   const g = {mode,players,voiceGameId:randomUUID(),deck:shuffle(createDeck(mode)),discard:[],turn:null,first:null,round:0,phase:phaseNames.setup,
     started:false,over:false,inPlay:false,winners:[],log:[],prompt:null};
@@ -782,6 +776,6 @@ export function gameView(g, seat) {
   });
   const ownPrompt = g.prompt?.seat === seat ? g.prompt : null;
   return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.setupStage === 'bid' ? '叫地主' : g.phase,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
-    players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),stored:g.players[seat].stored.map(visibleCard),prompt:ownPrompt?.prompt || null,options:ownPrompt?.options.map(o => ({...o})) || [],
+    players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),prompt:ownPrompt?.prompt || null,options:ownPrompt?.options.map(o => ({...o})) || [],
     actor:g.prompt?.seat ?? null,recent:(g.recent || []).map(card => ({...card})),log:[...g.log],winners:[...g.winners]};
 }

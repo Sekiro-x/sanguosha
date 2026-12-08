@@ -1,5 +1,5 @@
 import { loadSkin, previewLine, stopPreview } from './hero-media.js';
-import { portraitImage, skinChoices } from './local-media.js';
+import { galleryClassicId, portraitImage, skinChoices } from './local-media.js';
 import { skinPicker } from './skin-picker.js';
 
 function element(tag, text) {
@@ -89,8 +89,12 @@ export function renderHeroDetail(body,hero) {
   const frame = element('div');
   frame.className = 'guide-skin-frame';
   const skins = skinChoices(hero.portrait);
+  const editionNote = element('p');
+  editionNote.className = 'guide-edition';
+  editionNote.hidden = true;
   const voices = element('section');
   voices.className = 'guide-voices';
+  const initialSkin = galleryClassicId(hero.portrait);
   let selected;
   let selection = 0;
   async function showSkin(skinId) {
@@ -99,12 +103,17 @@ export function renderHeroDetail(body,hero) {
     const skin = skins.find(item => item.id === skinId);
     selected = skinId;
     audio.stop();
+    editionNote.hidden = true;
     voices.replaceChildren();
     voices.setAttribute('aria-busy','true');
     frame.replaceChildren(portraitImage(hero.portrait,{skinId,label:hero.name + ' · ' + skin.name}));
     try {
       const media = await loadSkin(hero.portrait,skinId);
       if (request !== selection || media?.id !== skinId) return;
+      if (media.editionNote) {
+        editionNote.textContent = media.editionNote;
+        editionNote.hidden = false;
+      }
       appendVoices(voices,media.lines,audio);
       if (skinId !== 'classic' && !media.lines?.some(line => line.audio)) {
         voices.append(element('small','这款皮肤暂未收录可试听的配音。'));
@@ -115,7 +124,7 @@ export function renderHeroDetail(body,hero) {
       if (request === selection) voices.removeAttribute('aria-busy');
     }
   }
-  figure.append(skinPicker(skins,'classic',showSkin),frame);
+  figure.append(skinPicker(skins,initialSkin,showSkin),frame);
   const info = element('section');
   info.className = 'guide-hero-copy';
   const edition = element('div', hero.edition + ' · ' + hero.pack);
@@ -123,7 +132,7 @@ export function renderHeroDetail(body,hero) {
   const hp = hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力';
   const stats = element('p',hero.kingdom + '势力 · ' + hp);
   stats.className = 'guide-hero-stats';
-  info.append(edition,stats,element('h4','武将技能'));
+  info.append(edition,stats,editionNote,element('h4','武将技能'));
   for (const text of hero.skills) {
     const line = element('p');
     line.className = 'guide-hero-skill';
@@ -135,7 +144,7 @@ export function renderHeroDetail(body,hero) {
   info.append(voices);
   detail.append(figure,info);
   body.replaceChildren(detail);
-  void showSkin('classic');
+  void showSkin(initialSkin);
   return () => {
     selection++;
     audio.stop();
@@ -189,7 +198,7 @@ export function renderHeroes(filters,body,heroes,openHero) {
     button.className = 'guide-hero';
     const name = element('span',hero.name);
     name.className = 'guide-hero-name';
-    button.append(portraitImage(hero.portrait,{skinId:'classic',lazy:true}),name);
+    button.append(portraitImage(hero.portrait,{skinId:galleryClassicId(hero.portrait),lazy:true}),name);
     button.onclick = () => openHero(hero,button);
     grid.append(button);
     const skillNames = hero.skills.map(text => text.split('：',1)[0]);

@@ -1,16 +1,71 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, open, rename, unlink, writeFile } from 'node:fs/promises';
+import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
+import tls from 'node:tls';
 
 const hosts = new Set([
   'patchwiki.biligame.com', 'web.sanguosha.com', 'x.sanguosha.com', 'xoss.sanguosha.com',
 ]);
 const limits = new Map([['portrait', 16 * 1024 * 1024], ['audio', 8 * 1024 * 1024]]);
-const agent = new https.Agent({
-  keepAlive: true, maxSockets: 8, maxTotalSockets: 12, proxyEnv: process.env,
-});
+// Node 20 has no support for the Agent proxyEnv option.
+class EnvironmentHttpsAgent extends https.Agent {
+  createConnection(options, callback) {
+    const env = process.env;
+    const setting = env.https_proxy || env.HTTPS_PROXY || env.http_proxy || env.HTTP_PROXY;
+    const host = options.host.toLowerCase();
+    const bypass = (env.no_proxy ?? env.NO_PROXY ?? '').toLowerCase().split(/[\s,]+/).some(entry => {
+      const [pattern, port] = entry.split(':');
+      if (!pattern || (port && Number(port) !== Number(options.port))) return false;
+      if (pattern === '*' || pattern === host) return true;
+      const suffix = pattern.replace(/^\*?\./, '');
+      return suffix !== pattern && (host === suffix || host.endsWith('.' + suffix));
+    });
+    if (!setting || bypass) return super.createConnection(options, callback);
+    const authority = host + ':' + options.port;
+    const headers = { Host: authority };
+    let proxy;
+    try {
+      proxy = new URL(setting);
+      if (proxy.username || proxy.password) {
+        const credentials = decodeURIComponent(proxy.username) + ':' + decodeURIComponent(proxy.password);
+        headers['Proxy-Authorization'] = 'Basic ' + Buffer.from(credentials).toString('base64');
+      }
+    } catch {
+      callback(new Error('素材代理地址无效'));
+      return;
+    }
+    if (!['http:', 'https:'].includes(proxy.protocol)) {
+      callback(new Error('素材代理须使用 HTTP 或 HTTPS'));
+      return;
+    }
+    const transport = proxy.protocol === 'https:' ? https : http;
+    const tunnel = transport.request({
+      hostname: proxy.hostname.replace(/^\[|\]$/g, ''), port: proxy.port, method: 'CONNECT', path: authority,
+      headers, agent: false, signal: AbortSignal.timeout(15_000),
+    });
+    tunnel.once('error', callback);
+    tunnel.once('connect', (response, socket, head) => {
+      if (response.statusCode !== 200) {
+        socket.destroy();
+        callback(new Error('素材代理连接失败（HTTP ' + response.statusCode + '）'));
+        return;
+      }
+      if (head.length) socket.unshift(head);
+      callback(null, tls.connect({...options, socket, servername: host}));
+    });
+    tunnel.end();
+  }
+}
+
+const [major, minor] = process.versions.node.split('.').map(Number);
+const nativeProxy = major > 24 || (major === 24 && minor >= 5) || (major === 22 && minor >= 21);
+const Agent = nativeProxy ? https.Agent : EnvironmentHttpsAgent;
+const agent = new Agent({keepAlive: true, maxSockets: 8, maxTotalSockets: 12, proxyEnv: process.env});
 const pending = new Map();
+const downloadQueue = [];
+let activeDownloads = 0;
 
 function sourceUrl(value, base) {
   const url = new URL(value, base);
@@ -52,7 +107,7 @@ function mediaType(kind, head, tail, size, frames) {
   return null;
 }
 
-async function existing(filename, kind) {
+export async function readMediaFile(filename, kind) {
   let file;
   try {
     file = await open(filename, 'r');
@@ -82,8 +137,7 @@ async function existing(filename, kind) {
   }
 }
 
-async function download(initialUrl, kind) {
-  const signal = AbortSignal.timeout(30000);
+async function download(initialUrl, kind, signal) {
   const max = limits.get(kind);
   let url = initialUrl;
   for (let redirects = 0; redirects <= 4; redirects++) {
@@ -97,7 +151,11 @@ async function download(initialUrl, kind) {
         url = sourceUrl(response.headers.location, url);
         continue;
       }
-      if (response.statusCode !== 200) throw new Error('远端媒体请求失败（HTTP ' + response.statusCode + '）');
+      if (response.statusCode !== 200) {
+        const error = new Error('远端媒体请求失败（HTTP ' + response.statusCode + '）');
+        error.status = response.statusCode;
+        throw error;
+      }
       const announcedSize = Number(response.headers['content-length']);
       if (announcedSize > max) throw new Error('媒体文件过大');
       const chunks = [];
@@ -122,10 +180,32 @@ async function download(initialUrl, kind) {
   throw new Error('媒体来源重定向过多');
 }
 
+async function fetchMedia(url, kind) {
+  // Start the transfer's timeout after a slot is available. Browsing a large catalog
+  // must not consume the deadlines of downloads that have not reached the network yet.
+  if (activeDownloads >= 8) await new Promise(resolve => downloadQueue.push(resolve));
+  else activeDownloads++;
+  try {
+    const signal = AbortSignal.timeout(30_000);
+    try {
+      return await download(url, kind, signal);
+    } catch (error) {
+      const transient = ['ECONNRESET', 'EPIPE', 'EAI_AGAIN', 'ETIMEDOUT'].includes(error.code) ||
+        [502, 503, 504].includes(error.status);
+      if (!transient || signal.aborted) throw error;
+      return await download(url, kind, signal);
+    }
+  } finally {
+    const next = downloadQueue.shift();
+    if (next) next();
+    else activeDownloads--;
+  }
+}
+
 async function load(filename, url, kind) {
-  const saved = await existing(filename, kind);
+  const saved = await readMediaFile(filename, kind);
   if (saved) return saved;
-  const { data, type } = await download(url, kind);
+  const { data, type } = await fetchMedia(url, kind);
   await mkdir(path.dirname(filename), { recursive: true });
   const temporary = filename + '.' + randomUUID() + '.tmp';
   try {
@@ -135,7 +215,7 @@ async function load(filename, url, kind) {
     } catch (error) {
       // A second host process can publish the same entry while this one downloads.
       if (!['EEXIST','EPERM','EACCES'].includes(error.code)) throw error;
-      const winner = await existing(filename, kind);
+      const winner = await readMediaFile(filename, kind);
       if (winner) return winner;
       throw error;
     }

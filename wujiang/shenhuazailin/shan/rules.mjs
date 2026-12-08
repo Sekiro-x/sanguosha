@@ -162,7 +162,7 @@ const dragonSuit={sha:'diamond',tao:'heart',shan:'club',wuxie:'spade'};
 const dragonName={sha:'火杀',tao:'桃',shan:'闪',wuxie:'无懈可击'};
 function dragonMaterials(ctx,seat,kind){
   const p=ctx.p(seat);
-  return [...(ctx.handBlocked?.(seat)?[]:p.hand),...p.equip,...(p.stored||[])].filter(c=>c.suit===dragonSuit[kind]);
+  return [...(ctx.handBlocked?.(seat)?[]:p.hand),...p.equip].filter(c=>c.suit===dragonSuit[kind]);
 }
 function virtual(kind,cards,skill){
   const c=cards[0];
@@ -334,7 +334,7 @@ function* jilue(ctx,event,seat,data){
   const p=ctx.p(seat);
   if(!ctx.has(seat,'jilue')||!(p.marks.ren>0))return;
   if(event==='beforeJudgeResult'){
-    const c=yield* cardChoice(ctx,seat,[...held(p),...(p.stored||[])],'极略·鬼才 · 消耗一枚忍替换'+ctx.name(data.target)+'的判定牌'+ctx.label(data.card),true);
+    const c=yield* cardChoice(ctx,seat,held(p),'极略·鬼才 · 消耗一枚忍替换'+ctx.name(data.target)+'的判定牌'+ctx.label(data.card),true);
     if(c){ctx.voice?.(seat,'鬼才');p.marks.ren--;ctx.remove(c);ctx.discard(data.card);data.card=c;ctx.log(ctx.name(seat)+'以极略改判为'+ctx.label(c)+'。');yield* ctx.flush();}
   }
   if(event==='afterDamage'){

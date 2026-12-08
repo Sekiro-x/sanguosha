@@ -8,21 +8,6 @@ const suits = {
   diamond: { name: '方块', mark: '♦', red: true },
 };
 const ranks = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
-// The bundled engravings occupy an eight-column sheet, with the treasure slot before mounts.
-const prints = new Map();
-for (const [type, keys] of [
-  ['基本牌', 'sha firesha thundersha shan tao jiu'],
-  ['普通锦囊', 'juedou nanman wanjian wugu taoyuan wuzhong guohe shunshou jiedao wuxie huogong tiesuo'],
-  ['延时锦囊', 'lebu bingliang shandian'],
-  ['武器', 'zhuge cixiong qinggang qinglong zhangba guanshi fangtian qilin hanbing guding zhuque'],
-  ['防具', 'bagua renwang tengjia baiyin'],
-  ['宝物', 'muniu'],
-  ['进攻坐骑', 'chitu dayuan zixing'],
-  ['防御坐骑', 'jueying dilu zhuahuang hualiu'],
-]) {
-  for (const key of keys.split(' ')) prints.set(key, { type, slot: prints.size });
-}
-
 const compactTypes = { 基本牌: '基本', 普通锦囊: '锦囊', 延时锦囊: '延时', 进攻坐骑: '进攻马', 防御坐骑: '防御马' };
 
 function node(tag, className, text) {
@@ -37,9 +22,8 @@ function face(card, option, send, publicFace) {
   const art = key && Object.hasOwn(CARD_ART, key) ? CARD_ART[key] : null;
   const suit = Object.hasOwn(suits, card.suit) ? suits[card.suit] : null;
   const rank = Object.hasOwn(ranks, card.rank) ? ranks[card.rank] : card.rank ?? '';
-  const print = prints.get(key) || prints.get(card.kind);
-  const type = print?.type || '游戏牌';
-  const name = art?.name || card.name || (card.kind === 'muniu' ? '木牛流马' : card.kind) || '游戏牌';
+  const type = art?.type || '游戏牌';
+  const name = art?.name || card.name || card.kind || '游戏牌';
   const description = [name, suit?.name, rank, type].filter(Boolean).join('，');
   const element = node(option ? 'button' : 'div', 'bcard');
   if (publicFace) element.classList.add('bcard--public');
@@ -64,18 +48,17 @@ function face(card, option, send, publicFace) {
   if (suit) corner.append(node('span', 'bcard-suit', suit.mark));
   const category = node('span', 'bcard-type', type);
   category.dataset.short = compactTypes[type] || type;
+  // The printed titles on both elemental card faces say 杀.
+  if (key === 'firesha' || key === 'thundersha') {
+    category.textContent = name + ' · 基本';
+    category.dataset.short = name;
+  }
   index.append(corner, category);
   const body = node('span', 'bcard-body');
   const title = node('strong', 'bcard-name', name);
   if (name.length === 3) title.classList.add('bcard-name--medium');
   if (name.length === 4) title.classList.add('bcard-name--long');
   if (name.length >= 5) title.classList.add('bcard-name--extended');
-  if (print) {
-    const engraving = node('span', 'bcard-engraving');
-    engraving.setAttribute('aria-hidden', 'true');
-    engraving.style.backgroundPosition = (print.slot % 8) * 100 / 7 + '% ' + Math.floor(print.slot / 8) * 20 + '%';
-    body.append(engraving);
-  }
   body.append(title);
 
   const url = cardImageUrl(key);
@@ -85,11 +68,6 @@ function face(card, option, send, publicFace) {
     image.draggable = false;
     image.addEventListener('load', () => {
       body.classList.add('bcard-body--' + art.format);
-      // Both printed elemental faces use 杀 as their title.
-      if (key === 'firesha' || key === 'thundersha') {
-        category.textContent = name + ' · 基本';
-        category.dataset.short = name;
-      }
     }, { once: true });
     image.addEventListener('error', () => image.remove(), { once: true });
     image.src = url;

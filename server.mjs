@@ -1,13 +1,14 @@
 import { createServer } from 'node:http';
 import { randomBytes, randomInt } from 'node:crypto';
 import { networkInterfaces } from 'node:os';
-import { createReadStream, readdirSync, statSync } from 'node:fs';
+import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGame, gameView, act, modeSizes, decisionTimeoutMs, timeoutChoice } from './game.mjs';
 import { referenceGuide } from './reference.mjs';
 import { getSkin, skinDetails, skinOptions } from './wujiang/pifu/index.mjs';
+import { cardImageKeys, cardImageResolver } from './card-images.mjs';
 import { createAssetResolver } from './wujiang/pifu/assets.mjs';
 
 export { modeSizes };
@@ -276,23 +277,13 @@ async function sendFile(req,res,filename,type,cacheable) {
   source.pipe(res);
 }
 
-function localImages(directory) {
-  const folder = path.join(publicDirectory, 'art', directory);
-  if (!statSync(folder, {throwIfNoEntry: false})?.isDirectory()) return [];
-  return readdirSync(folder, {withFileTypes: true})
-    .filter(entry => entry.isFile() && entry.name.endsWith('.webp'))
-    .map(entry => path.basename(entry.name, '.webp'))
-    .sort();
-}
-
 export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(publicDirectory,'../.media-cache') } = {}) {
   const rooms = new Map();
   const created = new Map();
   const resolveAsset = createAssetResolver(publicDirectory,cacheDir);
+  const resolveCard = cardImageResolver(publicDirectory,cacheDir);
   const localMedia = {
-    portraits: localImages('wiki-portraits'),
-    fallbackPortraits: localImages('portraits'),
-    cards: localImages('wiki-cards'),
+    cards: cardImageKeys,
     voices: true,
     skinOptions,
   };
@@ -320,6 +311,14 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
     if (pathname === '/api/local-media' && req.method === 'GET') {
       return json(res, 200, localMedia);
     }
+    if (pathname === '/api/card-image') {
+      if (req.method !== 'GET' && req.method !== 'HEAD') throw new RequestError(405,'不支持此请求方式');
+      const media = await resolveCard(searchParams.get('key')).catch(() => {
+        throw new RequestError(503,'主机暂时无法读取这张牌图，请稍后重试');
+      });
+      if (!media) throw new RequestError(404,'没有这张牌图');
+      return sendFile(req,res,media.filename,media.type,true);
+    }
     if (pathname === '/api/hero-media' || pathname === '/api/skin-asset') {
       const asset = pathname === '/api/skin-asset';
       if (req.method !== 'GET' && !(asset && req.method === 'HEAD')) throw new RequestError(405,'不支持此请求方式');
@@ -329,10 +328,17 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       if (!asset) return json(res,200,skinDetails(hero,skin));
       const file = searchParams.get('file') ?? '';
       if (file !== 'portrait' && !/^(0|[1-9]\d{0,3})$/.test(file)) throw new RequestError(404,'没有这项皮肤素材');
-      const media = await resolveAsset(hero,skin,file).catch(() => {
-        throw new RequestError(503,'主机暂时无法读取此素材，请稍后重试');
+      const media = await resolveAsset(hero,skin,file).catch(error => {
+        if (error.status === 404 || error.status === 410) {
+          throw new RequestError(503,'素材来源暂未提供这份文件，请稍后重试');
+        }
+        throw new RequestError(503,'主机无法读取此素材，请检查主机网络和缓存目录后重试');
       });
       if (!media) throw new RequestError(404,'没有这项皮肤素材');
+      if (file === 'portrait') {
+        res.setHeader('X-SGS-Portrait-Skin', skin.portraitSkinId);
+        res.setHeader('X-SGS-Portrait-Fallback', skin.portraitFallback ? '1' : '0');
+      }
       return sendFile(req,res,media.filename,media.type,true);
     }
     if (pathname === '/api/rooms' && req.method === 'POST') {

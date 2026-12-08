@@ -70,6 +70,7 @@ dialog::backdrop{background:#060b0acc;backdrop-filter:blur(4px)}
 .hero-likeness{position:relative;display:block;overflow:hidden;container-type:inline-size;background:radial-gradient(ellipse at 50% 38%,#445246,#24372f 78%)}
 .hero-likeness::before{content:attr(data-seal);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-3deg);padding:.24em .13em;border:3px double #b1976f;color:#e1ceab;font:600 clamp(11px,24cqi,4.8rem)/1.15 var(--serif);writing-mode:vertical-rl;white-space:nowrap}
 .hero-likeness.has-image::before{display:none}
+.portrait-notice{position:absolute;z-index:1;inset:auto 0 0;padding:3px 5px;background:#132019ee;color:#f4e2b9;text-align:center;white-space:normal;font:500 clamp(9px,7cqi,13px)/1.35 var(--sans)}
 .hero-likeness img{position:relative;display:block;width:100%;height:100%;object-fit:cover}
 .skin-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:0 0 9px;color:#c5b99e;font:.8rem/1.5 var(--sans)}
 .skin-picker strong{color:#ebd7b0;font:600 1rem/1.5 var(--serif)}

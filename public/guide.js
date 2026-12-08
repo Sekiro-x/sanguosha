@@ -1,7 +1,7 @@
 import {renderHeroes, renderHeroDetail} from './guide-heroes.js';
 import {renderDeck} from './guide-deck.js';
 import {publicCardFace} from './battle-cards.js';
-import {portraitImage} from './local-media.js';
+import {galleryClassicId, portraitImage} from './local-media.js';
 
 const modes = {identity:'身份场', landlord:'斗地主', duel:'1V1'};
 const rules = {
@@ -27,7 +27,7 @@ function catalogCover(page) {
   art.className = 'guide-cover';
   art.setAttribute('aria-hidden','true');
   if (page === 'heroes') {
-    for (const hero of ['曹操','周瑜','关羽']) art.append(portraitImage(hero));
+    for (const hero of ['曹操','周瑜','关羽']) art.append(portraitImage(hero,{skinId:galleryClassicId(hero)}));
   } else {
     art.append(publicCardFace({kind:'shan', suit:'heart', rank:2}),
       publicCardFace({kind:'tao', suit:'heart', rank:3}),

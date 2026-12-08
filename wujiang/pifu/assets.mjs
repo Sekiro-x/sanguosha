@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { stat } from 'node:fs/promises';
 import path from 'node:path';
-import { cachedAsset } from './cache.mjs';
+import { cachedAsset, readMediaFile } from './cache.mjs';
 
 // A host can keep its v2.8 files. Match recordings by their credited source,
 // so replacing a skin or changing the order of its lines cannot mix voices.
@@ -21,14 +20,16 @@ export function createAssetResolver(publicDirectory,cacheDir) {
 
   return async function resolveAsset(hero,skin,file) {
     const portrait = file === 'portrait';
-    const url = portrait ? skin.art.url : skin.lines[file]?.audioSource;
+    const kind = portrait ? 'portrait' : 'audio';
+    const url = portrait ? skin.art?.url : skin.lines[file]?.audioSource;
     if (!url) return null;
     const local = portrait
       ? skin.portraitSkinId === 'classic' && path.join(publicDirectory,'art','wiki-portraits',hero + '.webp')
       : localAudio.get(url);
-    if (local && (await stat(local).catch(() => null))?.isFile()) {
-      return {filename:local, type:portrait ? 'image/webp' : 'audio/mpeg'};
+    if (local) {
+      const installed = await readMediaFile(local, kind).catch(() => null);
+      if (installed) return installed;
     }
-    return cachedAsset({url,kind:portrait ? 'portrait' : 'audio',cacheDir});
+    return cachedAsset({url, kind, cacheDir});
   };
 }

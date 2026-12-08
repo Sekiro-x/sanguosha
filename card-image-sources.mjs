@@ -1,0 +1,56 @@
+// Original image URLs from the BWIKI file pages linked in public/card-art.js.
+// Some uploads retain a .png name even though their bytes are JPEG.
+export const wikiCards = {
+  sha: 'https://patchwiki.biligame.com/images/sgs/f/fa/get7qsk2ztpkkx9z9ziw4sz720w4327.png',
+  firesha: 'https://patchwiki.biligame.com/images/sgs/f/f9/bbem23tlcuo17awr4yafsnrkwo8foul.png',
+  thundersha: 'https://patchwiki.biligame.com/images/sgs/1/11/dds67edb34o2b8qypi1dtwswezwr0qk.png',
+  shan: 'https://patchwiki.biligame.com/images/sgs/b/b9/5e2qyrqvr7k0frjzt3afjh3s5apjhon.png',
+  tao: 'https://patchwiki.biligame.com/images/sgs/9/93/c4u3jj6r9nvgnso5idczbmokfyjyt7f.png',
+  juedou: 'https://patchwiki.biligame.com/images/sgs/b/b3/05igzm1yuq7ww73v8cks81ewdwnrfru.png',
+  nanman: 'https://patchwiki.biligame.com/images/sgs/3/35/gjr6m6kp8w9sh84a6ro1fw74kj5o57c.png',
+  wanjian: 'https://patchwiki.biligame.com/images/sgs/b/b4/asll4ojr67t6glyajn2p297gndtg3y9.png',
+  wugu: 'https://patchwiki.biligame.com/images/sgs/2/24/8toop3vx4zltpqs8gdygv770n26y6hc.png',
+  wuzhong: 'https://patchwiki.biligame.com/images/sgs/8/82/c1hjipj5l17b111rihj428u0icfra5j.png',
+  guohe: 'https://patchwiki.biligame.com/images/sgs/5/57/h0ubrvukus7669cwsecms0e6ksmnhpv.png',
+  shunshou: 'https://patchwiki.biligame.com/images/sgs/2/29/2ifejtcujk825pj0d861fj3p2lgv6n8.png',
+  jiedao: 'https://patchwiki.biligame.com/images/sgs/f/ff/3cv11jastsxw1y2obr4snfkq0lpzp0h.png',
+  wuxie: 'https://patchwiki.biligame.com/images/sgs/5/5b/0ukakr7c21sfh52ndkrxqctf5cxwma0.png',
+  huogong: 'https://patchwiki.biligame.com/images/sgs/2/24/1x5k6bqpoxmy8v47o30tnrw3u6qznzd.png',
+  tiesuo: 'https://patchwiki.biligame.com/images/sgs/9/9d/4fuxrlu5img96y440b17to1gqagy8tz.png',
+  lebu: 'https://patchwiki.biligame.com/images/sgs/2/2b/ko9w80kjyxrcvo6jix1xx9s4i8lnpqj.png',
+  bingliang: 'https://patchwiki.biligame.com/images/sgs/a/a8/o79ojb2as8sahgi9sug12y23nsxg4u3.png',
+  zhuge: 'https://patchwiki.biligame.com/images/sgs/9/9d/nkbz3rq2g8wmunm4aauknznbivxxf6p.png',
+  cixiong: 'https://patchwiki.biligame.com/images/sgs/3/3c/j1lewc5bbyu0s1nzs771mwqefe0j33w.png',
+  qinggang: 'https://patchwiki.biligame.com/images/sgs/f/fb/elrxd1qwt58pkquv0vfvrf829bn6c0i.png',
+  qinglong: 'https://patchwiki.biligame.com/images/sgs/3/34/eia89mlgkgpm3gjilv4zhjjd6asoo0t.png',
+  zhangba: 'https://patchwiki.biligame.com/images/sgs/a/ad/38sjsd8ccg72cpn97inchz7tjkfmr6r.png',
+  guanshi: 'https://patchwiki.biligame.com/images/sgs/e/eb/opj4il3kwi7vtu4h9pcrz6yrfu172v8.png',
+  fangtian: 'https://patchwiki.biligame.com/images/sgs/5/5d/f85h9m8hpoi99qccntul3ijxv6hfido.png',
+  qilin: 'https://patchwiki.biligame.com/images/sgs/f/f0/r20km47xjo73zauaprhdl3zr58sdl2r.png',
+  hanbing: 'https://patchwiki.biligame.com/images/sgs/8/8e/gnskt8it4vwktkdgmj5jteic9nn7i1l.png',
+  guding: 'https://patchwiki.biligame.com/images/sgs/b/b9/gkruu7xapkvlipt8rbam6rj954e0m0r.png',
+  zhuque: 'https://patchwiki.biligame.com/images/sgs/c/c0/nminb5xdy8dm82x0kddsss8ixlar71h.png',
+  bagua: 'https://patchwiki.biligame.com/images/sgs/3/31/7yjv2fxou2fpev1819lxhv7g4d9a941.png',
+  renwang: 'https://patchwiki.biligame.com/images/sgs/3/3b/rra0bp9vwjpmtawapdf7m6yo3ea5pp8.png',
+  tengjia: 'https://patchwiki.biligame.com/images/sgs/6/65/bpu62y78tx1wywloozwed3zph3i0qsn.png',
+  baiyin: 'https://patchwiki.biligame.com/images/sgs/4/45/20pe6x5o6a33maur4p7ch4lbp5uq2jc.png',
+};
+
+// The client publishes these top-left pixel bounds in card.atlas next to card.png.
+// All selected frames have their original orientation and no trimmed border.
+export const clientAtlas = {
+  url: 'https://web.sanguosha.com/10/pc/res/assets/cards/normal/card.png',
+  sha256: '16e7509e46588c47ea0f11e615db04627abe9a9077f7f7e0b50f20aa6cf4b49d',
+  cards: {
+    jiu: { x: 816, y: 0, width: 135, height: 190 },
+    taoyuan: { x: 952, y: 1719, width: 135, height: 190 },
+    shandian: { x: 272, y: 1146, width: 135, height: 190 },
+    chitu: { x: 1904, y: 955, width: 135, height: 190 },
+    dayuan: { x: 1224, y: 1528, width: 135, height: 190 },
+    zixing: { x: 1224, y: 382, width: 135, height: 190 },
+    jueying: { x: 1224, y: 0, width: 135, height: 190 },
+    dilu: { x: 1224, y: 1337, width: 135, height: 190 },
+    zhuahuang: { x: 816, y: 1337, width: 135, height: 190 },
+    hualiu: { x: 544, y: 573, width: 135, height: 190 },
+  },
+};

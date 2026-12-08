@@ -11,7 +11,6 @@ register('basic', { sha:'杀', shan:'闪', tao:'桃', jiu:'酒' });
 register('trick', { juedou:'决斗', nanman:'南蛮入侵', wanjian:'万箭齐发', wugu:'五谷丰登', taoyuan:'桃园结义', wuzhong:'无中生有', guohe:'过河拆桥', shunshou:'顺手牵羊', jiedao:'借刀杀人', wuxie:'无懈可击', huogong:'火攻', tiesuo:'铁索连环' });
 register('delay', { lebu:'乐不思蜀', bingliang:'兵粮寸断', shandian:'闪电' });
 register('equip', { zhuge:['诸葛连弩',1], cixiong:['雌雄双股剑',2], qinggang:['青釭剑',2], qinglong:['青龙偃月刀',3], zhangba:['丈八蛇矛',3], guanshi:['贯石斧',3], fangtian:['方天画戟',4], qilin:['麒麟弓',5], hanbing:['寒冰剑',2], guding:['古锭刀',2], zhuque:['朱雀羽扇',4] }, 'weapon');
-register('equip', { muniu:'木牛流马' }, 'treasure');
 register('equip', { bagua:'八卦阵', renwang:'仁王盾', tengjia:'藤甲', baiyin:'白银狮子' }, 'armor');
 register('equip', { chitu:'赤兔', dayuan:'大宛', zixing:'紫骍' }, 'offhorse');
 register('equip', { jueying:'绝影', dilu:'的卢', zhuahuang:'爪黄飞电', hualiu:'骅骝' }, 'defhorse');
@@ -26,8 +25,7 @@ const key = card => aliases[card?.kind] || card?.kind;
 const armor = (ctx, seat, kind) => ctx.p(seat).equip.some(c => key(c) === kind);
 const has = (ctx, seat, skill) => seat != null && ctx.has(seat, skill);
 const equipment = (p, slot) => p.equip.find(c => cardInfo[c.kind]?.slot === slot);
-const handAndGrain = p => [...p.hand, ...(p.stored || [])];
-const usableHandAndGrain = (ctx,seat) => (ctx.handBlocked?.(seat) ?? ctx.p(seat).marks?.jieHandBan) ? [...(ctx.p(seat).stored || [])] : handAndGrain(ctx.p(seat));
+const usableHand = (ctx,seat) => (ctx.handBlocked?.(seat) ?? ctx.p(seat).marks?.jieHandBan) ? [] : ctx.p(seat).hand;
 const zoneCards = (p, judges = false) => [...p.hand, ...p.equip, ...(judges ? p.judges : [])];
 const cardChoice = (ctx, card) => ({value:card.id, card:card.id, label:ctx.label(card)});
 const targetChoice = (ctx, seat) => ({value:String(seat), target:seat, label:ctx.name(seat)});
@@ -131,7 +129,7 @@ export function* judge(ctx,seat,reason) {
   return data.card;
 }
 function equivalents(ctx,seat,kind) {
-  const p=ctx.p(seat), hand=usableHandAndGrain(ctx,seat).map(card=>heldFace(ctx,seat,card));
+  const p=ctx.p(seat), hand=usableHand(ctx,seat).map(card=>heldFace(ctx,seat,card));
   const results=hand.filter(c=>c.kind===kind).map(card=>({card}));
   function add(cards,skill) {
     for(const card of cards) if(!results.some(r=>r.card.id===card.id)) results.push({card,skill});
@@ -174,7 +172,7 @@ export function* respond(ctx,seat,kind,message,opts={}) {
   const denyPeach=opts.blockSelfPeach&&kind==='tao';
   const matches=(denyPeach?[]:equivalents(ctx,seat,kind)).filter(({card,skill})=>allowed(skill?virtualCard(kind,[card]):card));
   if(opts.selfWine) {
-    for(const card of usableHandAndGrain(ctx,seat).map(c=>heldFace(ctx,seat,c)).filter(c=>c.kind==='jiu' && allowed(c))) {
+    for(const card of usableHand(ctx,seat).map(c=>heldFace(ctx,seat,c)).filter(c=>c.kind==='jiu' && allowed(c))) {
       const same=matches.findIndex(option=>option.card.id===card.id);
       if(same>=0) matches.splice(same,1);
       matches.push({card});
@@ -183,7 +181,7 @@ export function* respond(ctx,seat,kind,message,opts={}) {
   const packs=(ctx.responseChoices?.(seat,kind,opts) ?? []).filter(x=>!denyPeach || /酒|醇醪|酒诗/.test(x.option.label));
   const choices=matches.map(({card,skill})=>({...cardChoice(ctx,card),label:(skill?'【'+skill+'】':'')+ctx.label(card)}));
   choices.push(...packs.map(entry=>entry.option));
-  const spear=kind==='sha' && armor(ctx,seat,'zhangba') && usableHandAndGrain(ctx,seat).length>=2;
+  const spear=kind==='sha' && armor(ctx,seat,'zhangba') && usableHand(ctx,seat).length>=2;
   if(spear) choices.push({value:'spear',label:'丈八蛇矛 · 两张手牌当杀'});
   const bagua=kind==='shan' && !opts.ignoreArmor && !armorDisabled(ctx,seat) && (armor(ctx,seat,'bagua') || (!equipment(p,'armor')&&has(ctx,seat,'bazhen')));
   if(bagua) choices.push({value:'bagua',label:'八卦阵 · 判定'});
@@ -617,7 +615,7 @@ function asPrinted(card) {
 }
 function placed(ctx,id) {
   if (ctx.isPlaced) return ctx.isPlaced(id);
-  return ctx.g.players.some(p=>[...zoneCards(p,true),...(p.stored||[])].some(c=>c.id===id)) || ctx.g.deck.some(c=>c.id===id) || ctx.g.discard.some(c=>c.id===id);
+  return ctx.g.players.some(p=>zoneCards(p,true).some(c=>c.id===id)) || ctx.g.deck.some(c=>c.id===id) || ctx.g.discard.some(c=>c.id===id);
 }
 
 function* resolveTrick(ctx,seat,target,card,extra,targets) {
@@ -676,7 +674,7 @@ export function* useCard(ctx,seat,card,opts={}) {
   const kind=key(card), info=cardInfo[kind];
   if(!playable(ctx,seat,card,opts)) throw new Error('当前不能使用这张牌。');
   const virtual=opts.virtual || card.virtual===true;
-  const physical=virtual?null:[...p.hand,...(p.stored||[]),...p.equip,...(opts.fromPile || [])].find(c=>c.id===card.id);
+  const physical=virtual?null:[...p.hand,...p.equip,...(opts.fromPile || [])].find(c=>c.id===card.id);
   if(!virtual && !physical) throw new Error('这张牌不在自己的区域。');
   let targets=[], extra={}, recast=false;
   const universe=targetsFor(ctx,seat,card,opts), fixed=opts.target;
@@ -797,10 +795,10 @@ export function* useCard(ctx,seat,card,opts={}) {
   }
 }
 export function canSpear(ctx,seat) {
-  return armor(ctx,seat,'zhangba') && usableHandAndGrain(ctx,seat).length>=2 && playable(ctx,seat,{kind:'sha'});
+  return armor(ctx,seat,'zhangba') && usableHand(ctx,seat).length>=2 && playable(ctx,seat,{kind:'sha'});
 }
 function* spearCard(ctx,seat,forUse=false) {
-  const available=usableHandAndGrain(ctx,seat);
+  const available=usableHand(ctx,seat);
   const first=yield* ctx.choose(seat,'丈八蛇矛 · 选择第一张牌',optionsFor(ctx,available));
   const second=yield* ctx.choose(seat,'丈八蛇矛 · 选择第二张牌',optionsFor(ctx,available.filter(c=>c.id!==first)));
   const costs=available.filter(c=>c.id===first || c.id===second);
@@ -816,25 +814,9 @@ export function* useSpear(ctx,seat) {
   yield* useProvidedSlash(ctx,seat,null,card);
 }
 export function equipmentActions(ctx,seat) {
-  const p=ctx.p(seat), actions=[];
-  if(canSpear(ctx,seat)) actions.push({value:'spear',label:'丈八蛇矛 · 两张手牌当杀'});
-  if(armor(ctx,seat,'muniu') && (p.stored?.length||0)<5 && !p.turnMarks.muniu && p.hand.length) actions.push({value:'store',label:'木牛流马 · 储粮'});
-  return actions;
+  return canSpear(ctx,seat) ? [{value:'spear',label:'丈八蛇矛 · 两张手牌当杀'}] : [];
 }
 export function* useEquipmentAction(ctx,seat,value) {
-  if(value==='spear') return yield* useSpear(ctx,seat);
-  if(value!=='store' || !equipmentActions(ctx,seat).some(a=>a.value===value)) throw new Error('装备能力不可用。');
-  const p=ctx.p(seat), treasure=equipment(p,'treasure');
-  const id=yield* ctx.choose(seat,'木牛流马 · 选择一张手牌储存',optionsFor(ctx,p.hand));
-  const card=p.hand.find(c=>c.id===id);
-  ctx.remove(card);(p.stored||=[]).push(card);p.turnMarks.muniu=true;
-  const recipients=ctx.alive().filter(i=>i!==seat && ctx.canEquip?.(i,treasure)!==false && !equipment(ctx.p(i),'treasure'));
-  if(!recipients.length) return;
-  const pick=yield* ctx.choose(seat,'是否将木牛流马和储粮移交给一人？',[...recipients.map(i=>targetChoice(ctx,i)),pass]);
-  if(pick!=='pass') {
-    const to=ctx.p(Number(pick)), cargo=p.stored.splice(0);
-    ctx.remove(treasure);
-    to.equip.push(treasure); (to.stored||=[]).push(...cargo);
-    ctx.log(ctx.name(seat)+'将【木牛流马】交给'+ctx.name(Number(pick))+'。');
-  }
+  if (value !== 'spear') throw new Error('装备能力不可用。');
+  yield* useSpear(ctx,seat);
 }

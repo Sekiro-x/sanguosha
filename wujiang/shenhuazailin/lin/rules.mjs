@@ -9,7 +9,7 @@ const pass={value:'pass',label:'放弃'};
 const allCards=p=>[...p.hand,...p.equip];
 const usingCards=(ctx,seat)=>{
   const p=ctx.p(seat);
-  return [...(ctx.handBlocked?.(seat)?[]:p.hand),...p.stored];
+  return ctx.handBlocked?.(seat) ? [] : p.hand;
 };
 const black=c=>c.suit==='spade'||c.suit==='club';
 const pickCard=(ctx,c)=>({value:c.id,label:ctx.label(c),card:c.id});

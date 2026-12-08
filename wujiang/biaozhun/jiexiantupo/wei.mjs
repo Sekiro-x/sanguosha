@@ -79,7 +79,7 @@ function* fankui(ctx,seat,data) {
 }
 
 function* guicai(ctx,seat,data) {
-  const pool=[...held(ctx.p(seat)),...(ctx.p(seat).stored||[])];
+  const pool=held(ctx.p(seat));
   if(!pool.length) return;
   const [card]=yield* selectCards(ctx,seat,pool,1,'鬼才 · 可出一张牌替换判定牌'+ctx.label(data.card));
   if(!card) return;

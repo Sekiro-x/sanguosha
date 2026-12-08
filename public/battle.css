@@ -78,6 +78,9 @@
 .fighter-caption {min-height:21px;padding:1px 5px;border-top:1px solid #82906c44;background:#29372c;color:#d2d0b8;font-size:.72rem}
 .position {flex:none;color:#dcc188;font:700 .77rem Georgia,serif}.position::after {content:'·';margin-left:3px}
 .seat-label {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.battle-portrait-note.portrait-notice {position:static;display:block;padding:3px 4px;border-top:1px solid #766e51;background:#293b2e;color:#f0ddad;text-align:left;overflow-wrap:anywhere;font:500 .67rem/1.35 var(--sans)}
+.battle-portrait-note:empty {display:none}
+.inspect-appearance>.battle-portrait-note {grid-column:1/-1}
 .activity-pip {margin-left:auto;width:5px;height:5px;flex:none;background:#edc078;transform:rotate(45deg)}
 .field-flags {right:2px;bottom:1.7rem;background:#243429e8;color:#f3dba2;font-size:.65rem;padding:0 2px}
 .fallen .portrait-art {filter:grayscale(1) brightness(.6)}

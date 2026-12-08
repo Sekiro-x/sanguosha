@@ -106,7 +106,7 @@ function asConversion(card,kind) {
 function convertible(ctx,seat,id) {
   const [kind,condition]=convert[id];
   const p=ctx.p(seat);
-  const cards=[...(id==='longdan'?p.hand:ownCards(p)),...(p.stored || [])];
+  const cards=id==='longdan'?p.hand:ownCards(p);
   return cards.filter(c => condition(c) && afterPaying(ctx,seat,c,()=>playable(ctx,seat,asConversion(c,kind))));
 }
 
@@ -334,7 +334,7 @@ function* redirect(ctx,seat,data) {
 }
 
 function heldByPlayer(ctx, card) {
-  return ctx.g.players.some(player => [player.hand, player.equip, player.judges, player.stored || []]
+  return ctx.g.players.some(player => [player.hand, player.equip, player.judges]
     .some(zone => zone.some(other => other.id === card.id)));
 }
 
@@ -393,7 +393,7 @@ export function* heroHook(ctx,event,seat,data) {
       if(has('biyue') && (yield* offer(ctx,seat,'闭月 · 摸一张牌？','闭月'))) ctx.draw(seat,1);
       break;
     case 'beforeJudgeResult': {
-      const candidates=[...p.hand,...(p.stored||[])];
+      const candidates=p.hand;
       if(has('guicai') && candidates.length) {
         const options=[...candidates.map(c=>cardOption(ctx,c)),pass];
         const chosen=yield* ctx.choose(seat,'鬼才 · '+ctx.name(data.target)+'的'+data.reason+'判定为'+ctx.label(data.card)+'，可替换',options);
