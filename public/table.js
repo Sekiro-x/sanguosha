@@ -83,8 +83,8 @@ export function renderTable(container, view, hooks, previous) {
   const focused = container.contains(document.activeElement) && document.activeElement?.dataset.control;
   const previousDialog = container.querySelector('.battle-inspect[open]');
   const panel = previousDialog?.dataset.panel;
-  const oldHand = container.querySelector('[data-scroll="hand"]');
-  const scrollLeft = oldHand?.scrollLeft || 0;
+  const oldScroller = container.querySelector('[data-scroll]');
+  const scrollLeft = oldScroller?.scrollLeft || 0;
   const logScroll = previousDialog?.scrollTop || 0;
   const root = el('div', 'sgt-root');
   let table;
@@ -118,8 +118,8 @@ export function renderTable(container, view, hooks, previous) {
   }
   root.append(error);
   container.replaceChildren(root);
-  const handRow = root.querySelector('[data-scroll="hand"]');
-  if (handRow) handRow.scrollLeft = scrollLeft;
+  const scroller = root.querySelector('[data-scroll]');
+  if (scroller && scroller.dataset.scroll === oldScroller?.dataset.scroll) scroller.scrollLeft = scrollLeft;
   const decisionPanel = panel === 'choices' || panel?.startsWith('card-') || panel?.startsWith('target-');
   const sameDecision = view.game?.timer && view.game.timer.seat === previous?.game?.timer?.seat
     && view.game.timer.deadline === previous?.game?.timer?.deadline;

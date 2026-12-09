@@ -414,13 +414,18 @@ export function makeContext(g) {
         yield* ctx.hook(type, seat, type==='lostHand' ? {card,count:first.count} : {card});
       }
     },
-    *choose(seat, prompt, options, {kind = 'action', timeoutValue} = {}) {
+    *choose(seat, prompt, options, {kind = 'action', timeoutValue, batch} = {}) {
       if (g.over) throw closed;
       if (!Number.isInteger(seat) || (!ctx.p(seat)?.alive && !deathChoices.has(seat)) || !Array.isArray(options) || !options.length) {
         throw new Error('牌局生成了无效选择：' + prompt);
       }
       const safe = options.map(option => ({...option, value:String(option.value)}));
       if (safe.length !== new Set(safe.map(o => o.value)).size) throw new Error('牌局生成了重复选项：' + prompt);
+      if (batch) {
+        batch.seat = seat;
+        batch.options = safe;
+        return yield batch;
+      }
       return yield {seat, prompt, options:safe, kind, timeoutValue};
     },
     *kill(target, source) {
@@ -661,10 +666,20 @@ export function decisionTimeoutMs(g) {
   return g.prompt?.kind === 'heroSelection' ? 60_000 : 10_000;
 }
 
-export function timeoutChoice(g) {
+export function pendingHeroSeats(g) {
+  return g.prompt?.offers ? Array.from(g.prompt.offers.keys()) : [];
+}
+
+function optionsForSeat(prompt, seat) {
+  if (prompt?.offers) return prompt.offers.get(seat);
+  return prompt && prompt.seat === seat ? prompt.options : null;
+}
+
+export function timeoutChoice(g, seat = g.prompt?.seat) {
   const prompt = g.prompt;
-  if (g.over || !prompt?.options.length) return null;
-  const values = prompt.options.map(option => option.value);
+  const options = optionsForSeat(prompt, seat);
+  if (g.over || !options?.length) return null;
+  const values = options.map(option => option.value);
   for (const value of [prompt.timeoutValue, 'end', 'pass', 'no', 'done', 'cancel']) {
     if (values.includes(value)) return value;
   }
@@ -695,21 +710,23 @@ export function act(g, seat, action, {timedOut = false} = {}) {
     setSkin(g, seat, player.hero, action);
     return;
   }
-  if (g.prompt.seat !== seat) throw new Error('当前应由其他座位操作');
-  if (action?.type !== 'choose' || !g.prompt.options.some(o => o.value === action.value)) throw new Error('该选项已失效或不合法');
+  const options = optionsForSeat(g.prompt, seat);
+  if (!options) throw new Error('当前应由其他座位操作');
+  if (action?.type !== 'choose' || !options.some(o => o.value === action.value)) throw new Error('该选项已失效或不合法');
   if (action.skinId !== undefined) {
     if (g.setupStage !== 'heroes' || g.players[seat].hero) throw new Error('只有选将时可以随选项提交皮肤');
     // The final pick can immediately trigger game-start skills in advance().
     setSkin(g, seat, action.value, action);
   }
-  if (!timedOut) return advance(g, action.value);
+  const answer = g.prompt.offers ? {seat, value:action.value} : action.value;
+  if (!timedOut) return advance(g, answer);
   const position = seatPosition(g, seat);
   const seatLabel = position == null ? '房间座位' + (seat + 1) : position + '号位';
   // The timeout precedes resulting battle events, and a failed resolution is not reported.
   const previousLog = g.log.slice();
   try {
     sessions.get(g).ctx.log(seatLabel + '操作超时，系统已自动处理。');
-    advance(g, action.value);
+    advance(g, answer);
   } catch (error) {
     g.log.splice(0, g.log.length, ...previousLog);
     throw error;
@@ -767,15 +784,19 @@ export function gameView(g, seat) {
   const ctx = sessions.get(g)?.ctx || makeContext(g);
   const players = g.players.map(p => {
     const showRole = g.mode !== 'identity' || p.seat === seat || p.role === '主公' || !p.alive || g.over;
-    const showHero = g.started || p.seat === seat || (g.mode === 'identity' && p.role === '主公');
+    const showHero = g.started || g.setupStage === 'kingdom' || p.seat === seat || p.role === '主公' || p.role === '地主';
     const skills = showHero ? Object.entries(currentSkills(p)).filter(([id]) => skillAvailableForRole(id, p.role)).map(([,label]) => label) : [];
     if (p.role === '地主') skills.push('飞扬：判定阶段可弃两张手牌，弃置判定区所有牌。','跋扈：摸牌阶段多摸一张，出牌阶段可多出一张杀。');
     const state = showHero ? publicGeneralState(g,p,seat) : {marks:[],piles:[]};
     return {...state,seat:p.seat,position:seatPosition(g,p.seat),hero:showHero?generalName(p.hero):null,portrait:showHero?p.hero:null,skinId:showHero && p.hero ? (p.skinId ?? 'classic') : null,kingdom:showHero?(p.kingdom || HEROES[p.hero]?.kingdom || null):null,role:showRole?p.role:null,skills,hp:showHero?p.hp:0,maxHp:showHero?p.maxHp:0,alive:p.alive,
       handCount:p.hand.length,equip:p.equip.map(card => ({...visibleCard(card), slot:cards.cardInfo(card.kind)?.slot})),judges:p.judges.map(visibleCard),linked:p.linked,flipped:p.flipped};
   });
-  const ownPrompt = g.prompt?.seat === seat ? g.prompt : null;
-  return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.setupStage === 'bid' ? '叫地主' : g.phase,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
-    players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),prompt:ownPrompt?.prompt || null,options:ownPrompt?.options.map(o => ({...o})) || [],
-    actor:g.prompt?.seat ?? null,recent:(g.recent || []).map(card => ({...card})),log:[...g.log],winners:[...g.winners]};
+  const ownOptions = optionsForSeat(g.prompt, seat);
+  const pendingSeats = pendingHeroSeats(g);
+  const draft = pendingSeats.length ? {stage:g.prompt.stage, leader:g.mode === 'duel' ? null : g.first,
+    pendingSeats, submitted:!!g.players[seat].hero} : null;
+  const actor = ownOptions ? seat : pendingSeats.length > 1 ? null : g.prompt?.seat ?? null;
+  return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.setupStage === 'bid' ? '叫地主' : g.phase,setupStage:g.setupStage ?? null,draft,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
+    players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),prompt:ownOptions ? g.prompt.prompt : null,options:ownOptions?.map(o => ({...o})) || [],
+    actor,recent:(g.recent || []).map(card => ({...card})),log:[...g.log],winners:[...g.winners]};
 }

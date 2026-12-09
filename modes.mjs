@@ -49,6 +49,32 @@ function setRoles(ctx, roles) {
   roles.forEach((role, i) => { ctx.p(i).role = role; });
 }
 
+function assignHero(player, name) {
+  const hero = HEROES[name];
+  const bonus = Number(player.role === '主公' || player.role === '地主');
+  player.hero = name;
+  player.maxHp = hero.hp + bonus;
+  player.hp = (hero.startHp ?? hero.hp) + bonus;
+}
+
+function* heroDraft(ctx, seats, candidates, stage) {
+  const offers = new Map(seats.map(seat => [
+    seat, candidates(seat).map(name => heroOption(name, ctx.p(seat).role))
+  ]));
+  const batch = {kind:'heroSelection', prompt:'选择你的出战武将', offers, stage};
+  while (offers.size) {
+    const [seat, options] = offers.entries().next().value;
+    const answer = yield* ctx.choose(seat, batch.prompt, options, {batch});
+    // A sequential driver answers for the displayed seat; online seats may reply in any order.
+    const pick = typeof answer === 'string' ? {seat, value:answer} : answer;
+    if (!offers.get(pick?.seat)?.some(option => option.value === pick.value)) {
+      throw new Error('该座位没有此武将候选');
+    }
+    assignHero(ctx.p(pick.seat), pick.value);
+    offers.delete(pick.seat);
+  }
+}
+
 export function* setup(ctx) {
   const g = ctx.g;
   const seats = g.players.length;
@@ -76,28 +102,19 @@ export function* setup(ctx) {
 
   g.turn = g.first;
   g.setupStage = 'heroes';
-  for (const seat of ctx.order(g.first)) {
-    const player = ctx.p(seat);
-    const lord = player.role === '主公';
-    let options;
-    if (frames) {
-      options = frames[seat];
-    } else if (lord) {
-      const extra = pool.filter(name => !sovereigns.includes(name)).slice(0, 2);
-      options = [...sovereigns, ...extra];
-    } else {
-      options = pool.splice(0, 3);
-    }
-    const name = yield* ctx.choose(seat, '选择你的出战武将', options.map(name => heroOption(name, player.role)), {kind:'heroSelection'});
-    player.hero = name;
-    player.maxHp = HEROES[name].hp + Number(lord || player.role === '地主');
-    player.hp = (HEROES[name].startHp ?? HEROES[name].hp) + Number(lord || player.role === '地主');
-    if (lord) {
-      // 主公未选中的候选与其他武将重新洗混，再给其余角色各发三张。
-      pool = shuffled(pool.filter(other => other !== name));
-      ctx.log('主公选定' + generalName(name) + '。');
-    }
+  const draftOrder = ctx.order(g.first);
+  if (g.mode !== 'duel') {
+    const leader = draftOrder.shift();
+    const lord = g.mode === 'identity';
+    const candidates = lord
+      ? [...sovereigns, ...pool.filter(name => !sovereigns.includes(name)).slice(0, 2)]
+      : frames[leader];
+    yield* heroDraft(ctx, [leader], () => candidates, 'leader');
+    const name = ctx.p(leader).hero;
+    if (lord) pool = shuffled(pool.filter(other => other !== name));
+    ctx.log((lord ? '主公' : '地主') + '选定' + generalName(name) + '。');
   }
+  yield* heroDraft(ctx, draftOrder, seat => frames ? frames[seat] : pool.splice(0, 3), 'simultaneous');
   g.setupStage = 'kingdom';
   for (const seat of ctx.order(g.first)) {
     const player = ctx.p(seat);

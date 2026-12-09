@@ -144,6 +144,22 @@
 .draft-panel {justify-self:center;width:min(100%,890px);padding:clamp(16px,2.8vw,36px);background:linear-gradient(135deg,#2c3b31f5,#1a2c24f7 72%);border:1px solid #aa9567;box-shadow:inset 0 0 0 4px #23352b,inset 0 0 0 5px #a58a5d50,0 8px 30px #0b180db0}
 .draft-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #807857}
 .draft-heading h2 {color:#f2ddac;font:700 clamp(1.35rem,2.5vw,1.95rem)/1.4 var(--serif)}
+.draft-context {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0 2px;color:#c4cdba;font:.85rem/1.55 var(--sans)}
+.draft-identity {color:#ecd19b;font-weight:600}
+.draft-leader,.draft-own-hero {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 12px;
+  width:100%;margin-top:10px;padding:6px 12px 6px 6px;
+  border:1px solid #827558;border-radius:2px;background:#2b382c;color:#edddba;text-align:left;
+}
+.draft-leader:hover,.draft-own-hero:hover {border-color:#c4a66d;background:#334130}
+.draft-leader>.hero-likeness,.draft-own-hero>.hero-likeness {width:49px;height:60px;border:1px solid #94815a}
+.draft-leader img,.draft-own-hero img {object-position:50% 24%}
+.draft-general-label {display:grid;min-width:0}
+.draft-general-label small,.draft-general-more {color:#c4bb9c;font:.77rem/1.5 var(--sans)}
+.draft-general-label strong {color:#f4dbab;font:650 1.15rem/1.45 var(--serif)}
+.draft-general-more {color:#e2c690}
+.draft-leader .battle-portrait-note,.draft-own-hero .battle-portrait-note {grid-column:1/-1}
+.draft-waiting {max-width:580px}
 .draft-list {display:flex;align-items:stretch;gap:clamp(6px,1.1vw,14px);padding:13px 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .draft-choice {flex:1 0 94px;max-width:135px;min-width:0;padding:2px;border:1px solid var(--edge);border-radius:2px;background:#26372c;color:var(--ivory)}
 .draft-choice .portrait-art {position:relative;display:block;aspect-ratio:.83}
@@ -246,6 +262,9 @@
   .center-space .sgt-result p,.center-space .sgt-result-actions span {font-size:.77rem}
   .center-space .sgt-result-actions {flex-wrap:wrap;gap:3px}
   .draft-panel {padding:14px}
+  .draft-context {padding-top:7px;gap:2px 8px;font-size:.79rem}
+  .draft-leader,.draft-own-hero {margin-top:6px;padding:4px 8px 4px 4px;column-gap:8px}
+  .draft-leader>.hero-likeness,.draft-own-hero>.hero-likeness {width:39px;height:49px}
   .draft-list {gap:8px}.draft-choice {flex:1 0 80px;max-width:110px}
   .draft-name {font-size:.88rem}.draft-description p {font-size:.8rem}
   .draft-actions>.battle-btn {padding-inline:13px}

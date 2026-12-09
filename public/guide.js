@@ -5,9 +5,18 @@ import {galleryClassicId, portraitImage} from './local-media.js';
 
 const modes = {identity:'身份场', landlord:'斗地主', duel:'1V1'};
 const rules = {
-  identity:'5 人或 8 人。主公亮明身份并先选将，其他玩家的身份保密。主忠消灭所有反贼和内奸获胜。主公阵亡时，若只剩内奸则内奸独胜，否则反贼阵营获胜。击败反贼摸三张。主公误杀忠臣，弃掉所有手牌和装备。',
-  landlord:'3 人先叫分再选将。地主一人对抗两名农民，阵营共同胜负。地主体力上限加一，可用飞扬弃两张手牌清空判定区，跋扈在准备阶段生效，使本回合摸牌阶段多摸一张、出牌阶段可多用一张杀。',
-  duel:'两名玩家各从三名候选武将中选择一名。一号位忠臣先行，二号位反贼后行，击败对手即胜。本地采用四张起手、首个回合少摸一张。'
+  identity:[
+    '主公先从五名候选中选一名，立即亮将。其余玩家看到主公的武将后，同时从各自的三名候选中选一名。全员确认后一起亮将，其他玩家的身份仍然保密。',
+    '支持五人或八人。主忠消灭所有反贼和内奸获胜。主公阵亡时，若只剩内奸则内奸独胜，否则反贼阵营获胜。击败反贼摸三张。主公误杀忠臣，弃掉所有手牌和装备。'
+  ],
+  landlord:[
+    '三人叫分确定地主。地主先从五名候选中选一名，立即亮将。两名农民看到地主的武将后，同时从各自的三名候选中选一名，双方确认后一起亮将。',
+    '地主先行动，一人对抗两名农民，阵营共同胜负。地主体力上限加一。飞扬可弃两张手牌清空自己的判定区。跋扈使地主本回合摸牌阶段多摸一张、出牌阶段可多用一张杀。'
+  ],
+  duel:[
+    '双方同时盲选，各自从三名候选中选一名。先确认的一方等待对手，双方都确认后才同时亮将。',
+    '一号位忠臣先行，二号位反贼后行，击败对手即胜。先手首回合的摸牌阶段少摸一张。'
+  ]
 };
 
 const titles = {home:'图鉴', heroes:'武将', deck:'牌表', rules:'玩法规则'};
@@ -125,11 +134,14 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
     function display() {
       body.scrollTop = 0;
       if (page === 'rules') {
-        const modeRule = document.createElement('p');
-        modeRule.textContent = rules[mode];
+        const modeRules = rules[mode].map(text => {
+          const paragraph = document.createElement('p');
+          paragraph.textContent = text;
+          return paragraph;
+        });
         const basicRules = document.createElement('p');
         basicRules.textContent = '每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段。体力降到零或更低时，从当前回合角色开始依次求桃。';
-        body.replaceChildren(modeRule,basicRules);
+        body.replaceChildren(...modeRules,basicRules);
       } else if (data && page === 'deck') {
         renderDeck(body,data.decks[mode]);
       } else if (data) {

@@ -263,12 +263,13 @@ function createInspector(view, send) {
 }
 
 let draftState;
-function candidates(options, send, gameId) {
-  if (!draftState || draftState.gameId !== gameId) draftState = {gameId,skins:new Map()};
-  const panel = el('section','draft-panel');
-  const heading = el('div','draft-heading');
-  heading.append(el('h2','','选择出战武将'),el('span','turn-clock-slot'));
+function appendCandidates(panel,view,send) {
+  const {options,voiceGameId:gameId} = view.game;
+  if (draftState?.gameId !== gameId || draftState?.seat !== view.seat) {
+    draftState = {gameId,seat:view.seat,skins:new Map()};
+  }
   const list = el('div','draft-list');
+  list.dataset.scroll = 'draft';
   const description = el('div','draft-description');
   description.setAttribute('aria-live','polite');
   const picks = new Map();
@@ -319,7 +320,53 @@ function candidates(options, send, gameId) {
     return send(skinId ? {type:'choose',value,skinId,gameId} : {type:'choose',value});
   },'confirm-hero');
   actions.append(appearance,confirm);
-  panel.append(heading,list,description,actions);
+  panel.append(list,description,actions);
+}
+
+function draftPortrait(player,label,isLeader,inspect) {
+  const card = button(null,isLeader ? 'draft-leader' : 'draft-own-hero',
+    () => inspect('seat-' + player.seat),'draft-seat-' + player.seat);
+  const artNotice = el('small','battle-portrait-note');
+  const art = portraitImage(player.portrait,{skinId:player.skinId || 'classic',noticeTarget:artNotice});
+  const text = el('span','draft-general-label');
+  text.append(el('small','',label),el('strong','',player.hero));
+  card.append(art,text,el('span','draft-general-more','查看技能'),artNotice);
+  return card;
+}
+
+function draftPanel(view,send,inspect) {
+  const {game,mode,seat} = view;
+  const draft = game.draft;
+  const choosing = game.options.length > 0;
+  const submitted = draft.submitted;
+  const me = game.players[seat];
+  const leader = Number.isInteger(draft.leader) ? game.players[draft.leader] : null;
+  const leaderRole = mode === 'identity' ? '主公' : '地主';
+  const panel = el('section','draft-panel' + (choosing ? '' : ' draft-waiting'));
+  const heading = el('div','draft-heading');
+  const title = choosing ? '选择出战武将' : submitted ? '已选定武将' : '等待' + leaderRole + '选将';
+  heading.append(el('h2','',title),el('span','turn-clock-slot'));
+  const context = el('div','draft-context');
+  if (mode !== 'duel' && me.role) context.append(el('b','draft-identity','你的身份 · ' + me.role));
+  let message;
+  if (mode === 'duel') {
+    message = submitted ? '等待对手确认后揭晓双方武将。' : '双方同时盲选，两人都确认后亮将。';
+  } else if (draft.stage === 'leader') {
+    message = choosing ? '你确认后，其他玩家将看到你的武将并开始选将。' : leaderRole + '确认武将后，你就可以选将。';
+  } else if (submitted) {
+    message = '还有 ' + draft.pendingSeats.length + ' 人正在选将。';
+  } else {
+    message = mode === 'landlord' ? '两名农民同时选将，两人都确认后亮将。' : '除主公外的玩家同时选将，全员确认后亮将。';
+  }
+  context.append(el('span','',message));
+  panel.append(heading,context);
+  if (leader?.hero && leader.portrait) {
+    panel.append(draftPortrait(leader,'已公开的' + leaderRole,true,inspect));
+  }
+  if (submitted && me.hero && me.portrait && me.seat !== leader?.seat) {
+    panel.append(draftPortrait(me,'你的武将',false,inspect));
+  }
+  if (choosing) appendCandidates(panel,view,send);
   return panel;
 }
 
@@ -442,13 +489,13 @@ export function battleView(view, hooks, send, resultPanel) {
   container.setAttribute('aria-label','对战牌桌');
   const inspector = createInspector(view,send);
   const options = game.actor === view.seat && view.status === 'playing' ? game.options : [];
-  const drafting = game.prompt === '选择你的出战武将' && options.length > 0;
+  const drafting = view.status === 'playing' && !!game.draft;
   container.append(header(view,hooks,inspector.open));
   const field = el('div','battlefield');
   if (drafting) {
     container.classList.add('is-drafting');
     field.classList.add('drafting');
-    field.append(candidates(options,send,game.voiceGameId));
+    field.append(draftPanel(view,send,inspector.open));
   } else {
     const byCard = new Map(), byTarget = new Map();
     const commands = [], skills = [];
@@ -481,7 +528,10 @@ export function battleView(view, hooks, send, resultPanel) {
     const center = el('div','center-space');
     if (view.status === 'over') center.append(resultPanel(view,send));
     else if (game.round) center.append(deskCenter(view));
-    else center.append(el('strong','setup-idle',game.phase === '叫地主' ? '竞叫地主' : '等待选将'));
+    else {
+      const setupLabel = game.setupStage === 'bid' ? '竞叫地主' : game.setupStage === 'kingdom' ? '选择势力' : '准备开局';
+      center.append(el('strong','setup-idle',setupLabel));
+    }
     field.append(center);
     const phaseTrack = el('div','phase-track');
     if (game.round) {
