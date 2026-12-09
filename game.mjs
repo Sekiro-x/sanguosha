@@ -46,11 +46,17 @@ export function makeContext(g) {
   const removedHandOwners = new Map();
   const removedFromOutside = new Set();
   const deathChoices = new Set();
+  function heroPiles(player) {
+    return [player.stars || [], player.marks?.buquCards || [], ...Object.values(player.piles || {})];
+  }
   function zones(player) {
-    return [player.hand,player.equip,player.judges,player.stars || [],
-      player.marks?.buquCards || [], ...Object.values(player.piles || {})];
+    return [player.hand,player.equip,player.judges,...heroPiles(player)];
   }
   const recent = g.recent ??= [];
+  let playPreparation = null;
+  function commitPlayAction() {
+    playPreparation = null;
+  }
   const ctx = {
     g, heroes:HEROES, random:randomInt,
     cardAllowed:(seat,card,mode)=>rulesets.every(r=>r.cardAllowed?.(ctx,seat,card,mode)!==false),
@@ -185,7 +191,9 @@ export function makeContext(g) {
       g.log.push(message);
       if (g.log.length > 160) g.log.shift();
     },
+    cardCommitted:commitPlayAction,
     voice(seat,skill) {
+      if (skill !== '阵亡') commitPlayAction();
       const player=ctx.p(seat);
       const hero=player?.hero;
       const label=skillTexts[skill]?.split('：')[0] || skill;
@@ -322,7 +330,7 @@ export function makeContext(g) {
           return removed;
         }
       }
-      for (const zone of [...g.players.flatMap(p=>zones(p).slice(4)),g.discard,g.deck]) {
+      for (const zone of [...g.players.flatMap(heroPiles),g.discard,g.deck]) {
         const index = zone.findIndex(c => c.id === card.id);
         if (index >= 0) {
           removedOwners.delete(card.id);
@@ -426,7 +434,12 @@ export function makeContext(g) {
         batch.options = safe;
         return yield batch;
       }
-      return yield {seat, prompt, options:safe, kind, timeoutValue};
+      if (!g.inPlay || playPreparation?.seat !== seat) playPreparation = null;
+      if (kind === 'playMenu') playPreparation ??= {seat};
+      // A card/skill and its uncommitted target or material selections share the menu's clock.
+      const choice = yield {seat, prompt, options:safe, kind, timeoutValue, clockGroup:playPreparation};
+      if (kind === 'playMenu' && choice === 'end') playPreparation = null;
+      return choice;
     },
     *kill(target, source) {
       const p = ctx.p(target);
@@ -469,13 +482,17 @@ function* runPlay(ctx,seat,opts={}) {
         yield* ctx.flush();
         if (!p.alive || g.over) break;
         const accessible = p.hand.map(c=>ctx.cardFace(seat,c));
-        const options = accessible.filter(c => cards.playable(ctx,seat,c)).map(c => ({value:'card:'+c.id, label:ctx.label(c), card:c.id}));
+        const options = accessible.filter(c => cards.playable(ctx,seat,c)).map(c => cards.playOption(ctx,seat,c));
         options.push(...activeSkills(ctx,seat), ...cards.equipmentActions(ctx,seat), {value:'end',label:'结束出牌'});
-        const pick = yield* ctx.choose(seat,'选择要使用的牌或技能',options);
+        const answer = yield* ctx.choose(seat,'选择要使用的牌或技能',options,{kind:'playMenu'});
+        const pick = typeof answer === 'string' ? answer : answer.value;
         if (pick === 'end') break;
         if (pick.startsWith('card:')) {
           const card = accessible.find(c => c.id === pick.slice(5));
-          yield* cards.useCard(ctx,seat,card);
+          const plan = {cancellable:true};
+          if (answer.targetChoice === 'recast') plan.recast = true;
+          else if (answer.targetChoice != null) plan.target = Number(answer.targetChoice);
+          yield* cards.useCard(ctx,seat,card,plan);
         } else if (pick.startsWith('skill:')) {
           yield* useSkill(ctx,seat,pick.slice(6));
         } else {
@@ -649,7 +666,9 @@ function advance(g, value) {
   const {task} = sessions.get(g);
   try {
     const step = task.next(value);
-    g.prompt = step.done ? null : step.value;
+    const next = step.done ? null : step.value;
+    if (next && next !== g.prompt) g.promptId = (g.promptId ?? 0) + 1;
+    g.prompt = next;
   } catch (error) {
     if (error !== closed) throw error;
     g.prompt = null;
@@ -712,13 +731,20 @@ export function act(g, seat, action, {timedOut = false} = {}) {
   }
   const options = optionsForSeat(g.prompt, seat);
   if (!options) throw new Error('当前应由其他座位操作');
-  if (action?.type !== 'choose' || !options.some(o => o.value === action.value)) throw new Error('该选项已失效或不合法');
+  if (action?.type !== 'choose') throw new Error('该选项已失效或不合法');
+  const option = options.find(o => o.value === action.value);
+  if (!option || (action.promptId !== undefined && action.promptId !== g.promptId)) throw new Error('该选项已失效或不合法');
+  if (action.targetChoice !== undefined && !option.targetChoices?.some(to => to.value === action.targetChoice)) {
+    throw new Error('该牌不能选择这个目标');
+  }
   if (action.skinId !== undefined) {
     if (g.setupStage !== 'heroes' || g.players[seat].hero) throw new Error('只有选将时可以随选项提交皮肤');
     // The final pick can immediately trigger game-start skills in advance().
     setSkin(g, seat, action.value, action);
   }
-  const answer = g.prompt.offers ? {seat, value:action.value} : action.value;
+  let answer = action.value;
+  if (g.prompt.offers) answer = {seat, value:action.value};
+  else if (action.targetChoice !== undefined) answer = {value:action.value, targetChoice:action.targetChoice};
   if (!timedOut) return advance(g, answer);
   const position = seatPosition(g, seat);
   const seatLabel = position == null ? '房间座位' + (seat + 1) : position + '号位';
@@ -797,6 +823,7 @@ export function gameView(g, seat) {
     pendingSeats, submitted:!!g.players[seat].hero} : null;
   const actor = ownOptions ? seat : pendingSeats.length > 1 ? null : g.prompt?.seat ?? null;
   return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.setupStage === 'bid' ? '叫地主' : g.phase,setupStage:g.setupStage ?? null,draft,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
-    players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),prompt:ownOptions ? g.prompt.prompt : null,options:ownOptions?.map(o => ({...o})) || [],
+    players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),promptId:g.prompt ? g.promptId : null,prompt:ownOptions ? g.prompt.prompt : null,
+    options:ownOptions?.map(o => o.targetChoices ? {...o,targetChoices:o.targetChoices.map(to=>({...to}))} : {...o}) || [],
     actor,recent:(g.recent || []).map(card => ({...card})),log:[...g.log],winners:[...g.winners]};
 }

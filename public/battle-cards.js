@@ -17,7 +17,7 @@ function node(tag, className, text) {
   return element;
 }
 
-function face(card, option, send, publicFace) {
+function face(card, option, onSelect, publicFace) {
   const key = cardArtKey(card);
   const art = key && Object.hasOwn(CARD_ART, key) ? CARD_ART[key] : null;
   const suit = Object.hasOwn(suits, card.suit) ? suits[card.suit] : null;
@@ -31,11 +31,9 @@ function face(card, option, send, publicFace) {
     element.type = 'button';
     element.classList.add('bcard--playable');
     element.dataset.control = 'card-' + card.id;
-    element.addEventListener('click', () => {
-      element.classList.add('bcard--chosen');
-      setTimeout(() => element.classList.remove('bcard--chosen'), 300);
-      send({ type: 'choose', value: option.value });
-    });
+    element.dataset.card = card.id;
+    element.setAttribute('aria-pressed','false');
+    element.addEventListener('click', () => onSelect(card.id));
   } else {
     element.setAttribute('role', 'img');
   }
@@ -77,8 +75,8 @@ function face(card, option, send, publicFace) {
   return element;
 }
 
-export function battleCard(card, option, send) {
-  return face(card, option, send, false);
+export function battleCard(card, option, onSelect) {
+  return face(card, option, onSelect, false);
 }
 
 export function publicCardFace(card) {

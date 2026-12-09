@@ -14,11 +14,28 @@ const ready = (c,s,id) => c.has(s,id) && !c.p(s).turnMarks[id];
 const battleCards = (c,s) => c.p(s).hand.filter(k=>!perTurn(c,s).qinwangCards?.includes(k.id));
 const hasOther = (c,s) => others(c,s).length>0;
 const needInk = (c,s,name) => !perTurn(c,s).huomo?.includes(shaKinds[name][0]);
-function* useInk(c,s,name){
-  const card=yield* pick(c,s,ink(c,s),'活墨 · 选择置于牌堆顶的黑色非基本牌');
-  if(!card) return null;
-  c.voice(s,'活墨');top(c,[card]);(perTurn(c,s).huomo??=[]).push(shaKinds[name][0]);yield* c.flush();
-  return basicCard(name);
+function inkPlayable(c,s,name,material,opts={}){
+  const p=c.p(s),equipment=p.equip;
+  if(!equipment.includes(material))return playable(c,s,basicCard(name),opts);
+  p.equip=equipment.filter(k=>k!==material);
+  try{return playable(c,s,basicCard(name),opts);}finally{p.equip=equipment;}
+}
+function* payInk(c,s,name,card){
+  c.voice(s,'活墨');top(c,[card]);(perTurn(c,s).huomo??=[]).push(shaKinds[name][0]);
+  yield* c.flush();
+}
+function* useInk(c,s,name,active=false){
+  const candidates=ink(c,s).filter(k=>!active||inkPlayable(c,s,name,k));
+  const material=yield* pick(c,s,candidates,'活墨 · 选择置于牌堆顶的黑色非基本牌');
+  if(!material)return null;
+  const card=basicCard(name);
+  if(active){
+    return yield* useCard(c,s,card,{cancellable:true,targetFilter:t=>inkPlayable(c,s,name,material,{target:t}),
+      confirmUse:function*(){yield* payInk(c,s,name,material);return true;}
+    });
+  }
+  yield* payInk(c,s,name,material);
+  return card;
 }
 export function activeSkills(c,s){
   const p=c.p(s), out=[];
@@ -28,7 +45,7 @@ export function activeSkills(c,s){
   if(c.has(s,'怀异')&&p.hand.length&&(p.turnMarks.huaiyiUses||0)<(p.turnMarks.huaiyiTwice?2:1))out.push(active('怀异'));
   if(c.has(s,'战绝')&&(p.turnMarks.zhanjueDraw||0)<3&&battleCards(c,s).length&&playable(c,s,virtual('juedou',battleCards(c,s))))out.push(active('战绝'));
   if(c.has(s,'燕语')&&shaHand(c,s).length)out.push(active('燕语','燕语 · 重铸一张杀'));
-  if(c.has(s,'活墨')&&ink(c,s).length)for(const k of ['sha','firesha','thundersha','tao','jiu'])if(needInk(c,s,k)&&playable(c,s,basicCard(k)))out.push(active('活墨/'+k,'活墨 · '+basicNames[k]));
+  if(c.has(s,'活墨'))for(const k of ['sha','firesha','thundersha','tao','jiu'])if(needInk(c,s,k)&&ink(c,s).some(material=>inkPlayable(c,s,k,material)))out.push(active('活墨/'+k,'活墨 · '+basicNames[k]));
   return out;
 }
 export function respondOptions(c,s,kind,opts={}){
@@ -84,7 +101,11 @@ function* qinwang(c,s){
 function* zhanjue(c,s){
   const cards=battleCards(c,s);if(!cards.length)return;
   const duel=virtual('juedou',cards);duel.zhanjueOwner=s;duel.zhanjueVictims=[];
-  yield* useCard(c,s,duel,{confirmUse:function*(){for(const k of cards)c.remove(k);return true;}});
+  yield* useCard(c,s,duel,{cancellable:true,confirmUse:function*(){
+    c.voice(s,'战绝');
+    for(const k of cards)c.remove(k);
+    return true;
+  }});
 }
 function* wuro(c,s){
   const t=yield* seat(c,s,others(c,s).filter(t=>c.p(t).hand.length),'怃戎 · 选择同时展示手牌的角色');
@@ -149,11 +170,12 @@ function* huaiyi(c,s){
 }
 const actions={明鉴:mingjian,勤王:qinwang,怃戎:wuro,宴诛:yanzhu,安国:anguo,怀异:huaiyi,战绝:zhanjue};
 export function* useSkill(c,s,id){
-  if(id.startsWith('活墨/')){const name=id.split('/')[1];const k=yield* useInk(c,s,name);if(k&&playable(c,s,k))yield* useCard(c,s,k);return true;}
+  if(id.startsWith('活墨/')){yield* useInk(c,s,id.split('/')[1],true);return true;}
   if(id==='燕语'){const k=yield* pick(c,s,shaHand(c,s),'燕语 · 选择重铸的杀');if(k){c.voice(s,id);c.discard(k,s);c.draw(s,1);c.p(s).turnMarks.yanyuRecast=(c.p(s).turnMarks.yanyuRecast||0)+1;yield* c.flush();}return true;}
   if(!actions[id])return false;
   if(id!=='战绝'&&id!=='怀异')c.p(s).turnMarks[id]=true;
-  c.voice(s,id);yield* actions[id](c,s);return true;
+  if(id!=='战绝')c.voice(s,id);
+  yield* actions[id](c,s);return true;
 }
 export function effectiveCard(c,s,k,area){
   if(area==='hand'&&k?.kind==='shan'&&c.has(s,'矢志')&&c.p(s).hp===1)return {...k,kind:'sha',name:'杀',originalKind:k.originalKind||'shan',shizhiOwner:s};

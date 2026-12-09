@@ -1,6 +1,7 @@
 import { battleView } from './battle.js';
 
 const modes = { identity: '身份场', landlord: '斗地主', duel: '1V1' };
+const renders = new WeakMap();
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -80,6 +81,13 @@ function results(view, send) {
 }
 
 export function renderTable(container, view, hooks, previous) {
+  const last = renders.get(container);
+  previous ??= last?.view;
+  const game = view.game, oldGame = previous?.game;
+  const sameGame = !!game && game.voiceGameId === oldGame?.voiceGameId && view.seat === previous?.seat;
+  const id = game?.promptId ?? game?.timer?.id ?? game?.timer?.deadline;
+  const oldId = oldGame?.promptId ?? oldGame?.timer?.id ?? oldGame?.timer?.deadline;
+  const sameDecision = sameGame && id != null && id === oldId && game.actor === oldGame.actor;
   const focused = container.contains(document.activeElement) && document.activeElement?.dataset.control;
   const previousDialog = container.querySelector('.battle-inspect[open]');
   const panel = previousDialog?.dataset.panel;
@@ -111,19 +119,17 @@ export function renderTable(container, view, hooks, previous) {
     panel.append(el('h2', '', '房间已关闭'), el('p', '', '有玩家离开了牌桌。'), button('返回大厅', hooks.back, 'sgt-primary'));
     root.append(panel);
   } else if (view.game) {
-    table = battleView(view, hooks, send, results);
+    table = battleView(view, hooks, send, results,sameDecision ? last?.table?.readSelection() : null);
     root.append(table.node);
   } else {
     root.append(titleBar(view, hooks), waiting(view, hooks));
   }
   root.append(error);
   container.replaceChildren(root);
+  renders.set(container,{view,table});
   const scroller = root.querySelector('[data-scroll]');
   if (scroller && scroller.dataset.scroll === oldScroller?.dataset.scroll) scroller.scrollLeft = scrollLeft;
-  const decisionPanel = panel === 'choices' || panel?.startsWith('card-') || panel?.startsWith('target-');
-  const sameDecision = view.game?.timer && view.game.timer.seat === previous?.game?.timer?.seat
-    && view.game.timer.deadline === previous?.game?.timer?.deadline;
-  if (panel && table && view.game.voiceGameId === previous?.game?.voiceGameId && (!decisionPanel || sameDecision)) {
+  if (panel && table && sameGame && (panel !== 'choices' || sameDecision)) {
     table.openInspector(panel);
     root.querySelector('.battle-inspect').scrollTop = logScroll;
   }

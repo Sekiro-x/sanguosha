@@ -151,13 +151,15 @@ function* resolveYeyan(ctx,seat) {
 export function* useSkill(ctx,seat,id) {
   if (!canUse(ctx,seat,id)) throw new Error('当前不能发动此火包技能。');
   const p=ctx.p(seat);
-  ctx.log(ctx.name(seat)+'发动【'+label(id)+'】。');
+  const announce=()=>ctx.log(ctx.name(seat)+'发动【'+label(id)+'】。');
   if (viewAs[id]) {
     const c=yield* pickCard(ctx,seat,conversions(ctx,seat,id),label(id)+' · 选择手牌');
-    ctx.voice?.(seat,id);
-    yield* useCard(ctx,seat,asCard(c,viewAs[id].kind));
+    yield* useCard(ctx,seat,asCard(c,viewAs[id].kind),{cancellable:true,confirmUse:function*(){
+      announce();ctx.voice?.(seat,id);return true;
+    }});
     return;
   }
+  announce();
   switch(id) {
     case 'qiangxi': yield* qiangxi(ctx,seat); break;
     case 'luanji': yield* luanji(ctx,seat); break;

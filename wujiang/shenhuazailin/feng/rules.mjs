@@ -105,7 +105,7 @@ function* useBluff(ctx,seat) {
   const choices=declarations.filter(([k])=>playable(ctx,seat,declareCard(k,material))).map(([value,label])=>({value,label}));
   const name=yield* ctx.choose(seat,'蛊惑 · 声明牌名',choices);
   const card=declareCard(name,material);
-  yield* useCard(ctx,seat,card,{noRecast:true,confirmUse:targets=>challenge(ctx,seat,material,card,targets)});
+  yield* useCard(ctx,seat,card,{noRecast:true,cancellable:true,confirmUse:targets=>challenge(ctx,seat,material,card,targets)});
 }
 function tributeTargets(ctx,seat) {
   if((ctx.kingdom?.(seat)??heroes[ctx.p(seat).hero]?.kingdom)!=='群' || ctx.p(seat).turnMarks.huangtian) return [];

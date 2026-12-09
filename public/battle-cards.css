@@ -45,10 +45,15 @@
   outline-offset: 1px;
 }
 .bcard--playable:active, .bcard--playable.bcard--chosen {
-  transform: translateY(-3px);
+  transform: translateY(-5px);
   outline: 2px solid #ffe7aa;
   outline-offset: -2px;
   box-shadow: 0 0 0 1px #c99244, 0 5px 8px #080a0899;
+}
+.bcard--chosen::after {
+  content: '✓';position:absolute;right:1px;bottom:1px;display:grid;place-items:center;
+  width:1.3em;height:1.3em;border:1px solid #f4d18b;border-radius:2px;
+  background:#674329;color:#fff0c4;font:700 .8rem/1 var(--sans);
 }
 
 .bcard-index {

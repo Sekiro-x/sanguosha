@@ -80,14 +80,21 @@ function* fuCard(c,i,pairs){
   const second=yield* pick(c,i,pairs.filter(pair=>pair.includes(first)).map(pair=>pair.find(k=>k!==first)),'父魂 · 选择第二张手牌');
   const v=virtual('sha',[first,second].map(k=>face(c,i,k)),{fuhun:true});
   if(c.p(i).hand.length===2)v.lastHandFrom=i;
-  c.voice(i,'父魂');for(const k of [first,second])c.remove(k);
   return v;
+}
+function payFuhun(c,i,card){
+  c.voice(i,'父魂');
+  for(const part of card.subcards)c.remove(part);
 }
 export function respondOptions(c,i,kind,opts={}){
   return kind==='sha'&&c.has(i,'父魂')&&shaPairs(c,i,{...opts,response:true}).length?[{value:'skill:父魂',label:'父魂 · 两张手牌当杀'}]:[];
 }
 export function* respondSkill(c,i,kind,value,opts={}){
-  if(value==='skill:父魂'&&kind==='sha')return yield* fuCard(c,i,shaPairs(c,i,{...opts,response:true}));
+  if(value==='skill:父魂'&&kind==='sha'){
+    const card=yield* fuCard(c,i,shaPairs(c,i,{...opts,response:true}));
+    payFuhun(c,i,card);
+    return card;
+  }
   return null;
 }
 function handBan(c,i,k){
@@ -226,9 +233,12 @@ function qiceOptions(c,i){
 }
 function* qice(c,i,kind){
   const p=c.p(i),materials=[...p.hand];
-  const v=virtual(kind,materials.map(k=>face(c,i,k)));c.voice(i,'奇策');p.turnMarks.qiceCount=(p.turnMarks.qiceCount||0)+1;
-  materials.forEach(k=>c.remove(k));
-  yield* useCard(c,i,v,{virtual:true});
+  const v=virtual(kind,materials.map(k=>face(c,i,k)));
+  yield* useCard(c,i,v,{cancellable:true,confirmUse:function*(){
+    c.voice(i,'奇策');p.turnMarks.qiceCount=(p.turnMarks.qiceCount||0)+1;
+    for(const k of materials)c.remove(k);
+    return true;
+  }});
 }
 function* zhiyu(c,i,data){
   if(!(yield* offer(c,i,'智愚 · 摸一张牌并展示全部手牌？')))return;
@@ -327,7 +337,10 @@ export function activeSkills(c,i){
 }
 export function* useSkill(c,i,id){
   if(!activeSkills(c,i).some(o=>o.value==='skill:'+id))throw new Error('当前不能发动该技能。');
-  if(id==='父魂'){const k=yield* fuCard(c,i,shaPairs(c,i));yield* useCard(c,i,k,{virtual:true});}
+  if(id==='父魂'){
+    const card=yield* fuCard(c,i,shaPairs(c,i));
+    yield* useCard(c,i,card,{cancellable:true,confirmUse:function*(){payFuhun(c,i,card);return true;}});
+  }
   else if(id==='安恤')yield* anxu(c,i);
   else if(id==='弓骑')yield* gongqi(c,i);
   else if(id==='解烦')yield* jiefan(c,i);
@@ -373,10 +386,17 @@ export function* heroHook(c,event,i,d={}){
   if(event==='drawPhase'&&!d.skip&&has('自守')&&(yield* offer(c,i,'自守 · 按势力数多摸牌，本回合防止你对他人造成的伤害？'))){
     c.voice(i,'自守');d.count+=nations(c);m.zishou=true;
   }
-  if(event==='beforeUseTargets'&&has('疠火')&&d.card?.kind==='sha'&&(!d.card.nature||d.card.nature==='normal')&&(yield* offer(c,i,'疠火 · 将普通杀改为火杀？'))){
-    c.voice(i,'疠火');d.card={...d.card,nature:'fire',annualLihuo:true};
+  if(event==='beforeUseTargets'&&has('疠火')&&d.card?.kind==='sha'&&(!d.card.nature||d.card.nature==='normal')){
+    const options=[yes,pass];
+    if(d.cancellable) options.push({value:'cancel',label:'取消用牌'});
+    const pick=yield* c.choose(i,'疠火 · 将普通杀改为火杀？',options,{timeoutValue:d.cancellable?'cancel':'pass'});
+    if(pick==='cancel') d.cancelled=true;
+    if(pick==='yes') d.card={...d.card,nature:'fire',annualLihuo:true};
   }
-  if(event==='useCard')usedFirst(c,i,d.card);
+  if(event==='useCard'){
+    if(d.card?.annualLihuo) c.voice(i,'疠火');
+    usedFirst(c,i,d.card);
+  }
   if(event==='targetsSpecified'){
     if(c.g.turn===i&&d.targets?.some(t=>t!==i))m.zishouTargeted=true;
     const type=cardInfo(d.card?.kind)?.type;

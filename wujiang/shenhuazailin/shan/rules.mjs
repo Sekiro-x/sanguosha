@@ -193,13 +193,11 @@ function* dragon(ctx,seat,kind,use){
   if(second)cards.push(second);
   const result=virtual(kind,cards,'longhun');
   if(kind==='sha'&&cards.length===p.hand.length&&cards.every(c=>p.hand.includes(c)))result.lastHandFrom=seat;
-  for(const c of cards)ctx.remove(c);
-  ctx.voice?.(seat,'longhun');
   return result;
 }
-function* playVirtual(ctx,seat,card){
-  try{yield* useCard(ctx,seat,card,{virtual:true});}
-  finally{for(const c of card.subcards)if(!ctx.isPlaced(c.id))ctx.discard(c);}
+function payDragon(ctx,seat,card){
+  for(const part of card.subcards)ctx.remove(part);
+  ctx.voice?.(seat,'longhun');
 }
 export function respondOptions(ctx,seat,kind,opts={}){
   if(!ctx.has(seat,'longhun')||!dragonSuit[kind])return [];
@@ -209,12 +207,14 @@ export function respondOptions(ctx,seat,kind,opts={}){
 }
 export function* respondSkill(ctx,seat,kind,value,opts={}){
   if(value.replace(/^skill:/,'')!=='longhun'||!respondOptions(ctx,seat,kind,opts).length)return null;
-  return yield* dragon(ctx,seat,kind,requestedDragonTarget(kind,opts));
+  const card=yield* dragon(ctx,seat,kind,requestedDragonTarget(kind,opts));
+  payDragon(ctx,seat,card);
+  return card;
 }
-function fieldPlayable(ctx,seat,c){
+function fieldPlayable(ctx,seat,c,opts={}){
   const p=ctx.p(seat), pile=field(p);
   p.piles.tian=pile.filter(item=>item!==c);
-  try{return playable(ctx,seat,virtual('shunshou',[c],'jixi'));}finally{p.piles.tian=pile;}
+  try{return playable(ctx,seat,virtual('shunshou',[c],'jixi'),opts);}finally{p.piles.tian=pile;}
 }
 const equipRecipients=(ctx,seat,c)=>others(ctx,seat).filter(i=>(ctx.canEquip?.(i,c) ?? true)&&!ctx.p(i).equip.some(old=>cardInfo[old.kind]?.slot===cardInfo[c.kind]?.slot));
 const zhijianCards=(ctx,seat)=>ctx.p(seat).hand.filter(c=>cardInfo[c.kind]?.type==='equip'&&equipRecipients(ctx,seat,c).length);
@@ -240,13 +240,22 @@ export function* useSkill(ctx,seat,skill){
   const p=ctx.p(seat);
   if(id.startsWith('longhun_')){
     const card=yield* dragon(ctx,seat,id.slice(8),{});
-    yield* playVirtual(ctx,seat,card);return true;
+    yield* useCard(ctx,seat,card,{cancellable:true,
+      targetFilter:t=>canDragon(ctx,seat,card.kind,card.subcards,{target:t}),
+      confirmUse:function*(){payDragon(ctx,seat,card);return true;}
+    });
+    return true;
   }
   if(id==='jixi'){
     const c=yield* cardChoice(ctx,seat,field(p).filter(c=>fieldPlayable(ctx,seat,c)),'急袭 · 选择一张田当顺手牵羊');
-    ctx.voice?.(seat,'jixi');
-    p.piles.tian.splice(p.piles.tian.indexOf(c),1);
-    yield* playVirtual(ctx,seat,virtual('shunshou',[c],'jixi'));return true;
+    yield* useCard(ctx,seat,virtual('shunshou',[c],'jixi'),{cancellable:true,
+      targetFilter:t=>fieldPlayable(ctx,seat,c,{target:t}),
+      confirmUse:function*(){
+        p.piles.tian.splice(p.piles.tian.indexOf(c),1);
+        ctx.voice?.(seat,'jixi');return true;
+      }
+    });
+    return true;
   }
   if(id==='tiaoxin'){
     const to=yield* seatChoice(ctx,seat,challengeTargets(ctx,seat),'挑衅 · 选择攻击范围内含你的角色');

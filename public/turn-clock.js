@@ -29,7 +29,7 @@ export function syncTurnClock(slot, game, onExpire) {
   }
 
   // Host and client wall clocks can differ. Anchor the host's remaining time to a local monotonic clock.
-  const key = [game.voiceGameId, timer.seat, timer.deadline].join('/');
+  const key = [game.voiceGameId, timer.id ?? (timer.seat + '/' + timer.deadline)].join('/');
   const remaining = Math.max(0, Math.min(timer.durationMs, timer.deadline - game.serverNow));
   const estimate = performance.now() + remaining;
   const sameDecision = active?.key === key;

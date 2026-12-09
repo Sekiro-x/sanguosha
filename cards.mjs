@@ -30,6 +30,9 @@ const zoneCards = (p, judges = false) => [...p.hand, ...p.equip, ...(judges ? p.
 const cardChoice = (ctx, card) => ({value:card.id, card:card.id, label:ctx.label(card)});
 const targetChoice = (ctx, seat) => ({value:String(seat), target:seat, label:ctx.name(seat)});
 const pass = {value:'pass', label:'放弃'};
+const cancelUse = {value:'cancel', label:'取消用牌'};
+const recastChoice = {value:'recast', label:'重铸 · 弃置并摸一张牌'};
+const targetedCards = new Set(['sha','juedou','shunshou','guohe','jiedao','huogong','lebu','bingliang','shandian']);
 const optionsFor = (ctx, cards) => cards.map(c => cardChoice(ctx,c));
 const materialsOf = card => card.subcards || (card.id ? [card] : []);
 function handMaterial(ctx,seat,material) {
@@ -66,14 +69,19 @@ function* heal(ctx, seat, n=1) {
   p.hp = Math.min(p.maxHp,p.hp+n);
   if (p.hp > before) ctx.log(ctx.name(seat)+'回复了 '+(p.hp-before)+' 点体力。');
 }
-function* chooseTarget(ctx, seat, seats, prompt, fixed) {
+function* chooseBeforeCost(ctx, seat, prompt, choices, cancellable) {
+  if (cancellable) return yield* ctx.choose(seat,prompt,[...choices,cancelUse],{timeoutValue:'cancel'});
+  return yield* ctx.choose(seat,prompt,choices);
+}
+function* chooseTarget(ctx, seat, seats, prompt, fixed, cancellable = false) {
   if (fixed != null) {
     if (!seats.includes(fixed)) throw new Error('目标选择无效。');
     return fixed;
   }
   if (!seats.length) throw new Error('没有合法目标。');
-  if (seats.length === 1) return seats[0];
-  return Number(yield* ctx.choose(seat,prompt,seats.map(i=>targetChoice(ctx,i))));
+  if (seats.length === 1 && !cancellable) return seats[0];
+  const choice = yield* chooseBeforeCost(ctx,seat,prompt,seats.map(i=>targetChoice(ctx,i)),cancellable);
+  return choice === 'cancel' ? null : Number(choice);
 }
 function* optional(ctx, seat, message, label='发动') {
   return (yield* ctx.choose(seat,message,[{value:'yes',label},pass])) === 'yes';
@@ -181,7 +189,7 @@ export function* respond(ctx,seat,kind,message,opts={}) {
   const packs=(ctx.responseChoices?.(seat,kind,opts) ?? []).filter(x=>!denyPeach || /酒|醇醪|酒诗/.test(x.option.label));
   const choices=matches.map(({card,skill})=>({...cardChoice(ctx,card),label:(skill?'【'+skill+'】':'')+ctx.label(card)}));
   choices.push(...packs.map(entry=>entry.option));
-  const spear=kind==='sha' && armor(ctx,seat,'zhangba') && usableHand(ctx,seat).length>=2;
+  const spear=kind==='sha' && armor(ctx,seat,'zhangba') && spearFirstCards(usableHand(ctx,seat),allowed).length>0;
   if(spear) choices.push({value:'spear',label:'丈八蛇矛 · 两张手牌当杀'});
   const bagua=kind==='shan' && !opts.ignoreArmor && !armorDisabled(ctx,seat) && (armor(ctx,seat,'bagua') || (!equipment(p,'armor')&&has(ctx,seat,'bazhen')));
   if(bagua) choices.push({value:'bagua',label:'八卦阵 · 判定'});
@@ -200,13 +208,16 @@ export function* respond(ctx,seat,kind,message,opts={}) {
     if(!isRed(yield* judge(ctx,seat,'八卦阵'))) return yield* respond(ctx,seat,kind,message,{...opts,ignoreArmor:true,allowLord:false});
     result=virtualCard('shan',[]);
   } else if(selected==='spear') {
-    result=yield* spearCard(ctx,seat,true);
+    const costs=yield* spearMaterials(ctx,seat,allowed,false);
+    for(const material of costs) ctx.remove(material);
+    result=virtualCard('sha',costs);
   } else {
     const {card,skill}=matches.find(x=>x.card.id===selected);
     if(skill) ctx.voice?.(seat,skill);
     ctx.remove(card);
     result=skill?virtualCard(kind,[card]):card;
   }
+  ctx.cardCommitted?.(seat);
   if(opts.againstCard && opts.againstSeat!=null) yield* hook(ctx,'cardRespondedTo',opts.againstSeat,{other:seat,card:opts.againstCard,response:result});
   if(opts.useDodge) {
     const materials=materialsOf(result);
@@ -458,8 +469,21 @@ function targetsFor(ctx,seat,card,opts={}) {
     return true;
   });
 }
+function useTargets(ctx,seat,card,opts) {
+  const seats = targetsFor(ctx,seat,card,opts);
+  return opts.targetFilter ? seats.filter(opts.targetFilter) : seats;
+}
 function slashLimit(ctx,seat) {
   return ctx.shaLimit?.(seat) ?? (armor(ctx,seat,'zhuge')||has(ctx,seat,'paoxiao')?Infinity:1);
+}
+export function playOption(ctx,seat,card) {
+  const option = {value:'card:'+card.id, label:ctx.label(card), card:card.id};
+  const kind = key(card);
+  if (targetedCards.has(kind) || kind === 'tiesuo') {
+    option.targetChoices = targetsFor(ctx,seat,card).map(i=>targetChoice(ctx,i));
+    if (kind === 'tiesuo' && !card.virtual) option.targetChoices.push(recastChoice);
+  }
+  return option;
 }
 export function canAddTarget(ctx,from,to,card,targets=[]) {
   if(targets.includes(to) || !ctx.p(to)?.alive || ctx.cardTargetAllowed?.(from,to,card)===false) return false;
@@ -476,13 +500,17 @@ export function playable(ctx,seat,card,opts={}) {
   if(!p?.alive || !cardInfo[kind] || ctx.cardAllowed?.(seat,card,'use')===false) return false;
   if(cardInfo[kind].type==='equip' && ctx.canEquip?.(seat,card)===false) return false;
   if((ctx.handBlocked?.(seat) ?? p.marks?.jieHandBan) && materialsOf(card).some(c=>handMaterial(ctx,seat,c))) return false;
-  if(['sha','juedou','guohe','shunshou','jiedao','huogong','lebu','bingliang','shandian'].includes(kind)) {
+  if(targetedCards.has(kind)) {
     if(kind==='sha' && tianyi(ctx,seat)==='lose') return false;
-    const valid=targetsFor(ctx,seat,card,opts);
+    const valid=useTargets(ctx,seat,card,opts);
     return opts.target==null?valid.length>0:valid.includes(opts.target);
   }
   if(['wanjian','nanman','taoyuan','wugu'].includes(kind)) {
     return ctx.alive().some(i=>(i!==seat || kind==='taoyuan' || kind==='wugu') && trickAllowed(ctx,seat,i,card));
+  }
+  if(kind==='tiesuo') {
+    if(opts.target != null) return useTargets(ctx,seat,card,opts).includes(opts.target);
+    return (!opts.noRecast && !opts.virtual && !card.virtual) || useTargets(ctx,seat,card,opts).length>0;
   }
   if(kind==='jiu') return !(p.turnMarks.jiu>=1) || ctx.ignoresCardLimit?.(seat,seat,card);
   if(kind==='tao') {const to=opts.healTarget??seat;return ctx.p(to)?.alive&&ctx.p(to).hp<ctx.p(to).maxHp&&ctx.cardTargetAllowed?.(seat,to,card)!==false;}
@@ -668,8 +696,9 @@ function* resolveTrick(ctx,seat,target,card,extra,targets) {
 export function* useCard(ctx,seat,card,opts={}) {
   card=heldFace(ctx,seat,card);
   const p=ctx.p(seat);
-  const initial={card};
+  const initial={card,cancellable:!!opts.cancellable};
   yield* hook(ctx,'beforeUseTargets',seat,initial);
+  if(initial.cancelled) return;
   card=initial.card;
   const kind=key(card), info=cardInfo[kind];
   if(!playable(ctx,seat,card,opts)) throw new Error('当前不能使用这张牌。');
@@ -677,35 +706,42 @@ export function* useCard(ctx,seat,card,opts={}) {
   const physical=virtual?null:[...p.hand,...p.equip,...(opts.fromPile || [])].find(c=>c.id===card.id);
   if(!virtual && !physical) throw new Error('这张牌不在自己的区域。');
   let targets=[], extra={}, recast=false;
-  const universe=targetsFor(ctx,seat,card,opts), fixed=opts.target;
+  const universe=useTargets(ctx,seat,card,opts), fixed=opts.target;
   if(kind==='tiesuo') {
     if(!universe.length && virtual) throw new Error('没有可选择的连环目标。');
-    if(fixed!=null) targets=[yield* chooseTarget(ctx,seat,universe,'选择铁索连环目标',fixed)];
+    if(opts.recast && !virtual && !opts.noRecast) recast=true;
+    else if(fixed!=null) targets=[yield* chooseTarget(ctx,seat,universe,'选择铁索连环目标',fixed)];
     else {
       const choices=universe.map(i=>targetChoice(ctx,i));
-      if(!virtual && !opts.noRecast) choices.push({value:'recast',label:'重铸 · 弃置并摸一张牌'});
-      const pick=yield* ctx.choose(seat,'铁索连环 · 选择第一个目标或重铸',choices);
+      if(!virtual && !opts.noRecast) choices.push(recastChoice);
+      const pick=yield* chooseBeforeCost(ctx,seat,'铁索连环 · 选择第一个目标或重铸',choices,opts.cancellable);
+      if(pick==='cancel') return;
       if(pick==='recast') recast=true;else targets=[Number(pick)];
     }
     if(!recast && universe.some(i=>i!==targets[0])) {
-      const more=yield* ctx.choose(seat,'铁索连环 · 可再选一人',[...universe.filter(i=>i!==targets[0]).map(i=>targetChoice(ctx,i)),{value:'pass',label:'只选一人'}]);
+      const more=yield* chooseBeforeCost(ctx,seat,'铁索连环 · 可再选一人',[...universe.filter(i=>i!==targets[0]).map(i=>targetChoice(ctx,i)),{value:'pass',label:'只选一人'}],opts.cancellable);
+      if(more==='cancel') return;
       if(more!=='pass') targets.push(Number(more));
     }
-  } else if(['sha','juedou','shunshou','guohe','jiedao','huogong','lebu','bingliang','shandian'].includes(kind)) {
-    targets=[yield* chooseTarget(ctx,seat,universe,'【'+info.name+'】选择目标',fixed)];
+  } else if(targetedCards.has(kind)) {
+    const first=yield* chooseTarget(ctx,seat,universe,'【'+info.name+'】选择目标',fixed,opts.cancellable);
+    if(first===null) return;
+    targets=[first];
     if(kind==='jiedao') {
       const victims=ctx.alive().filter(i=>canSlash(ctx,targets[0],i));
-      extra.victim=yield* chooseTarget(ctx,seat,victims,'借刀杀人 · 选择被攻击的角色',opts.victim);
+      extra.victim=yield* chooseTarget(ctx,seat,victims,'借刀杀人 · 选择被攻击的角色',opts.victim,opts.cancellable);
+      if(extra.victim===null) return;
       extra.victims=new Map([[targets[0],extra.victim]]);
     }
     if(kind==='sha' && !opts.singleTarget) {
       const lastHand=card.lastHandFrom===seat || (p.hand.length===1 && p.hand[0].id===card.id);
-      const halberd=armor(ctx,seat,'fangtian') && lastHand;
+      const halberd=lastHand && p.equip.some(c=>key(c)==='fangtian' && !materialsOf(card).some(material=>material.id===c.id));
       const extraTargets=(halberd?2:0)+Number(tianyi(ctx,seat)==='win')+(ctx.extraSlashTargets?.(seat,card)||0);
       while(targets.length<1+extraTargets) {
         const others=universe.filter(i=>!targets.includes(i));
         if(!others.length) break;
-        const pick=yield* ctx.choose(seat,(halberd?'方天画戟':tianyi(ctx,seat)==='win'?'天义':'技能')+' · 可增加一名目标',[...others.map(i=>targetChoice(ctx,i)),{value:'pass',label:'完成选择'}]);
+        const pick=yield* chooseBeforeCost(ctx,seat,(halberd?'方天画戟':tianyi(ctx,seat)==='win'?'天义':'技能')+' · 可增加一名目标',[...others.map(i=>targetChoice(ctx,i)),{value:'pass',label:'完成选择'}],opts.cancellable);
+        if(pick==='cancel') return;
         if(pick==='pass') break;
         targets.push(Number(pick));
       }
@@ -715,6 +751,7 @@ export function* useCard(ctx,seat,card,opts={}) {
   } else targets=[kind==='tao'?(opts.healTarget??seat):seat];
 
   if(opts.confirmUse && !(yield* opts.confirmUse(targets))) return;
+  ctx.cardCommitted?.(seat);
   let used=false, claimed=false;
   const fromHand=usedFromHand(ctx,seat,card);
   try {
@@ -795,23 +832,30 @@ export function* useCard(ctx,seat,card,opts={}) {
   }
 }
 export function canSpear(ctx,seat) {
-  return armor(ctx,seat,'zhangba') && usableHand(ctx,seat).length>=2 && playable(ctx,seat,{kind:'sha'});
+  return armor(ctx,seat,'zhangba') && spearFirstCards(usableHand(ctx,seat),card=>playable(ctx,seat,card)).length>0;
 }
-function* spearCard(ctx,seat,forUse=false) {
+function spearFirstCards(hand,allowed) {
+  return hand.filter(first=>hand.some(second=>second!==first && allowed(virtualCard('sha',[first,second]))));
+}
+function* spearMaterials(ctx,seat,allowed,cancellable) {
   const available=usableHand(ctx,seat);
-  const first=yield* ctx.choose(seat,'丈八蛇矛 · 选择第一张牌',optionsFor(ctx,available));
-  const second=yield* ctx.choose(seat,'丈八蛇矛 · 选择第二张牌',optionsFor(ctx,available.filter(c=>c.id!==first)));
-  const costs=available.filter(c=>c.id===first || c.id===second);
-  for(const card of costs) {
-    if(forUse) ctx.remove(card);
-    else ctx.discard(card);
-  }
-  return virtualCard('sha',costs);
+  const firstChoices=spearFirstCards(available,allowed);
+  const firstId=yield* chooseBeforeCost(ctx,seat,'丈八蛇矛 · 选择第一张牌',optionsFor(ctx,firstChoices),cancellable);
+  if(firstId==='cancel') return null;
+  const first=firstChoices.find(c=>c.id===firstId);
+  const seconds=available.filter(c=>c!==first && allowed(virtualCard('sha',[first,c])));
+  const secondId=yield* chooseBeforeCost(ctx,seat,'丈八蛇矛 · 选择第二张牌',optionsFor(ctx,seconds),cancellable);
+  if(secondId==='cancel') return null;
+  return [first,seconds.find(c=>c.id===secondId)];
 }
 export function* useSpear(ctx,seat) {
   if(!canSpear(ctx,seat)) throw new Error('当前不能发动丈八蛇矛。');
-  const card=yield* spearCard(ctx,seat,true);
-  yield* useProvidedSlash(ctx,seat,null,card);
+  const costs=yield* spearMaterials(ctx,seat,card=>playable(ctx,seat,card),true);
+  if(!costs) return;
+  yield* useCard(ctx,seat,virtualCard('sha',costs),{cancellable:true,confirmUse:function*(){
+    for(const material of costs) ctx.remove(material);
+    return true;
+  }});
 }
 export function equipmentActions(ctx,seat) {
   return canSpear(ctx,seat) ? [{value:'spear',label:'丈八蛇矛 · 两张手牌当杀'}] : [];

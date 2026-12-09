@@ -74,18 +74,19 @@ function roleBadge(role) {
   return el('span', 'role-badge role-' + (roles[role] || 'unknown'), role || '暗');
 }
 
-function fighter(view, player, targets, send, inspect) {
-  const target = targets?.[0];
+function fighter(view, player, selection, inspect) {
   const me = player.seat === view.seat;
   const acting = view.status === 'playing' && view.game.actor === player.seat;
   const turn = view.game.round > 0 && view.game.turn === player.seat;
-  const css = ['fighter', factions[player.kingdom] || 'neutral', me && 'self', acting && 'acting', turn && 'turn', !player.alive && 'fallen', target && 'targetable'].filter(Boolean).join(' ');
+  const css = ['fighter', factions[player.kingdom] || 'neutral', me && 'self', acting && 'acting', turn && 'turn', !player.alive && 'fallen'].filter(Boolean).join(' ');
   const name = player.hero || '待选将';
   const pos = player.position ?? player.seat + 1;
-  const chooseTarget = targets?.length === 1;
-  const node = button(null, css, () => chooseTarget ? send({type:'choose',value:target.value}) :
-    inspect((target ? 'target-' : 'seat-') + player.seat), chooseTarget ? 'choice-' + target.value : 'seat-' + player.seat);
-  node.setAttribute('aria-label', (target ? target.label + '，选择目标，' : '查看') + pos + '号位 ' + name + '，' + (view.names[player.seat] || '') + (me ? '，你' : ''));
+  const node = button(null, css, () => {
+    if (!selection.pickSeat(player.seat)) inspect('seat-' + player.seat);
+  }, 'seat-' + player.seat);
+  node.dataset.seat = player.seat;
+  node.dataset.seatLabel = pos + '号位 ' + name + '，' + (view.names[player.seat] || '') + (me ? '，你' : '');
+  node.setAttribute('aria-label', '查看' + node.dataset.seatLabel);
   const frame = el('span', 'fighter-frame');
   const artNotice = el('small', 'battle-portrait-note');
   artNotice.id = 'seat-portrait-note-' + player.seat;
@@ -99,9 +100,10 @@ function fighter(view, player, targets, send, inspect) {
   const vitals = el('span','fighter-vitals');
   vitals.append(hand);
   if (player.maxHp) vitals.append(life(player.hp, player.maxHp));
-  const state = target ? '可选目标' : acting && !turn ? '行动中' :
+  const state = acting && !turn ? '行动中' :
     turn && view.status === 'playing' ? gamePhase(view.game) : '';
   if (state) frame.append(el('span','fighter-state',state));
+  frame.append(el('span','fighter-state fighter-choice'));
   if (!player.alive) frame.append(el('strong', 'fallen-seal', '阵亡'));
   const flags = [];
   if (player.linked) flags.push('连环');
@@ -110,7 +112,7 @@ function fighter(view, player, targets, send, inspect) {
   if (flags.length) frame.append(el('span', 'field-flags', flags.join(' · ')));
   const caption = el('span', 'fighter-caption');
   caption.append(el('span', 'position', String(pos)), el('span','seat-label', (view.names[player.seat] || '玩家') + (me ? ' · 我' : '')));
-  if (acting || target) caption.append(el('i', 'activity-pip'));
+  if (acting) caption.append(el('i', 'activity-pip'));
   node.append(frame, vitals, caption, artNotice);
   return node;
 }
@@ -178,19 +180,7 @@ function visibleCards(cards) {
   return list;
 }
 
-function infoPanel(view, key, send, dismiss) {
-  if (key.startsWith('card-') || key.startsWith('target-')) {
-    const card = key.startsWith('card-');
-    const id = key.slice(card ? 5 : 7);
-    const options = view.game.options.filter(o=>card ? o.card === id : o.target === Number(id));
-    const body = el('div','inspect-options');
-    for (const opt of options) body.append(button(opt.label,'battle-btn primary-action',()=>{
-      dismiss(); send({type:'choose',value:opt.value});
-    },'choice-' + opt.value));
-    if (!options.length) body.append(el('p','','选择已结束'));
-    const name = card ? view.game.hand.find(c=>c.id === id)?.name : who(view,Number(id));
-    return {title:name || '选择操作',body};
-  }
+function infoPanel(view, key, send) {
   if (key === 'log') return {title:'对局战报', body:journal(view.game)};
   if (key === 'choices') {
     const body = el('div');
@@ -250,7 +240,7 @@ function createInspector(view, send) {
   dialog.setAttribute('aria-labelledby','battle-inspect-title');
   dialog.addEventListener('click',e=>{ if(e.target === dialog) dialog.close(); });
   function open(key) {
-    const {title,body} = infoPanel(view,key,send,()=>dialog.close());
+    const {title,body} = infoPanel(view,key,send);
     const sheet = el('div','inspect-sheet');
     const heading = el('h2','',title);
     heading.id = 'battle-inspect-title';
@@ -394,7 +384,147 @@ function deskCenter(view) {
   return zone;
 }
 
-function commandBar(view, choices, hasTargets, inspect, send) {
+// A preview belongs to one server prompt. Only confirm submits its chosen option.
+function planCards(container,view,options,byCard,byTarget,send,restored) {
+  const {game} = view;
+  let plan = restored || null;
+  let sending = false;
+
+  function uses() {
+    if (!plan) return [];
+    if (plan.from === 'card') return byCard.get(plan.key) || [];
+    if (plan.from === 'seat') return byTarget.get(plan.key) || [];
+    return options.filter(o => o.card != null && !byCard.has(o.card) && !Number.isInteger(o.target));
+  }
+  function selected() { return uses().find(o => o.value === plan?.value); }
+  if (plan && (!uses().length || (plan.value != null && !selected()))) plan = null;
+  if (plan?.targetChoice != null && !selected()?.targetChoices?.some(t => t.value === plan.targetChoice)) {
+    plan = {...plan,targetChoice:null};
+  }
+
+  function pick(from,key,choices) {
+    if (sending || !choices?.length) return;
+    if (plan?.from === from && plan.key === key) plan = null;
+    else plan = {from,key,value:choices.length === 1 ? choices[0].value : null,targetChoice:null};
+    paint();
+  }
+  function pickSeat(seat) {
+    const preview = selected()?.targetChoices;
+    if (preview) {
+      const target = preview.find(t => t.target === seat);
+      if (!target) return false;
+      if (!sending) {
+        plan = {...plan,targetChoice:plan.targetChoice === target.value ? null : target.value};
+        paint();
+      }
+      return true;
+    }
+    if (!byTarget.has(seat)) return false;
+    pick('seat',seat,byTarget.get(seat));
+    return true;
+  }
+  function clear() {
+    if (sending) return;
+    const controlId = plan.from === 'option' ? 'choice-' + plan.key : plan.from + '-' + plan.key;
+    plan = null;
+    paint();
+    for (const control of container.querySelectorAll('[data-control]')) {
+      if (control.dataset.control === controlId) control.focus({preventScroll:true});
+    }
+  }
+  async function confirm() {
+    const option = selected();
+    if (sending || !option || (option.targetChoices && plan.targetChoice == null)) return;
+    sending = true;
+    const payload = {type:'choose',value:option.value};
+    if (plan.targetChoice != null) payload.targetChoice = plan.targetChoice;
+    paint();
+    try { await send(payload); }
+    finally {
+      sending = false;
+      if (container.isConnected) paint();
+    }
+  }
+
+  function paint() {
+    const option = selected();
+    const targetChoices = option?.targetChoices;
+    const target = targetChoices?.find(t => t.value === plan.targetChoice);
+    const allowed = targetChoices ? new Set(targetChoices.map(t => t.target).filter(Number.isInteger)) : byTarget;
+    const pickedSeat = target?.target ?? option?.target ?? (plan?.from === 'seat' ? plan.key : null);
+    const pickedCard = plan?.from === 'card' ? plan.key : option?.card;
+    container.classList.toggle('choosing-target',allowed.size > 0);
+    for (const card of container.querySelectorAll('.hand-row [data-card]')) {
+      const chosen = card.dataset.card === pickedCard;
+      card.classList.toggle('bcard--chosen',chosen);
+      card.setAttribute('aria-pressed',String(chosen));
+    }
+    for (const fighter of container.querySelectorAll('.fighter[data-seat]')) {
+      const seat = Number(fighter.dataset.seat);
+      const available = allowed.has(seat), chosen = available && pickedSeat === seat;
+      fighter.classList.toggle('targetable',available);
+      fighter.classList.toggle('target-chosen',chosen);
+      fighter.querySelector('.fighter-choice').textContent = chosen ? '已选目标' : available ? '可选目标' : '';
+      fighter.setAttribute('aria-label',(available ? '选择目标，' : '查看') + fighter.dataset.seatLabel);
+      if (available) fighter.setAttribute('aria-pressed',String(chosen));
+      else fighter.removeAttribute('aria-pressed');
+    }
+    const choices = container.querySelector('.command-options');
+    const planning = container.querySelector('.card-planning');
+    const prompt = container.querySelector('.command-prompt');
+    choices.hidden = !!plan;
+    planning.hidden = !plan;
+    const lastFocus = planning.contains(document.activeElement) && document.activeElement.dataset.control;
+    planning.replaceChildren();
+    for (const skill of container.querySelectorAll('.skill-button.available')) skill.disabled = !!plan;
+    if (!plan) {
+      if (prompt) prompt.textContent = game.prompt;
+      return;
+    }
+
+    const variants = uses();
+    if (variants.length > 1) {
+      for (const use of variants) {
+        const control = button(use.label,'battle-btn plan-use',() => {
+          plan = {...plan,value:use.value,targetChoice:null};
+          paint();
+        },'card-use-' + use.value);
+        control.setAttribute('aria-pressed',String(option === use));
+        control.disabled = sending;
+        planning.append(control);
+      }
+    }
+    for (const extra of targetChoices || []) {
+      if (Number.isInteger(extra.target)) continue;
+      const control = button(extra.label,'battle-btn plan-use',() => {
+        plan = {...plan,targetChoice:plan.targetChoice === extra.value ? null : extra.value};
+        paint();
+      },'card-target-' + extra.value);
+      control.setAttribute('aria-pressed',String(target === extra));
+      control.disabled = sending;
+      planning.append(control);
+    }
+    if (prompt) {
+      if (!option) prompt.textContent = plan.from === 'card' ? '请选择这张牌的用途。' : '请选择对该角色的操作。';
+      else if (target) prompt.textContent = option.label + ' → ' + target.label;
+      else if (targetChoices) prompt.textContent = option.label + ' · 请选择目标' + (targetChoices.some(t => !Number.isInteger(t.target)) ? '或其他用途' : '');
+      else prompt.textContent = '已选：' + option.label;
+    }
+    const accept = button('确定','battle-btn primary-action',confirm,'confirm-card');
+    accept.disabled = sending || !option || (!!targetChoices && !target);
+    const cancel = button('取消','battle-btn',clear,'cancel-card');
+    cancel.disabled = sending;
+    planning.append(accept,cancel);
+    if (lastFocus) {
+      for (const control of planning.children) {
+        if (!control.disabled && control.dataset.control === lastFocus) control.focus({preventScroll:true});
+      }
+    }
+  }
+  return {paint,pickSeat,pickCard:id => pick('card',id,byCard.get(id)),pickOption:o => pick('option',o.value,[o]),current:() => plan};
+}
+
+function commandBar(view, choices, hasTargets, inspect, send, selection) {
   const {game} = view;
   const active = view.status === 'playing' && game.actor === view.seat;
   const strip = el('section','command-bar' + (active ? ' active' : ''));
@@ -402,7 +532,11 @@ function commandBar(view, choices, hasTargets, inspect, send) {
   const status = view.status === 'over' ? '本局结束' : active ? '你的行动' :
     game.actor != null ? '等待' + who(view,game.actor) : '结算中';
   state.append(el('h2','',status));
-  if (active && game.prompt) state.append(el('p','',game.prompt));
+  if (active && game.prompt) {
+    const prompt = el('p','command-prompt',game.prompt);
+    prompt.setAttribute('aria-live','polite');
+    state.append(prompt);
+  }
   strip.append(state);
   if (view.status === 'playing') strip.append(el('span','turn-clock-slot'));
   const controls = el('div','command-options');
@@ -411,11 +545,16 @@ function commandBar(view, choices, hasTargets, inspect, send) {
   for (const option of choices) {
     const kingdom = game.prompt === '选择本局势力' && factions[option.value];
     const tone = kingdom ? ' kingdom-choice ' + kingdom : ['end','pass','no'].includes(option.value) ? ' quiet-action' : ' primary-action';
-    controls.append(button(option.label,'battle-btn' + tone,()=>send({type:'choose',value:option.value}),'choice-' + option.value));
+    controls.append(button(option.label,'battle-btn' + tone,() => {
+      if (option.card != null) selection.pickOption(option);
+      else send({type:'choose',value:option.value});
+    },'choice-' + option.value));
   }
   if (active && hasTargets) controls.prepend(el('span','target-hint','点选目标'));
   if (choices.some(option => option.detail)) controls.append(button('选项说明','battle-btn quiet-action',()=>inspect('choices'),'inspect-choices'));
-  strip.append(controls);
+  const planning = el('div','card-planning');
+  planning.hidden = true;
+  strip.append(controls,planning);
   return strip;
 }
 
@@ -457,7 +596,7 @@ function skillTray(me, choices, send, inspect) {
   return tray;
 }
 
-function handDock(view, byCard, skills, targets, send, inspect) {
+function handDock(view, byCard, skills, selection, send, inspect) {
   const {game,seat} = view;
   const me = game.players[seat];
   const dock = el('div','hand-dock');
@@ -473,23 +612,24 @@ function handDock(view, byCard, skills, targets, send, inspect) {
   row.dataset.scroll = 'hand';
   for (const card of game.hand) {
     const opts = byCard.get(card.id) || [];
-    const direct = opts.length === 1 && opts[0].target == null;
-    const option = direct ? opts[0] : opts.length ? {label:'选择此牌的操作'} : null;
-    row.append(battleCard(card,option,direct ? send : ()=>inspect('card-' + card.id)));
+    const option = opts.length === 1 ? opts[0] : opts.length ? {label:'选择此牌的用途'} : null;
+    row.append(battleCard(card,option,selection.pickCard));
   }
   if (!game.hand.length) row.append(el('span','empty-hand',game.round ? '暂无手牌' : '等待发牌'));
   handheld.append(top,row);
-  dock.append(equipmentBay(me),handheld,skillTray(me,skills,send,inspect),fighter(view,me,targets,send,inspect));
+  dock.append(equipmentBay(me),handheld,skillTray(me,skills,send,inspect),fighter(view,me,selection,inspect));
   return dock;
 }
 
-export function battleView(view, hooks, send, resultPanel) {
+export function battleView(view, hooks, submit, resultPanel, previousSelection) {
   const {game} = view;
+  const send = payload => submit(payload.type === 'choose' && game.promptId != null ? {...payload,promptId:game.promptId} : payload);
   const container = el('section','battle-view');
   container.setAttribute('aria-label','对战牌桌');
   const inspector = createInspector(view,send);
   const options = game.actor === view.seat && view.status === 'playing' ? game.options : [];
   const drafting = view.status === 'playing' && !!game.draft;
+  let selection;
   container.append(header(view,hooks,inspector.open));
   const field = el('div','battlefield');
   if (drafting) {
@@ -516,13 +656,13 @@ export function battleView(view, hooks, send, resultPanel) {
         else commands.push(option);
       }
     }
-    if (byTarget.size) container.classList.add('choosing-target');
+    selection = planCards(container,view,options,byCard,byTarget,send,previousSelection);
     field.dataset.seats = game.players.length;
     for (let offset=1; offset<game.players.length; offset++) {
       const seat = (view.seat + offset) % game.players.length;
       const slot = el('div','opponent-slot');
       slot.style.gridArea = 's' + offset;
-      slot.append(fighter(view,game.players[seat],byTarget.get(seat),send,inspector.open));
+      slot.append(fighter(view,game.players[seat],selection,inspector.open));
       field.append(slot);
     }
     const center = el('div','center-space');
@@ -540,8 +680,9 @@ export function battleView(view, hooks, send, resultPanel) {
       for (const name of phases) phaseTrack.append(el('span',game.phase.startsWith(name) ? 'current' : '',name));
       field.append(phaseTrack);
     }
-    container.append(field,commandBar(view,commands,byTarget.size > 0,inspector.open,send),
-      handDock(view,byCard,skills,byTarget.get(view.seat),send,inspector.open));
+    container.append(field,commandBar(view,commands,byTarget.size > 0,inspector.open,send,selection),
+      handDock(view,byCard,skills,selection,send,inspector.open));
+    selection.paint();
   }
   const subtitle = el('p','battle-subtitle');
   subtitle.id = 'battle-subtitle';
@@ -550,5 +691,5 @@ export function battleView(view, hooks, send, resultPanel) {
   field.append(subtitle);
   if (drafting) container.append(field);
   container.append(inspector.dialog);
-  return {node:container,openInspector:inspector.open};
+  return {node:container,openInspector:inspector.open,readSelection:() => selection?.current()};
 }

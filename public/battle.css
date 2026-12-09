@@ -68,6 +68,10 @@
 .fighter.acting .fighter-caption {color:#f5d89b;background:#3a3524}
 .fighter.targetable {border-color:#f2c581;outline:2px solid #dfad5c;outline-offset:2px;box-shadow:0 0 15px #e7b56d51}
 .fighter.targetable .fighter-state {background:#844831f5;border-color:#ffc785;color:#fff0c7}
+.fighter-choice,.fighter.targetable .fighter-state:not(.fighter-choice) {display:none}
+.fighter.targetable .fighter-choice {display:block}
+.fighter.target-chosen {border-color:#ffdc85;outline:3px solid #ffcc6e;box-shadow:0 0 0 5px #7d4e2a}
+.fighter.target-chosen .fighter-choice {background:#e7bd69;color:#312915;border-color:#ffe8a4}
 .choosing-target .fighter:not(.targetable) .portrait-art {filter:saturate(.5) brightness(.78)}
 .fighter-vitals,.fighter-caption {display:flex;align-items:center;min-width:0;gap:4px}
 .fighter-vitals {justify-content:space-between;min-height:18px;padding:0 5px;background:#122119}
@@ -106,6 +110,9 @@
 .command-state p {color:#d2d4bd;font:.83rem/1.45 var(--sans);overflow-wrap:anywhere}
 .turn-clock-slot {display:inline-block;flex:0 0 75px;width:75px;max-width:75px}
 .command-options {display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin-left:auto;max-width:62%;max-height:clamp(86px,20vh,168px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.card-planning {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px;max-width:65%;margin-left:auto}
+.card-planning .plan-use[aria-pressed=true] {border-color:#deb475;background:#5a4930;color:#ffe8b2}
+.card-planning [data-control="confirm-card"],.card-planning [data-control="cancel-card"] {min-width:59px}
 .battle-btn,.inspect-close {min-height:35px;padding:4px 13px;border:1px solid #837858;border-radius:2px;background:#334539;color:#f1e4c7;font:600 .87rem/1.45 var(--serif)}
 .battle-btn:hover,.inspect-close:hover {filter:brightness(1.15)}
 .primary-action {background:linear-gradient(#96523b,#763b2d);border-color:#be8d61;color:#fff1ce}
@@ -247,6 +254,7 @@
   .command-state {flex:1 1 125px;padding-left:5px}.command-state h2 {font-size:.83rem}
   .command-state p {font-size:.76rem;line-height:1.4}
   .command-options {max-width:100%;gap:4px}
+  .card-planning {max-width:100%;gap:4px}
   .battle-btn {min-height:32px;padding:3px 8px;font-size:.79rem}
   .target-hint {font-size:.71rem}
   .hand-dock {grid-template-columns:minmax(0,1fr) var(--unit);grid-template-areas:"hand self" "skills skills";gap:4px 7px;align-items:center;padding:4px 7px 7px}

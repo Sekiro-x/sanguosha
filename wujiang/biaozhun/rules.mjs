@@ -141,17 +141,21 @@ export function activeSkills(ctx,seat) {
 export function* useSkill(ctx,seat,id) {
   if(!ctx.g.inPlay || ctx.g.turn!==seat || !skillAvailable(ctx,seat,id)) throw new Error('当前不能使用此技能。');
   const p=ctx.p(seat), others=ctx.alive().filter(i=>i!==seat);
-  if(id!=='jijiang') delete p.turnMarks.jijiangFailed;
   const name=currentSkills(p)[id].split('：')[0];
-  ctx.log(ctx.name(seat)+'发动了【'+name+'】。');
+  const announce=()=>{
+    if(id!=='jijiang') delete p.turnMarks.jijiangFailed;
+    ctx.log(ctx.name(seat)+'发动了【'+name+'】。');
+  };
   if (convert[id]) {
     const card=yield* pickCard(ctx,seat,convertible(ctx,seat,id),name+' · 选择转化的牌');
     const view=asConversion(card,convert[id][0]);
     const eligible=afterPaying(ctx,seat,card,()=>ctx.alive().filter(i=>playable(ctx,seat,view,{target:i})));
-    const target=yield* pickSeat(ctx,seat,eligible,name+' · 选择目标');
-    yield* useCard(ctx,seat,view,{virtual:false,target,conversionSkill:id});
+    yield* useCard(ctx,seat,view,{cancellable:true,conversionSkill:id,
+      targetFilter:target=>eligible.includes(target),confirmUse:function*(){announce();return true;}
+    });
     return;
   }
+  announce();
   switch(id) {
     case 'rende': {
       const receiver=yield* pickSeat(ctx,seat,others,'仁德 · 交给谁？');

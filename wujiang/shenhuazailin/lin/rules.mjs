@@ -139,8 +139,8 @@ export function* useSkill(ctx,seat,id) {
   if(id==='dimeng'){yield* dimeng(ctx,seat);return;}
   const [c]=yield* selectCards(ctx,seat,conversionCandidates(ctx,seat,id),1,id==='jiuchi'?'酒池 · 选黑桃牌':'断粮 · 选黑色基本牌或装备');
   if(id==='jiuchi'){yield* useCard(ctx,seat,transformed(c,'jiu'),{conversionSkill:id});return;}
-  const target=yield* selectSeat(ctx,seat,legalSupplyTargets(ctx,seat,c),'断粮 · 选择目标');
-  yield* useCard(ctx,seat,transformed(c,'bingliang'),{target,conversionSkill:id});
+  const targets=legalSupplyTargets(ctx,seat,c);
+  yield* useCard(ctx,seat,transformed(c,'bingliang'),{cancellable:true,conversionSkill:id,targetFilter:t=>targets.includes(t)});
 }
 
 function* haoshiGift(ctx,seat) {

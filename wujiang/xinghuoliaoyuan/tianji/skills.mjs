@@ -16,8 +16,8 @@ export function declareTypes(p){
 
 export function* useDeclared(ctx,s,id){
   const list=declared(ctx,s).filter(x=>playable(ctx,s,asDeclared(ctx,s,x)));
-  const key=yield* select(ctx,s,list.map(r=>({value:declarationKey(r),label:ctx.label(asDeclared(ctx,s,r))})),'矫诏 · 使用声明牌');
-  return yield* useCard(ctx,s,asDeclared(ctx,s,list.find(x=>declarationKey(x)===key)));
+  const key=yield* select(ctx,s,list.map(r=>({value:declarationKey(r),card:r.id,label:ctx.label(asDeclared(ctx,s,r))})),'矫诏 · 使用声明牌');
+  return yield* useCard(ctx,s,asDeclared(ctx,s,list.find(x=>declarationKey(x)===key)),{cancellable:true});
 }
 
 export function* jiaozhao(ctx,s,id){
@@ -126,7 +126,7 @@ export function respondOptions(ctx,s,kind,opts={}){
     if(view.jiaozhaoNoSelf&&opts.selfWine)return false;
     if(kind!==r.kind&&!(kind==='tao'&&opts.selfWine&&r.kind==='jiu'))return false;
     return ctx.cardAllowed(s,view,'use')!==false && !ctx.handBlocked(s) && (opts.target==null||ctx.cardTargetAllowed(s,opts.target,view));
-  }).map(r=>({value:'skill:矫诏:'+declarationKey(r),label:'矫诏 · '+ctx.label(asDeclared(ctx,s,r))}));
+  }).map(r=>({value:'skill:矫诏:'+declarationKey(r),card:r.id,label:'矫诏 · '+ctx.label(asDeclared(ctx,s,r))}));
 }
 export function* respondSkill(ctx,s,kind,value,opts){
   if(!respondOptions(ctx,s,kind,opts).some(o=>o.value===value))return null;

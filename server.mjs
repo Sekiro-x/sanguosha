@@ -102,7 +102,7 @@ function view(room, seat) {
   const game = room.game && room.status !== 'closed' ? gameView(room.game, seat) : null;
   if (game) {
     const timer = room.timer;
-    game.timer = timer ? { seat: timer.seat, deadline: timer.deadline, durationMs: timer.durationMs } : null;
+    game.timer = timer ? { id: timer.id, seat: timer.seat, deadline: timer.deadline, durationMs: timer.durationMs } : null;
     game.serverNow = Date.now();
   }
   return {
@@ -192,25 +192,34 @@ function clearDecisionTimer(room) {
 
 function syncDecisionTimer(room) {
   const prompt = room.status === 'playing' ? room.game.prompt : null;
-  if (prompt && room.timer?.prompt === prompt) return;
+  const current = room.timer;
+  if (prompt && current?.prompt === prompt) return;
+  if (prompt?.clockGroup && current?.prompt.clockGroup === prompt.clockGroup) {
+    current.prompt = prompt;
+    current.startRevision = room.revision;
+    return;
+  }
   clearDecisionTimer(room);
   if (!prompt) return;
   const durationMs = decisionTimeoutMs(room.game);
   const timer = {
     prompt, seat: prompt.kind === 'heroSelection' ? null : prompt.seat,
-    deadline: Date.now() + durationMs, durationMs, startRevision: room.revision,
+    deadline: Date.now() + durationMs, durationMs, id: room.revision, startRevision: room.revision,
   };
   room.timer = timer;
-  function onDecisionDeadline() {
+  scheduleDecisionTimer(room, timer, durationMs);
+}
+
+function scheduleDecisionTimer(room, timer, delay) {
+  timer.handle = setTimeout(function onDecisionDeadline() {
     if (room.timer !== timer) return;
     const now = Date.now();
-    if (now < timer.deadline) {
-      timer.handle = setTimeout(onDecisionDeadline, timer.deadline - now).unref();
+    if (!timer.expired && now < timer.deadline) {
+      scheduleDecisionTimer(room, timer, timer.deadline - now);
       return;
     }
     advanceExpiredDecision(room, now);
-  }
-  timer.handle = setTimeout(onDecisionDeadline, durationMs).unref();
+  }, delay).unref();
 }
 
 function commitAction(room, seat, action, context) {
@@ -222,14 +231,25 @@ function commitAction(room, seat, action, context) {
 
 function advanceExpiredDecision(room, now) {
   const timer = room.timer;
-  if (!timer || now < timer.deadline) return;
+  if (!timer || (!timer.expired && now < timer.deadline)) return;
   // This check and both action paths run synchronously, so the same choice
   // can only be settled once, even if the timer and an HTTP request are ready.
   try {
+    const announce = !timer.expired;
+    timer.expired = true;
     const seats = timer.seat === null ? pendingHeroSeats(room.game) : [timer.seat];
     for (const seat of seats) {
       if (room.timer !== timer) break;
-      commitAction(room, seat, { type: 'choose', value: timeoutChoice(room.game, seat) }, { timedOut: true });
+      commitAction(room, seat, { type: 'choose', value: timeoutChoice(room.game, seat) }, { timedOut: announce });
+    }
+    if (room.timer === timer && timer.prompt.kind === 'playMenu') {
+      // Cancelling an unpaid target at the deadline returns to the expired play menu.
+      commitAction(room, timer.seat, { type: 'choose', value: 'end' });
+    }
+    if (room.timer === timer) {
+      // Resolve one more mandatory cost/target next tick without blocking other rooms.
+      clearTimeout(timer.handle);
+      scheduleDecisionTimer(room, timer, 0);
     }
     room.hasTimedOut = true;
   } catch (error) {
@@ -439,6 +459,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
         return json(res, 200, { view: view(room, seat) });
       }
       advanceExpiredDecision(room, Date.now());
+      if (action.type === 'choose' && room.timer?.expired) throw new RequestError(409, '操作已超时，请等待牌桌更新');
       if (action.type === 'choose' && room.hasTimedOut && action.revision === undefined) {
         throw new RequestError(409, '牌桌已经超时推进，请刷新并提交最新的牌桌版本');
       }
