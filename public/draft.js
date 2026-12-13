@@ -15,10 +15,8 @@ function healthLine(label) {
 }
 
 function describeHero(description,option) {
-  const [name,,health] = option.label.split(' · ');
-  const selectedName = el('div','draft-selected');
-  selectedName.append(el('strong','',name),el('small','',health));
-  description.replaceChildren(selectedName);
+  const [name] = option.label.split(' · ');
+  description.replaceChildren(el('strong','draft-selected',name));
   for (const text of [option.detail].flat().filter(Boolean).flatMap(detail=>detail.split('　'))) {
     const line = el('p');
     const split = text.indexOf('：');
