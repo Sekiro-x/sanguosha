@@ -1,3 +1,4 @@
+import { healthMeter } from './battle-ui.js';
 import { loadSkin, previewLine, stopPreview } from './hero-media.js';
 import { galleryClassicId, portraitImage, skinChoices } from './local-media.js';
 import { skinPicker } from './skin-picker.js';
@@ -113,14 +114,7 @@ function heroStats(hero) {
   edition.className = 'guide-edition';
   const hp = element('div');
   hp.className = 'guide-hp';
-  const orbs = element('span');
-  orbs.setAttribute('aria-hidden','true');
-  for (let i = 0; i < hero.hp; i++) {
-    const orb = element('i');
-    if (i >= hero.startHp) orb.className = 'empty';
-    orbs.append(orb);
-  }
-  hp.append(orbs,hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力');
+  hp.append(healthMeter(hero.startHp,hero.hp),hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力');
   heading.append(edition,hp);
   stats.append(kingdom,heading);
   return stats;

@@ -121,15 +121,11 @@
 .role-lord {background:#962e20}.role-loyal{background:#8a601c}
 .role-rebel{background:#216143}.role-spy{background:#5f3b73}
 .life {
-  display:flex;flex-direction:column;align-items:center;gap:2.4cqw;top:23%;right:2%;padding:2.3cqw 2.6cqw;
-  border-radius:12cqw;background:#0c151ec9;box-shadow:0 0 0 1px #d4b68150;
+  --fish-size:10cqw;
+  flex-direction:column;gap:1.15cqw;top:21%;right:2%;padding:1.5cqw;
+  border-radius:12cqw;background:#08131fec;box-shadow:0 0 0 1px #d4b68157;
 }
-.life b {font:700 clamp(10px,8cqw,17px)/1 Georgia,serif}
-.jade {
-  display:block;width:7.6cqw;height:9.1cqw;border-radius:69% 31% 67% 33%;transform:rotate(21deg);
-  border:1px solid #a09673;background:#171b1c;
-}
-.jade.full {border-color:#d4f0a0;background:radial-gradient(ellipse at 35% 21%,#ffffde 0%,#a5e275 33%,#2ba663 75%,#0a5846);box-shadow:0 0 4px #60f0ad70}
+.life b {font:700 clamp(10px,8cqw,17px)/1 Georgia,serif;color:var(--ivory);white-space:nowrap}
 .fighter-count {
   display:flex;align-items:center;gap:2px;left:2%;bottom:2%;padding:1px 4px;
   font:700 clamp(11px,10cqw,18px)/1.2 Georgia,serif;background:#06111ee3;border:1px solid #bf9b61;
@@ -427,8 +423,13 @@
   .card-planning :is([data-control="confirm-card"],[data-control="cancel-card"]) {min-width:60px;font-size:.87rem}
   .phase-track {font-size:.72rem}
 }
-@media(max-width:385px) {
+@media(max-width:415px) {
   .capacity {display:none}
+}
+@media(max-width:355px) {
+  .deck-counts span+span {display:none}
+}
+@media(max-width:385px) {
   .battle-tool {padding:3px 5px;min-width:30px}
   .battle-tools {gap:0}
   .battle-seal {width:22px;height:23px;font-size:17px}
@@ -450,7 +451,7 @@
   .phase-track {height:auto}
   .battlefield:not(.drafting) {padding-block:10px 5px;gap:6px}
 }
-@media(max-height:530px) and (min-aspect-ratio:4/3) {
+@media(max-height:530px) and (min-aspect-ratio:5/4) {
   .battle-view {--battle-card-width:clamp(48px,15dvh,76px);--dock-height:calc(var(--battle-card-width) * 1.54 + 44px);min-height:320px}
   .battle-header {min-height:34px;padding:0 8px;flex-wrap:nowrap}
   .battle-seal {width:22px;height:23px;font-size:16px}
@@ -478,10 +479,22 @@
   .skill-button {width:100%;min-height:24px;padding:2px;font-size:.75rem}
   .battle-subtitle {font-size:.7rem;padding:1px 8px}
 }
-@media(max-height:530px) and (max-width:730px) and (min-aspect-ratio:4/3) {
+@media(max-height:530px) and (max-width:730px) and (min-aspect-ratio:5/4) {
   .battle-header:has(.phase-track) .deck-counts {display:none}
   .phase-track {margin-inline:auto}
   .phase-track span:not(.current) {display:none}
+}
+@media(max-height:375px) and (min-aspect-ratio:5/4) {
+  /* Leave each opponent enough height for the portrait, health and seat label. */
+  .battlefield[data-seats] {grid-template-rows:minmax(0,1.9fr) minmax(0,1fr)}
+  .battlefield[data-seats="5"] {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-areas:"s4 s3 s2 s1" "desk desk desk desk";
+  }
+  .battlefield[data-seats="8"] {
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    grid-template-areas:"s7 s6 s5 s4 s3 s2 s1" "desk desk desk desk desk desk desk";
+  }
 }
 @container (max-width:124px) {
   .fighter-banner {width:21cqw}
@@ -490,19 +503,37 @@
   .fighter-state,.field-flags {font-size:10px;padding:1px 3px;line-height:1.2}
   .role-badge {padding:0 2px}
   .fighter-equipment {font-size:9cqw}
-  .life {gap:1.8cqw;top:25%}
+  .life {top:24%;--fish-size:9.7cqw;gap:1cqw}
   .fighter-state.fighter-choice {padding-inline:2px}
 }
 @container (max-width:86px) {
   .fighter-count svg,.activity-pip,.fighter-equipment {display:none}
   .fighter-caption {font-size:9px}
   .fighter-state {padding:0 2px;font-size:9px}
-  .fighter-state.fighter-choice {font-size:0;padding:2px 4px}
+  .fighter-state.fighter-choice {font-size:0;padding:0 2px}
   .fighter-state.fighter-choice::before {content:'可选';font-size:10px}
   .fighter.target-chosen .fighter-choice::before {content:'已选'}
-  .fighter-count {font-size:10px}
-  .field-flags {font-size:9px;bottom:23%;padding:0 1px}
-  .fighter-banner {border:0}
+  .fighter-count {font-size:10px;left:23%;padding:0 1px}
+  .field-flags {font-size:9px;bottom:29px;right:2%;padding:0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fighter-banner {left:0;border:0;max-height:calc(100% - 13px);padding:0 0 2cqw;clip-path:none}
+  .faction-mark {padding:0}
+  .fighter-name {margin-top:1cqw}
+  .fighter-frame:has(.life) :is(.fighter-count,.fighter-state) {bottom:14px}
+  .life {
+    --fish-size:min(16cqw,11px);
+    inset:auto 0 0;flex-direction:row;justify-content:center;gap:1px;
+    height:13px;padding:1px;border-radius:0;background:#0a1521;
+  }
+  .life b {font-size:10px}
+}
+@container (max-width:60px) {
+  .fighter-caption {padding-block:0;line-height:1.2}
+  .role-badge {font-size:9px;line-height:1.1;top:0}
+  .field-flags {font-size:8px;line-height:1.15;bottom:28px}
+  .fighter-name {font-size:13cqw}
+  .fighter-name.long-name {font-size:10cqw}
+  .fighter-state.fighter-choice::before {content:'选'}
+  .fighter.target-chosen .fighter-choice::before {content:'✓'}
 }
 @container (max-width:320px) {
   .public-plays {gap:4px}
@@ -521,4 +552,11 @@
   .public-play figcaption {font-size:10px;line-height:1.2;padding:1px 2px;max-width:86px}
   .stock {gap:6px}
   .stock-label {font-size:.65rem;padding:0 6px}
+}
+@container (max-height:65px) and (min-width:330px) {
+  .public-play {display:flex;align-items:center}
+  .public-play .bcard {--bc-w:min(55cqh,33px)}
+  .public-play .bcard-type {display:none}
+  .public-play .bcard-corner {font-size:9px}
+  .public-play figcaption {flex-direction:column;gap:0}
 }

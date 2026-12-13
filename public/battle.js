@@ -1,4 +1,4 @@
-import { el, button, portrait, factions } from './battle-ui.js';
+import { el, button, portrait, factions, icon, healthMeter } from './battle-ui.js';
 import { draftPanel } from './draft.js';
 import { toggleBattleSound } from './hero-media.js';
 import { cardImageUrl, hasVoiceCatalog, portraitImage, skinChoices } from './local-media.js';
@@ -15,15 +15,6 @@ const slotIcons = {weapon:'swords', armor:'armor', offhorse:'horse', defhorse:'h
 const events = { use: '使用', respond: '响应', judge: '判定' };
 const phases = ['准备', '判定', '摸牌', '出牌', '弃牌', '结束'];
 
-function icon(id) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('aria-hidden', 'true');
-  const use = document.createElementNS(svg.namespaceURI, 'use');
-  use.setAttribute('href', '#i-' + id);
-  svg.append(use);
-  return svg;
-}
-
 function toolButton(label, symbol, click) {
   const node = button(null, 'battle-tool', click, 'tool-' + symbol);
   node.append(icon(symbol),el('span','',label));
@@ -35,15 +26,6 @@ function toolButton(label, symbol, click) {
 function who(view, seat) {
   const player = view.game.players[seat];
   return player?.hero || view.names[seat] || (seat + 1) + '号位';
-}
-
-function life(hp, max) {
-  const row = el('span', 'life');
-  row.setAttribute('aria-label', '体力 ' + hp + '/' + max);
-  row.title = '体力 ' + hp + '/' + max;
-  if (max > 5 || hp < 0) row.append(el('i','jade full'),el('b','',hp + '/' + max));
-  else for (let i = 0; i < max; i++) row.append(el('i', i < hp ? 'jade full' : 'jade'));
-  return row;
 }
 
 function roleBadge(role) {
@@ -80,9 +62,14 @@ function fighter(view, player, selection, inspect) {
   hand.append(icon('cards'), document.createTextNode(String(player.handCount)));
   hand.setAttribute('aria-label', '手牌 ' + player.handCount + ' 张');
   frame.append(portrait(player.portrait || player.hero,player.skinId,artNotice), banner, roleBadge(player.role));
-  const vitals = el('span','fighter-vitals');
-  vitals.append(hand);
-  if (player.maxHp) vitals.append(life(player.hp, player.maxHp));
+  frame.append(hand);
+  if (player.maxHp) {
+    const life = healthMeter(player.hp,player.maxHp,{compact:player.maxHp > 5 || player.hp < 0});
+    life.classList.add('life');
+    life.id = 'life-' + player.seat;
+    node.setAttribute('aria-describedby',artNotice.id + ' ' + life.id);
+    frame.append(life);
+  }
   const state = acting && !turn ? '行动中' :
     turn && view.status === 'playing' ? gamePhase(view.game) : '';
   if (state) frame.append(el('span','fighter-state',state));
@@ -103,7 +90,6 @@ function fighter(view, player, selection, inspect) {
     for (const card of player.equip) items.append(icon(slotIcons[card.slot] || 'cards'));
     frame.append(items);
   }
-  frame.append(vitals);
   node.append(frame, caption, artNotice);
   return node;
 }

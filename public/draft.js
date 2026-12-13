@@ -1,18 +1,16 @@
-import { el, button, portrait, factions } from './battle-ui.js';
+import { el, button, portrait, factions, healthMeter } from './battle-ui.js';
 import { portraitImage, skinChoices } from './local-media.js';
 import { skinPicker } from './skin-picker.js';
 
 let draftState;
 
 function healthLine(label) {
-  const stats = el('span','draft-stats');
-  stats.title = label;
-  const hp = label.match(/^(\d+) 体力$/);
-  if (hp && Number(hp[1]) <= 5) {
-    for (let i = 0; i < Number(hp[1]); i++) stats.append(el('i'));
-  } else {
-    stats.textContent = label;
-  }
+  const full = label.match(/^(\d+) 体力$/);
+  const split = label.match(/^起始 (\d+) \/ 上限 (\d+)$/);
+  if (!full && !split) return el('span','draft-stats',label);
+  const current = Number((full || split)[1]);
+  const stats = healthMeter(current,full ? current : Number(split[2]));
+  stats.classList.add('draft-stats');
   return stats;
 }
 

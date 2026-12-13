@@ -54,15 +54,8 @@
   background:linear-gradient(transparent,#08121ac7 48%,#091523 90%); text-shadow:0 2px 5px #060c16;
 }
 .draft-name {font:400 min(16cqi,38px)/1 var(--brush); white-space:nowrap}
-.draft-stats {
-  display:flex; gap:3.5cqi; align-items:center;
-  color:#b0edd3; font:600 clamp(7px,8cqi,15px)/1 var(--sans); white-space:nowrap;
-}
-.draft-stats i {
-  display:block; width:clamp(6px,5cqi,11px); aspect-ratio:.8; transform:rotate(32deg);
-  border-radius:80% 15% 80% 25%; border:1px solid #9adeb8;
-  background:radial-gradient(ellipse at 30% 40%,#fff6ab,#45bd82 40%,#146154 83%); box-shadow:0 0 5px #4dda9b70;
-}
+.draft-stats {--fish-size:min(10cqi,21px);gap:2cqi;white-space:nowrap}
+.draft-stats:has(> :nth-child(7)) {--fish-size:min(9cqi,19px);gap:1.25cqi}
 .draft-faction {
   position:absolute; top:0; left:5%; display:grid; place-items:center; padding:2% 0 5%; width:21%; height:21%;
   clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%); border-inline:1px solid #edd39b;

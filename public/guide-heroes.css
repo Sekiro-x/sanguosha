@@ -173,16 +173,10 @@ button.guide-hero:is(:hover, :focus-visible) {border-color: #ffd797; background:
 }
 .guide-hero-copy .guide-edition {color: #ead7ae; font: 500 .93rem/1.5 var(--sans)}
 .guide-hero-copy p.guide-edition {margin-top: 12px; color: var(--guide-muted); font-size: .83rem}
-.guide-hp, .guide-hp span {display: flex; align-items: center; gap: 5px}
-.guide-hp {gap: 10px; margin-top: 5px; flex-wrap: wrap; font: 500 .87rem/1.55 var(--sans); color: #d3dedc}
-.guide-hp i {
-  width: 14px;
-  height: 14px;
-  border: 1px solid #cac58f;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 26%, ivory, #7aefbe 17%, #27a276 50%, #09523e 80%);
+.guide-hp {
+  display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-top:5px;
+  font:500 .87rem/1.55 var(--sans);color:#d3dedc;
 }
-.guide-hp .empty {background: #0c1823}
 .guide-hero-copy .guide-hero-skill {
   padding: 5px 0;
   color: #eee7d8;
