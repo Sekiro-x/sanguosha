@@ -27,6 +27,7 @@ function face(card, option, onSelect, publicFace) {
   const description = [name, suit?.name, rank, type].filter(Boolean).join('，');
   const element = node(option ? 'button' : 'div', 'bcard');
   if (publicFace) element.classList.add('bcard--public');
+  else element.dataset.name = name;
   if (option) {
     element.type = 'button';
     element.classList.add('bcard--playable');

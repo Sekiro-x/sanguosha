@@ -81,6 +81,51 @@ function appendVoices(parent,lines,audio) {
   parent.append(status);
 }
 
+function skinSwitcher(skins,initialSkin,onChange) {
+  const picker = skinPicker(skins,initialSkin,onChange);
+  const select = picker.querySelector('select');
+  if (!select) return picker;
+  const controls = element('div');
+  controls.className = 'guide-skin-switch';
+  for (const offset of [-1,1]) {
+    const button = element('button',offset < 0 ? '‹' : '›');
+    button.type = 'button';
+    button.setAttribute('aria-label',offset < 0 ? '上一款皮肤' : '下一款皮肤');
+    button.onclick = () => {
+      select.selectedIndex = (select.selectedIndex + offset + skins.length) % skins.length;
+      onChange(select.value);
+    };
+    controls.append(button);
+  }
+  controls.firstChild.after(picker);
+  return controls;
+}
+
+function heroStats(hero) {
+  const stats = element('div');
+  stats.className = 'guide-hero-stats';
+  const kingdom = element('span',hero.kingdom);
+  kingdom.className = 'guide-kingdom';
+  kingdom.dataset.kingdom = hero.kingdom;
+  kingdom.title = hero.kingdom + '势力';
+  const heading = element('div');
+  const edition = element('div',hero.edition + ' · ' + hero.pack);
+  edition.className = 'guide-edition';
+  const hp = element('div');
+  hp.className = 'guide-hp';
+  const orbs = element('span');
+  orbs.setAttribute('aria-hidden','true');
+  for (let i = 0; i < hero.hp; i++) {
+    const orb = element('i');
+    if (i >= hero.startHp) orb.className = 'empty';
+    orbs.append(orb);
+  }
+  hp.append(orbs,hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力');
+  heading.append(edition,hp);
+  stats.append(kingdom,heading);
+  return stats;
+}
+
 export function renderHeroDetail(body,hero) {
   const audio = guideAudio();
   const detail = element('div');
@@ -124,15 +169,10 @@ export function renderHeroDetail(body,hero) {
       if (request === selection) voices.removeAttribute('aria-busy');
     }
   }
-  figure.append(skinPicker(skins,initialSkin,showSkin),frame);
+  figure.append(skinSwitcher(skins,initialSkin,showSkin),frame);
   const info = element('section');
   info.className = 'guide-hero-copy';
-  const edition = element('div', hero.edition + ' · ' + hero.pack);
-  edition.className = 'guide-edition';
-  const hp = hero.startHp < hero.hp ? '起始体力 ' + hero.startHp + ' / 上限 ' + hero.hp : hero.hp + ' 体力';
-  const stats = element('p',hero.kingdom + '势力 · ' + hp);
-  stats.className = 'guide-hero-stats';
-  info.append(edition,stats,editionNote,element('h4','武将技能'));
+  info.append(heroStats(hero),editionNote,element('h4','武将技能'));
   for (const text of hero.skills) {
     const line = element('p');
     line.className = 'guide-hero-skill';
@@ -172,6 +212,16 @@ function filterFields(filters) {
     label.append(control);
     fields.append(label);
   }
+  const kingdoms = element('div');
+  kingdoms.className = 'guide-kingdoms';
+  kingdoms.setAttribute('role','group');
+  kingdoms.setAttribute('aria-label','按势力筛选');
+  for (const id of ['','魏','蜀','吴','群','神']) {
+    const option = element('button',id || '全部');
+    option.type = 'button';
+    option.dataset.kingdom = id;
+    kingdoms.append(option);
+  }
   const bar = element('div');
   bar.className = 'guide-result-bar';
   const count = element('span');
@@ -179,13 +229,14 @@ function filterFields(filters) {
   const reset = element('button','重置筛选');
   reset.id = 'guide-reset';
   reset.type = 'button';
-  bar.append(count,reset);
+  bar.append(kingdoms,count,reset);
   filters.replaceChildren(fields,bar);
-  return {search,series,pack,count,reset};
+  return {search,series,pack,kingdoms,count,reset};
 }
 
 export function renderHeroes(filters,body,heroes,openHero) {
-  const {search,series,pack,count,reset} = filterFields(filters);
+  const {search,series,pack,kingdoms,count,reset} = filterFields(filters);
+  let kingdom = '';
   const grid = element('div');
   grid.className = 'guide-hero-grid';
   const empty = element('p','没有找到符合条件的武将。');
@@ -225,12 +276,15 @@ export function renderHeroes(filters,body,heroes,openHero) {
     let total = 0;
     for (const {hero,button,names} of entries) {
       const inPack = (!series.value || hero.series === series.value) && (!pack.value || hero.pack === pack.value);
-      button.hidden = !inPack || !names.some(value => value.includes(query));
+      button.hidden = !inPack || (kingdom && hero.kingdom !== kingdom) || !names.some(value => value.includes(query));
       if (!button.hidden) total++;
     }
     count.textContent = '共 ' + total + ' 名武将';
     empty.hidden = total > 0;
-    reset.disabled = !series.value && !search.value;
+    reset.disabled = !series.value && !search.value && !kingdom;
+    for (const option of kingdoms.children) {
+      option.setAttribute('aria-pressed',String(option.dataset.kingdom === kingdom));
+    }
     lastSeries = series.value;
     lastPack = pack.value;
     body.scrollTop = 0;
@@ -241,8 +295,14 @@ export function renderHeroes(filters,body,heroes,openHero) {
   series.addEventListener('change',() => { updatePacks(); filter(); });
   pack.addEventListener('change',filter);
   search.addEventListener('input',filter);
+  for (const option of kingdoms.children) {
+    option.onclick = () => {
+      kingdom = option.dataset.kingdom;
+      filter();
+    };
+  }
   reset.addEventListener('click',() => {
-    series.value = search.value = '';
+    series.value = search.value = kingdom = '';
     updatePacks();
     filter();
     search.focus();

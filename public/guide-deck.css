@@ -1,73 +1,47 @@
-.deck-index {
-  --deck-line: #485549;
-  --deck-muted: #b7b9a8;
-  color: #ece7d6;
+.deck-index-toolbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 3px;
+  border-block: 1px solid var(--guide-line);
+  background: #0e1e2a;
 }
 .deck-index-summary {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: .62rem;
-  margin: 0 0 .65rem;
+  gap: .6rem;
+  margin-left: 10px;
+  color: var(--guide-muted);
+  font-size: .86rem;
 }
 .deck-index-summary strong {
   color: #f4dfb1;
-  font: 600 1.35rem/1.45 var(--serif);
-}
-.deck-index-summary span {
-  color: #c4bfab;
-  font-size: .86rem;
+  font: 600 1.23rem/1.45 var(--serif);
 }
 .deck-index-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  padding: 0 0 .75rem;
+  gap: 3px;
 }
-.deck-index-filter {
-  padding: 4px 10px;
-  min-height: 36px;
-  border: 1px solid #586354;
-  border-radius: 3px;
-  background: #223029;
-  color: #dfdfca;
-  font: 500 .88rem/1.4 var(--sans);
-}
-.deck-index-filter[aria-pressed=true] {
-  border-color: #ceb37b;
-  background: #49432e;
-  color: #fff0c6;
-}
-.deck-index-filter:hover {
-  border-color: #cfb885;
-}
-.deck-index :is(a,button):focus-visible {
-  outline: 2px solid #f3d58c;
-  outline-offset: 2px;
-}
-.deck-index-group + .deck-index-group {
-  margin-top: 1.1rem;
-}
-.deck-index-group[hidden] {
-  display: none;
-}
+.deck-index-filter {padding-inline: 12px; font-size: .9rem}
+.deck-index-group + .deck-index-group {margin-top: 1rem}
 .deck-index-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  padding: .4rem 0;
-  border-bottom: 1px solid #8e7e58;
+  padding: 14px 0 9px;
 }
-.deck-index-heading h3 {
-  margin: 0;
-  color: #e8d4a8;
-  font: 600 1rem/1.5 var(--serif);
-}
+.deck-index-heading h3 {margin: 0}
 .deck-index-heading > span,
 .deck-card-count {
   flex: none;
-  color: var(--deck-muted);
+  color: var(--guide-muted);
   font: .8rem/1.45 var(--sans);
   font-variant-numeric: tabular-nums;
 }
@@ -75,7 +49,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(min(100%,19.2rem),1fr));
   align-items: stretch;
-  gap: 0 1rem;
+  gap: 12px;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -83,14 +57,15 @@
 .deck-card-entry {
   display: grid;
   grid-template-columns: auto minmax(0,1fr);
-  align-items: start;
-  gap: 10px;
+  align-items: center;
+  gap: 16px;
   min-width: 0;
-  padding: .7rem 0;
-  border-bottom: 1px solid var(--deck-line);
+  padding: 14px;
+  border: 1px solid #9b895c66;
+  background: linear-gradient(120deg, #253643ad, #101e2ade);
 }
 .deck-card-entry > .bcard {
-  --battle-public-card-width: 52px;
+  --battle-public-card-width: clamp(64px, 8vw, 88px);
   margin: 2px 0;
 }
 .deck-card-info {
@@ -105,12 +80,12 @@
 .deck-card-title {
   margin: 0;
   color: #f4dfb7;
-  font: 600 1.04rem/1.35 var(--serif);
+  font: 600 1.12rem/1.35 var(--serif);
 }
 .deck-card-faces {
   display: grid;
   gap: 2px;
-  margin: 5px 0 2px;
+  margin: 7px 0 3px;
 }
 .deck-face-row {
   display: grid;
@@ -148,7 +123,7 @@
 .deck-card-source {
   display: inline-block;
   padding: 2px 0;
-  color: #c4b48e;
+  color: #c7b793;
   font: .77rem/1.5 var(--sans);
   text-decoration-color: #817957;
   text-underline-offset: 3px;
@@ -162,8 +137,16 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@media (max-width: 550px) {
-  .deck-index-filter { min-height: 38px; padding-inline: 7px; font-size: .82rem; }
-  .deck-card-entry { padding-block: .6rem; }
-  .deck-card-source { padding: 4px 1px; }
+@media (max-width: 660px) {
+  .deck-index-toolbar {gap: 6px; padding-block: 5px}
+  .deck-index-summary {margin-left: 0}
+  .deck-index-summary strong {font-size: .95rem}
+  .deck-index-filters {width: 100%; gap: 1px}
+  .deck-index-filter {flex: 1 auto; min-height: 35px; padding-inline: 2px; font-size: .8rem}
+  .deck-index-list {grid-template-columns: 1fr}
+  .deck-card-entry {gap: 10px; padding: 10px}
+  .deck-card-source {padding: 4px 1px}
+}
+@media (max-height: 500px) {
+  .deck-index-toolbar {position: static}
 }

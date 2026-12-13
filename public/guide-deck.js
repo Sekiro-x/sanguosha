@@ -97,6 +97,7 @@ export function renderDeck(body, deck) {
     button.addEventListener('click',() => {
       for (const [type,control] of buttons) control.setAttribute('aria-pressed',String(type === key));
       for (const [type,group] of groups) group.hidden = key !== 'all' && type !== key;
+      body.scrollTop = 0;
     });
     buttons.set(key,button);
     filters.append(button);
@@ -117,6 +118,8 @@ export function renderDeck(body, deck) {
     groups.set(type,group);
     results.append(group);
   }
-  section.append(summary,filters,results);
+  const toolbar = element('div','deck-index-toolbar');
+  toolbar.append(summary,filters);
+  section.append(toolbar,results);
   body.replaceChildren(section);
 }

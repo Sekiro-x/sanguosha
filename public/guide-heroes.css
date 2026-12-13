@@ -1,102 +1,263 @@
 .guide-hero-fields {
-  display:grid;
-  grid-template-columns:minmax(160px,1.5fr) repeat(2,minmax(0,1fr));
-  gap:12px;margin-top:10px;
+  display: grid;
+  grid-template-columns: minmax(180px, 1.3fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 24px);
 }
-.guide-hero-fields label {
-  display:grid;gap:4px;min-width:0;margin:0;
-  color:#c9c3ad;font:500 .8rem/1.4 var(--sans);
+.guide-hero-fields label, .guide-hero-detail .skin-picker {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  gap: 9px;
+  color: #e9cea0;
+  white-space: nowrap;
+  font: 500 .9rem/1.4 var(--sans);
 }
-.guide-hero-fields :is(input,select) {
-  box-sizing:border-box;width:100%;min-width:0;min-height:39px;padding:6px 10px;
-  color:#f2e6c9;background:#14231c;border:1px solid #63705d;border-radius:2px;
-  font:400 .9rem/1.45 var(--sans);
+.guide-hero-fields :is(input, select), .guide-hero-detail .skin-picker select {
+  min-height: 40px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid #9c8b657e;
+  background: #081622ea;
+  color: #f2ead9;
+  font: 400 .92rem/1.4 var(--sans);
 }
-.guide-hero-fields input::placeholder {color:#a5ad9b}
-.guide-hero-fields select:disabled {opacity:.55}
+.guide-hero-fields input::placeholder {color: #a2b0bd}
+.guide-hero-fields select:disabled {opacity: .7}
 .guide-result-bar {
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin:6px 0;color:#b9c2af;font-size:.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 16px;
+  color: var(--guide-muted);
+  font-size: .86rem;
 }
+.guide-result-bar [role="status"] {margin-left: auto}
 #guide-reset {
-  padding:3px 1px 3px 8px;min-height:30px;border:0;background:none;
-  color:#e1c58e;font:500 .83rem/1.4 var(--sans);
+  padding: 3px 0;
+  min-height: 34px;
+  border: none;
+  background: none;
+  color: #f6cd85;
+  font: 500 .87rem/1.4 var(--sans);
 }
-#guide-reset:disabled {opacity:.5}
+#guide-reset:enabled:hover {text-decoration: underline}
+.guide-kingdoms {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(5, 1fr);
+  gap: 2px;
+}
+.guide-kingdoms button {padding: 0 12px; min-height: 32px}
+.guide-kingdoms button[data-kingdom]:not([data-kingdom=""]) {
+  color: var(--crest);
+  font: 400 1.36rem/1 var(--brush);
+}
+.guide-shell [data-kingdom="魏"] {--crest: #a6ceff; --field: #315891}
+.guide-shell [data-kingdom="蜀"] {--crest: #ffa893; --field: #9a392e}
+.guide-shell [data-kingdom="吴"] {--crest: #8de1b6; --field: #176451}
+.guide-shell [data-kingdom="群"] {--crest: #e0d1f6; --field: #534667}
+.guide-shell [data-kingdom="神"] {--crest: #ffd277; --field: #885821}
+.guide-shell .guide-kingdoms button[aria-pressed="true"]:not([data-kingdom=""]) {
+  background: linear-gradient(#ffffff20, #0002), var(--field);
+  color: #fff2db;
+}
 .guide-hero-grid {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;
-  gap:clamp(8px,1.25vw,15px) clamp(5px,1vw,12px);padding:2px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(8px, 1.5vw, 18px) clamp(5px, 1.1vw, 14px);
+  padding: 3px;
 }
 button.guide-hero {
-  display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%;padding:0;
-  border:1px solid #756c51;border-radius:2px;background:#203127;color:#f2e2bd;
+  display: grid;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #ac9162;
+  background: var(--guide-rise);
+  color: #f9e5b5;
+  box-shadow: 0 5px 10px #0004;
 }
-.guide-hero>.hero-likeness {width:100%}
-.guide-hero>.hero-likeness:not(.has-image) {aspect-ratio:574/761}
-.guide-hero>.hero-likeness>img {display:block;width:100%;height:auto;object-fit:contain}
+.guide-hero > .hero-likeness {width: 100%}
+.guide-hero > .hero-likeness:not(.has-image), .guide-skin-frame .hero-likeness:not(.has-image) {aspect-ratio: 574/761}
+.guide-hero > .hero-likeness > img {height: auto; object-fit: contain}
 .guide-hero-name {
-  display:block;min-width:0;padding:5px 2px;border-top:1px solid #6e684e;
-  text-align:center;overflow-wrap:anywhere;font:600 clamp(.82rem,1.55vw,1.12rem)/1.4 var(--serif);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 7px 2px;
+  border-top: 1px solid #d4b075c4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 2px #0007;
+  font: 400 clamp(.82rem, 2.6vw, 1.55rem)/1.2 var(--brush);
 }
-.guide-hero-empty {margin:18px 0;padding:15px;border:1px dashed #687357;color:#d2d4bf;text-align:center}
+.guide-hero-name::before, .guide-hero-name::after {
+  content: '';
+  flex: 1;
+  max-width: 2rem;
+  height: 1px;
+  margin-inline: 7px;
+  background: linear-gradient(90deg, transparent, #b59a6d);
+}
+.guide-hero-name::after {transform: scaleX(-1)}
+.guide-hero-empty {margin: 18px 0; padding: 15px; color: #e1d4bc; text-align: center}
+button.guide-hero:is(:hover, :focus-visible) {border-color: #ffd797; background: var(--guide-red)}
+
+/* The artwork stays in sight when reading long skill lists or auditioning voice lines. */
 .guide-hero-detail {
-  display:grid;grid-template-columns:minmax(145px,.72fr) minmax(0,1.65fr);align-items:start;
-  gap:clamp(14px,2.2vw,28px);padding:clamp(12px,2.1vw,23px);
+  display: grid;
+  grid-template-columns: minmax(210px, 40%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2.6vw, 32px);
+  padding: 5px;
 }
-.guide-hero-detail figure {margin:0;min-width:0}
-.guide-hero-detail .skin-picker {margin:0 0 8px}
-.guide-skin-frame {max-width:100%;background:#15231b;border:1px solid #776f53}
-.guide-skin-frame .hero-likeness {width:100%}
-.guide-skin-frame .hero-likeness:not(.has-image) {aspect-ratio:574/761}
-.guide-skin-frame img {height:auto;object-fit:contain}
-.guide-hero-copy {min-width:0}
+.guide-hero-detail figure {
+  position: sticky;
+  top: 5px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+}
+.guide-skin-frame {
+  display: grid;
+  align-items: center;
+  max-width: 100%;
+  border: 1px solid #e4c287;
+  outline: 1px solid #bd9b5d88;
+  outline-offset: 3px;
+  box-shadow: 0 7px 24px #0006;
+  background: #081621;
+}
+.guide-skin-frame .hero-likeness {width: 100%; max-height: calc(77dvh - 90px); background: transparent}
+.guide-skin-frame img {height: auto; max-height: inherit; object-fit: contain}
+.guide-skin-switch {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  gap: 6px;
+  align-items: center;
+}
+.guide-skin-switch button {
+  min-height: 40px;
+  border: 1px solid #a48a5c;
+  color: var(--ivory);
+  background: var(--guide-rise);
+  font: 1.6rem/1 Georgia, serif;
+}
+.guide-skin-switch button:hover {background: var(--guide-red)}
+.guide-hero-detail .skin-picker {justify-content: center}
+.guide-hero-detail .skin-picker select {border-color: #a48a5c; text-align: center}
+.guide-skin-switch .skin-picker span {position: absolute; clip-path: inset(50%)}
+.guide-hero-copy {min-width: 0}
 .guide-hero-stats {
-  margin:0 0 8px;color:#d8c69e;font:500 .88rem/1.55 var(--sans);overflow-wrap:anywhere;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--guide-line);
 }
-.guide-edition {color:#b9c1a9;font:.77rem/1.4 var(--sans);margin:0 0 5px}
-.guide-hero-copy h4 {color:#f0d9a9;font:650 1.07rem/1.5 var(--serif);margin:0 0 5px}
+.guide-kingdom {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 52px;
+  border: 1px solid #d4b97c;
+  box-shadow: inset 0 0 0 3px var(--field), inset 0 0 0 4px #ffe29a80;
+  background: radial-gradient(ellipse at top, #ffffff24, #0003), var(--field);
+  color: #fff0c9;
+  font: 400 2.2rem/1 var(--brush);
+}
+.guide-hero-copy .guide-edition {color: #ead7ae; font: 500 .93rem/1.5 var(--sans)}
+.guide-hero-copy p.guide-edition {margin-top: 12px; color: var(--guide-muted); font-size: .83rem}
+.guide-hp, .guide-hp span {display: flex; align-items: center; gap: 5px}
+.guide-hp {gap: 10px; margin-top: 5px; flex-wrap: wrap; font: 500 .87rem/1.55 var(--sans); color: #d3dedc}
+.guide-hp i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #cac58f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, ivory, #7aefbe 17%, #27a276 50%, #09523e 80%);
+}
+.guide-hp .empty {background: #0c1823}
 .guide-hero-copy .guide-hero-skill {
-  margin:0;padding:7px 0;border-bottom:1px solid #41513f;
-  color:#e0e3d0;font:.91rem/1.65 var(--sans);overflow-wrap:anywhere;
+  padding: 5px 0;
+  color: #eee7d8;
+  font: .95rem/1.8 var(--sans);
+  overflow-wrap: anywhere;
 }
-.guide-hero-skill b {color:#ecd19b}
-.guide-voices {margin-top:15px}
-.guide-voices:empty {display:none}
-.guide-voice-heading {border-top:1px solid #687153;padding-top:10px}
-.guide-hero-copy h5 {margin:9px 0 1px;color:#dbc69e;font:650 .91rem/1.45 var(--serif)}
-.guide-lines {list-style:none;margin:0;padding:0}
+.guide-hero-skill b {color: #f4cc87}
+.guide-voices:empty {display: none}
+.guide-hero-copy h5 {margin: 11px 0 2px; color: #f4cc87; font: 600 .98rem/1.45 var(--serif)}
+.guide-lines {list-style: none; margin: 0; padding: 0}
 .guide-lines li {
-  display:flex;align-items:center;gap:7px;min-width:0;padding:4px 0;
-  border-bottom:1px solid #3c4a3b;color:#d9dece;font:.88rem/1.55 var(--sans);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid #ab976445;
+  color: #dfded7;
+  font: .91rem/1.6 var(--sans);
 }
-.guide-lines li>span {flex:1;min-width:0;overflow-wrap:anywhere}
+.guide-lines li > span {flex: 1; min-width: 0; overflow-wrap: anywhere}
 .guide-listen {
-  flex:none;min-width:46px;min-height:33px;padding:3px 8px;
-  border:1px solid #8c7c59;border-radius:2px;background:#31402f;color:#f1d8a6;font:.82rem var(--sans);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 3px 12px;
+  border: 1px solid #a48a5c;
+  background: var(--guide-rise);
+  color: #f9dfaa;
+  font: .85rem var(--sans);
 }
-.guide-listen[aria-pressed=true] {background:#77503a;border-color:#cead79;color:#fff0c7}
-.guide-audio-status {color:#ecc09b;font-size:.82rem}
-.guide-audio-status:not(:empty) {margin-top:5px}
-.guide-hero:focus-visible,.guide-hero-detail button:focus-visible,.guide-hero-fields :is(input,select):focus-visible,#guide-reset:focus-visible {
-  outline:2px solid #edca89;outline-offset:1px;
+.guide-listen::before {
+  content: '';
+  width: 10px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-@media(hover:hover) {
-  button.guide-hero:hover {border-color:#c9ad76;background:#344338}
-  .guide-listen:hover {background:#48513a}
+.guide-listen[aria-pressed="true"] {background: var(--guide-red); color: #fff0c7}
+.guide-listen[aria-pressed="true"]::before {height: 10px; clip-path: none}
+.guide-audio-status {color: #ecc09b; font-size: .82rem}
+.guide-audio-status:not(:empty) {margin-top: 5px}
+@media (max-width: 710px) and (min-height: 501px), (max-width: 579px) {
+  .guide-hero-fields {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px}
+  .guide-hero-fields label {gap: 6px; font-size: .82rem}
+  .guide-hero-fields label:first-child {grid-column: 1/-1}
+  .guide-hero-fields :is(input, select) {min-height: 35px; padding: 4px 5px; font-size: .84rem}
+  .guide-result-bar {flex-wrap: wrap; gap: 2px; margin: 7px 0 4px}
+  .guide-result-bar [role="status"] {margin-left: 0}
+  .guide-kingdoms {width: 100%}
+  .guide-kingdoms button {padding: 0}
+  .guide-hero-name::before, .guide-hero-name::after {display: none}
+  .guide-hero-name {padding: 5px 1px}
+  .guide-hero-detail {grid-template-columns: minmax(0, 1fr); gap: 15px}
+  .guide-hero-detail figure {position: static; gap: 9px}
+  .guide-hero-detail .guide-skin-frame {justify-self: center; width: fit-content; min-width: 48%}
+  .guide-skin-frame .hero-likeness {max-height: min(33dvh, 320px)}
+  .guide-skin-frame .hero-likeness.has-image {container-type: normal}
+  .guide-skin-frame .portrait-notice {font-size: .78rem}
+  .guide-skin-frame img {width: auto; max-width: 100%; margin: 0 auto}
+  .guide-listen {min-height: 37px}
 }
-@media(max-width:620px) {
-  .guide-hero-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 9px}
-  .guide-hero-fields label:first-child {grid-column:1/-1}
-  .guide-hero-fields label {display:flex;align-items:center;gap:6px;white-space:nowrap}
-  .guide-hero-fields :is(input,select) {min-height:35px;padding:4px 5px;font-size:.84rem}
-  .guide-result-bar {margin:2px 0}
-  .guide-hero-detail {grid-template-columns:minmax(0,1fr);gap:15px;padding:12px}
-  .guide-hero-detail figure {
-    display:grid;grid-template-columns:minmax(86px,34%) minmax(0,1fr);
-    align-items:start;gap:11px;
-  }
-  .guide-hero-detail .guide-skin-frame {grid-column:1;grid-row:1}
-  .guide-hero-detail .skin-picker {grid-column:2;grid-row:1;margin:0}
-  .guide-hero-detail .skin-picker select {font-size:.85rem;min-height:35px}
-  .guide-listen {min-height:36px}
+@media (max-width: 380px) {
+  .guide-hero-fields label:not(:first-child) {font-size: 0; gap: 0}
+}
+@media (max-height: 500px) and (min-width: 580px) {
+  .guide-skin-switch {grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 4px}
+  .guide-skin-switch .skin-picker select {font-size: .82rem; padding-inline: 3px}
+  .guide-hero-fields label {font-size: 0; gap: 0}
+  .guide-hero-fields :is(input, select) {min-height: 34px; padding-block: 4px}
+  .guide-result-bar {margin: 5px 0}
+  .guide-kingdoms button {padding: 0 8px}
+  .guide-hero-detail {grid-template-columns: minmax(224px, 33%) minmax(0, 1fr)}
+  .guide-skin-frame .hero-likeness {max-height: calc(62dvh - 72px)}
 }

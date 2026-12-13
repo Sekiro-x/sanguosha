@@ -1,38 +1,16 @@
 .turn-clock {
-  --clock-ink: #f2dba2;
-  --clock-fill: #d7ad5d;
-  position: relative;
-  display: inline-flex;
-  box-sizing: border-box;
-  width: 75px;
-  align-items: baseline;
-  justify-content: center;
-  gap: 4px;
-  overflow: hidden;
-  padding: 3px 6px 5px;
-  border: 1px solid #978058;
-  border-radius: 3px;
-  background: #212822;
-  color: var(--clock-ink);
-  white-space: nowrap;
-  line-height: 1;
-  vertical-align: middle;
-  font-variant-numeric: tabular-nums;
+  --clock-ink:#ffe0a1;
+  --clock-fill:#f4c574;
+  --dial:48px;
+  position:relative;display:inline-flex;width:var(--dial);height:var(--dial);
+  align-items:baseline;justify-content:center;gap:1px;padding-top:calc(var(--dial) * .23);
+  border-radius:50%;border:1px solid #f6d08b;
+  background:radial-gradient(circle closest-side,#192836 76%,#493624 78%,#101723 81%,transparent 83%),
+    conic-gradient(var(--clock-fill) calc(100% * var(--clock-left,1)),#283542 0);
+  box-shadow:0 0 0 2px #09111d,0 0 0 3px #ad8956,0 2px 7px 4px #0005;
+  color:var(--clock-ink);white-space:nowrap;line-height:1;vertical-align:middle;
+  font-variant-numeric:tabular-nums;
 }
-.turn-clock strong {font: 700 1.12rem/1.1 var(--serif)}
-.turn-clock small {font: 500 .75rem/1.1 sans-serif}
-.turn-clock::after {
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  content: "";
-  background: var(--clock-fill);
-  transform: scaleX(var(--clock-left, 1));
-  transform-origin: left;
-}
-.turn-clock.urgent {
-  --clock-ink: #ffe5d2;
-  --clock-fill: #f49170;
-  border-color: #c58468;
-  background: #472b24;
-}
+.turn-clock strong {font:700 calc(var(--dial) * .51)/1 Georgia,serif}
+.turn-clock small {font:500 10px/1 var(--sans)}
+.turn-clock.urgent {--clock-ink:#ffb398;--clock-fill:#ff5736;border-color:#ff9967;box-shadow:0 0 0 2px #411611,0 0 12px 3px #ee401199}

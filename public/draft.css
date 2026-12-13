@@ -1,0 +1,270 @@
+/* 选将 */
+.battlefield.drafting {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto; place-items:center; isolation:isolate; overflow:auto;
+  padding:clamp(16px,3vh,40px) clamp(18px,4vw,72px);
+}
+.battlefield.drafting::after {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 44%,#6e8a9629 10%,#10212e26 58%,#06101b7a),
+    linear-gradient(#0715214d,#07152123 48%,#0715214d);
+}
+.draft-panel {
+  --frame:#d0ad6c; --card-gap:clamp(12px,1.7vw,24px); --lift:8px;
+  width:min(1160px,100%); display:grid; grid-template-columns:minmax(0,1fr);
+  gap:clamp(22px,4vh,46px); color:var(--ivory);
+}
+.draft-heading {position:relative; display:grid; justify-items:center; align-items:center; gap:10px}
+.draft-heading h2 {
+  display:flex; align-items:center; gap:.3em; color:#ffe4a4;
+  font:400 clamp(32px,3.3vw,50px)/1.18 var(--brush); letter-spacing:.09em; text-shadow:0 3px 6px #091119;
+}
+.draft-heading h2::before,.draft-heading h2::after {
+  content:""; width:clamp(60px,8vw,108px); height:15px;
+  background:linear-gradient(90deg,transparent,#eacf90) left center / calc(100% - 16px) 1px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M60 7 51 2 42 7 51 12Z' fill='%23ecc583'/%3E%3Cpath d='M8 3H29L38 9 51 1 59 7 51 13 38 5 29 11H8' stroke='%23cca465' stroke-width='.8' fill='none'/%3E%3C/svg%3E") right center / 60px 14px no-repeat;
+}
+.draft-heading h2::after {transform:rotate(180deg)}
+.draft-context {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 14px;
+  text-align:center; color:#ede6d3; font:500 .96rem/1.5 var(--sans); text-shadow:0 1px 4px #071520;
+}
+.draft-identity {
+  padding:2px 12px; border-block:1px solid #cbac6fb3; background:linear-gradient(90deg,transparent,#8a362b 20% 80%,transparent);
+  color:#ffe2a8; font:600 .94rem/1.55 var(--serif); white-space:nowrap;
+}
+.draft-heading .turn-clock-slot {position:absolute; right:3%; line-height:1}
+.draft-heading .turn-clock {--dial:74px; padding:0; align-items:center}
+.draft-heading .turn-clock strong {font-size:calc(var(--dial) * .39)}
+.draft-heading .turn-clock small {font-size:max(9px,calc(var(--dial) * .16)); margin-top:.55em}
+
+/* 立绘与选择标记 */
+.draft-list,.draft-lineup {display:flex; justify-content:center; align-items:center; gap:var(--card-gap); padding-block:var(--lift) 0}
+.draft-list[data-count="3"] {--card-gap:clamp(16px,3vw,44px)}
+.draft-choice,.draft-lineup>* {
+  position:relative; display:block; min-width:0; padding:3px; border:1px solid var(--frame); border-radius:5px;
+  background:linear-gradient(135deg,#a58654,#112333 18% 82%,#a58654); box-shadow:0 6px 18px #0008,inset 0 0 0 2px #111e29;
+  transition:box-shadow .18s,top .18s; top:0;
+}
+.draft-choice {flex:0 1 clamp(146px,23vh,224px); aspect-ratio:.704; color:#fff0d0; container-type:inline-size}
+.draft-list[data-count="3"] .draft-choice {flex-basis:clamp(170px,26vh,256px)}
+.draft-choice .portrait-art {inset:3px; border:1px solid #ffffff52; border-radius:2px}
+.draft-choice .portrait-art img {object-position:50% 25%}
+.draft-caption {
+  position:absolute; inset:auto 0 0; display:grid; gap:4cqi; justify-items:center; padding:27% 2% 6%;
+  background:linear-gradient(transparent,#08121ac7 48%,#091523 90%); text-shadow:0 2px 5px #060c16;
+}
+.draft-name {font:400 min(16cqi,38px)/1 var(--brush); white-space:nowrap}
+.draft-stats {
+  display:flex; gap:3.5cqi; align-items:center;
+  color:#b0edd3; font:600 clamp(7px,8cqi,15px)/1 var(--sans); white-space:nowrap;
+}
+.draft-stats i {
+  display:block; width:clamp(6px,5cqi,11px); aspect-ratio:.8; transform:rotate(32deg);
+  border-radius:80% 15% 80% 25%; border:1px solid #9adeb8;
+  background:radial-gradient(ellipse at 30% 40%,#fff6ab,#45bd82 40%,#146154 83%); box-shadow:0 0 5px #4dda9b70;
+}
+.draft-faction {
+  position:absolute; top:0; left:5%; display:grid; place-items:center; padding:2% 0 5%; width:21%; height:21%;
+  clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%); border-inline:1px solid #edd39b;
+  background:linear-gradient(90deg,#0005,transparent 28% 72%,#0005),var(--faction); box-shadow:inset 0 -2px 10px #0006;
+  color:#ffebbc; font:400 15cqi/1 var(--brush); text-shadow:0 2px 3px #0008;
+}
+.draft-choice::before {
+  content:""; position:absolute; z-index:1; inset:3px; pointer-events:none; border:1px solid #ccb27e80;
+  background:linear-gradient(135deg,var(--frame) 50%,transparent 52%) left top / 9px 9px no-repeat,
+    linear-gradient(45deg,var(--frame) 50%,transparent 52%) left bottom / 9px 9px no-repeat,
+    linear-gradient(-45deg,var(--frame) 50%,transparent 52%) right bottom / 9px 9px no-repeat,
+    linear-gradient(-135deg,var(--frame) 50%,transparent 52%) right top / 9px 9px no-repeat;
+}
+.draft-choice[aria-pressed=true] {
+  --frame:#ffe4a0; top:calc(-1 * var(--lift)); background:#eab75a;
+  box-shadow:0 0 0 2px #d4943c,0 0 0 3px #ffdc85,0 0 22px #eeb44ca1,0 12px 20px #0007;
+}
+.draft-choice[aria-pressed=true]::after {
+  content:""; position:absolute; top:3.5%; right:5%; z-index:1; width:clamp(19px,16cqi,34px); aspect-ratio:1;
+  border:1px solid #ffdf8e; border-radius:50%; box-shadow:0 1px 4px #0007,inset 0 0 0 2px #723421;
+  background:#ae3c24 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5L19 7' stroke='%23fff0bb' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/85% no-repeat;
+}
+.draft-choice[aria-pressed=true] .draft-name {color:#ffdf8e}
+.draft-choice .battle-portrait-note.portrait-notice {
+  position:absolute; inset:30% 4px auto; background:#091725d9; text-align:center;
+}
+@media (hover:hover) {
+  .draft-choice[aria-pressed=false]:hover {top:-4px; --frame:#ffe3ac; box-shadow:0 0 12px #ffdc8580}
+  .draft-leader:hover,.draft-own-hero:hover,.draft-actions>.battle-btn:hover {filter:brightness(1.15)}
+}
+
+/* 技能与出战 */
+.draft-detail {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(210px,18vw,246px); align-items:center;
+  gap:clamp(14px,2vw,26px); padding:clamp(14px,2.4vh,24px) clamp(18px,2.4vw,38px);
+  border:1px solid #ab9263; box-shadow:inset 0 0 0 4px #0b1720,inset 0 0 0 5px #9f845a5e,0 8px 22px #040b155e;
+  background:linear-gradient(110deg,#172938f5,#091520f5);
+}
+.draft-description {
+  display:flex; flex-direction:column; justify-content:safe center;
+  height:clamp(128px,20vh,198px); padding-right:6px; overflow:auto;
+  scrollbar-width:thin; scrollbar-color:#be9b62 #0f1c26;
+}
+.draft-selected {display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; padding-bottom:8px}
+.draft-selected strong {font:400 clamp(23px,2vw,32px)/1.15 var(--brush); color:#ffe3a2}
+.draft-selected small {color:#c1cbd2; font:.84rem/1.5 var(--sans)}
+.draft-selected small+small {border-left:1px solid #717064; padding-left:12px; color:#a8d8c2}
+.draft-description p {display:flex; gap:10px; align-items:baseline; font:.93rem/1.65 var(--sans); color:#e8e5da}
+.draft-description p+p {margin-top:7px}
+.draft-description b {
+  flex:none; padding-inline:8px; color:#ffdd95; border:1px solid #aa884d99; background:#b9893926;
+  font:600 .93rem/1.5 var(--serif); letter-spacing:.08em;
+}
+.draft-actions {display:grid; gap:12px; padding-left:clamp(14px,2vw,26px); border-left:1px solid #aa916061}
+.draft-appearance,.draft-actions {min-width:0}
+.draft-appearance .skin-picker {margin:0; color:#d4be96}
+.draft-appearance .skin-picker select {color:#f8eacb; background:#182b3a; border-color:#796745}
+.draft-actions>.battle-btn {
+  padding:6px; min-height:48px; min-width:0; border:1px solid #ecc17c; border-radius:2px;
+  color:#fff0c7; font:400 1.56rem/1 var(--brush); letter-spacing:.14em; text-indent:.14em;
+  background:linear-gradient(180deg,#c65b39 0%,#ab3e2e 50%,#842b22);
+  box-shadow:inset 0 0 0 2px #8a3027,inset 0 0 0 3px #f2c78080,0 3px 8px #0005;
+  text-shadow:0 1px 3px #602216;
+}
+
+/* 已公开武将与等待状态 */
+.draft-leader,.draft-own-hero {color:#ffdf9f; text-align:left}
+.draft-heading .draft-leader {
+  position:absolute; left:0; display:grid; grid-template-columns:60px auto; align-items:center;
+  gap:0 12px; padding:3px 16px 3px 3px; border:1px solid #bc9965b0;
+  background:linear-gradient(105deg,#251412db,#5e2c26db); box-shadow:0 2px 7px #0004;
+}
+.draft-heading .draft-leader>.hero-likeness {width:60px; height:72px; grid-row:1/3; border:1px solid #c39c6e}
+.draft-leader img,.draft-own-hero img {object-position:50% 25%}
+.draft-general-label {display:grid; gap:1px}
+.draft-general-label small,.draft-general-more {color:#e1d5be; font:.79rem/1.45 var(--sans)}
+.draft-general-label strong {font:600 1.12rem/1.35 var(--serif)}
+.draft-general-more {color:#ffcf8e}
+.draft-general-more::after {content:"  ›"}
+.draft-leader .battle-portrait-note,.draft-own-hero .battle-portrait-note {grid-column:1/-1}
+.draft-lineup>* {width:clamp(185px,27vh,255px); aspect-ratio:.68; container-type:inline-size; text-align:center}
+.draft-lineup .hero-likeness {position:absolute; inset:4px}
+.draft-lineup .draft-general-label {
+  position:absolute; inset:auto 4px 4px; padding:22% 0 19%;
+  background:linear-gradient(transparent,#08121ace 35%,#091523); color:#ffde95;
+}
+.draft-lineup .draft-general-label strong {font:400 16cqi/1.25 var(--brush)}
+.draft-lineup .draft-general-more {position:absolute; inset:auto 0 4%; font-size:.91rem}
+.draft-lineup .battle-portrait-note.portrait-notice {position:absolute; inset:23% 4px auto}
+.draft-back {
+  display:grid; place-items:center; color:#d5b577;
+  background:repeating-linear-gradient(45deg,transparent 0 10px,#d5b5770d 10px 11px),
+    repeating-linear-gradient(-45deg,transparent 0 10px,#d5b5770d 10px 11px),
+    radial-gradient(ellipse,#345063,#0a1826 80%);
+  box-shadow:0 6px 18px #0008,inset 0 0 0 5px #101a24,inset 0 0 0 6px #b6965b;
+}
+.draft-back span {display:grid; place-items:center; width:60%; aspect-ratio:1; border-radius:50%; border:4px double; font:400 40cqi/1 var(--brush)}
+
+/* 窄屏下五选一排成两行，所有候选均可直接看见 */
+@media (max-width:950px),(max-height:640px) {
+  .draft-panel {gap:20px; --card-gap:14px; --lift:6px}
+  .draft-heading {gap:6px}
+  .draft-heading h2::before,.draft-heading h2::after {width:50px}
+  .draft-heading .draft-leader {padding-right:8px; grid-template-columns:42px auto; column-gap:7px}
+  .draft-heading .draft-leader>.hero-likeness {width:42px; height:56px}
+  .draft-heading .turn-clock {--dial:60px}
+  .draft-general-label strong {font-size:.98rem}
+  .draft-context {font-size:.83rem; gap:4px 8px}
+  .draft-identity {font-size:.83rem}
+  .draft-detail {padding:12px 18px; grid-template-columns:minmax(0,1fr) 195px; gap:14px}
+  .draft-description p {font-size:.87rem}
+}
+@media (max-width:780px) {
+  .draft-heading .draft-leader {
+    position:relative; grid-template-columns:36px auto auto; gap:10px;
+    justify-self:center; width:min(100%,390px); padding:3px 10px 3px 3px;
+  }
+  .draft-heading .draft-leader>.hero-likeness {grid-row:auto; width:36px; height:40px}
+  .draft-heading .draft-general-label {display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+  .draft-heading .draft-general-more {justify-self:end; white-space:nowrap}
+  .draft-heading .turn-clock-slot {right:0; top:0}
+  .draft-heading .turn-clock {--dial:48px}
+}
+@media (max-width:600px) {
+  .draft-detail {grid-template-columns:minmax(0,1fr)}
+  .draft-actions {grid-template-columns:minmax(0,1fr) minmax(104px,34%); align-items:end; gap:12px; border:0; padding:0}
+  .draft-actions>.battle-btn {min-height:41px; font-size:clamp(16px,5vw,20px); letter-spacing:.08em; white-space:nowrap}
+  .battlefield.drafting {padding:16px 4vw}
+  .draft-panel {--card-gap:2.8vw}
+  .draft-heading {gap:10px}
+  .draft-heading h2 {font-size:clamp(20px,6.5vw,32px)}
+  .draft-heading h2::before,.draft-heading h2::after {width:5vw}
+  .draft-heading .turn-clock-slot {top:-7px}
+  .draft-heading .turn-clock {--dial:44px}
+  .draft-context {margin-top:5px}
+  .draft-list,.draft-list[data-count="3"] {flex-wrap:wrap; --card-gap:2.8vw; row-gap:18px}
+  .draft-list .draft-choice,.draft-list[data-count="3"] .draft-choice {flex-basis:calc((100% - var(--card-gap) * 2) / 3)}
+  .draft-list[data-count="3"] .draft-choice {max-width:16.7svh}
+  .draft-list[data-count="5"] {
+    --size:min(28.7vw,calc(16svh - 16px)); justify-self:center;
+    width:min(100%,calc(var(--size) * 3 + var(--card-gap) * 2 + 1px));
+  }
+  .draft-list[data-count="5"] .draft-choice {flex-basis:var(--size)}
+  .draft-caption {padding-top:22%}
+  .draft-name {font-size:15cqi}
+  .draft-selected {gap:3px 7px}
+  .draft-selected small,.draft-context {font-size:.77rem}
+  .draft-selected small+small {padding-left:7px}
+  .draft-description p {font-size:.82rem; line-height:1.6; gap:7px}
+  .draft-description b {font-size:.82rem; padding-inline:5px}
+  .draft-description {height:clamp(136px,calc(45svh - 144px),228px)}
+  .draft-list[data-count="5"]+.draft-detail .draft-description {height:clamp(92px,calc(35svh - 118px),188px)}
+  .draft-detail {padding:13px; gap:8px}
+  .draft-appearance .skin-picker select {padding-inline:4px; font-size:.8rem}
+  .draft-lineup>* {width:min(42vw,210px)}
+  .draft-back,.draft-lineup>*:only-child {width:min(55vw,220px)}
+}
+@media (max-width:600px) and (max-height:765px) {
+  .battlefield.drafting {padding-block:12px}
+  .draft-panel {gap:10px; --lift:4px}
+  .draft-list,.draft-list[data-count="3"] {row-gap:12px}
+  .draft-heading {gap:4px}
+  .draft-heading .turn-clock-slot {top:-3px}
+  .draft-heading .draft-general-label {gap:3px}
+  .draft-heading .draft-general-label strong {font-size:.87rem}
+  .draft-context {margin-top:7px}
+  .draft-detail {padding:10px 12px}
+  .draft-appearance .skin-picker span {position:absolute; clip-path:inset(100%)}
+}
+@media (min-width:601px) and (max-height:670px) {
+  .battlefield.drafting {padding-block:10px}
+  .draft-panel {gap:12px}
+  .draft-list[data-count] .draft-choice {flex-basis:23vh}
+}
+@media (max-height:560px) and (orientation:landscape) {
+  .battlefield.drafting {padding:8px 3vw}
+  .draft-panel {--lift:4px; gap:8px}
+  .draft-heading h2 {font-size:24px}
+  .draft-heading .turn-clock {--dial:48px}
+  .draft-heading .draft-leader {position:absolute; left:0; grid-template-columns:37px auto; gap:0 6px; width:auto}
+  .draft-heading .draft-leader>.hero-likeness {grid-row:1/3; width:37px; height:47px}
+  .draft-heading .draft-general-label {display:grid; gap:0}
+  .draft-heading .draft-general-label small,.draft-heading .draft-general-more {font-size:10px}
+  .draft-heading .draft-general-label strong {font-size:13px}
+  .draft-heading .draft-general-more {justify-self:start}
+  .draft-context,.draft-identity {font-size:11px; margin-top:0}
+  .draft-list,.draft-list[data-count] {width:100%; flex-wrap:nowrap; gap:12px}
+  .draft-list[data-count] .draft-choice {flex-basis:clamp(68px,22vh,124px); max-width:none}
+  .draft-detail {padding:8px 12px; grid-template-columns:minmax(0,1fr) 162px}
+  .draft-detail .draft-description,.draft-list[data-count="5"]+.draft-detail .draft-description {height:88px}
+  .draft-description p,.draft-description b {font-size:12px}
+  .draft-selected {padding-bottom:3px}
+  .draft-selected strong {font-size:19px}
+  .draft-actions {grid-template-columns:minmax(0,1fr); gap:6px}
+  .draft-actions>.battle-btn {min-height:36px; font-size:18px}
+  .draft-appearance .skin-picker {font-size:11px}
+  .draft-appearance .skin-picker select {font-size:12px; min-height:30px}
+  .draft-lineup>* {width:37vh}
+}
+@media (max-height:370px) and (orientation:landscape) {
+  .draft-heading:has(.draft-leader) {padding-left:84px}
+  .draft-heading h2 {font-size:20px}
+  .draft-appearance .skin-picker span {position:absolute; clip-path:inset(100%)}
+  .draft-detail .draft-description,.draft-list[data-count="5"]+.draft-detail .draft-description {height:72px}
+}

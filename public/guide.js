@@ -36,7 +36,7 @@ function catalogCover(page) {
   art.className = 'guide-cover';
   art.setAttribute('aria-hidden','true');
   if (page === 'heroes') {
-    for (const hero of ['曹操','周瑜','关羽']) art.append(portraitImage(hero,{skinId:galleryClassicId(hero)}));
+    for (const hero of ['曹操','关羽','周瑜']) art.append(portraitImage(hero,{skinId:galleryClassicId(hero)}));
   } else {
     art.append(publicCardFace({kind:'shan', suit:'heart', rank:2}),
       publicCardFace({kind:'tao', suit:'heart', rank:3}),
@@ -134,14 +134,17 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
     function display() {
       body.scrollTop = 0;
       if (page === 'rules') {
-        const modeRules = rules[mode].map(text => {
+        const common = '每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段。体力降到零或更低时，从当前回合角色开始依次求桃。';
+        const headings = ['选将','对局与胜负','回合流程'];
+        body.replaceChildren(...[...rules[mode],common].map((text,index) => {
+          const section = document.createElement('section');
+          const title = document.createElement('h3');
+          title.textContent = headings[index];
           const paragraph = document.createElement('p');
           paragraph.textContent = text;
-          return paragraph;
-        });
-        const basicRules = document.createElement('p');
-        basicRules.textContent = '每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段。体力降到零或更低时，从当前回合角色开始依次求桃。';
-        body.replaceChildren(...modeRules,basicRules);
+          section.append(title,paragraph);
+          return section;
+        }));
       } else if (data && page === 'deck') {
         renderDeck(body,data.decks[mode]);
       } else if (data) {
