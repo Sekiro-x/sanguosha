@@ -1,6 +1,6 @@
 # 美术、字体和资料来源
 
-牌桌背景为项目自制，标题使用 Ma Shan Zheng 的字体子集。[字体授权](Ma-Shan-Zheng-OFL.txt)
+牌桌背景为项目自制。标题和武将名使用 Noto Serif CJK SC，正文使用 Noto Sans CJK SC。两款字体均取自 [Noto CJK](https://github.com/notofonts/noto-cjk)，由主机提供简体中文 WOFF2 子集。[字体授权](Noto-CJK-OFL.txt)
 
 三种模式共用 43 种游戏牌的图片。33 种使用 BWIKI 原图，其余 10 种从游卡同版客户端的牌图集中裁出，包括酒、桃园结义、闪电和七匹坐骑。牌表列出每种牌的图片来源。[BWIKI 卡牌资料](https://wiki.biligame.com/sgs/卡牌) · [游卡牌图集](https://web.sanguosha.com/10/pc/res/assets/cards/normal/card.png)
 

@@ -1,9 +1,11 @@
-@font-face{font-family:BattleBrush;src:url('/title.woff2') format('woff2');unicode-range:U+3400-9FFF;font-display:swap}
+@font-face{font-family:GameSerif;src:url('/noto-serif-sc.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:GameSans;src:url('/noto-sans-sc.woff2') format('woff2');font-weight:400;font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#111e29;--ink-deep:#091119;--foil:#d7b477;--ivory:#f8e9c7;--vermillion:#ab3e2e;
-  --brush:BattleBrush,"STKaiti","KaiTi",var(--serif);
-  --bg:#101816;--panel:#19211e;--gold:#d3b77e;--pale:#eee5cf;--muted:#aaa89a;--cinnabar:#a43e31;--serif:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+  --bg:#101816;--panel:#19211e;--gold:#d3b77e;--pale:#eee5cf;--muted:#aaa89a;--cinnabar:#a43e31;
+  --serif:GameSerif,GameSans,"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+  --sans:GameSans,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#1b2520 0%,#101816 80%);color:var(--pale);font:1rem/1.65 var(--sans)}
 button,input,select{font:inherit}
@@ -33,7 +35,7 @@ body:not(.in-battle) #table{width:min(1220px,calc(100% - clamp(28px,9vw,148px)))
 .main-menu{width:min(100%,27rem);text-align:center}
 .main-menu h1{
   margin:0 0 clamp(24px,4.4vw,42px);color:#f1d8a4;
-  font:400 clamp(4.1rem,9vw,6.9rem)/1.12 BattleBrush,var(--serif);
+  font:700 clamp(4.1rem,9vw,6.9rem)/1.12 var(--serif);
   letter-spacing:.06em;text-indent:.06em;text-shadow:0 3px 16px #07110ed9;
 }
 .menu-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

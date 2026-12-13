@@ -51,7 +51,7 @@
 .guide-kingdoms button {padding: 0 12px; min-height: 32px}
 .guide-kingdoms button[data-kingdom]:not([data-kingdom=""]) {
   color: var(--crest);
-  font: 400 1.36rem/1 var(--brush);
+  font: 700 1.36rem/1 var(--serif);
 }
 .guide-shell [data-kingdom="魏"] {--crest: #a6ceff; --field: #315891}
 .guide-shell [data-kingdom="蜀"] {--crest: #ffa893; --field: #9a392e}
@@ -92,7 +92,7 @@ button.guide-hero {
   text-align: center;
   overflow-wrap: anywhere;
   text-shadow: 0 2px 2px #0007;
-  font: 400 clamp(.82rem, 2.6vw, 1.55rem)/1.2 var(--brush);
+  font: 700 clamp(.82rem, 2.6vw, 1.55rem)/1.2 var(--serif);
 }
 .guide-hero-name::before, .guide-hero-name::after {
   content: '';
@@ -169,7 +169,7 @@ button.guide-hero:is(:hover, :focus-visible) {border-color: #ffd797; background:
   box-shadow: inset 0 0 0 3px var(--field), inset 0 0 0 4px #ffe29a80;
   background: radial-gradient(ellipse at top, #ffffff24, #0003), var(--field);
   color: #fff0c9;
-  font: 400 2.2rem/1 var(--brush);
+  font: 700 2.2rem/1 var(--serif);
 }
 .guide-hero-copy .guide-edition {color: #ead7ae; font: 500 .93rem/1.5 var(--sans)}
 .guide-hero-copy p.guide-edition {margin-top: 12px; color: var(--guide-muted); font-size: .83rem}

@@ -16,7 +16,7 @@
 .draft-heading {position:relative; display:grid; justify-items:center; align-items:center; gap:10px}
 .draft-heading h2 {
   display:flex; align-items:center; gap:.3em; color:#ffe4a4;
-  font:400 clamp(32px,3.3vw,50px)/1.18 var(--brush); letter-spacing:.09em; text-shadow:0 3px 6px #091119;
+  font:700 clamp(32px,3.3vw,50px)/1.18 var(--serif); letter-spacing:.09em; text-shadow:0 3px 6px #091119;
 }
 .draft-heading h2::before,.draft-heading h2::after {
   content:""; width:clamp(60px,8vw,108px); height:15px;
@@ -53,14 +53,14 @@
   position:absolute; inset:auto 0 0; display:grid; gap:4cqi; justify-items:center; padding:27% 2% 6%;
   background:linear-gradient(transparent,#08121ac7 48%,#091523 90%); text-shadow:0 2px 5px #060c16;
 }
-.draft-name {font:400 min(16cqi,38px)/1 var(--brush); white-space:nowrap}
+.draft-name {font:700 min(16cqi,38px)/1 var(--serif); white-space:nowrap}
 .draft-stats {--fish-size:min(10cqi,21px);gap:2cqi;white-space:nowrap}
 .draft-stats:has(> :nth-child(7)) {--fish-size:min(9cqi,19px);gap:1.25cqi}
 .draft-faction {
   position:absolute; top:0; left:5%; display:grid; place-items:center; padding:2% 0 5%; width:21%; height:21%;
   clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%); border-inline:1px solid #edd39b;
   background:linear-gradient(90deg,#0005,transparent 28% 72%,#0005),var(--faction); box-shadow:inset 0 -2px 10px #0006;
-  color:#ffebbc; font:400 15cqi/1 var(--brush); text-shadow:0 2px 3px #0008;
+  color:#ffebbc; font:700 15cqi/1 var(--serif); text-shadow:0 2px 3px #0008;
 }
 .draft-choice::before {
   content:""; position:absolute; z-index:1; inset:3px; pointer-events:none; border:1px solid #ccb27e80;
@@ -100,7 +100,7 @@
   scrollbar-width:thin; scrollbar-color:#be9b62 #0f1c26;
 }
 .draft-selected {display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; padding-bottom:8px}
-.draft-selected strong {font:400 clamp(23px,2vw,32px)/1.15 var(--brush); color:#ffe3a2}
+.draft-selected strong {font:700 clamp(23px,2vw,32px)/1.15 var(--serif); color:#ffe3a2}
 .draft-selected small {color:#c1cbd2; font:.84rem/1.5 var(--sans)}
 .draft-selected small+small {border-left:1px solid #717064; padding-left:12px; color:#a8d8c2}
 .draft-description p {display:flex; gap:10px; align-items:baseline; font:.93rem/1.65 var(--sans); color:#e8e5da}
@@ -115,7 +115,7 @@
 .draft-appearance .skin-picker select {color:#f8eacb; background:#182b3a; border-color:#796745}
 .draft-actions>.battle-btn {
   padding:6px; min-height:48px; min-width:0; border:1px solid #ecc17c; border-radius:2px;
-  color:#fff0c7; font:400 1.56rem/1 var(--brush); letter-spacing:.14em; text-indent:.14em;
+  color:#fff0c7; font:700 1.56rem/1 var(--serif); letter-spacing:.14em; text-indent:.14em;
   background:linear-gradient(180deg,#c65b39 0%,#ab3e2e 50%,#842b22);
   box-shadow:inset 0 0 0 2px #8a3027,inset 0 0 0 3px #f2c78080,0 3px 8px #0005;
   text-shadow:0 1px 3px #602216;
@@ -142,7 +142,7 @@
   position:absolute; inset:auto 4px 4px; padding:22% 0 19%;
   background:linear-gradient(transparent,#08121ace 35%,#091523); color:#ffde95;
 }
-.draft-lineup .draft-general-label strong {font:400 16cqi/1.25 var(--brush)}
+.draft-lineup .draft-general-label strong {font:700 16cqi/1.25 var(--serif)}
 .draft-lineup .draft-general-more {position:absolute; inset:auto 0 4%; font-size:.91rem}
 .draft-lineup .battle-portrait-note.portrait-notice {position:absolute; inset:23% 4px auto}
 .draft-back {
@@ -152,7 +152,7 @@
     radial-gradient(ellipse,#345063,#0a1826 80%);
   box-shadow:0 6px 18px #0008,inset 0 0 0 5px #101a24,inset 0 0 0 6px #b6965b;
 }
-.draft-back span {display:grid; place-items:center; width:60%; aspect-ratio:1; border-radius:50%; border:4px double; font:400 40cqi/1 var(--brush)}
+.draft-back span {display:grid; place-items:center; width:60%; aspect-ratio:1; border-radius:50%; border:4px double; font:700 40cqi/1 var(--serif)}
 
 /* 窄屏下五选一排成两行，所有候选均可直接看见 */
 @media (max-width:950px),(max-height:640px) {

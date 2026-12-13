@@ -26,11 +26,11 @@
   box-shadow:0 1px 0 #070c10,0 3px 0 #ba965543,0 6px 18px #07101a54;z-index:2;
 }
 .battle-brand {gap:12px;white-space:nowrap}
-.battle-brand h1 {font:400 clamp(1.45rem,2.15vw,2.2rem)/1.1 Georgia,var(--brush);letter-spacing:.06em;color:#ffe4ae;text-shadow:0 2px 4px #04080d}
+.battle-brand h1 {font:700 clamp(1.45rem,2.15vw,2.2rem)/1.1 Georgia,var(--serif);letter-spacing:.06em;color:#ffe4ae;text-shadow:0 2px 4px #04080d}
 .battle-seal {
   display:grid;place-items:center;width:32px;height:32px;transform:rotate(-5deg);
   border:3px double #fac486;border-radius:3px;background:linear-gradient(140deg,#b1422c,#70251a);
-  color:#ffdfae;font:24px/1 var(--brush);box-shadow:0 1px 6px #0006;
+  color:#ffdfae;font:700 24px/1 var(--serif);box-shadow:0 1px 6px #0006;
 }
 .capacity,.room-no,.deck-counts {color:#ded3bc;font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 .room-no {padding-left:12px;border-left:1px solid #8e806478;color:#afb9c1}
@@ -77,7 +77,7 @@
 .portrait-art>.hero-likeness,.portrait-art img {display:block;width:100%;height:100%}
 .portrait-art img {object-fit:cover;object-position:50% 29%}
 .portrait-art.concealed {display:grid;place-items:center;background:radial-gradient(ellipse,#324352,#122437)}
-.concealed>span {padding:4px 7px;border:3px double #93805d;color:#dfc691;font:1.7rem/1 var(--brush)}
+.concealed>span {padding:4px 7px;border:3px double #93805d;color:#dfc691;font:700 1.7rem/1 var(--serif)}
 .battle-portrait-note.portrait-notice {position:static;display:block;padding:3px 4px;border-top:1px solid #766e51;background:#172634;color:#f0ddad;text-align:left;overflow-wrap:anywhere;font:500 .67rem/1.35 var(--sans)}
 .battle-portrait-note:empty {display:none}
 
@@ -106,11 +106,11 @@
 .faction-mark {
   flex:none;display:grid;place-items:center;width:100%;padding:1.5cqw 0;
   border-bottom:1px solid #ffe9aab0;background:linear-gradient(150deg,#ffffff42,transparent);
-  font:400 15.5cqw/1.04 var(--brush);color:#ffe8b8;
+  font:700 15.5cqw/1.04 var(--serif);color:#ffe8b8;
 }
 .fighter-name {
   margin-top:3cqw;writing-mode:vertical-rl;white-space:nowrap;color:#fff3d7;
-  font:400 14.7cqw/1.13 var(--brush);letter-spacing:.015em;text-orientation:upright;
+  font:700 14.7cqw/1.13 var(--serif);letter-spacing:.015em;text-orientation:upright;
 }
 .fighter-name.long-name {font-size:11.5cqw;letter-spacing:0}
 .fighter-name .name-prefix {text-combine-upright:all;font-family:Georgia,var(--serif)}
@@ -156,7 +156,7 @@
 .fallen .portrait-art {filter:grayscale(1) brightness(.55)}
 .fallen-seal {
   left:50%;top:47%;transform:translate(-50%,-50%) rotate(-12deg);padding:3px 6px;white-space:nowrap;
-  background:#2e0c08c2;border:3px double #f48c68;color:#ff835f;font:400 24cqw/1.2 var(--brush);
+  background:#2e0c08c2;border:3px double #f48c68;color:#ff835f;font:700 24cqw/1.2 var(--serif);
 }
 
 /* Cards resolved on the central play area */
@@ -178,11 +178,11 @@
   display:grid;place-items:center;position:relative;isolation:isolate;width:min(42cqh,35cqw,82px);aspect-ratio:.68;
   transform:rotate(-6deg);background:repeating-linear-gradient(45deg,transparent 0 5px,#e8c79916 6px 7px),repeating-linear-gradient(-45deg,transparent 0 5px,#e8c79916 6px 7px),#172b3b;
   border:4px double #d7b26f;border-radius:4px;color:#ffdf9b;box-shadow:2px 2px #e1cfac,3px 3px #4e4937,5px 5px #b9ad8f,7px 7px 7px #020a14a1;
-  font:400 min(23cqh,21cqw,44px)/1 var(--brush);text-shadow:0 1px 4px #050b10;
+  font:700 min(23cqh,21cqw,44px)/1 var(--serif);text-shadow:0 1px 4px #050b10;
 }
 .stock-back::before {content:'';position:absolute;z-index:-1;inset:21% 6%;border-radius:50%;border:3px double #e4bf7a;background:radial-gradient(#9c3925,#57221c)}
 .stock-label,.setup-idle {padding:2px 12px;color:#f5dfb6;background:#0c1927db;border-block:1px solid #b09c6f88;font:600 .86rem/1.5 var(--serif)}
-.setup-idle {padding:.2em 1em;font:400 clamp(1.4rem,4vw,2.7rem)/1.4 var(--brush);letter-spacing:.1em}
+.setup-idle {padding:.2em 1em;font:700 clamp(1.4rem,4vw,2.7rem)/1.4 var(--serif);letter-spacing:.1em}
 .battle-subtitle {
   position:absolute;bottom:0;left:50%;z-index:3;transform:translateX(-50%);width:max-content;max-width:62%;padding:5px 16px;
   border-block:1px solid #b79b5c;background:#081727ed;color:#ffe4b1;text-align:center;font:.94rem/1.6 var(--serif);pointer-events:none;
@@ -195,7 +195,7 @@
 }
 .command-bar .turn-clock-slot {display:flex;order:-1;flex:none}
 .command-state {min-width:0;text-shadow:0 1px 4px #000,0 1px 8px #091320}
-.command-state h2 {font:400 1.55rem/1.08 var(--brush);color:#e4dfcc}
+.command-state h2 {font:700 1.55rem/1.08 var(--serif);color:#e4dfcc}
 .command-bar.active .command-state h2 {color:#ffdc90}
 .command-state p {color:#f7f2e7;font:.95rem/1.5 var(--sans);overflow-wrap:anywhere}
 .command-options,.card-planning {
@@ -234,7 +234,7 @@
 }
 .equipment-bay,.handheld,.skill-tray {min-width:0;min-height:0}
 .equipment-bay,.skill-tray {display:grid;grid-template-rows:26px;grid-auto-rows:minmax(0,1fr);gap:5px}
-.equipment-bay h2,.dock-heading,.handheld h2 {font:400 clamp(16px,1.4vw,22px)/1.2 var(--brush);color:#f2cf8f;letter-spacing:.06em}
+.equipment-bay h2,.dock-heading,.handheld h2 {font:700 clamp(16px,1.4vw,22px)/1.2 var(--serif);color:#f2cf8f;letter-spacing:.06em}
 .equipment-bay h2,.dock-heading {display:flex;align-items:center;justify-content:center;gap:.45em}
 .equipment-bay h2::before,.equipment-bay h2::after,.dock-heading::before,.dock-heading::after {content:'';width:5px;height:5px;background:#ccb27a;transform:rotate(45deg)}
 .equip-slot {
@@ -304,7 +304,7 @@
   text-align:center;background:linear-gradient(140deg,#1c3043f5,#0b151fef);
   border:1px solid var(--foil);box-shadow:inset 0 0 0 3px #091422,inset 0 0 0 4px #aa845991;
 }
-.center-space .sgt-result h2 {font:400 clamp(1.5rem,3vw,2.7rem)/1.15 var(--brush);color:#ffd58a}
+.center-space .sgt-result h2 {font:700 clamp(1.5rem,3vw,2.7rem)/1.15 var(--serif);color:#ffd58a}
 .center-space .sgt-result-actions {justify-content:center}
 .battle-inspect {
   width:min(540px,calc(100vw - 26px));max-height:min(85dvh,670px);
@@ -312,7 +312,7 @@
   color:#eee2c6;overscroll-behavior:contain;
 }
 .inspect-sheet {position:relative;padding:22px 24px}
-.inspect-sheet h2 {font:400 2rem/1.3 var(--brush);padding-right:60px;padding-bottom:9px;border-bottom:1px solid #b3965e70}
+.inspect-sheet h2 {font:700 2rem/1.3 var(--serif);padding-right:60px;padding-bottom:9px;border-bottom:1px solid #b3965e70}
 .inspect-close {position:absolute;top:19px;right:18px;min-height:36px;padding:3px 10px;font-size:.93rem}
 .inspect-sheet h3 {color:#e1c797;font:600 1rem/1.6 var(--serif);margin:14px 0 3px}
 .inspect-sheet p {font-size:.94rem;line-height:1.6;overflow-wrap:anywhere}

@@ -68,7 +68,7 @@
   margin: 0;
   color: #ffe9b6;
   text-shadow: 0 2px 3px #000a, 0 0 18px #ffc67744;
-  font: 400 clamp(1.88rem, 4vw, 2.8rem)/1.1 var(--brush);
+  font: 700 clamp(1.88rem, 4vw, 2.8rem)/1.1 var(--serif);
   letter-spacing: .08em;
 }
 .guide-heading h2::before, .guide-heading h2::after {
@@ -107,7 +107,6 @@
 }
 
 .guide-shell .hero-likeness:not(.has-image) {background: radial-gradient(ellipse at 50% 42%, #324859, #0d1b27)}
-.guide-shell .hero-likeness::before {font-family: var(--brush)}
 
 /* Both covers use the same live portraits and deck artwork as their collections. */
 .guide-menu {
@@ -136,7 +135,7 @@
   border: none;
   background: linear-gradient(transparent 50%, #07111a85 72%, #07111af5);
   color: #ffedba;
-  font: 400 clamp(1.8rem, 10cqi, 2.7rem)/1.3 var(--brush);
+  font: 700 clamp(1.8rem, 10cqi, 2.7rem)/1.3 var(--serif);
 }
 .guide-entry button::before {
   content: '';
@@ -220,7 +219,7 @@
   gap: 10px;
   margin: 21px 0 7px;
   color: #f8db9e;
-  font: 400 1.57rem/1.3 var(--brush);
+  font: 700 1.57rem/1.3 var(--serif);
 }
 .guide-hero-copy h4::before, .deck-index-heading h3::before {
   content: '';
