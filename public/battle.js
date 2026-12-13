@@ -1,4 +1,4 @@
-import { el, button, portrait, factions, icon, healthMeter } from './battle-ui.js';
+import { el, button, portrait, factions, icon, healthMeter, heroBanner } from './battle-ui.js';
 import { draftPanel } from './draft.js';
 import { toggleBattleSound } from './hero-media.js';
 import { cardImageUrl, hasVoiceCatalog, portraitImage, skinChoices } from './local-media.js';
@@ -49,19 +49,10 @@ function fighter(view, player, selection, inspect) {
   const artNotice = el('small', 'battle-portrait-note');
   artNotice.id = 'seat-portrait-note-' + player.seat;
   node.setAttribute('aria-describedby',artNotice.id);
-  const badge = el('span', 'faction-mark', player.kingdom || '将');
-  const banner = el('span','fighter-banner');
-  const nameplate = el('strong', 'fighter-name', name);
-  if (name.length > 3) nameplate.classList.add('long-name');
-  if (name.includes('SP')) {
-    const [prefix,rest] = name.split('SP');
-    nameplate.replaceChildren(prefix,el('span','name-prefix','SP'),rest);
-  }
-  banner.append(badge,nameplate);
   const hand = el('span', 'fighter-count');
   hand.append(icon('cards'), document.createTextNode(String(player.handCount)));
   hand.setAttribute('aria-label', '手牌 ' + player.handCount + ' 张');
-  frame.append(portrait(player.portrait || player.hero,player.skinId,artNotice), banner, roleBadge(player.role));
+  frame.append(portrait(player.portrait || player.hero,player.skinId,artNotice), heroBanner(name,player.kingdom || '将'), roleBadge(player.role));
   frame.append(hand);
   if (player.maxHp) {
     const life = healthMeter(player.hp,player.maxHp,{compact:player.maxHp > 5 || player.hp < 0});

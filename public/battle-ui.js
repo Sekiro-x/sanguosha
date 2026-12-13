@@ -28,6 +28,19 @@ function portrait(name, skinId = 'classic', noticeTarget) {
   return box;
 }
 
+function heroBanner(name, kingdom) {
+  const badge = el('span', 'faction-mark', kingdom);
+  const banner = el('span','fighter-banner');
+  const nameplate = el('strong', 'fighter-name', name);
+  if (name.length > 3) nameplate.classList.add('long-name');
+  if (name.includes('SP')) {
+    const [prefix,rest] = name.split('SP');
+    nameplate.replaceChildren(prefix,el('span','name-prefix','SP'),rest);
+  }
+  banner.append(badge,nameplate);
+  return banner;
+}
+
 function icon(id) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('aria-hidden', 'true');
@@ -42,17 +55,15 @@ function healthMeter(current, maximum, {compact = false} = {}) {
   meter.title = '体力 ' + current + '/' + maximum;
   meter.setAttribute('role','img');
   meter.setAttribute('aria-label',meter.title);
-  if (current < maximum && current > 0) {
-    if (current === 1) meter.classList.add('critical');
-    else if (current === 2) meter.classList.add('low');
-  }
+  if (current === 1) meter.classList.add('critical');
+  else if (current === 2) meter.classList.add('low');
   for (let i = 0; i < (compact ? 1 : maximum); i++) {
-    const fish = icon('health');
-    if (i >= current) fish.classList.add('spent');
-    meter.append(fish);
+    const jade = icon('health');
+    if (i >= current) jade.classList.add('spent');
+    meter.append(jade);
   }
   if (compact) meter.append(el('b','',current + '/' + maximum));
   return meter;
 }
 
-export { el, button, portrait, factions, icon, healthMeter };
+export { el, button, portrait, factions, icon, healthMeter, heroBanner };

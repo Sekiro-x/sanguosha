@@ -121,9 +121,13 @@
 .role-lord {background:#962e20}.role-loyal{background:#8a601c}
 .role-rebel{background:#216143}.role-spy{background:#5f3b73}
 .life {
-  --fish-size:10cqw;
-  flex-direction:column;gap:1.15cqw;top:21%;right:2%;padding:1.5cqw;
-  border-radius:12cqw;background:#08131fec;box-shadow:0 0 0 1px #d4b68157;
+  --jade-size:11cqw;
+  flex-direction:column-reverse;gap:.5cqw;bottom:0;right:0;padding:1.5cqw;
+  border-top-left-radius:7cqw;border-top-right-radius:7cqw;background:#261c13e6;box-shadow:0 0 0 1px #d4b68157;
+}
+@container (width > 86px) {
+  .life:has(b) {inset:24% 0 auto auto;border-radius:3cqw;flex-direction:column}
+  .life:not(:has(b)) ~ :is(.fighter-state,.fighter-equipment) {right:16%}
 }
 .life b {font:700 clamp(10px,8cqw,17px)/1 Georgia,serif;color:var(--ivory);white-space:nowrap}
 .fighter-count {
@@ -503,7 +507,6 @@
   .fighter-state,.field-flags {font-size:10px;padding:1px 3px;line-height:1.2}
   .role-badge {padding:0 2px}
   .fighter-equipment {font-size:9cqw}
-  .life {top:24%;--fish-size:9.7cqw;gap:1cqw}
   .fighter-state.fighter-choice {padding-inline:2px}
 }
 @container (max-width:86px) {
@@ -520,7 +523,7 @@
   .fighter-name {margin-top:1cqw}
   .fighter-frame:has(.life) :is(.fighter-count,.fighter-state) {bottom:14px}
   .life {
-    --fish-size:min(16cqw,11px);
+    --jade-size:min(16cqw,11px);
     inset:auto 0 0;flex-direction:row;justify-content:center;gap:1px;
     height:13px;padding:1px;border-radius:0;background:#0a1521;
   }

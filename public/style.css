@@ -15,11 +15,11 @@ button:focus-visible,input:focus-visible{outline:2px solid #efd494;outline-offse
 [hidden]{display:none!important}
 .symbols{position:absolute;width:0;height:0;overflow:hidden}
 svg:not(.symbols){display:inline-block;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;flex-shrink:0}
-.hp-meter {display:inline-flex;align-items:center;gap:4px;color:#80f8ad}
-.hp-meter.low {color:#ffd254}
-.hp-meter.critical {color:#ff6543}
-.hp-meter svg {display:block;width:var(--fish-size,19px);height:var(--fish-size,19px);border-radius:50%;box-shadow:0 0 4px color-mix(in srgb,currentColor 40%,transparent)}
-.hp-meter svg.spent {color:#819397;opacity:.65;box-shadow:none}
+.hp-meter {display:inline-flex;align-items:center;gap:3px;color:#8ce56a}
+.hp-meter.low {color:#ffcb43}
+.hp-meter.critical {color:#ff5139}
+.hp-meter svg {display:block;width:var(--jade-size,20px);height:var(--jade-size,20px);filter:drop-shadow(0 1px 1px #0009)}
+.hp-meter svg.spent {color:#4f514a;opacity:.72;filter:none}
 h1,h2,h3,p{margin:0}
 body:not(.in-battle) #table{width:min(1220px,calc(100% - clamp(28px,9vw,148px)));margin:clamp(18px,3vw,36px) auto}
 #lobby{
