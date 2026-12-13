@@ -17,9 +17,7 @@ function healthLine(label) {
 function describeHero(description,option) {
   const [name,,health] = option.label.split(' · ');
   const selectedName = el('div','draft-selected');
-  selectedName.append(el('strong','',name));
-  if (option.pack) selectedName.append(el('small','',option.pack));
-  selectedName.append(el('small','',health));
+  selectedName.append(el('strong','',name),el('small','',health));
   description.replaceChildren(selectedName);
   for (const text of [option.detail].flat().filter(Boolean).flatMap(detail=>detail.split('　'))) {
     const line = el('p');
@@ -78,7 +76,7 @@ function appendCandidates(panel, view, send) {
   for (const option of options) {
     const item = button(null,'draft-choice',()=>select(option),'hero-' + option.value);
     item.dataset.hero = option.value;
-    item.setAttribute('aria-label',[option.label,option.pack].filter(Boolean).join(' · '));
+    item.setAttribute('aria-label',option.label);
     showCard(item, option, draftState.skins.get(option.value), 'draft-portrait-note-' + picks.size);
     picks.set(option.value,item);
     list.append(item);

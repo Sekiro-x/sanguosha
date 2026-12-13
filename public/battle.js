@@ -179,7 +179,7 @@ function infoPanel(view, key, send) {
   const player = view.game.players[seat];
   const body = el('div', 'general-info');
   const stat = el('p', 'general-stats');
-  stat.textContent = [view.names[seat], player.pack, player.kingdom && player.kingdom + '势力', player.role || '身份未明', player.maxHp ? '体力 ' + player.hp + '/' + player.maxHp : '等待选将', '手牌 ' + player.handCount + ' 张'].filter(Boolean).join('　');
+  stat.textContent = [view.names[seat], player.kingdom && player.kingdom + '势力', player.role || '身份未明', player.maxHp ? '体力 ' + player.hp + '/' + player.maxHp : '等待选将', '手牌 ' + player.handCount + ' 张'].filter(Boolean).join('　');
   body.append(stat);
   if (player.portrait) {
     const appearance = el('div','inspect-appearance');
