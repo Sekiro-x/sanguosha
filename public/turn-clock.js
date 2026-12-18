@@ -2,14 +2,14 @@ let active = null;
 let tickHandle;
 
 function tick() {
-  const {element, value, endAt, durationMs} = active;
+  const {element, value, endAt, durationMs, warningMs} = active;
   const remaining = Math.max(0, endAt - performance.now());
   const seconds = Math.ceil(remaining / 1000);
   if (value.textContent !== String(seconds)) {
     value.textContent = String(seconds);
     element.setAttribute('aria-label', '剩余 ' + seconds + ' 秒');
   }
-  element.classList.toggle('urgent', remaining <= (durationMs > 10000 ? 10000 : 3000));
+  element.classList.toggle('urgent', remaining <= warningMs);
   element.style.setProperty('--clock-left', String(remaining / durationMs));
   if (remaining > 0) {
     tickHandle = setTimeout(tick, Math.min(250, remaining));
@@ -47,6 +47,7 @@ export function syncTurnClock(slot, game, onExpire) {
     slot.replaceChildren(element);
     active = {element, value};
   }
-  Object.assign(active, {key, endAt, durationMs:timer.durationMs, expiryChecked, onExpire});
+  const warningMs = game.draft ? 10_000 : 3_000;
+  Object.assign(active, {key, endAt, durationMs:timer.durationMs, warningMs, expiryChecked, onExpire});
   tick();
 }

@@ -267,6 +267,54 @@ function deskCenter(view) {
   return zone;
 }
 
+// A discard is one decision. Keep the whole selection local until confirmation.
+function planDiscards(container,required,byCard,send,restored) {
+  const picked = new Set((restored || []).filter(id => byCard.has(id)));
+  let sending = false;
+  const accept = button('确定弃牌','battle-btn primary-action',confirm,'confirm-card');
+  const cancel = button('取消','battle-btn',() => {
+    picked.clear();
+    paint();
+  },'cancel-card');
+
+  function pickCard(id) {
+    if (sending || !byCard.has(id)) return;
+    if (picked.has(id)) picked.delete(id);
+    else if (picked.size < required) picked.add(id);
+    paint();
+  }
+
+  async function confirm() {
+    if (sending || picked.size !== required) return;
+    sending = true;
+    paint();
+    try { await send({type:'choose',value:[...picked]}); }
+    finally {
+      sending = false;
+      if (container.isConnected) paint();
+    }
+  }
+
+  function paint() {
+    const complete = picked.size === required;
+    const planning = container.querySelector('.card-planning');
+    if (planning.hidden) {
+      planning.hidden = false;
+      planning.append(accept,cancel);
+    }
+    container.querySelector('.command-prompt').textContent = '已选 ' + picked.size + ' / ' + required + ' 张';
+    accept.disabled = sending || !complete;
+    cancel.disabled = sending || !picked.size;
+    for (const card of container.querySelectorAll('.hand-row [data-card]')) {
+      const chosen = picked.has(card.dataset.card);
+      card.classList.toggle('bcard--chosen',chosen);
+      card.setAttribute('aria-pressed',String(chosen));
+      card.disabled = sending || (complete && !chosen);
+    }
+  }
+  return {paint, pickCard, pickSeat:() => false, current:() => [...picked]};
+}
+
 // A preview belongs to one server prompt. Only confirm submits its chosen option.
 function planCards(container,view,options,byCard,byTarget,send,restored) {
   const {game} = view;
@@ -412,7 +460,7 @@ function commandBar(view, choices, hasTargets, inspect, send, selection) {
   const active = view.status === 'playing' && game.actor === view.seat;
   const strip = el('section','command-bar' + (active ? ' active' : ''));
   const state = el('div','command-state');
-  const status = view.status === 'over' ? '本局结束' : active ? '你的行动' :
+  const status = view.status === 'over' ? '本局结束' : game.discardRequired ? '弃牌阶段' : active ? '你的行动' :
     game.actor != null ? '等待' + who(view,game.actor) : '结算中';
   state.append(el('h2','',status));
   if (active && game.prompt) {
@@ -545,7 +593,9 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
         else commands.push(option);
       }
     }
-    selection = planCards(container,view,options,byCard,byTarget,send,previousSelection);
+    selection = game.discardRequired
+      ? planDiscards(container,game.discardRequired,byCard,send,previousSelection)
+      : planCards(container,view,options,byCard,byTarget,send,previousSelection);
     field.dataset.seats = game.players.length;
     for (let offset=1; offset<game.players.length; offset++) {
       const seat = (view.seat + offset) % game.players.length;

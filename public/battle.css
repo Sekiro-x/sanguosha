@@ -1,6 +1,31 @@
 .in-battle {background:var(--ink-deep)}
 .in-battle .shell {width:100%;max-width:none;padding:0}
-.in-battle #table {margin:0}
+/* 牌桌按自己的宽高排版，竖屏锁定的手机也使用横屏断点。 */
+.in-battle #table {margin:0;container:board / size;height:100vh;height:100dvh}
+@media (pointer:coarse) {
+  body.in-battle {min-height:100dvh;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+}
+@media (pointer:coarse) and (max-width:600px) and (orientation:portrait) {
+  body.in-battle {overflow:hidden}
+  .in-battle #table {
+    position:fixed;inset:0 auto auto 0;width:100dvh;height:100dvw;
+    transform-origin:0 0;transform:rotate(90deg) translateY(-100%);
+  }
+  /* 原生模态框在浏览器顶层，消息也在牌桌之外，需要单独转向。 */
+  .in-battle dialog:modal {
+    position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg);
+    max-width:none;width:min(460px,100dvh - 26px);max-height:calc(100dvw - 24px);
+  }
+  .in-battle .battle-inspect:modal {width:min(540px,100dvh - 26px)}
+  body.in-battle #dialog:has(.guide-shell) {
+    --guide-bar:54px;--guide-space:calc(100dvw - 2 * var(--guide-edge) - 2px);
+    width:min(660px,100dvh - 2 * var(--guide-edge));max-height:var(--guide-space);
+  }
+  .in-battle #notice {
+    inset:50% auto auto 22px;transform:translate(-50%,-50%) rotate(90deg);
+    width:max-content;max-width:calc(100dvh - 28px);
+  }
+}
 .in-battle .sgt-error:not(:empty) {position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;padding:8px 18px;background:#46271e;border:1px solid #c38064}
 
 .battle-view {
@@ -10,7 +35,7 @@
   --dock-height:calc(var(--battle-card-width) * 1.54 + 62px);
   --side:clamp(12px,1.65vw,38px);
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;
-  height:100vh;height:100dvh;min-height:500px;color:var(--ivory);
+  height:100cqh;min-height:500px;color:var(--ivory);
   background:linear-gradient(180deg,#040b12ad,#0b1b2a2e 35%,#06142233 55%,#061321e8 82%),url('/art/river.webp') center 60% / cover,var(--ink-deep);
 }
 .battle-view.is-drafting {grid-template-rows:auto minmax(0,1fr);min-height:0}
@@ -55,8 +80,8 @@
 .battlefield:not(.drafting) {
   display:grid;position:relative;isolation:isolate;align-items:stretch;
   grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
-  gap:clamp(6px,1.6vh,18px) 10px;min-width:0;min-height:0;
-  padding:clamp(10px,2.3dvh,30px) clamp(12px,3.1vw,74px) 6px;
+  gap:clamp(6px,1.6cqh,18px) 10px;min-width:0;min-height:0;
+  padding:clamp(10px,2.3cqh,30px) clamp(12px,3.1vw,74px) 6px;
 }
 .battlefield.drafting {position:relative;min-height:0;min-width:0}
 .battlefield[data-seats="8"] {grid-template-areas:"s6 s5 s4 s3 s2" "s7 desk desk desk s1"}
@@ -340,20 +365,20 @@
 .combat-log li {padding:7px 1px;border-top:1px solid #364753;font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;color:#d1d7d9}
 .combat-log li:first-child {color:#f4d59a}
 
-@media(max-width:1320px) {
+@container board (max-width:1320px) {
   .battle-header {gap:12px}
   .battle-tool {padding-inline:5px;font-size:.81rem}
   .phase-track {gap:2px;font-size:.82rem}
   .phase-track span {padding-inline:6px}
 }
-@media(max-width:1190px) {
+@container board (max-width:1190px) {
   .battle-tools {gap:2px}
   .battle-tool {padding-inline:7px}
   .battle-tool span {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .battle-tool svg {width:18px;height:18px}
   .hand-dock {grid-template-columns:128px minmax(0,1fr) 102px auto;gap:10px}
 }
-@media(max-width:980px) {
+@container board (max-width:980px) {
   .battle-header {gap:7px;padding-inline:12px;min-height:46px}
   .battle-header:has(.phase-track) .room-no {display:none}
   .phase-track {font-size:.78rem}
@@ -367,7 +392,7 @@
   .command-bar {gap:12px}
   .card-planning :is([data-control="confirm-card"],[data-control="cancel-card"]) {min-width:84px}
 }
-@media(max-width:810px) {
+@container board (max-width:810px) {
   .battle-header {flex-wrap:wrap;min-height:42px;gap:0 6px;padding:2px 9px}
   .battle-brand {gap:7px}
   .battle-brand h1 {font-size:1.35rem}
@@ -392,7 +417,7 @@
   .target-hint {font-size:.76rem}
   .card-planning :is([data-control="confirm-card"],[data-control="cancel-card"]) {min-width:66px;font-size:.92rem}
 }
-@media(max-width:700px) {
+@container board (max-width:700px) {
   .battle-view {
     --battle-card-width:clamp(63px,min(20.5vw,10dvh),94px);
     --dock-height:calc(var(--battle-card-width) * 1.54 + 99px);
@@ -418,7 +443,7 @@
   .center-space .sgt-result p,.center-space .sgt-result-actions span {font-size:.77rem}
   .center-space .sgt-result-actions {flex-wrap:wrap;gap:3px}
 }
-@media(max-width:540px) {
+@container board (max-width:540px) {
   .command-bar {flex-wrap:wrap;gap:3px 9px;justify-content:start;padding-inline:10px;min-height:59px}
   .command-state {flex:1 1 116px}
   .command-state p {font-size:.76rem;line-height:1.35}
@@ -427,13 +452,13 @@
   .card-planning :is([data-control="confirm-card"],[data-control="cancel-card"]) {min-width:60px;font-size:.87rem}
   .phase-track {font-size:.72rem}
 }
-@media(max-width:415px) {
+@container board (max-width:415px) {
   .capacity {display:none}
 }
-@media(max-width:355px) {
+@container board (max-width:355px) {
   .deck-counts span+span {display:none}
 }
-@media(max-width:385px) {
+@container board (max-width:385px) {
   .battle-tool {padding:3px 5px;min-width:30px}
   .battle-tools {gap:0}
   .battle-seal {width:22px;height:23px;font-size:17px}
@@ -444,7 +469,7 @@
   .phase-track span {padding-inline:4px}
   .round-number {padding-right:5px;margin-right:3px}
 }
-@media(max-height:680px) {
+@container board (max-height:680px) {
   .battle-header {min-height:42px;padding-block:2px}
   .command-bar {padding-block:4px 7px;min-height:48px}
   .command-state h2 {font-size:1.15rem}
@@ -455,8 +480,8 @@
   .phase-track {height:auto}
   .battlefield:not(.drafting) {padding-block:10px 5px;gap:6px}
 }
-@media(max-height:530px) and (min-aspect-ratio:5/4) {
-  .battle-view {--battle-card-width:clamp(48px,15dvh,76px);--dock-height:calc(var(--battle-card-width) * 1.54 + 44px);min-height:320px}
+@container board (max-height:530px) and (min-aspect-ratio:5/4) {
+  .battle-view {--battle-card-width:clamp(44px,15cqh,76px);--dock-height:calc(var(--battle-card-width) * 1.54 + 44px);min-height:0}
   .battle-header {min-height:34px;padding:0 8px;flex-wrap:nowrap}
   .battle-seal {width:22px;height:23px;font-size:16px}
   .battle-brand {gap:6px}.battle-brand h1 {font-size:1.2rem}
@@ -468,13 +493,20 @@
   .battlefield[data-seats] {grid-template-rows:repeat(2,minmax(0,1fr))}
   .battlefield[data-seats="8"] {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"s6 s5 s4 s3 s2" "s7 desk desk desk s1"}
   .battlefield[data-seats="5"] {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:". s3 . s2 ." "s4 desk desk desk s1"}
+  .setup-idle {padding:.12em .6em;font-size:clamp(16px,3.8cqw,30px)}
   .command-bar {gap:8px;padding:2px 7px 4px;min-height:41px}
   .command-options,.card-planning {max-height:68px;gap:4px;padding:1px}
   .card-planning :is([data-control="confirm-card"],[data-control="cancel-card"]),.battle-btn {min-height:30px;font-size:.8rem;padding:2px 9px}
   .command-bar .turn-clock {--dial:29px}
   .command-state h2 {font-size:1rem}.command-state p {font-size:.71rem}
-  .hand-dock {grid-template-columns:minmax(0,1fr) 88px auto;grid-template-rows:auto;grid-template-areas:"hand skills self";gap:8px;padding:3px 8px 2px}
-  .equipment-bay {display:none}.mobile-equipment {display:inline-flex}
+  .hand-dock {
+    grid-template-columns:106px minmax(0,1fr) 84px auto;grid-template-rows:minmax(0,1fr);
+    grid-template-areas:"equip hand skills self";gap:7px;padding:3px 8px 2px;
+  }
+  .equipment-bay {grid-area:equip;grid-template-rows:20px;gap:2px}
+  .equipment-bay h2 {font-size:.89rem}
+  .equip-slot {font-size:.7rem;padding-inline:4px}
+  .equip-slot .zone-card-art {display:none}
   .handheld {grid-area:hand}.handheld-top {height:21px}
   .handheld h2,.dock-heading {font-size:.89rem}.dock-tool {font-size:.69rem;min-height:19px}
   .hand-dock>.fighter {grid-area:self;width:calc((var(--dock-height) - 10px) * .8)}
@@ -483,12 +515,14 @@
   .skill-button {width:100%;min-height:24px;padding:2px;font-size:.75rem}
   .battle-subtitle {font-size:.7rem;padding:1px 8px}
 }
-@media(max-height:530px) and (max-width:730px) and (min-aspect-ratio:5/4) {
+@container board (max-height:530px) and (max-width:730px) and (min-aspect-ratio:5/4) {
+  .hand-dock {grid-template-columns:minmax(0,1fr) 76px auto;grid-template-areas:"hand skills self"}
+  .equipment-bay {display:none}.mobile-equipment {display:inline-flex}
   .battle-header:has(.phase-track) .deck-counts {display:none}
   .phase-track {margin-inline:auto}
   .phase-track span:not(.current) {display:none}
 }
-@media(max-height:375px) and (min-aspect-ratio:5/4) {
+@container board (max-height:375px) and (min-aspect-ratio:5/4) {
   /* Leave each opponent enough height for the portrait, health and seat label. */
   .battlefield[data-seats] {grid-template-rows:minmax(0,1.9fr) minmax(0,1fr)}
   .battlefield[data-seats="5"] {
@@ -498,6 +532,17 @@
   .battlefield[data-seats="8"] {
     grid-template-columns:repeat(7,minmax(0,1fr));
     grid-template-areas:"s7 s6 s5 s4 s3 s2 s1" "desk desk desk desk desk desk desk";
+  }
+}
+/* 地址栏占用较多高度时，将对手和桌面牌排在同一行。 */
+@container board (max-height:330px) and (min-aspect-ratio:5/4) {
+  .battlefield[data-seats] {grid-template-rows:minmax(0,1fr)}
+  .battlefield[data-seats="2"] {grid-template-columns:1fr 1fr;grid-template-areas:"s1 desk"}
+  .battlefield[data-seats="3"] {grid-template-columns:1fr 1.5fr 1fr;grid-template-areas:"s2 desk s1"}
+  .battlefield[data-seats="5"] {grid-template-columns:1fr 1fr 2fr 1fr 1fr;grid-template-areas:"s4 s3 desk s2 s1"}
+  .battlefield[data-seats="8"] {
+    grid-template-columns:repeat(4,1fr) 1.8fr repeat(3,1fr);
+    grid-template-areas:"s7 s6 s5 s4 desk s3 s2 s1";
   }
 }
 @container (max-width:124px) {
@@ -555,6 +600,9 @@
   .public-play figcaption {font-size:10px;line-height:1.2;padding:1px 2px;max-width:86px}
   .stock {gap:6px}
   .stock-label {font-size:.65rem;padding:0 6px}
+}
+@container (max-height:65px) {
+  .stock {display:flex;align-items:center}
 }
 @container (max-height:65px) and (min-width:330px) {
   .public-play {display:flex;align-items:center}

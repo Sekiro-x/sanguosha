@@ -34,8 +34,12 @@
 .hand-row:has(> .bcard--playable) > .bcard:not(.bcard--playable) {
   filter: saturate(.7) brightness(.84);
 }
+.hand-row .bcard--playable:disabled {
+  opacity: 1;
+  filter: saturate(.55) brightness(.7);
+}
 @media (hover: hover) {
-  .bcard--playable:hover {
+  .bcard--playable:enabled:hover {
     transform: translateY(-3px);
     box-shadow: 0 0 0 2px #e6bc77, 0 5px 9px #080a0899;
   }

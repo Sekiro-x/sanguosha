@@ -167,7 +167,7 @@ function applyAction(room, seat, action, context) {
     return;
   }
   if (room.status !== 'playing') throw new RequestError(409, '当前没有进行中的对局');
-  if (action.type !== 'skin' && (action.type !== 'choose' || typeof action.value !== 'string')) {
+  if (action.type !== 'skin' && action.type !== 'choose') {
     throw new RequestError(400, '请选择牌桌提供的操作');
   }
   if (action.type === 'choose' && room.game.prompt?.kind === 'heroSelection' && !pendingHeroSeats(room.game).includes(seat)) {

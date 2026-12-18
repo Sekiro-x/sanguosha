@@ -194,7 +194,9 @@ export function* respond(ctx,seat,kind,message,opts={}) {
   const bagua=kind==='shan' && !opts.ignoreArmor && !armorDisabled(ctx,seat) && (armor(ctx,seat,'bagua') || (!equipment(p,'armor')&&has(ctx,seat,'bazhen')));
   if(bagua) choices.push({value:'bagua',label:'八卦阵 · 判定'});
   if(!choices.length) return null;
-  const selected=yield* ctx.choose(seat,message,[...choices,pass]);
+  const selected=yield* ctx.choose(seat,message,[...choices,pass],{
+    kind:kind==='wuxie' ? 'wuxieResponse' : 'action'
+  });
   if(selected==='pass') return null;
   const module=packs.find(entry=>entry.option.value===selected);
   // 响应使用的杀先支付素材，再为方天画戟选择额外目标。
