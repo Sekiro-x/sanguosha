@@ -616,11 +616,6 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
       handDock(view,byCard,skills,selection,send,inspector.open));
     selection.paint();
   }
-  const subtitle = el('p','battle-subtitle');
-  subtitle.id = 'battle-subtitle';
-  subtitle.setAttribute('role','status');
-  subtitle.hidden = true;
-  field.append(subtitle);
   if (drafting) container.append(field);
   container.append(inspector.dialog);
   return {node:container,openInspector:inspector.open,readSelection:() => selection?.current()};

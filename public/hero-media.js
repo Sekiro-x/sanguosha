@@ -24,13 +24,17 @@ let player, playback;
 let gameKey, cursor = 0;
 let current, pending = [], timer;
 let loadingCues = Promise.resolve();
+const skillDurationMs = 1800;
+let skillTimer;
+const skillBadge = document.createElement('span');
+skillBadge.className = 'fighter-skill';
+skillBadge.setAttribute('role', 'status');
 
 function paint() {
-  const caption = document.querySelector('#battle-subtitle');
-  if (caption) {
-    caption.hidden = !current;
-    if (current && caption.textContent !== current.caption) caption.textContent = current.caption;
-    if (!current) caption.textContent = '';
+  // The table replaces every portrait when a new room revision arrives.
+  if (current && skillTimer) {
+    const frame = document.querySelector(`.fighter[data-seat="${current.seat}"] .fighter-frame`);
+    if (frame && skillBadge.parentNode !== frame) frame.append(skillBadge);
   }
   const toggle = document.querySelector('[data-control="tool-voice"]');
   if (toggle) {
@@ -38,7 +42,7 @@ function paint() {
     const label = enabled && !blocked ? '语音开' : '语音关';
     toggle.querySelector('span').textContent = label;
     toggle.setAttribute('aria-pressed', String(enabled && !blocked));
-    toggle.title = enabled && !blocked ? '关闭牌局配音，保留字幕' : '开启牌局配音';
+    toggle.title = enabled && !blocked ? '关闭牌局配音' : '开启牌局配音';
   }
 }
 
@@ -86,25 +90,38 @@ export function previewLine(line, onEnd) {
   playClip(line.audio, 'preview', onEnd);
 }
 
+function hideSkill() {
+  clearTimeout(skillTimer);
+  skillTimer = undefined;
+  skillBadge.remove();
+}
+
 function nextCue() {
-  clearTimeout(timer);
-  current = null;
-  if (playback?.mode === 'battle') stopAudio();
+  hideSkill();
   current = pending.shift();
-  paint();
-  if (!current) return;
-  // Keep captions legible even when sound is disabled or a recording is unavailable.
-  const cue = current;
-  const readingTime = Math.min(6500, Math.max(2600, cue.text.length * 170));
-  timer = setTimeout(nextCue, readingTime);
-  if (!enabled || blocked || !cue.audio || playback?.mode === 'preview') return;
+  if (current && current.skill !== '阵亡') {
+    skillBadge.textContent = current.skill;
+    skillTimer = setTimeout(hideSkill, skillDurationMs);
+  }
+  playCurrent();
+}
+
+function playCurrent() {
+  if (playback?.mode === 'battle') stopAudio();
   clearTimeout(timer);
+  paint();
+  const cue = current;
+  if (!cue) return;
+  if (!enabled || blocked || !cue.audio || playback?.mode === 'preview') {
+    timer = setTimeout(nextCue, skillDurationMs);
+    return;
+  }
   // The host may still be fetching this recording for the first time.
   timer = setTimeout(nextCue, 45000);
   playClip(cue.audio, 'battle', status => {
     if (current !== cue) return;
     clearTimeout(timer);
-    timer = setTimeout(nextCue, status === 'ended' ? 300 : readingTime);
+    timer = setTimeout(nextCue, status === 'ended' ? 300 : skillDurationMs);
   });
 }
 
@@ -112,19 +129,13 @@ export function toggleBattleSound() {
   enabled = !enabled || blocked;
   blocked = false;
   try { localStorage.setItem(soundKey, enabled ? 'on' : 'off'); } catch {}
-  if (playback?.mode === 'battle') stopAudio();
-  if (current) {
-    pending.unshift(current);
-    nextCue();
-  } else paint();
+  playCurrent();
 }
 
 // All seats select the same alternate recording for a given public event.
 function chooseLine(entry, event, key) {
-  const lines = entry?.lines.filter(line => line.skill === event.skill);
-  if (!lines?.length) return;
-  const recordings = lines.filter(line => line.audio);
-  const choices = recordings.length ? recordings : lines;
+  const choices = entry?.lines.filter(line => line.skill === event.skill && line.audio);
+  if (!choices?.length) return;
   let hash = 0;
   for (const char of key + '/' + event.id) hash = (Math.imul(hash,31) + char.charCodeAt(0)) >>> 0;
   return choices[hash % choices.length];
@@ -135,6 +146,7 @@ export function resetBattleVoice() {
   loadingCues = Promise.resolve();
   cursor = 0;
   pending = [];
+  hideSkill();
   current = null;
   clearTimeout(timer);
   if (playback?.mode === 'battle') stopAudio();
@@ -142,7 +154,6 @@ export function resetBattleVoice() {
 }
 
 export function updateBattleVoice(view) {
-  if (!hasVoiceCatalog) return;
   const key = view.game?.voiceGameId;
   const events = view.game?.voiceEvents || [];
   if (!key) { resetBattleVoice(); return; }
@@ -159,12 +170,11 @@ export function updateBattleVoice(view) {
   loadingCues = loadingCues.then(async () => {
     if (gameKey !== key) return;
     const skins = await Promise.all(fresh.map(event =>
-      loadSkin(event.hero,event.skinId ?? 'classic').catch(() => null)));
+      hasVoiceCatalog ? loadSkin(event.hero,event.skinId ?? 'classic').catch(() => null) : null));
     if (gameKey !== key) return;
     for (const [i,event] of fresh.entries()) {
-      const entry = skins[i];
-      const line = chooseLine(entry, event, key);
-      if (line) pending.push({...line,caption:entry.name + ' · ' + event.skill + '　' + line.text});
+      const audio = chooseLine(skins[i], event, key)?.audio;
+      pending.push({seat:event.seat, skill:event.skill, audio});
     }
     // Show the latest exchanges when a tab catches up after backgrounding.
     if (pending.length > 4) pending.splice(0,pending.length - 4);

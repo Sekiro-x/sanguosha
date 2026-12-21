@@ -118,6 +118,13 @@
   content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #191008bf,inset 0 0 12px #0b101966;
   background:linear-gradient(transparent 62%,#08121b94 94%,#071119ef);
 }
+.fighter-skill {
+  position:absolute;z-index:2;top:48%;left:53%;transform:translate(-50%,-50%);
+  min-width:58%;padding:.12em .34em;pointer-events:none;white-space:nowrap;text-align:center;
+  color:#fff1bc;font:700 clamp(11px,18cqw,30px)/1.2 var(--serif);letter-spacing:.08em;text-indent:.08em;
+  border-block:1px solid #efbf70;text-shadow:0 1px 3px #270900,0 0 7px #de7519;
+  background:linear-gradient(90deg,transparent,#4d1908f5 14%,#70250ef5 50%,#4d1908f5 86%,transparent);
+}
 .fighter.turn {box-shadow:0 0 0 2px #ffd480,0 0 22px #ec8c36,0 4px 10px #060c15}
 .fighter.acting .fighter-caption {color:#ffe7ad;background:linear-gradient(90deg,#422b1c,#77411e,#422b1c)}
 .fighter:hover {box-shadow:0 0 0 2px #ffdfaa,0 0 16px #ecb954aa}
@@ -212,10 +219,6 @@
 .stock-back::before {content:'';position:absolute;z-index:-1;inset:21% 6%;border-radius:50%;border:3px double #e4bf7a;background:radial-gradient(#9c3925,#57221c)}
 .stock-label,.setup-idle {padding:2px 12px;color:#f5dfb6;background:#0c1927db;border-block:1px solid #b09c6f88;font:600 .86rem/1.5 var(--serif)}
 .setup-idle {padding:.2em 1em;font:700 clamp(1.4rem,4vw,2.7rem)/1.4 var(--serif);letter-spacing:.1em}
-.battle-subtitle {
-  position:absolute;bottom:0;left:50%;z-index:3;transform:translateX(-50%);width:max-content;max-width:62%;padding:5px 16px;
-  border-block:1px solid #b79b5c;background:#081727ed;color:#ffe4b1;text-align:center;font:.94rem/1.6 var(--serif);pointer-events:none;
-}
 
 /* Actions stay close to the cards, including multi-use choices. */
 .command-bar {
@@ -423,7 +426,6 @@
     --dock-height:calc(var(--battle-card-width) * 1.54 + 99px);
   }
   .battle-brand .room-no {display:none}
-  .battle-subtitle {max-width:94%;padding:3px 7px;font-size:.79rem}
   .hand-dock {
     grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 37px;
     grid-template-areas:"hand self" "skills skills";gap:4px 8px;align-items:stretch;padding:5px 8px;
@@ -513,7 +515,6 @@
   .skill-tray {display:grid;grid-area:skills;grid-template-rows:20px minmax(0,1fr);align-items:stretch;gap:1px;padding:0;border:0}
   .skill-list {flex-direction:column;gap:3px;padding:1px}
   .skill-button {width:100%;min-height:24px;padding:2px;font-size:.75rem}
-  .battle-subtitle {font-size:.7rem;padding:1px 8px}
 }
 @container board (max-height:530px) and (max-width:730px) and (min-aspect-ratio:5/4) {
   .hand-dock {grid-template-columns:minmax(0,1fr) 76px auto;grid-template-areas:"hand skills self"}
@@ -555,6 +556,7 @@
   .fighter-state.fighter-choice {padding-inline:2px}
 }
 @container (max-width:86px) {
+  .fighter-skill {top:39%;left:58%;padding-block:.05em}
   .fighter-count svg,.activity-pip,.fighter-equipment {display:none}
   .fighter-caption {font-size:9px}
   .fighter-state {padding:0 2px;font-size:9px}
