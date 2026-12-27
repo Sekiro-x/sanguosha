@@ -333,10 +333,16 @@ function planCards(container,view,options,byCard,byTarget,send,restored) {
     plan = {...plan,targetChoice:null};
   }
 
+  function previewUse(from,key,option) {
+    // Count all choices, including alternatives such as recasting 铁索连环.
+    const targets = option?.targetChoices;
+    const only = targets?.length === 1 ? targets[0] : null;
+    return {from,key,value:option?.value ?? null,targetChoice:Number.isInteger(only?.target) ? only.value : null};
+  }
   function pick(from,key,choices) {
     if (sending || !choices?.length) return;
     if (plan?.from === from && plan.key === key) plan = null;
-    else plan = {from,key,value:choices.length === 1 ? choices[0].value : null,targetChoice:null};
+    else plan = previewUse(from,key,choices.length === 1 ? choices[0] : null);
     paint();
   }
   function pickSeat(seat) {
@@ -417,7 +423,7 @@ function planCards(container,view,options,byCard,byTarget,send,restored) {
     if (variants.length > 1) {
       for (const use of variants) {
         const control = button(use.label,'battle-btn plan-use',() => {
-          plan = {...plan,value:use.value,targetChoice:null};
+          plan = previewUse(plan.from,plan.key,use);
           paint();
         },'card-use-' + use.value);
         control.setAttribute('aria-pressed',String(option === use));
