@@ -6,6 +6,7 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGame, gameView, act, modeSizes, decisionTimeoutMs, pendingHeroSeats, timeoutChoice } from './game.mjs';
+import { chooseAI } from './ai.mjs';
 import { referenceGuide } from './reference.mjs';
 import { getSkin, skinDetails, skinOptions } from './wujiang/pifu/index.mjs';
 import { cardImageKeys, cardImageResolver } from './card-images.mjs';
@@ -75,7 +76,11 @@ function roomSettings(body) {
   if (!sizes.includes(capacity)) {
     throw new RequestError(400, '该模式支持的人数为 ' + sizes.join(' 或 ') + ' 人');
   }
-  return { mode, capacity };
+  const ai = body.ai === undefined ? false : body.ai;
+  if (typeof ai !== 'boolean' || (ai && mode !== 'duel' && mode !== 'landlord')) {
+    throw new RequestError(400, '仅 1V1 和斗地主支持对战 AI');
+  }
+  return { mode, capacity, ai };
 }
 
 function requestKey(req) {
@@ -106,7 +111,7 @@ function view(room, seat) {
     game.serverNow = Date.now();
   }
   return {
-    code: room.code, seat, mode: room.mode, capacity: room.capacity, names: room.names, status: room.status,
+    code: room.code, seat, mode: room.mode, capacity: room.capacity, ai: room.ai, names: room.names, status: room.status,
     game,
     revision: room.revision, rematch: room.rematch,
   };
@@ -124,6 +129,15 @@ function authenticate(room, token) {
   const seat = token ? room.tokens.indexOf(token) : -1;
   if (seat === -1) throw new RequestError(401, '座位凭证无效，请重新加入房间');
   return seat;
+}
+
+function startGame(room) {
+  room.game = createGame(room.mode, room.capacity);
+  room.status = 'playing';
+  room.endRevision = null;
+  room.rematch.fill(false);
+  room.skinRevisions.fill(0);
+  if (room.ai) room.aiMemory = room.names.map(() => ({}));
 }
 
 function applyAction(room, seat, action, context) {
@@ -156,11 +170,7 @@ function applyAction(room, seat, action, context) {
   if (action.type === 'rematch') {
     if (room.status !== 'over') throw new RequestError(409, '请在本局结束后再战');
     if (room.rematch.every((v, i) => v || i === seat)) {
-      room.game = createGame(room.mode, room.capacity);
-      room.status = 'playing';
-      room.endRevision = null;
-      room.rematch.fill(false);
-      room.skinRevisions.fill(0);
+      startGame(room);
     } else {
       room.rematch[seat] = true;
     }
@@ -181,23 +191,45 @@ function applyAction(room, seat, action, context) {
   if (room.game.over) {
     room.status = 'over';
     room.endRevision = room.revision + 1;
+    if (room.ai) room.rematch.fill(true, 1);
   }
 }
 
 function clearDecisionTimer(room) {
   if (!room.timer) return;
   clearTimeout(room.timer.handle);
+  clearTimeout(room.timer.aiHandle);
   room.timer = null;
+}
+
+// Only seat 0 is human in a solo room. A simultaneous draft can still need
+// an AI choice while the human is deciding, on the same shared deadline.
+function scheduleAI(room, timer) {
+  if (!room.ai || timer.aiHandle || timer.expired) return;
+  const seat = timer.seat ?? pendingHeroSeats(room.game).find(i => i > 0);
+  if (!seat) return;
+  timer.aiHandle = setTimeout(() => {
+    timer.aiHandle = null;
+    if (room.timer !== timer || timer.expired) return;
+    if (Date.now() >= timer.deadline) return advanceExpiredDecision(room, Date.now());
+    try {
+      const action = chooseAI(gameView(room.game, seat), room.aiMemory[seat]);
+      commitAction(room, seat, action);
+    } catch (error) {
+      console.error('房间 ' + room.code + ' 的 AI 操作失败', error);
+      // Keep the normal deadline and automatic resolution as a last resort.
+    }
+  }, 650).unref();
 }
 
 function syncDecisionTimer(room) {
   const prompt = room.status === 'playing' ? room.game.prompt : null;
   const current = room.timer;
-  if (prompt && current?.prompt === prompt) return;
+  if (prompt && current?.prompt === prompt) return scheduleAI(room, current);
   if (prompt?.clockGroup && current?.prompt.clockGroup === prompt.clockGroup) {
     current.prompt = prompt;
     current.startRevision = room.revision;
-    return;
+    return scheduleAI(room, current);
   }
   clearDecisionTimer(room);
   if (!prompt) return;
@@ -208,6 +240,7 @@ function syncDecisionTimer(room) {
   };
   room.timer = timer;
   scheduleDecisionTimer(room, timer, durationMs);
+  scheduleAI(room, timer);
 }
 
 function scheduleDecisionTimer(room, timer, delay) {
@@ -373,11 +406,11 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
     if (pathname === '/api/rooms' && req.method === 'POST') {
       const body = await readObject(req);
       const name = playerName(body.name);
-      const { mode, capacity } = roomSettings(body);
+      const { mode, capacity, ai } = roomSettings(body);
       const key = requestKey(req);
       const existing = key && created.get(key);
       if (existing) {
-        if (existing.names[0] !== name || existing.mode !== mode || existing.capacity !== capacity) {
+        if (existing.names[0] !== name || existing.mode !== mode || existing.capacity !== capacity || existing.ai !== ai) {
           throw new RequestError(409, '请求标识已用于其他房间设置');
         }
         return json(res, 200, grant(existing, 0));
@@ -387,7 +420,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       let code;
       do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
       const room = {
-        code, mode, capacity, creationKey: key, joins: new Map(), departures: new Map(),
+        code, mode, capacity, ai, creationKey: key, joins: new Map(), departures: new Map(),
         names: Array(capacity).fill(null), tokens: Array(capacity).fill(null),
         status: 'waiting', game: null, revision: 0, endRevision: null, rematch: Array(capacity).fill(false),
         skinRevisions: Array(capacity).fill(0), timer: null, hasTimedOut: false,
@@ -395,6 +428,11 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       };
       room.names[0] = name;
       room.tokens[0] = randomBytes(32).toString('base64url');
+      if (ai) {
+        for (let i = 1; i < capacity; i++) room.names[i] = 'AI ' + i;
+        startGame(room);
+        syncDecisionTimer(room);
+      }
       rooms.set(code, room);
       if (key) created.set(key, room);
       return json(res, 201, grant(room, 0));
@@ -424,8 +462,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       if (room.tokens[seat]) throw new RequestError(409, '这个座位已有人加入');
       const token = randomBytes(32).toString('base64url');
       if (room.tokens.every((value, i) => value || i === seat)) {
-        room.game = createGame(room.mode, room.capacity);
-        room.status = 'playing';
+        startGame(room);
       }
       room.names[seat] = name;
       room.tokens[seat] = token;

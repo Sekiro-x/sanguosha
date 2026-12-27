@@ -195,7 +195,8 @@ export function* respond(ctx,seat,kind,message,opts={}) {
   if(bagua) choices.push({value:'bagua',label:'八卦阵 · 判定'});
   if(!choices.length) return null;
   const selected=yield* ctx.choose(seat,message,[...choices,pass],{
-    kind:kind==='wuxie' ? 'wuxieResponse' : 'action'
+    kind:kind==='wuxie' ? 'wuxieResponse' : 'action',
+    response:{kind, target:opts.rescueTarget ?? opts.target, counter:opts.counter}
   });
   if(selected==='pass') return null;
   const module=packs.find(entry=>entry.option.value===selected);
@@ -265,7 +266,7 @@ export function* rescue(ctx,target,source) {
     for(const rescuer of ctx.order(turn)) {
       if(!canRescue(ctx,rescuer,target,dying)) continue;
       while(p.hp<=0 && p.alive && ctx.p(rescuer).alive) {
-        const card=yield* respond(ctx,rescuer,'tao','救援'+ctx.name(target)+'（还需 '+(1-p.hp)+' 点体力）',{selfWine:rescuer===target,blockSelfPeach:rescuer===target&&dying.blockSelfPeach,source,forUse:true});
+        const card=yield* respond(ctx,rescuer,'tao','救援'+ctx.name(target)+'（还需 '+(1-p.hp)+' 点体力）',{rescueTarget:target,selfWine:rescuer===target,blockSelfPeach:rescuer===target&&dying.blockSelfPeach,source,forUse:true});
         if(!card) break;
         const declaration={card,targets:[target],ineffectiveTargets:[],fromHand:usedFromHand(ctx,rescuer,card)};
         try {
@@ -528,7 +529,10 @@ function* countered(ctx,source,target,card,againstSeat=source) {
         const prompt=resolving.length?'是否反制上一张【无懈可击】？':'是否抵消【'+cardNames[key(card)]+'】对'+ctx.name(target)+'的效果？';
         if(ctx.cardTargetAllowed?.(i,target,{kind:'wuxie'})===false) continue;
         const previous=resolving.at(-1);
-        const actual=yield* respond(ctx,i,'wuxie',prompt,{forUse:true,source,againstSeat:previous?.seat ?? againstSeat,againstCard:previous?.card ?? card});
+        const actual=yield* respond(ctx,i,'wuxie',prompt,{
+          forUse:true,source,againstSeat:previous?.seat ?? againstSeat,againstCard:previous?.card ?? card,
+          counter:{target, trick:key(card), negated}
+        });
         if(!actual) continue;
         const fromHand=usedFromHand(ctx,i,actual);
         resolving.push({seat:i,card:actual});

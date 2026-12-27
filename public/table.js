@@ -66,8 +66,7 @@ function waiting(view, hooks) {
 function results(view, send) {
   const panel = el('section', 'sgt-result');
   const winners = view.game.winners;
-  const agreed = view.rematch[view.seat];
-  const votes = view.rematch.filter(Boolean).length;
+  const agreed = !view.ai && view.rematch[view.seat];
   panel.append(
     el('h2', '', winners.length ? (winners.includes(view.seat) ? '此战告捷' : '此战惜败') : '本局平局'),
     el('p', '', winners.length ? '胜方 · ' + winners.map(seat => playerLabel(view, seat)).join('、') : '本局无人获胜。'),
@@ -75,7 +74,8 @@ function results(view, send) {
   const controls = el('div', 'sgt-result-actions');
   const again = button(agreed ? '已同意再战' : '再战一局', () => send({ type: 'rematch' }), 'sgt-primary');
   again.disabled = agreed;
-  controls.append(again, el('span', '', '已同意 ' + votes + ' / ' + view.capacity));
+  controls.append(again);
+  if (!view.ai) controls.append(el('span', '', '已同意 ' + view.rematch.filter(Boolean).length + ' / ' + view.capacity));
   panel.append(controls);
   return panel;
 }

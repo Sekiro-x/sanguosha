@@ -422,7 +422,7 @@ export function makeContext(g) {
         yield* ctx.hook(type, seat, type==='lostHand' ? {card,count:first.count} : {card});
       }
     },
-    *choose(seat, prompt, options, {kind = 'action', timeoutValue, batch, discardRequired} = {}) {
+    *choose(seat, prompt, options, {kind = 'action', timeoutValue, batch, discardRequired, response} = {}) {
       if (g.over) throw closed;
       if (!Number.isInteger(seat) || (!ctx.p(seat)?.alive && !deathChoices.has(seat)) || !Array.isArray(options) || !options.length) {
         throw new Error('牌局生成了无效选择：' + prompt);
@@ -437,7 +437,7 @@ export function makeContext(g) {
       if (!g.inPlay || playPreparation?.seat !== seat) playPreparation = null;
       if (kind === 'playMenu') playPreparation ??= {seat};
       // A card/skill and its uncommitted target or material selections share the menu's clock.
-      const choice = yield {seat, prompt, options:safe, kind, timeoutValue, discardRequired, clockGroup:playPreparation};
+      const choice = yield {seat, prompt, options:safe, kind, timeoutValue, discardRequired, response, clockGroup:playPreparation};
       if (kind === 'playMenu' && choice === 'end') playPreparation = null;
       return choice;
     },
@@ -844,6 +844,7 @@ export function gameView(g, seat) {
   const actor = ownOptions ? seat : pendingSeats.length > 1 ? null : g.prompt?.seat ?? null;
   return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.setupStage === 'bid' ? '叫地主' : g.phase,setupStage:g.setupStage ?? null,draft,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
     players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),promptId:g.prompt ? g.promptId : null,prompt:ownOptions ? g.prompt.prompt : null,
+    promptKind:ownOptions ? g.prompt.kind : undefined, response:ownOptions ? g.prompt.response : undefined,
     discardRequired:ownOptions ? g.prompt.discardRequired : undefined,
     options:ownOptions?.map(o => o.targetChoices ? {...o,targetChoices:o.targetChoices.map(to=>({...to}))} : {...o}) || [],
     actor,recent:(g.recent || []).map(card => ({...card})),log:[...g.log],winners:[...g.winners]};

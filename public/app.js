@@ -88,13 +88,49 @@ const modes = {
 };
 
 function openMode(mode) {
+  const canPlayAI = mode === 'duel' || mode === 'landlord';
   modal(`<h2 id="dialog-title">${modes[mode].name}</h2>
     <div class="dialog-actions">
       <button class="cta primary" type="button" id="host">创建房间</button>
       <button class="cta secondary" type="button" id="join">加入房间</button>
-    </div>`);
+    </div>
+    ${canPlayAI ? '<button class="cta" type="button" id="play-ai">对战 AI</button><p class="error" role="alert"></p>' : ''}`);
   $('#host').onclick = () => entryForm({hostMode:mode});
   $('#join').onclick = () => entryForm();
+  if (canPlayAI) {
+    const button = $('#play-ai');
+    const data = {mode, capacity:modes[mode].seats[0], name:safeName().trim() || '玩家', ai:true};
+    const requestId = key();
+    button.onclick = () => enterRoom(button, '/api/rooms', data, requestId);
+  }
+}
+
+async function enterRoom(button, path, data, requestId, nickname) {
+  if (entering || session) return;
+  entering = true;
+  const controls = dialog.querySelectorAll('button');
+  for (const control of controls) control.disabled = true;
+  const title = button.textContent;
+  button.textContent = data.ai ? '正在开局…' : data.mode ? '正在开房…' : '正在入座…';
+  const message = content.querySelector('.error');
+  message.textContent = '';
+  try {
+    const result = await request(path, {data, requestId});
+    session = {code:result.code, token:result.token};
+    try { sessionStorage.setItem(sessionKey, JSON.stringify(session)); } catch {}
+    if (nickname !== undefined) {
+      try { localStorage.setItem(nicknameKey, nickname); } catch {}
+    }
+    history.replaceState(null, '', location.pathname);
+    dialog.close();
+    draw(result.view);
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    entering = false;
+    for (const control of controls) control.disabled = false;
+    button.textContent = title;
+  }
 }
 
 function entryForm({hostMode, code = ''} = {}) {
@@ -122,37 +158,16 @@ function entryForm({hostMode, code = ''} = {}) {
   if (joining) form.elements.code.value = code;
   (joining && !code ? form.elements.code : form.elements.nickname).focus();
   let lastIntent = '', requestId = '';
-  form.onsubmit = async (event) => {
+  form.onsubmit = (event) => {
     event.preventDefault();
-    const button = form.querySelector('[type=submit]');
-    if (entering || session) return;
     const roomCode = joining ? form.elements.code.value.trim() : '';
-    const name = form.elements.nickname.value.trim() || (joining ? '访客' : '房主');
+    const nickname = form.elements.nickname.value.trim();
+    const name = nickname || (joining ? '访客' : '房主');
     const path = joining ? '/api/rooms/' + roomCode + '/join' : '/api/rooms';
     const data = joining ? {name} : {name, mode:hostMode, capacity:Number(form.elements.capacity?.value || mode.seats[0])};
     const intent = path + JSON.stringify(data);
     if (lastIntent !== intent) { lastIntent = intent; requestId = key(); }
-    entering = true;
-    $('#dialog-close').disabled = true;
-    button.disabled = true;
-    button.textContent = joining ? '正在入座…' : '正在开房…';
-    form.querySelector('.error').textContent = '';
-    try {
-      const result = await request(path, {data, requestId});
-      session = {code: result.code, token: result.token};
-      try { sessionStorage.setItem(sessionKey, JSON.stringify(session)); } catch {}
-      try { localStorage.setItem(nicknameKey, form.elements.nickname.value.trim()); } catch {}
-      history.replaceState(null, '', location.pathname);
-      dialog.close();
-      draw(result.view);
-    } catch (error) {
-      form.querySelector('.error').textContent = error.message;
-    } finally {
-      entering = false;
-      $('#dialog-close').disabled = false;
-      button.disabled = false;
-      button.textContent = title;
-    }
+    return enterRoom(form.querySelector('[type=submit]'), path, data, requestId, nickname);
   };
 }
 
@@ -183,7 +198,7 @@ function draw(view) {
   document.body.classList.toggle('in-battle', !!view.game && view.status !== 'closed');
   $('#lobby').hidden = true;
   $('#table').hidden = false;
-  document.title = '三国杀 · 房间 ' + view.code;
+  document.title = view.ai ? '三国杀 · ' + modes[view.mode].name + ' · 对战 AI' : '三国杀 · 房间 ' + view.code;
   renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog}, previous);
   syncTurnClock($('#table .turn-clock-slot'),view.game,refresh);
   updateBattleVoice(view);
@@ -248,9 +263,11 @@ function confirmLeave(invitedRoom = '') {
   const onlyVacate = currentView?.status === 'waiting' && currentView?.seat !== 0;
   const consequence = onlyVacate ? '你的座位将重新开放。' : '离开后房间将关闭。';
   const title = nextRoom ? '前往房间 ' + nextRoom + '？' : '离开牌桌？';
-  const explanation = nextRoom ? '你当前在房间 ' + currentView.code + '。' + consequence
+  const explanation = currentView.ai ? '离开后将结束当前 AI 对战。'
+    : nextRoom ? '你当前在房间 ' + currentView.code + '。' + consequence
     : consequence + '刷新原标签页即可保留座位。';
-  modal('<h2 id="dialog-title">' + title + '</h2><p>' + explanation + '</p><div class="dialog-actions"><button type="button" class="cta secondary" data-dismiss>留在牌桌</button><button type="button" class="cta primary" id="confirm-leave">' + (nextRoom ? '离开并前往' : '离开房间') + '</button></div>');
+  const leaveLabel = nextRoom ? '离开并前往' : currentView.ai ? '返回大厅' : '离开房间';
+  modal('<h2 id="dialog-title">' + title + '</h2><p>' + explanation + '</p><div class="dialog-actions"><button type="button" class="cta secondary" data-dismiss>留在牌桌</button><button type="button" class="cta primary" id="confirm-leave">' + leaveLabel + '</button></div>');
   $('#confirm-leave').onclick = () => { dialog.close(); void action({type:'leave', onlyVacate}, nextRoom); };
 }
 
@@ -314,4 +331,9 @@ if (session) {
   entryForm({code:startupInvite});
   startupInvite = '';
 }
-setInterval(() => { if (!document.hidden) refresh(); }, 850);
+// While the AI is moving, refresh often enough to show consecutive plays.
+setTimeout(function poll() {
+  if (!document.hidden) refresh();
+  const waitingForAI = currentView?.ai && currentView.status === 'playing' && !currentView.game.options.length;
+  setTimeout(poll, waitingForAI && !document.hidden ? 350 : 850);
+}, 850);

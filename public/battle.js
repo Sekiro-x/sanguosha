@@ -105,7 +105,7 @@ function header(view, hooks, inspect) {
     buttons.append(voice);
   }
   buttons.append(toolButton('战报','scroll',()=>inspect('log')), toolButton('规则','book',hooks.rules), toolButton('离开','door',hooks.leave));
-  brand.append(el('span','room-no','房间 ' + view.code));
+  brand.append(el('span','room-no',view.ai ? '对战 AI' : '房间 ' + view.code));
   bar.append(brand);
   if (game.round && !game.draft) {
     const phaseTrack = el('div','phase-track');
