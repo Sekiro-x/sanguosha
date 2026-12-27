@@ -7,7 +7,6 @@ import { 关羽, 张飞, 赵云, 马超 } from '../shuhanhujiang/variants.mjs';
 export const variants = { 刘备, 关羽, 张飞, 诸葛亮, 赵云, 马超, 黄月英 };
 
 const pass = {value:'pass',label:'放弃'};
-const done = {value:'done',label:'确认'};
 const yes = {value:'yes',label:'发动'};
 const otherSeats = (ctx,seat) => ctx.alive().filter(i=>i!==seat);
 const owned = p => [...p.hand,...p.equip];
@@ -58,14 +57,8 @@ export function activeSkills(ctx,seat) {
 }
 function* rende(ctx,seat) {
   const p=ctx.p(seat),target=yield* chooseSeat(ctx,seat,rendeTargets(ctx,seat),'仁德 · 交给谁？');
-  const remaining=[...p.hand],gifts=[];
-  while(remaining.length) {
-    const options=remaining.map(c=>cardChoice(ctx,c));
-    if(gifts.length) options.push(done);
-    const id=yield* ctx.choose(seat,'仁德 · 选择交出的手牌（已选'+gifts.length+'张）',options);
-    if(id==='done') break;
-    gifts.push(remaining.splice(remaining.findIndex(c=>c.id===id),1)[0]);
-  }
+  const gifts=yield* ctx.chooseCards(seat,'仁德 · 选择交出的手牌',p.hand,{cancelLabel:'取消'});
+  if(!gifts.length)return;
   const before=p.turnMarks.rendeCount||0;
   p.turnMarks.rendeCount=before+gifts.length;
   (p.turnMarks.rendeSeats??=[]).push(target);

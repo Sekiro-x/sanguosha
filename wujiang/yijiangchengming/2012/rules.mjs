@@ -76,9 +76,17 @@ function shaPairs(c,i,{forUse=false,target=null,provider=false,response=false}={
   return pairs;
 }
 function* fuCard(c,i,pairs){
-  const first=yield* pick(c,i,[...new Set(pairs.flat())],'父魂 · 选择第一张手牌');
-  const second=yield* pick(c,i,pairs.filter(pair=>pair.includes(first)).map(pair=>pair.find(k=>k!==first)),'父魂 · 选择第二张手牌');
-  const v=virtual('sha',[first,second].map(k=>face(c,i,k)),{fuhun:true});
+  const partners=new Map();
+  for(const [a,b] of pairs){
+    if(!partners.has(a))partners.set(a,new Set());
+    if(!partners.has(b))partners.set(b,new Set());
+    partners.get(a).add(b);
+    partners.get(b).add(a);
+  }
+  const materials=yield* c.chooseCards(i,'父魂 · 选择两张手牌当杀',[...partners.keys()],{
+    min:2,max:2,compatible:(a,b)=>partners.get(a).has(b)
+  });
+  const v=virtual('sha',materials.map(k=>face(c,i,k)),{fuhun:true});
   if(c.p(i).hand.length===2)v.lastHandFrom=i;
   return v;
 }
@@ -174,7 +182,7 @@ function usedFirst(c,i,k){
 function* storeKills(c,i){
   const p=c.p(i);if(pile(p,'chun').length)return;
   const kills=p.hand.filter(k=>face(c,i,k).kind==='sha');
-  const take=yield* select(c,i,kills,0,kills.length,k=>cardOpt(c,k),'醇醪 · 将任意张杀置为醇');
+  const take=yield* c.chooseCards(i,'醇醪 · 将任意张杀置为醇',kills,{min:0});
   if(!take.length)return;
   c.voice(i,'醇醪');c.toPile(i,'chun',take);yield* c.flush();
 }
@@ -265,10 +273,11 @@ function* miji(c,i){
   if(x<=0||!(yield* offer(c,i,'秘计 · 摸'+x+'张牌，然后可将等量手牌分给其他角色？')))return;
   c.voice(i,'秘计');c.draw(i,x);yield* c.flush();
   if(!p.alive||other(c,i).length===0||p.hand.length<x||!(yield* offer(c,i,'秘计 · 将'+x+'张手牌分给其他角色？')))return;
-  const left=[...p.hand],gifts=new Map();
-  for(let n=0;n<x;n++){
-    const k=yield* pick(c,i,left,'秘计 · 选择赠出的手牌');left.splice(left.indexOf(k),1);
-    const t=yield* person(c,i,other(c,i),'秘计 · 选择这张牌的受领者');
+  const selected=x===1?[yield* pick(c,i,p.hand,'秘计 · 选择赠出的手牌')]:
+    yield* c.chooseCards(i,'秘计 · 选择赠出的手牌',p.hand,{min:x,max:x});
+  const gifts=new Map();
+  for(const k of selected){
+    const t=yield* person(c,i,other(c,i),'秘计 · 选择'+c.label(k)+'的受领者');
     if(!gifts.has(t))gifts.set(t,[]);gifts.get(t).push(k);
   }
   for(const list of gifts.values())for(const k of list)c.remove(k);
@@ -308,12 +317,9 @@ function* paiyi(c,i,which){
 }
 function* zishouEnd(c,i){
   const p=c.p(i);if(p.turnMarks.zishouTargeted||!p.hand.length)return;
-  const selected=[],colors=[];
-  while(true){
-    const k=yield* pick(c,i,p.hand.filter(k=>!colors.includes(face(c,i,k).suit)),'自守 · 选择花色各异的手牌，放弃即完成',true);
-    if(!k)break;
-    selected.push(k);colors.push(face(c,i,k).suit);
-  }
+  const selected=yield* c.chooseCards(i,'自守 · 选择花色各异的手牌',p.hand,{
+    min:0,max:4,compatible:(a,b)=>face(c,i,a).suit!==face(c,i,b).suit
+  });
   if(selected.length){c.voice(i,'自守');for(const k of selected)c.discard(k,i);c.draw(i,selected.length);yield* c.flush();}
 }
 function shields(c,i,k){

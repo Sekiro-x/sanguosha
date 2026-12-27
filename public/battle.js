@@ -267,28 +267,41 @@ function deskCenter(view) {
   return zone;
 }
 
-// A discard is one decision. Keep the whole selection local until confirmation.
-function planDiscards(container,required,byCard,send,restored) {
-  const picked = new Set((restored || []).filter(id => byCard.has(id)));
+// A skill cost or discard is one decision. The click order is also the card order.
+function planCardSet(container,game,send,restored) {
+  const {discardRequired:required} = game;
+  const {min,max,cancelLabel,maxSum} = game.cardSelection ?? {min:required,max:required};
+  const options = new Map(game.options.map(o => [o.value,o]));
+  const picked = new Set((restored || []).filter(id => options.has(id)));
   let sending = false;
-  const accept = button('确定弃牌','battle-btn primary-action',confirm,'confirm-card');
-  const cancel = button('取消','battle-btn',() => {
+  const accept = button(required ? '确定弃牌' : '确定','battle-btn primary-action',() => confirm(false),'confirm-card');
+  const cancel = button(cancelLabel || '取消','battle-btn',() => {
+    if (cancelLabel) return confirm(true);
     picked.clear();
     paint();
   },'cancel-card');
 
+  function total() {
+    return [...picked].reduce((sum,id) => sum + options.get(id).rank,0);
+  }
+  function canAdd(id) {
+    if (!options.has(id) || picked.size >= max) return false;
+    const option = options.get(id);
+    if (maxSum != null && option.rank + total() > maxSum) return false;
+    return !option.conflicts?.some(other => picked.has(other));
+  }
   function pickCard(id) {
-    if (sending || !byCard.has(id)) return;
+    if (sending) return;
     if (picked.has(id)) picked.delete(id);
-    else if (picked.size < required) picked.add(id);
+    else if (canAdd(id)) picked.add(id);
     paint();
   }
 
-  async function confirm() {
-    if (sending || picked.size !== required) return;
+  async function confirm(skip) {
+    if (sending || (!skip && picked.size < min)) return;
     sending = true;
     paint();
-    try { await send({type:'choose',value:[...picked]}); }
+    try { await send({type:'choose',value:skip ? [] : [...picked]}); }
     finally {
       sending = false;
       if (container.isConnected) paint();
@@ -296,20 +309,26 @@ function planDiscards(container,required,byCard,send,restored) {
   }
 
   function paint() {
-    const complete = picked.size === required;
     const planning = container.querySelector('.card-planning');
     if (planning.hidden) {
       planning.hidden = false;
       planning.append(accept,cancel);
     }
-    container.querySelector('.command-prompt').textContent = '已选 ' + picked.size + ' / ' + required + ' 张';
-    accept.disabled = sending || !complete;
-    cancel.disabled = sending || !picked.size;
-    for (const card of container.querySelectorAll('.hand-row [data-card]')) {
-      const chosen = picked.has(card.dataset.card);
-      card.classList.toggle('bcard--chosen',chosen);
+    let status = '已选 ' + picked.size + ' / ' + max + ' 张';
+    if (min > 1 && min !== max) status += ' · 至少 ' + min + ' 张';
+    if (maxSum != null) status += ' · 点数 ' + total() + ' / ' + maxSum;
+    container.querySelector(required ? '.command-prompt' : '.command-state h2').textContent = status;
+    if (!min) accept.textContent = picked.size ? '确定' : '不选';
+    accept.disabled = sending || picked.size < min;
+    cancel.disabled = sending || (!cancelLabel && !picked.size);
+    const order = [...picked];
+    for (const card of container.querySelectorAll('[data-card]')) {
+      const id = card.dataset.card;
+      const chosen = picked.has(id);
+      if (card.classList.contains('bcard')) card.classList.toggle('bcard--chosen',chosen);
+      if (card.classList.contains('selection-option')) card.dataset.order = chosen ? order.indexOf(id) + 1 : '';
       card.setAttribute('aria-pressed',String(chosen));
-      card.disabled = sending || (complete && !chosen);
+      card.disabled = sending || (!chosen && !canAdd(id));
     }
   }
   return {paint, pickCard, pickSeat:() => false, current:() => [...picked]};
@@ -468,7 +487,9 @@ function commandBar(view, choices, hasTargets, inspect, send, selection) {
   const state = el('div','command-state');
   const status = view.status === 'over' ? '本局结束' : game.discardRequired ? '弃牌阶段' : active ? '你的行动' :
     game.actor != null ? '等待' + who(view,game.actor) : '结算中';
-  state.append(el('h2','',status));
+  const heading = el('h2','',status);
+  if (game.cardSelection && !game.discardRequired) heading.setAttribute('aria-live','polite');
+  state.append(heading);
   if (active && game.prompt) {
     const prompt = el('p','command-prompt',game.prompt);
     prompt.setAttribute('aria-live','polite');
@@ -480,6 +501,12 @@ function commandBar(view, choices, hasTargets, inspect, send, selection) {
   controls.setAttribute('role','group');
   controls.setAttribute('aria-label','行动选项');
   for (const option of choices) {
+    if (game.cardSelection) {
+      const choice = button(option.label,'battle-btn selection-option',() => selection.pickCard(option.value),'choice-' + option.value);
+      choice.dataset.card = option.value;
+      controls.append(choice);
+      continue;
+    }
     const kingdom = game.prompt === '选择本局势力' && factions[option.value];
     const tone = kingdom ? ' kingdom-choice ' + kingdom : ['end','pass','no'].includes(option.value) ? ' quiet-action' : ' primary-action';
     controls.append(button(option.label,'battle-btn' + tone,() => {
@@ -495,12 +522,19 @@ function commandBar(view, choices, hasTargets, inspect, send, selection) {
   return strip;
 }
 
-function equipmentBay(owner) {
+function equipmentBay(owner,byCard,selection) {
   const bay = el('section','equipment-bay');
   bay.append(el('h2','','装备区'));
   for (const [key,slot] of Object.entries(equipmentSlots)) {
     const card = owner.equip.find(c=>c.slot === key);
-    const row = el('div','equip-slot' + (card ? ' filled' : ''));
+    const option = card && byCard.get(card.id)?.[0];
+    const row = option
+      ? button('', 'equip-slot filled',() => selection.pickCard(card.id),'card-' + card.id)
+      : el('div','equip-slot' + (card ? ' filled' : ''));
+    if (option) {
+      row.dataset.card = card.id;
+      row.setAttribute('aria-label',slot + '，' + option.label);
+    }
     const label = el('span','slot-label',slot);
     label.prepend(icon(slotIcons[key]));
     row.append(label);
@@ -560,7 +594,7 @@ function handDock(view, byCard, skills, selection, send, inspect) {
   }
   if (!game.hand.length) row.append(el('span','empty-hand',game.round ? '暂无手牌' : '等待发牌'));
   handheld.append(top,row);
-  dock.append(equipmentBay(me),handheld,skillTray(me,skills,send,inspect),fighter(view,me,selection,inspect));
+  dock.append(equipmentBay(me,byCard,selection),handheld,skillTray(me,skills,send,inspect),fighter(view,me,selection,inspect));
   return dock;
 }
 
@@ -582,11 +616,14 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
   } else {
     const byCard = new Map(), byTarget = new Map();
     const commands = [], skills = [];
-    const hand = new Set(game.hand.map(card=>card.id));
+    const dockCards = new Set(game.hand.map(card=>card.id));
+    if (game.cardSelection) {
+      for (const card of game.players[view.seat].equip) dockCards.add(card.id);
+    }
     for (const option of options) {
-      const inHand = hand.has(option.card);
+      const inDock = dockCards.has(option.card);
       const hasTarget = Number.isInteger(option.target);
-      if (inHand) {
+      if (inDock) {
         if (!byCard.has(option.card)) byCard.set(option.card,[]);
         byCard.get(option.card).push(option);
       }
@@ -594,13 +631,13 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
         if (!byTarget.has(option.target)) byTarget.set(option.target,[]);
         byTarget.get(option.target).push(option);
       }
-      if (!inHand && !hasTarget) {
+      if (!inDock && !hasTarget) {
         if (option.value.startsWith('skill:') && !option.card) skills.push(option);
         else commands.push(option);
       }
     }
-    selection = game.discardRequired
-      ? planDiscards(container,game.discardRequired,byCard,send,previousSelection)
+    selection = game.cardSelection || game.discardRequired
+      ? planCardSet(container,game,send,previousSelection)
       : planCards(container,view,options,byCard,byTarget,send,previousSelection);
     field.dataset.seats = game.players.length;
     for (let offset=1; offset<game.players.length; offset++) {

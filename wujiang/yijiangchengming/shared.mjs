@@ -66,14 +66,11 @@ export function* pick(ctx, s, cards, msg, opt = false) {
   return cards.find((c) => c.id === v) || null;
 }
 export function* many(ctx, s, cards, msg, min = 1, max = cards.length) {
-  const out = [];
-  while (out.length < max && out.length < cards.length) {
-    const next = cards.filter((c) => !out.includes(c));
-    const c = yield* pick(ctx, s, next, msg + '（已选' + out.length + '）', out.length >= min);
-    if (!c) break;
-    out.push(c);
+  if (max === 1 && min === 1) {
+    const card = yield* pick(ctx, s, cards, msg);
+    return card ? [card] : [];
   }
-  return out;
+  return yield* ctx.chooseCards(s, msg, cards, { min, max });
 }
 export function give(ctx, from, to, cards, actor = from) {
   if (!cards.length) return;

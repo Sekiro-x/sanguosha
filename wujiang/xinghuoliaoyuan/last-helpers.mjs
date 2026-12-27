@@ -31,13 +31,7 @@ export function* cardPick(ctx,seat,cards,text,optional=false) {
   return cards.find(c=>c.id===v)??null;
 }
 export function* selection(ctx,seat,pool,cap,text,min=1) {
-  const picked=[];
-  while(picked.length<Math.min(pool.length,cap)){
-    const c=yield* cardPick(ctx,seat,pool.filter(a=>!picked.includes(a)),text,picked.length>=min);
-    if(!c)break;
-    picked.push(c);
-  }
-  return picked;
+  return yield* ctx.chooseCards(seat,text,pool,{min,max:cap});
 }
 export function* seats(ctx,seat,ids,cap,text,min=1){
   const selected=[];

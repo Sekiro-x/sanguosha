@@ -104,10 +104,11 @@ function* qiangxi(ctx,seat) {
 }
 
 function* luanji(ctx,seat) {
-  const a=yield* pickCard(ctx,seat,volleyCards(ctx,seat),'乱击 · 选择第一张手牌');
-  const b=yield* pickCard(ctx,seat,volleyPartners(ctx,seat,a),'乱击 · 选择同花色手牌');
+  const materials=yield* ctx.chooseCards(seat,'乱击 · 选择两张同花色手牌',volleyCards(ctx,seat),{
+    min:2,max:2,compatible:(a,b)=>a.suit===b.suit&&playable(ctx,seat,volley(a,b))
+  });
   ctx.voice?.(seat,'luanji');
-  const materials=[a,b];
+  const [a,b]=materials;
   const card=volley(a,b);
   for (const c of materials) ctx.remove(c);
   try {
@@ -134,11 +135,9 @@ function* resolveYeyan(ctx,seat) {
   owner.marks.yeyan=true;
   ctx.voice?.(seat,'yeyan');
   if ([...points.values()].some(n=>n>=2)) {
-    const materials=[];
-    while (materials.length<4) {
-      const available=owner.hand.filter(c=>!materials.some(other=>other.suit===c.suit));
-      materials.push(yield* pickCard(ctx,seat,available,'业炎 · 选择不同花色的手牌'));
-    }
+    const materials=yield* ctx.chooseCards(seat,'业炎 · 选择四张不同花色的手牌',owner.hand,{
+      min:4,max:4,compatible:(a,b)=>a.suit!==b.suit
+    });
     for (const card of materials) ctx.discard(card);
     yield* ctx.flush();
     yield* ctx.loseHp(seat,3);
@@ -241,18 +240,10 @@ function* niepan(ctx,seat) {
 function* exchangeStars(ctx,seat,initial=false) {
   const p=ctx.p(seat), stars=p.stars;
   if (!stars.length || !p.hand.length) return;
-  const taken=[],given=[];
   const count=Math.min(stars.length,p.hand.length);
-  while (taken.length<count) {
-    const choices=stars.filter(c=>!taken.includes(c)).map(c=>opCard(ctx,c));
-    const value=yield* ctx.choose(seat,'七星 · 选择要换入手牌的星（已选 '+taken.length+' 张）',[...choices,taken.length?done:pass]);
-    if (value==='pass') return;
-    if (value==='done') break;
-    taken.push(stars.find(c=>c.id===value));
-  }
-  while (given.length<taken.length) {
-    given.push(yield* pickCard(ctx,seat,p.hand.filter(c=>!given.includes(c)),'七星 · 选择换回的手牌（还需 '+(taken.length-given.length)+' 张）'));
-  }
+  const taken=yield* ctx.chooseCards(seat,'七星 · 选择要换入手牌的星',stars,{min:0,max:count});
+  if (!taken.length) return;
+  const given=yield* ctx.chooseCards(seat,'七星 · 选择换回的手牌',p.hand,{min:taken.length,max:taken.length});
   if (!initial) ctx.voice?.(seat,'qixing');
   for (const card of taken) ctx.remove(card);
   if (ctx.toPile) ctx.toPile(seat,stars,given);
@@ -278,8 +269,10 @@ function* weather(ctx,seat,id) {
     if (choice==='done') break;
     chosen.push(Number(choice));
   }
-  for (let i=0;i<chosen.length;i++) {
-    const payment=yield* pickCard(ctx,seat,owner.stars,label(id)+' · 选择移去的星');
+  const prompt=label(id)+' · 选择移去的星';
+  const payments=chosen.length===1 ? [yield* pickCard(ctx,seat,owner.stars,prompt)] :
+    yield* ctx.chooseCards(seat,prompt,owner.stars,{min:chosen.length,max:chosen.length});
+  for (const payment of payments) {
     owner.stars.splice(owner.stars.indexOf(payment),1);
     ctx.discard(payment);
   }

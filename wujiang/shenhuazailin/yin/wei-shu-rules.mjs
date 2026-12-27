@@ -17,13 +17,11 @@ function* chooseSeat(ctx,seat,candidates,prompt,canPass=false){
   return answer==='pass'?null:Number(answer);
 }
 function* chooseCards(ctx,seat,cards,count,prompt){
-  if(cards.length<=count)return cards.slice();
-  const remaining=cards.slice(),selected=[];
-  while(selected.length<count){
-    const id=yield* ctx.choose(seat,prompt,remaining.map(c=>selectableCard(ctx,c)));
-    selected.push(remaining.splice(remaining.findIndex(c=>c.id===id),1)[0]);
-  }
-  return selected;
+  if(count<=0)return [];
+  if(cards.length<=count)return [...cards];
+  if(count>1)return yield* ctx.chooseCards(seat,prompt,cards,{min:count,max:count});
+  const id=yield* ctx.choose(seat,prompt,cards.map(c=>selectableCard(ctx,c)));
+  return [cards.find(c=>c.id===id)];
 }
 function* offer(ctx,seat,prompt){
   return (yield* ctx.choose(seat,prompt,[{value:'yes',label:'发动'},pass]))==='yes';

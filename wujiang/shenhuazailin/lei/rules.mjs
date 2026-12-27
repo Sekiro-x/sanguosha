@@ -23,18 +23,11 @@ function* person(ctx,seat,targets,prompt,optional=false){
   return pick==='pass'?null:Number(pick);
 }
 function* chooseCards(ctx,seat,cards,min,max,prompt){
-  const chosen=[];
-  const limit=Math.min(cards.length,max);
-  while(chosen.length<limit){
-    const rest=cards.filter(c=>!chosen.includes(c));
-    if(rest.length===1&&chosen.length<min){chosen.push(rest[0]);break;}
-    const opts=rest.map(c=>choice(ctx,c));
-    if(chosen.length>=min)opts.push({value:'done',label:chosen.length?'完成选择':'放弃'});
-    const value=yield* ctx.choose(seat,prompt+'（已选'+chosen.length+'张）',opts);
-    if(value==='done')break;
-    chosen.push(rest.find(c=>c.id===value));
-  }
-  return chosen;
+  if(min===1&&cards.length===1)return [...cards];
+  if(max!==1||min!==1)return yield* ctx.chooseCards(seat,prompt,cards,{min,max});
+  if(!cards.length)return [];
+  const value=yield* ctx.choose(seat,prompt,cards.map(c=>choice(ctx,c)));
+  return [cards.find(c=>c.id===value)];
 }
 function* one(ctx,seat,cards,prompt){return (yield* chooseCards(ctx,seat,cards,1,1,prompt))[0];}
 function grant(p,id){

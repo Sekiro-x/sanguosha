@@ -185,16 +185,8 @@ function* takeSum(ctx, s) {
   ctx.voice(s, '称象');
   const cards = Array.from({ length: 4 }, () => ctx.takeTop());
   show(ctx, s, cards);
-  const picks = [];
-  let total = 0;
-  while (true) {
-    const options = cards.filter((c) => !picks.includes(c) && total + rank(c) <= 13);
-    if (!options.length) break;
-    const c = yield* pick(ctx, s, options, '称象 · 选牌（当前点数和' + total + '）', true);
-    if (!c) break;
-    picks.push(c);
-    total += rank(c);
-  }
+  const picks = yield* ctx.chooseCards(s, '称象 · 选择点数和不超过 13 的牌', cards, { min: 0, maxSum: 13 });
+  const total = picks.reduce((sum, c) => sum + rank(c), 0);
   if (picks.length) ctx.gain(s, ...picks);
   discard(
     ctx,

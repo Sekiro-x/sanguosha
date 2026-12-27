@@ -1,5 +1,6 @@
 import {effectiveCard, freeSlash, ignoresSlashRange, responseChoices, rulesets} from './wujiang/packs.mjs';
 import { randomInt, randomUUID } from 'node:crypto';
+import { chooseCards, selectCards, validateSelection } from './card-selection.mjs';
 import { createDeck } from './decks.mjs';
 import * as cards from './cards.mjs';
 import { HEROES, generalName, activeSkills, useSkill, heroHook, skillAvailableForRole, currentSkills, skillTexts } from './wujiang/index.mjs';
@@ -422,7 +423,8 @@ export function makeContext(g) {
         yield* ctx.hook(type, seat, type==='lostHand' ? {card,count:first.count} : {card});
       }
     },
-    *choose(seat, prompt, options, {kind = 'action', timeoutValue, batch, discardRequired, response} = {}) {
+    chooseCards: (seat, prompt, pool, rules) => chooseCards(ctx, seat, prompt, pool, rules),
+    *choose(seat, prompt, options, {kind = 'action', timeoutValue, batch, cardSelection, response} = {}) {
       if (g.over) throw closed;
       if (!Number.isInteger(seat) || (!ctx.p(seat)?.alive && !deathChoices.has(seat)) || !Array.isArray(options) || !options.length) {
         throw new Error('牌局生成了无效选择：' + prompt);
@@ -437,7 +439,7 @@ export function makeContext(g) {
       if (!g.inPlay || playPreparation?.seat !== seat) playPreparation = null;
       if (kind === 'playMenu') playPreparation ??= {seat};
       // A card/skill and its uncommitted target or material selections share the menu's clock.
-      const choice = yield {seat, prompt, options:safe, kind, timeoutValue, discardRequired, response, clockGroup:playPreparation};
+      const choice = yield {seat, prompt, options:safe, kind, timeoutValue, cardSelection, response, clockGroup:playPreparation};
       if (kind === 'playMenu' && choice === 'end') playPreparation = null;
       return choice;
     },
@@ -601,12 +603,10 @@ function* runTurn(ctx, seat) {
   if(discard.overrideBaseLimit!=null) discard.limit+=discard.overrideBaseLimit-baseLimit;
   const excess = discard.skip ? 0 : Math.max(0,counted.length - Math.max(0,discard.limit));
   if (excess > 0) {
-    const options = counted.map(c => ({value:c.id, label:ctx.label(c), card:c.id}));
-    const selected = yield* ctx.choose(seat, '请选择' + excess + '张手牌弃置', options, {
-      kind:'discard', discardRequired:excess
+    const selected = yield* ctx.chooseCards(seat, '请选择' + excess + '张手牌弃置', counted, {
+      kind:'discard', min:excess, max:excess
     });
-    const byId = new Map(counted.map(card => [card.id, card]));
-    for (const id of selected) ctx.discard(byId.get(id));
+    for (const card of selected) ctx.discard(card);
     ctx.log(ctx.name(seat) + '弃置了' + selected.length + '张手牌。');
   }
   yield* ctx.flush();
@@ -702,8 +702,10 @@ export function timeoutChoice(g, seat = g.prompt?.seat) {
   const prompt = g.prompt;
   const options = optionsForSeat(prompt, seat);
   if (g.over || !options?.length) return null;
+  if (prompt.cardSelection) {
+    return prompt.cardSelection.cancelLabel ? [] : selectCards(options, prompt.cardSelection);
+  }
   const values = options.map(option => option.value);
-  if (prompt.kind === 'discard') return values.slice(0, prompt.discardRequired);
   for (const value of [prompt.timeoutValue, 'end', 'pass', 'no', 'done', 'cancel']) {
     if (values.includes(value)) return value;
   }
@@ -739,17 +741,9 @@ export function act(g, seat, action, {timedOut = false} = {}) {
   if (action?.type !== 'choose' || (action.promptId !== undefined && action.promptId !== g.promptId)) {
     throw new Error('该选项已失效或不合法');
   }
-  if (g.prompt.kind === 'discard') {
-    const required = g.prompt.discardRequired;
-    const ids = action.value;
-    if (!Array.isArray(ids) || ids.length !== required || action.targetChoice !== undefined) {
-      throw new Error('请选择' + required + '张手牌弃置');
-    }
-    // Validate the entire selection before the generator moves any cards.
-    const allowed = new Set(options.map(o => o.value));
-    for (const id of ids) {
-      if (!allowed.delete(id)) throw new Error('弃牌中有重复或不可弃置的牌');
-    }
+  if (g.prompt.cardSelection) {
+    if (action.targetChoice !== undefined) throw new Error('选牌时不能指定角色');
+    validateSelection(options, g.prompt.cardSelection, action.value);
   } else {
     const option = options.find(o => o.value === action.value);
     if (!option) throw new Error('该选项已失效或不合法');
@@ -845,7 +839,8 @@ export function gameView(g, seat) {
   return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.setupStage === 'bid' ? '叫地主' : g.phase,setupStage:g.setupStage ?? null,draft,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
     players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),promptId:g.prompt ? g.promptId : null,prompt:ownOptions ? g.prompt.prompt : null,
     promptKind:ownOptions ? g.prompt.kind : undefined, response:ownOptions ? g.prompt.response : undefined,
-    discardRequired:ownOptions ? g.prompt.discardRequired : undefined,
+    cardSelection:ownOptions && g.prompt.cardSelection ? {...g.prompt.cardSelection} : undefined,
+    discardRequired:ownOptions && g.prompt.kind === 'discard' ? g.prompt.cardSelection.min : undefined,
     options:ownOptions?.map(o => o.targetChoices ? {...o,targetChoices:o.targetChoices.map(to=>({...to}))} : {...o}) || [],
     actor,recent:(g.recent || []).map(card => ({...card})),log:[...g.log],winners:[...g.winners]};
 }

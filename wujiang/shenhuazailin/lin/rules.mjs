@@ -28,12 +28,9 @@ function* selectSeat(ctx,seat,targets,text,canPass=false) {
 function* selectCards(ctx,seat,cards,number,text) {
   if(number<=0) return [];
   if(cards.length<=number) return [...cards];
-  const selected=[],remaining=[...cards];
-  while(selected.length<number) {
-    const picked=yield* ctx.choose(seat,text+'（'+(selected.length+1)+'/'+number+'）',remaining.map(card=>pickCard(ctx,card)));
-    selected.push(remaining.splice(remaining.findIndex(c=>c.id===picked),1)[0]);
-  }
-  return selected;
+  if(number>1) return yield* ctx.chooseCards(seat,text,cards,{min:number,max:number});
+  const id=yield* ctx.choose(seat,text,cards.map(card=>pickCard(ctx,card)));
+  return [cards.find(c=>c.id===id)];
 }
 function* discardFrom(ctx,seat,number,text) {
   const chosen=yield* selectCards(ctx,seat,allCards(ctx.p(seat)),number,text);
@@ -356,19 +353,7 @@ function* divineWumou(ctx, seat) {
 
 function* divineDiscardFour(ctx, seat) {
   const { hand } = ctx.p(seat);
-  let chosen;
-  if (hand.length <= 4) {
-    chosen = [...hand];
-  } else {
-    chosen = [];
-    while (chosen.length < 4) {
-      const remaining = hand.filter(card => !chosen.includes(card));
-      const id = yield* ctx.choose(seat, '神愤 · 选择第' + (chosen.length + 1) + '张要弃置的手牌', remaining.map(card => ({
-        value: card.id, label: ctx.label(card), card: card.id,
-      })));
-      chosen.push(remaining.find(card => card.id === id));
-    }
-  }
+  const chosen = yield* selectCards(ctx, seat, hand, 4, '神愤 · 选择四张手牌弃置');
   for (const card of chosen) ctx.discard(card);
   if (chosen.length) ctx.log(ctx.name(seat) + '因神愤弃置' + chosen.length + '张手牌。');
   yield* ctx.flush();

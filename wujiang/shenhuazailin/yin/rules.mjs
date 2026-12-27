@@ -27,13 +27,11 @@ function* chooseSeat(ctx,seat,list,prompt,optional=false){
   return answer==='pass'?null:Number(answer);
 }
 function* pickCards(ctx,seat,cards,n,prompt){
+  if(n<=0)return [];
   if(cards.length<=n)return [...cards];
-  const rest=[...cards],selected=[];
-  while(selected.length<n){
-    const id=yield* ctx.choose(seat,prompt,rest.map(c=>cardOption(ctx,c)));
-    selected.push(rest.splice(rest.findIndex(c=>c.id===id),1)[0]);
-  }
-  return selected;
+  if(n>1)return yield* ctx.chooseCards(seat,prompt,cards,{min:n,max:n});
+  const id=yield* ctx.choose(seat,prompt,cards.map(c=>cardOption(ctx,c)));
+  return [cards.find(c=>c.id===id)];
 }
 function* yili(ctx,seat){
   const p=ctx.p(seat);
@@ -175,12 +173,7 @@ function* shicai(ctx,seat,data){
   if((yield* ctx.choose(seat,'恃才 · 将此牌置于牌堆顶，然后摸一张牌？',[yes,pass]))!=='yes')return;
   ctx.voice(seat,'shicai');
   data.cancelled=true;
-  const rest=[...cards],topFirst=[];
-  while(rest.length>1){
-    const id=yield* ctx.choose(seat,'恃才 · 选择更靠近牌堆顶的一张牌',rest.map(c=>cardOption(ctx,c)));
-    topFirst.push(rest.splice(rest.findIndex(c=>c.id===id),1)[0]);
-  }
-  topFirst.push(...rest);
+  const topFirst=cards.length===1?cards:yield* ctx.chooseCards(seat,'恃才 · 从牌堆顶往下依次选牌',cards,{min:cards.length});
   ctx.g.deck.push(...topFirst.reverse().map(c=>ctx.printed(c)));
   ctx.draw(seat,1);
   yield* ctx.flush();

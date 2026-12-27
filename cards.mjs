@@ -316,10 +316,9 @@ export function* damage(ctx,source,target,n=1,nature='normal',card=null,opts={})
 function* axe(ctx,source) {
   const p=ctx.p(source), options=zoneCards(p).filter(c=>key(c)!=='guanshi');
   if(options.length<2) return false;
-  const pick=yield* ctx.choose(source,'贯石斧 · 是否弃两张牌强制命中？',[...optionsFor(ctx,options),pass]);
-  if(pick==='pass') return false;
-  const second=yield* ctx.choose(source,'贯石斧 · 选择第二张牌',optionsFor(ctx,options.filter(c=>c.id!==pick)));
-  for(const card of options.filter(c=>c.id===pick||c.id===second)) ctx.discard(card);
+  const chosen=yield* ctx.chooseCards(source,'贯石斧 · 弃两张牌强制命中',options,{min:2,max:2,cancelLabel:'放弃'});
+  if(!chosen.length) return false;
+  for(const card of chosen) ctx.discard(card);
   if(ctx.flush) yield* ctx.flush();
   return true;
 }
@@ -846,13 +845,11 @@ function spearFirstCards(hand,allowed) {
 function* spearMaterials(ctx,seat,allowed,cancellable) {
   const available=usableHand(ctx,seat);
   const firstChoices=spearFirstCards(available,allowed);
-  const firstId=yield* chooseBeforeCost(ctx,seat,'丈八蛇矛 · 选择第一张牌',optionsFor(ctx,firstChoices),cancellable);
-  if(firstId==='cancel') return null;
-  const first=firstChoices.find(c=>c.id===firstId);
-  const seconds=available.filter(c=>c!==first && allowed(virtualCard('sha',[first,c])));
-  const secondId=yield* chooseBeforeCost(ctx,seat,'丈八蛇矛 · 选择第二张牌',optionsFor(ctx,seconds),cancellable);
-  if(secondId==='cancel') return null;
-  return [first,seconds.find(c=>c.id===secondId)];
+  const costs=yield* ctx.chooseCards(seat,'丈八蛇矛 · 选择两张手牌当杀',firstChoices,{
+    min:2,max:2,cancelLabel:cancellable?'取消':undefined,
+    compatible:(a,b)=>allowed(virtualCard('sha',[a,b]))
+  });
+  return costs.length ? costs : null;
 }
 export function* useSpear(ctx,seat) {
   if(!canSpear(ctx,seat)) throw new Error('当前不能发动丈八蛇矛。');

@@ -28,14 +28,7 @@ export function* person(ctx,s,candidates,t,optional=false){
   return value===null?null:Number(value);
 }
 export function* cards(ctx,s,pool,min,max,t){
-  const picks=[],remain=[...pool];max=Math.min(max,pool.length);
-  while(picks.length<max){
-    const opts=remain.map(c=>cc(ctx,c));if(picks.length>=min)opts.push({value:'done',label:picks.length?'完成选择':'放弃'});
-    const value=yield* select(ctx,s,opts,t+'（已选'+picks.length+'张）');
-    if(value==='done')break;
-    picks.push(remain.splice(remain.findIndex(c=>c.id===value),1)[0]);
-  }
-  return picks;
+  return yield* ctx.chooseCards(s,t,pool,{min,max});
 }
 export function* one(ctx,s,pool,t,optional=false){
   const value=yield* select(ctx,s,pool.map(c=>cc(ctx,c)),t,optional);return pool.find(c=>c.id===value)||null;

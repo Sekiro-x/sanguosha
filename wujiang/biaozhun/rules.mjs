@@ -39,19 +39,6 @@ function* pickCard(ctx, seat, cards, text) {
   return cards.find(c=>c.id===id);
 }
 
-function* pickMany(ctx, seat, cards, text, min, max) {
-  const chosen=[];
-  const remaining=[...cards];
-  while (remaining.length && chosen.length<max) {
-    const options=remaining.map(c=>cardOption(ctx,c));
-    if (chosen.length>=min) options.push({value:'done',label:'确认已选 '+chosen.length+' 张'});
-    const id=yield* ctx.choose(seat,text+'（已选 '+chosen.length+' 张）',options);
-    if (id==='done') break;
-    chosen.push(remaining.splice(remaining.findIndex(c=>c.id===id),1)[0]);
-  }
-  return chosen;
-}
-
 function give(ctx, seat, chooser, ...cards) {
   for (const card of cards) ctx.remove(card,chooser);
   ctx.gain(seat,...cards);
@@ -155,11 +142,13 @@ export function* useSkill(ctx,seat,id) {
     });
     return;
   }
-  announce();
+  if(!['rende','zhiheng','jieyin'].includes(id)) announce();
   switch(id) {
     case 'rende': {
       const receiver=yield* pickSeat(ctx,seat,others,'仁德 · 交给谁？');
-      const cards=yield* pickMany(ctx,seat,p.hand,'仁德 · 选择交出的手牌',1,p.hand.length);
+      const cards=yield* ctx.chooseCards(seat,'仁德 · 选择交出的手牌',p.hand,{cancelLabel:'取消'});
+      if(!cards.length)return;
+      announce();
       ctx.voice?.(seat,id);
       give(ctx,receiver,undefined,...cards);
       const before=p.turnMarks.rende || 0;
@@ -179,7 +168,9 @@ export function* useSkill(ctx,seat,id) {
     }
     case 'zhiheng': {
       const pool=ownCards(p);
-      const cards=yield* pickMany(ctx,seat,pool,'制衡 · 选择弃置的牌',1,pool.length);
+      const cards=yield* ctx.chooseCards(seat,'制衡 · 选择弃置的牌',pool,{cancelLabel:'取消'});
+      if(!cards.length)return;
+      announce();
       ctx.voice?.(seat,id);
       p.turnMarks.zhiheng=true;
       for(const c of cards) ctx.discard(c);
@@ -218,7 +209,9 @@ export function* useSkill(ctx,seat,id) {
     }
     case 'jieyin': {
       const target=yield* pickSeat(ctx,seat,others.filter(i=>isMale(ctx.p(i)) && ctx.p(i).hp<ctx.p(i).maxHp),'结姻 · 选择一名受伤的男性角色');
-      const cards=yield* pickMany(ctx,seat,p.hand,'结姻 · 弃置两张手牌',2,2);
+      const cards=yield* ctx.chooseCards(seat,'结姻 · 弃置两张手牌',p.hand,{min:2,max:2,cancelLabel:'取消'});
+      if(!cards.length)return;
+      announce();
       ctx.voice?.(seat,id);
       p.turnMarks.jieyin=true;
       for(const c of cards) ctx.discard(c);
@@ -312,7 +305,7 @@ function* ganglie(ctx,seat,data) {
       {value:'discard',label:'弃两张手牌'},{value:'hurt',label:'受到一点伤害'},
     ]);
     if(effect==='discard') {
-      for(const card of yield* pickMany(ctx,source,hand,'刚烈 · 选择两张手牌',2,2)) ctx.discard(card);
+      for(const card of yield* ctx.chooseCards(source,'刚烈 · 选择两张手牌',hand,{min:2,max:2})) ctx.discard(card);
       return;
     }
   }

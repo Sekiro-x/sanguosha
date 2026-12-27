@@ -144,14 +144,7 @@ export function* modeJudge(ctx, seat) {
     { value: 'no', label: '保留手牌' }, { value: 'yes', label: '发动飞扬' }
   ]);
   if (accepted !== 'yes') return;
-  const chosen = [];
-  while (chosen.length < 2) {
-    const options = owner.hand.filter(card => !chosen.includes(card)).map(card => ({
-      value: card.id, card: card.id, label: ctx.label(card)
-    }));
-    const id = yield* ctx.choose(seat, '飞扬：选择第 ' + (chosen.length + 1) + ' 张要弃置的手牌', options);
-    chosen.push(owner.hand.find(card => card.id === id));
-  }
+  const chosen = yield* ctx.chooseCards(seat, '飞扬 · 选择两张手牌弃置', owner.hand, {min:2, max:2});
   for (const card of [...chosen, ...owner.judges]) ctx.discard(card);
   ctx.log(ctx.name(seat) + ' 发动飞扬，弃两张手牌并清空判定区。');
 }

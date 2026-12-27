@@ -1,5 +1,6 @@
 // The policy only sees the same choices and information as a player at this seat.
 // Per-seat memory prevents cancelled conversions from reopening the same menu.
+import { selectCards } from './card-selection.mjs';
 import { cardInfo, isRed } from './cards.mjs';
 
 const keepValues = {tao:10, shan:8, wuxie:8, wuzhong:9, jiu:6, sha:5, shandian:1, shunshou:7, lebu:7};
@@ -193,8 +194,18 @@ export function chooseAI(view, memory = {}) {
     action.value = options.find(o=>o.value==='1' || o.value==='2')?.value ?? '0';
   } else if (view.draft) {
     action.value = best(options,o=>(Number(o.label.match(/(\d+) 体力/)?.[1]) || 3) + (o.detail?.split('　').length || 0)).value;
-  } else if (view.discardRequired) {
-    action.value = [...options].sort((a,b)=>cost(a)-cost(b)).slice(0,view.discardRequired).map(o=>o.value);
+  } else if (view.cardSelection) {
+    const rules = view.cardSelection;
+    const ranked = [...options].sort((a,b)=>cost(a)-cost(b));
+    let count = rules.min;
+    if (view.prompt.startsWith('制衡')) {
+      count = Math.max(count, ranked.filter(o => cost(o) < 5 && hand.some(c=>c.id===o.card)).length);
+    } else if (rules.maxSum != null && rules.min === 0) {
+      ranked.sort((a,b)=>a.rank-b.rank);
+      let sum = 0;
+      while (count < rules.max && sum + ranked[count].rank <= rules.maxSum) sum += ranked[count++].rank;
+    }
+    action.value = selectCards(ranked, rules, count);
   } else if (view.promptKind === 'playMenu') {
     Object.assign(action, play(view,me,memory));
   } else if (view.response) {

@@ -39,8 +39,7 @@
   filter: saturate(.55) brightness(.7);
 }
 @media (hover: hover) {
-  .bcard--playable:enabled:hover {
-    transform: translateY(-3px);
+  .bcard--playable:enabled:not(.bcard--chosen):hover {
     box-shadow: 0 0 0 2px #e6bc77, 0 5px 9px #080a0899;
   }
 }
@@ -48,8 +47,8 @@
   outline: 2px solid #ffdb86;
   outline-offset: 1px;
 }
-.bcard--playable:active, .bcard--playable.bcard--chosen {
-  transform: translateY(-9px);
+.bcard--playable.bcard--chosen {
+  transform: translateY(calc(-1 * var(--card-lift, 16px)));
   outline: 2px solid #ffe7aa;
   outline-offset: -2px;
   box-shadow: 0 0 0 2px #f9bc55, 0 0 12px #ffc35c9e, 0 5px 8px #080a0899;
@@ -157,5 +156,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .bcard--playable { transition: none; }
-  .bcard--playable:hover, .bcard--playable:active, .bcard--playable.bcard--chosen { transform: none; }
 }

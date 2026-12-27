@@ -69,15 +69,8 @@ export function activeSkills(ctx,seat) {
     return personal(p).length;
   }).map(id=>({value:'skill:'+id,label:skillLabels[id]}));
 }
-function* zhiheng(ctx,seat) {
-  const p=ctx.p(seat),cards=personal(p),chosen=[];
-  while(chosen.length<cards.length) {
-    const options=cards.filter(c=>!chosen.includes(c)).map(c=>cardOption(ctx,c));
-    if(chosen.length)options.push({value:'done',label:'完成弃牌'});
-    const id=yield* ctx.choose(seat,'制衡 · 选择弃置的牌',options);
-    if(id==='done')break;
-    chosen.push(cards.find(c=>c.id===id));
-  }
+function* zhiheng(ctx,seat,chosen) {
+  const p=ctx.p(seat);
   const emptied=p.hand.length>0&&p.hand.every(c=>chosen.includes(c));
   for(const c of chosen)ctx.discard(c);
   yield* ctx.flush();
@@ -136,10 +129,15 @@ function* jieyin(ctx,seat) {
 }
 export function* useSkill(ctx,seat,id) {
   if(!activeSkills(ctx,seat).some(o=>o.value==='skill:'+id))throw new Error('当前不能发动该技能。');
+  let cost;
+  if(id==='jiezhiheng'){
+    cost=yield* ctx.chooseCards(seat,'制衡 · 选择弃置的牌',personal(ctx.p(seat)),{cancelLabel:'取消'});
+    if(!cost.length)return;
+  }
   ctx.voice?.(seat,id);
   ctx.p(seat).turnMarks[id]=true;
   ctx.log(ctx.name(seat)+'发动了'+skillLabels[id]+'。');
-  if(id==='jiezhiheng')yield* zhiheng(ctx,seat);
+  if(id==='jiezhiheng')yield* zhiheng(ctx,seat,cost);
   if(id==='jiefanjian')yield* fanjian(ctx,seat);
   if(id==='jieguose')yield* guose(ctx,seat);
   if(id==='jiejieyin')yield* jieyin(ctx,seat);

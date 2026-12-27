@@ -349,12 +349,10 @@ function* shelie(ctx,seat,data) {
   ctx.voice?.(seat,'shelie');
   const drawn=Array.from({length:5},()=>ctx.takeTop());
   ctx.log('涉猎亮出'+drawn.map(c=>ctx.label(c)).join('、')+'。');
-  const selected=[];
-  for(const suit of new Set(drawn.map(c=>c.suit))) {
-    const group=drawn.filter(c=>c.suit===suit);
-    const kept=yield* pickCard(ctx,seat,group,'涉猎 · 选择此花色要获得的牌');
-    selected.push(kept);
-  }
+  const count=new Set(drawn.map(c=>c.suit)).size;
+  const selected=yield* ctx.chooseCards(seat,'涉猎 · 每种花色选择一张牌',drawn,{
+    min:count,max:count,compatible:(a,b)=>a.suit!==b.suit
+  });
   for(const c of drawn) if(!selected.includes(c)) ctx.discard(c);
   ctx.gain(seat,...selected);
 }

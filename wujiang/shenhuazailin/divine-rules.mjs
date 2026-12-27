@@ -37,16 +37,18 @@ function* targets(ctx,seat,seats,max,prompt,min=0) {
 }
 
 function* discardFrom(ctx,source,to,count,skill) {
-  // Choose zones without revealing another player's hand. Batch the discards.
-  const p=ctx.p(to), picked=[];
-  for (let i=0;i<count;i++) {
-    const hand=p.hand.filter(c=>!picked.includes(c)&&ctx.canDiscard(source,to,c));
-    const known=[...(source===to?hand:[]),...p.equip,...p.judges].filter(c=>!picked.includes(c)&&ctx.canDiscard(source,to,c));
-    const options=known.map(c=>cardOption(ctx,c));
-    if (source!==to && hand.length) options.unshift({value:'hidden',label:'随机一张手牌'});
-    if (!options.length) break;
-    const value=options.length===1?options[0].value:yield* ctx.choose(source,skill+' · 弃置'+ctx.name(to)+'的牌（'+(i+1)+'/'+count+'）',options);
-    picked.push(value==='hidden'?hand[randomInt(hand.length)]:known.find(c=>c.id===value));
+  const p=ctx.p(to);
+  const cards=[...p.hand,...p.equip,...p.judges].filter(c=>ctx.canDiscard(source,to,c));
+  const hidden=source===to?[]:cards.filter(c=>p.hand.includes(c));
+  const prompt=skill+' · 弃置'+ctx.name(to)+'的牌';
+  let picked=[];
+  if (count>1) {
+    picked=yield* ctx.chooseCards(source,prompt,cards,{min:count,max:count,hidden});
+  } else if (count && cards.length) {
+    const options=cards.filter(c=>!hidden.includes(c)).map(c=>cardOption(ctx,c));
+    if (hidden.length) options.unshift({value:'hidden',label:'随机一张手牌'});
+    const value=options.length===1?options[0].value:yield* ctx.choose(source,prompt,options);
+    picked.push(value==='hidden'?hidden[randomInt(hidden.length)]:cards.find(c=>c.id===value));
   }
   for (const c of picked) { ctx.discard(c,source); ctx.log(ctx.name(to)+'的'+ctx.label(c)+'被弃置。'); }
   yield* ctx.flush();
@@ -121,17 +123,19 @@ function* raidHand(ctx,seat) {
   const to=yield* target(ctx,seat,others,'魄袭 · 观看一名其他角色的手牌',true);
   if (to==null) return;
   p.turnMarks.poxi=true;ctx.voice(seat,'poxi');
-  const enemy=ctx.p(to),mine=[...p.hand],pool=[...mine,...enemy.hand],picked=[];
+  const enemy=ctx.p(to),mine=[...p.hand],pool=[...mine,...enemy.hand];
   const shown=enemy.hand.map(c=>ctx.label(c)).join('、');
   const suitOf=c=>ctx.cardFace(mine.includes(c)?seat:to,c,'hand').suit;
-  const enough=new Set(pool.map(suitOf)).size>=4;
-  while (picked.length<4) {
-    const suits=new Set(picked.map(suitOf));
-    const choices=enough?pool.filter(c=>!suits.has(suitOf(c))).map(c=>({...cardOption(ctx,c),label:(mine.includes(c)?'你':ctx.name(to))+' · '+ctx.label(c)})):[];
-    const value=yield* ctx.choose(seat,'魄袭 · '+ctx.name(to)+'的手牌：'+shown+'。选择四种花色（'+picked.length+'/4）',[...choices,{value:'pass',label:'仅观看，不弃牌'}]);
-    if (value==='pass') return;
-    picked.push(pool.find(c=>c.id===value));
+  const prompt='魄袭 · '+ctx.name(to)+'的手牌：'+shown;
+  if (new Set(pool.map(suitOf)).size<4) {
+    yield* ctx.choose(seat,prompt+'。不足四种花色',[{value:'pass',label:'仅观看，不弃牌'}]);
+    return;
   }
+  const picked=yield* ctx.chooseCards(seat,prompt+'。选择四种花色',pool,{
+    min:4,max:4,cancelLabel:'仅观看，不弃牌',compatible:(a,b)=>suitOf(a)!==suitOf(b),
+    label:c=>(mine.includes(c)?'你':ctx.name(to))+' · '+ctx.label(c)
+  });
+  if(!picked.length)return;
   for(const c of picked) ctx.discard(c,seat);
   yield* ctx.flush();
   if(!p.alive) return;

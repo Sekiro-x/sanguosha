@@ -25,18 +25,6 @@ function* pickSeat(ctx,seat,seats,prompt) {
   return Number(yield* ctx.choose(seat,prompt,seats.map(i=>seatChoice(ctx,i))));
 }
 
-function* selectCards(ctx,seat,cards,limit,prompt) {
-  const selected=[];
-  while(selected.length<limit && selected.length<cards.length) {
-    const options=cards.filter(c=>!selected.includes(c)).map(c=>cardChoice(ctx,c));
-    options.push(selected.length ? done : pass);
-    const choice=yield* ctx.choose(seat,prompt,options);
-    if(choice==='done' || choice==='pass') break;
-    selected.push(cards.find(c=>c.id===choice));
-  }
-  return selected;
-}
-
 function give(ctx,seat,cards,source) {
   const incoming=cards.filter(card=>!ctx.p(seat).hand.some(c=>c.id===card.id));
   for(const card of incoming) ctx.remove(card,source);
@@ -81,7 +69,8 @@ function* fankui(ctx,seat,data) {
 function* guicai(ctx,seat,data) {
   const pool=held(ctx.p(seat));
   if(!pool.length) return;
-  const [card]=yield* selectCards(ctx,seat,pool,1,'鬼才 · 可出一张牌替换判定牌'+ctx.label(data.card));
+  const pick=yield* ctx.choose(seat,'鬼才 · 可出一张牌替换判定牌'+ctx.label(data.card),[...pool.map(c=>cardChoice(ctx,c)),pass]);
+  const card=pool.find(c=>c.id===pick);
   if(!card) return;
   ctx.voice?.(seat,'鬼才');
   ctx.remove(card);
@@ -114,7 +103,7 @@ function* qingjian(ctx,seat,data) {
   if(data.drawPhase || !data.cards?.length || !ctx.g.round || turn==null || p.qingjianStamp===stamp) return;
   const targets=others(ctx,seat),pool=held(p);
   if(!targets.length || !pool.length) return;
-  const selected=yield* selectCards(ctx,seat,pool,pool.length,'清俭 · 选择要展示并交出的牌');
+  const selected=yield* ctx.chooseCards(seat,'清俭 · 选择要展示并交出的牌',pool,{min:0});
   if(!selected.length) return;
   const target=yield* pickSeat(ctx,seat,targets,'清俭 · 将展示的牌交给谁？');
   ctx.voice?.(seat,'清俭');
@@ -168,7 +157,7 @@ function* yiji(ctx,seat,amount) {
     yield* ctx.flush();
     const targets=others(ctx,seat);
     if(!targets.length || !ctx.p(seat).alive) continue;
-    const selected=yield* selectCards(ctx,seat,ctx.p(seat).hand,2,'遗计 · 选择要分配的手牌');
+    const selected=yield* ctx.chooseCards(seat,'遗计 · 选择要分配的手牌',ctx.p(seat).hand,{min:0,max:2});
     const assignments=new Map();
     for(const card of selected) {
       const target=yield* pickSeat(ctx,seat,targets,'遗计 · 将'+ctx.label(card)+'交给谁？');

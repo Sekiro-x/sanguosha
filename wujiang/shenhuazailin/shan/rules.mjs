@@ -7,7 +7,6 @@ export {heroes, extraSkillTexts};
 const cardOption=(ctx,c)=>({value:c.id,card:c.id,label:ctx.label(c)});
 const seatOption=(ctx,i)=>({value:String(i),target:i,label:ctx.name(i)});
 const pass={value:'pass',label:'放弃'};
-const done={value:'done',label:'完成选择'};
 const yes={value:'yes',label:'发动'};
 const others=(ctx,seat)=>ctx.alive().filter(i=>i!==seat);
 const held=p=>[...p.hand,...p.equip];
@@ -28,17 +27,6 @@ function* seatChoice(ctx,seat,seats,prompt,optional=false){
   const picked=yield* ctx.choose(seat,prompt,options);
   return picked==='pass'?null:Number(picked);
 }
-function* many(ctx,seat,cards,min,max,prompt){
-  const selected=[];
-  while(selected.length<Math.min(max,cards.length)){
-    const options=cards.filter(c=>!selected.includes(c)).map(c=>cardOption(ctx,c));
-    if(selected.length>=min) options.push(done);
-    const pick=yield* ctx.choose(seat,prompt+'（已选'+selected.length+'张）',options);
-    if(pick==='done') break;
-    selected.push(cards.find(c=>c.id===pick));
-  }
-  return selected;
-}
 function take(ctx,seat,source,...cards){
   const removed=cards.map(c=>ctx.remove(c,source)).filter(Boolean);
   if(removed.length)ctx.gain(seat,...removed);
@@ -55,7 +43,7 @@ function* strip(ctx,who,owner,prompt){
 }
 function* discardCount(ctx,seat,n,prompt){
   const cards=held(ctx.p(seat));
-  for(const c of cards.length<=n?cards:yield* many(ctx,seat,cards,n,n,prompt)) ctx.discard(c);
+  for(const c of cards.length<=n?cards:yield* ctx.chooseCards(seat,prompt,cards,{min:n,max:n})) ctx.discard(c);
   yield* ctx.flush();
 }
 function gainSkill(p,id){ if(!(p.extraSkills||=[]).includes(id)) p.extraSkills.push(id); if(p.disabledSkills) p.disabledSkills=p.disabledSkills.filter(s=>s!==id); }
@@ -186,11 +174,10 @@ function requestedDragonTarget(kind,opts){
 }
 function* dragon(ctx,seat,kind,use){
   const p=ctx.p(seat);
-  const all=dragonMaterials(ctx,seat,kind);
-  const first=yield* cardChoice(ctx,seat,all.filter(c=>!use||canDragon(ctx,seat,kind,[c],use)),'龙魂 · 选择转化为'+dragonName[kind]+'的牌');
-  const cards=[first];
-  const second=yield* cardChoice(ctx,seat,all.filter(c=>c!==first&&(!use||canDragon(ctx,seat,kind,[first,c],use))),'龙魂 · 可再转化一张同花色牌',true);
-  if(second)cards.push(second);
+  const all=dragonMaterials(ctx,seat,kind).filter(c=>!use||canDragon(ctx,seat,kind,[c],use));
+  const cards=yield* ctx.chooseCards(seat,'龙魂 · 选择转化为'+dragonName[kind]+'的牌',all,{
+    min:1,max:2,compatible:(a,b)=>!use||canDragon(ctx,seat,kind,[a,b],use)
+  });
   const result=virtual(kind,cards,'longhun');
   if(kind==='sha'&&cards.length===p.hand.length&&cards.every(c=>p.hand.includes(c)))result.lastHandFrom=seat;
   return result;
@@ -287,7 +274,8 @@ export function* useSkill(ctx,seat,skill){
     return true;
   }
   if(id==='jilueZhiheng'){
-    const all=held(p),selected=yield* many(ctx,seat,all,1,all.length,'极略·制衡 · 选择弃置的牌');
+    const selected=yield* ctx.chooseCards(seat,'极略·制衡 · 选择弃置的牌',held(p),{cancelLabel:'取消'});
+    if(!selected.length)return true;
     const allHand=p.hand.length>0&&p.hand.every(c=>selected.includes(c));
     ctx.voice?.(seat,'制衡');
     p.marks.ren--;p.turnMarks.jilueZhiheng=true;

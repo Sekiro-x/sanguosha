@@ -2,7 +2,6 @@ import {randomInt} from 'node:crypto';
 import {cardInfo, damage, isRed, playable, useCard} from '../../../cards.mjs';
 
 const pass={value:'pass',label:'放弃'};
-const done={value:'done',label:'完成选择'};
 const he=p=>[...p.hand,...p.equip];
 const others=(ctx,i)=>ctx.alive().filter(j=>j!==i);
 const option=(ctx,c)=>({value:c.id,card:c.id,label:ctx.label(c)});
@@ -25,32 +24,18 @@ function* seat(ctx,s,seats,prompt,optional=false){
   return id==null?null:Number(id);
 }
 function* selectCards(ctx,s,cards,min,max,prompt){
-  const left=[...cards],list=[];
-  max=Math.min(max,left.length);
-  if(max===min&&left.length===min)return left;
-  while(list.length<max){
-    const opts=left.map(c=>option(ctx,c));
-    if(list.length>=min)opts.push(done);
-    const id=yield* pick(ctx,s,opts,prompt);
-    if(id==='done')break;
-    list.push(left.splice(left.findIndex(c=>c.id===id),1)[0]);
-  }
-  return list;
+  if(cards.length===min)return [...cards];
+  if(max!==1||min!==1)return yield* ctx.chooseCards(s,prompt,cards,{min,max});
+  const id=yield* pick(ctx,s,cards.map(c=>option(ctx,c)),prompt);
+  return cards.filter(c=>c.id===id);
 }
 function* zoneCards(ctx,actor,owner,cards,min,max,prompt){
-  const p=ctx.p(owner),remaining=[...cards],selected=[];
-  while(selected.length<max && remaining.length){
-    const shown=remaining.filter(c=>actor===owner||!p.hand.includes(c));
-    const hidden=remaining.filter(c=>actor!==owner&&p.hand.includes(c));
-    const opts=shown.map(c=>option(ctx,c));
-    if(hidden.length)opts.unshift({value:'hidden',label:'一张暗置手牌'});
-    if(selected.length>=min)opts.push(done);
-    const id=yield* pick(ctx,actor,opts,prompt);
-    if(id==='done')break;
-    const c=id==='hidden'?hidden[randomInt(hidden.length)]:shown.find(c=>c.id===id);
-    selected.push(c);remaining.splice(remaining.indexOf(c),1);
-  }
-  return selected;
+  const hidden=actor===owner?[]:cards.filter(c=>ctx.p(owner).hand.includes(c));
+  if(max!==1||min!==1)return yield* ctx.chooseCards(actor,prompt,cards,{min,max,hidden});
+  const opts=cards.filter(c=>!hidden.includes(c)).map(c=>option(ctx,c));
+  if(hidden.length)opts.unshift({value:'hidden',label:'一张暗置手牌'});
+  const id=yield* pick(ctx,actor,opts,prompt);
+  return id==='hidden'?[hidden[randomInt(hidden.length)]]:cards.filter(c=>c.id===id);
 }
 const canDiscard=(ctx,s,t,c)=>ctx.canDiscard?.(s,t,c)??true;
 const discardable=(ctx,s,t)=>he(ctx.p(t)).filter(c=>canDiscard(ctx,s,t,c));

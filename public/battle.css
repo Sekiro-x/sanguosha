@@ -32,7 +32,7 @@
   --brass:var(--foil);--edge:#a88d5c;--faction:#655744;
   --rim:linear-gradient(120deg,#786347,#ffdfa0 23%,#9a703f 50%,#ffe0a3 78%,#846132);
   --battle-card-width:clamp(82px,min(8.6vw,13dvh),147px);
-  --dock-height:calc(var(--battle-card-width) * 1.54 + 62px);
+  --dock-height:calc(var(--battle-card-width) * 1.54 + 72px);
   --side:clamp(12px,1.65vw,38px);
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;
   height:100cqh;min-height:500px;color:var(--ivory);
@@ -235,7 +235,15 @@
   max-width:64%;max-height:clamp(92px,19dvh,168px);overflow:auto;overscroll-behavior:contain;padding:3px;
 }
 .command-options:empty {display:none}
+.command-bar:has(.selection-option) .command-options {flex:1 1 auto;min-width:0}
+.command-bar:has(.selection-option) .card-planning {flex:none}
 .card-planning .plan-use[aria-pressed=true] {border-color:#ffdc89;background:#72481c;color:#ffe8b2}
+.selection-option::before {
+  content:attr(data-order);display:inline-block;min-width:1.2em;line-height:1.2;
+  margin-right:.35em;border:1px solid #dbc28688;border-radius:50%;vertical-align:middle;font-size:.85em;
+}
+.selection-option[aria-pressed=false]::before {height:1.2em}
+.selection-option[aria-pressed=true]::before {background:#f9da92;color:#593411}
 .card-planning :is([data-control="confirm-card"],[data-control="cancel-card"]) {min-width:104px;font-size:1.12rem;letter-spacing:.12em}
 .battle-btn,.inspect-close {
   min-height:42px;padding:5px 20px;border:1px solid #b79c6d;border-radius:3px;
@@ -281,6 +289,14 @@
 .equip-slot.filled .slot-label {font-size:0;gap:0}
 .equip-slot.filled svg {font-size:.95rem;color:#f6ca81}
 .equip-slot .zone-card-art {width:21px;height:90%;object-fit:contain}
+button.equip-slot.filled {border-color:#ffd78a;box-shadow:inset 0 0 0 2px #ffda822b}
+button.equip-slot.filled:enabled:hover {filter:brightness(1.18)}
+.equip-slot.filled[aria-pressed=true],.selection-option[aria-pressed=true] {
+  border-color:#ffdc84;color:#fff5cf;background:linear-gradient(#a64a23,#702611);
+  box-shadow:inset 0 0 0 1px #ffe9a0,0 0 7px #f6b04d99;
+}
+.equip-slot[aria-pressed=true] .slot-label svg {display:none}
+.equip-slot[aria-pressed=true] .slot-label::before {content:'✓';font:700 .95rem/1 var(--sans)}
 .handheld {display:grid;container-type:inline-size;grid-template-rows:auto minmax(0,1fr)}
 .handheld-top {display:flex;align-items:center;justify-content:center;gap:6px;height:26px}
 .hand-total {font-size:.8rem;color:#d4cbbb;font-variant-numeric:tabular-nums}
@@ -423,7 +439,7 @@
 @container board (max-width:700px) {
   .battle-view {
     --battle-card-width:clamp(63px,min(20.5vw,10dvh),94px);
-    --dock-height:calc(var(--battle-card-width) * 1.54 + 99px);
+    --dock-height:calc(var(--battle-card-width) * 1.54 + 111px);
   }
   .battle-brand .room-no {display:none}
   .hand-dock {
@@ -431,6 +447,10 @@
     grid-template-areas:"hand self" "skills skills";gap:4px 8px;align-items:stretch;padding:5px 8px;
   }
   .equipment-bay {display:none}.mobile-equipment {display:inline-flex}
+  /* On narrow screens use the skill tray's space for selectable equipment. */
+  .equipment-bay:has(button) {display:flex;grid-area:skills;gap:4px;overflow:auto}
+  .equipment-bay:has(button) :is(h2,div),.equipment-bay:has(button) ~ .skill-tray {display:none}
+  .equipment-bay:has(button) button {flex:1 0 auto}
   .handheld {grid-area:hand}.handheld-top {justify-content:start;height:28px;gap:5px}
   .handheld h2,.dock-heading {font-size:1rem}.hand-total,.dock-tool {font-size:.72rem}
   .dock-tool {margin:0;padding:2px 7px}
@@ -483,7 +503,7 @@
   .battlefield:not(.drafting) {padding-block:10px 5px;gap:6px}
 }
 @container board (max-height:530px) and (min-aspect-ratio:5/4) {
-  .battle-view {--battle-card-width:clamp(44px,15cqh,76px);--dock-height:calc(var(--battle-card-width) * 1.54 + 44px);min-height:0}
+  .battle-view {--battle-card-width:clamp(44px,15cqh,76px);--dock-height:calc(var(--battle-card-width) * 1.54 + 52px);--card-lift:10px;min-height:0}
   .battle-header {min-height:34px;padding:0 8px;flex-wrap:nowrap}
   .battle-seal {width:22px;height:23px;font-size:16px}
   .battle-brand {gap:6px}.battle-brand h1 {font-size:1.2rem}
@@ -519,9 +539,19 @@
 @container board (max-height:530px) and (max-width:730px) and (min-aspect-ratio:5/4) {
   .hand-dock {grid-template-columns:minmax(0,1fr) 76px auto;grid-template-areas:"hand skills self"}
   .equipment-bay {display:none}.mobile-equipment {display:inline-flex}
+  .equipment-bay:has(button) {display:grid;grid-area:skills;grid-auto-rows:minmax(0,36px)}
+  .equipment-bay:has(button) h2 {display:flex}
+  .equipment-bay:has(button) div,.equipment-bay:has(button) ~ .skill-tray {display:none}
+  .equipment-bay:has(button:nth-of-type(4)) {grid-template-rows:none}
+  .equipment-bay:has(button:nth-of-type(4)) h2 {display:none}
+  .equipment-bay button {gap:1px;padding:1px 3px}
+  .equipment-bay button b {margin-inline:auto}
+  .equipment-bay button .slot-label svg {display:none}
   .battle-header:has(.phase-track) .deck-counts {display:none}
   .phase-track {margin-inline:auto}
   .phase-track span:not(.current) {display:none}
+  .command-bar:has(.selection-option) .command-state h2 {font-size:.82rem}
+  .selection-option {padding-inline:5px}
 }
 @container board (max-height:375px) and (min-aspect-ratio:5/4) {
   /* Leave each opponent enough height for the portrait, health and seat label. */
