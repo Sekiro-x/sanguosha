@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 54" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="iron" x2=".06" y2="1">
+      <stop stop-color="#f5f6ef"/><stop offset=".15" stop-color="#8293a4"/>
+      <stop offset=".4" stop-color="#394551"/><stop offset=".73" stop-color="#bbc5c7"/>
+      <stop offset="1" stop-color="#54606d"/>
+    </linearGradient>
+    <linearGradient id="pin" x2="0" y2="1">
+      <stop stop-color="#faffff"/><stop offset=".45" stop-color="#8e9dae"/><stop offset="1" stop-color="#35414f"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".2" y2="1">
+      <stop stop-color="#fff1ad"/><stop offset=".4" stop-color="#dc9a49"/><stop offset="1" stop-color="#78441c"/>
+    </linearGradient>
+    <g id="link" fill="none">
+      <rect x="-15" y="-8" width="30" height="16" rx="8" stroke="#0a1016" stroke-width="10"/>
+      <rect x="-15" y="-8" width="30" height="16" rx="8" stroke="url(#iron)" stroke-width="6"/>
+      <path d="M-11-9Q-9-11-6-11H8M-9 6H4" stroke="#fff" opacity=".75" stroke-width="1.4"/>
+    </g>
+    <g id="edge">
+      <rect x="-14" y="-5" width="28" height="10" rx="5" fill="#0a1016"/>
+      <rect x="-12" y="-3" width="24" height="6" rx="3" fill="url(#pin)"/>
+    </g>
+    <g id="half">
+      <use href="#link" transform="translate(-2 10) rotate(14)"/>
+      <use href="#link" transform="translate(41 20) rotate(11)"/>
+      <use href="#link" transform="translate(85 27) rotate(7)"/>
+      <use href="#edge" transform="translate(19 15) rotate(13)"/>
+      <use href="#edge" transform="translate(63 24) rotate(9)"/>
+      <use href="#edge" transform="translate(107 29) rotate(4)"/>
+    </g>
+  </defs>
+  <use href="#half"/><use href="#half" transform="translate(260 0) scale(-1 1)"/>
+  <g transform="translate(130 30)" stroke-linejoin="round">
+    <path d="M-10 0V-9A10 10 0 1 1 10-9V0" stroke="#121213" stroke-width="10" fill="none"/>
+    <path d="M-10 0V-9A10 10 0 1 1 10-9V0" stroke="url(#iron)" stroke-width="5" fill="none"/>
+    <path d="M-16-5-12-9H12L16-5V13L10 18H-10L-16 13Z" stroke="#110f0c" stroke-width="3" fill="url(#brass)"/>
+    <path d="M-13-4-10-6H10L13-4V11L9 15H-9L-13 11Z" stroke="#f4c96c" stroke-width="1.5" fill="#533418"/>
+    <path d="M0-5 10 4 0 14-10 4Z" fill="url(#brass)"/>
+    <path d="M-1 4a3 3 0 1 1 2 0L3 9H-3Z" fill="#29180e"/>
+  </g>
+</svg>

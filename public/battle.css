@@ -123,6 +123,44 @@
   content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #191008bf,inset 0 0 12px #0b101966;
   background:linear-gradient(transparent 62%,#08121b94 94%,#071119ef);
 }
+/* Only the illustration turns over. Seat controls and equipment stay face up. */
+.fighter-portrait {position:absolute;inset:0;transform-style:preserve-3d}
+.fighter.flipped .fighter-portrait {transform:rotateY(180deg)}
+.fighter-portrait .portrait-art,.fighter-back {backface-visibility:hidden}
+.fighter-back {
+  position:absolute;inset:0;transform:rotateY(180deg);
+  background:#142738 url('/art/general-back.svg') center / 100% 100% no-repeat;
+}
+.fighter-back::before {
+  content:'将';position:absolute;left:55%;top:49%;transform:translate(-50%,-50%);
+  display:grid;place-items:center;width:2.55em;aspect-ratio:1;
+  background:url('/art/general-seal.svg') center / contain no-repeat;
+  color:#ffe3a3;text-shadow:0 1px 1px #410b04,0 2px 4px #341300;
+  font:700 26cqw/1 var(--serif);
+}
+.linked .fighter-back::before,.fighter-frame:has(.fighter-equipment) .fighter-back::before {top:33%;font-size:20cqw}
+.linked .fighter-frame:has(.fighter-equipment) .fighter-back::before {top:27%;font-size:16cqw}
+.fighter-chain {
+  position:absolute;top:62%;left:0;width:100%;height:21cqw;transform:translateY(-50%);
+  background:url('/art/iron-chain.svg') center / 100% 100% no-repeat;
+  filter:drop-shadow(0 1.4cqw 1cqw #080b10cf);
+}
+.fighter-frame:has(.fighter-equipment) .fighter-chain {top:calc(98% - 59cqw)}
+@media (prefers-reduced-motion:no-preference) {
+  .fighter.turning .fighter-portrait {animation:turn-general .48s ease-in-out reverse}
+  .fighter.turning.flipped .fighter-portrait {animation-direction:normal}
+  .fighter.linking .fighter-chain {animation:fasten-chain .36s ease-out}
+}
+@keyframes turn-general {
+  from {transform:perspective(700px) rotateY(0)}
+  50% {transform:perspective(700px) rotateY(90deg) scale(.92)}
+  to {transform:perspective(700px) rotateY(180deg)}
+}
+@keyframes fasten-chain {
+  from {opacity:.5;transform:translateY(-95%) scale(1.22)}
+  70% {opacity:1;transform:translateY(-40%) scale(.98)}
+  to {transform:translateY(-50%)}
+}
 .fighter-skill {
   position:absolute;z-index:2;top:48%;left:53%;transform:translate(-50%,-50%);
   min-width:58%;padding:.12em .34em;pointer-events:none;white-space:nowrap;text-align:center;
@@ -133,7 +171,7 @@
 .fighter.turn {box-shadow:0 0 0 2px #ffd480,0 0 22px #ec8c36,0 4px 10px #060c15}
 .fighter.acting .fighter-caption {color:#ffe7ad;background:linear-gradient(90deg,#422b1c,#77411e,#422b1c)}
 .fighter:hover {box-shadow:0 0 0 2px #ffdfaa,0 0 16px #ecb954aa}
-.fighter-banner,.role-badge,.fighter-state,.fallen-seal,.field-flags,.life,.fighter-count,.fighter-equipment {position:absolute;z-index:1}
+.fighter-banner,.role-badge,.fighter-state,.fallen-seal,.life,.fighter-count,.fighter-equipment {position:absolute;z-index:1}
 .fighter-banner {
   display:flex;align-items:center;flex-direction:column;left:2%;top:0;padding:0 1px 6cqw;
   width:20cqw;max-height:79%;background:linear-gradient(var(--faction),color-mix(in srgb,var(--faction) 62%,#050907) 70%);
@@ -173,11 +211,10 @@
   color:#ffe8b5;border-radius:3px;
 }
 .fighter-count svg {width:.9em;height:.9em}
-.fighter-state,.field-flags {
+.fighter-state {
   bottom:2%;right:2%;padding:2px 6px;border:1px solid #dfb776;background:#774a20ed;
   color:#ffe8af;font:600 clamp(10px,8cqw,15px)/1.25 var(--serif);border-radius:2px;
 }
-.field-flags {bottom:19%;right:17%;max-width:59%;background:#142234e8;color:#fff3d0;font-size:clamp(10px,7cqw,14px);line-height:1.25}
 .fighter-choice,.fighter.targetable .fighter-state:not(.fighter-choice) {display:none}
 .fighter.targetable {background:linear-gradient(#fff1b5,#eeaf52);box-shadow:0 0 0 2px #ffdf8e,0 0 19px #ffad3d}
 .fighter.targetable .fighter-choice {display:block;background:#583d1df7;color:#fff1c7}
@@ -190,6 +227,17 @@
   border:0;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;padding:2px 4px;
   background:#0e1c28;color:#eee5d2;font-size:clamp(10px,8cqw,15px);line-height:1.5;
 }
+/* Delayed tricks occupy the leading edge of the player's name strip. */
+.fighter-caption:has(.judge-zone) {justify-content:flex-start}
+.judge-zone {display:flex;flex:none;gap:1px}
+.judge-card {
+  display:grid;place-items:center;width:1.27em;height:1.35em;
+  font:700 .93em/1 var(--serif);color:#fff3cf;text-shadow:0 1px 1px #240900;
+  background:linear-gradient(#ba4936,#73251d);border-radius:2px;
+  box-shadow:inset 0 0 0 1px #f3cd88c4,0 1px 2px #060b11;
+}
+.judge-card[data-kind=bingliang] {background:linear-gradient(#327365,#1c4538)}
+.judge-card[data-kind=shandian] {background:linear-gradient(#605496,#352553)}
 .position {flex:none;color:#efcc86;font:700 1.02em Georgia,serif}
 .position::after {content:'·';margin-left:4px}
 .seat-label {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -552,7 +600,7 @@
   .fighter-banner {width:21cqw}
   .fighter-caption {padding:1px 2px;gap:2px;line-height:1.4}
   .fighter-count {font-size:11px;gap:1px;padding:1px 2px}
-  .fighter-state,.field-flags {font-size:10px;padding:1px 3px;line-height:1.2}
+  .fighter-state {font-size:10px;padding:1px 3px;line-height:1.2}
   .role-badge {padding:0 2px}
   .fighter-state.fighter-choice {padding-inline:2px}
 }
@@ -560,12 +608,14 @@
   .fighter-skill {top:39%;left:58%;padding-block:.05em}
   .fighter-count svg,.activity-pip {display:none}
   .fighter-caption {font-size:9px}
+  .fighter-caption:has(.judge-zone) .position::after {display:none}
+  .judge-card {width:1.14em;height:1.25em}
+  .fighter-caption:has(.judge-card:nth-child(3)) .position {display:none}
   .fighter-state {padding:0 2px;font-size:9px}
   .fighter-state.fighter-choice {font-size:0;padding:0 2px}
   .fighter-state.fighter-choice::before {content:'可选';font-size:10px}
   .fighter.target-chosen .fighter-choice::before {content:'已选'}
   .fighter-count {font-size:10px;left:23%;padding:0 1px}
-  .field-flags {font-size:9px;bottom:29px;right:2%;padding:0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fighter-banner {left:0;border:0;max-height:calc(100% - 13px);padding:0 0 2cqw;clip-path:none}
   .faction-mark {padding:0}
   .fighter-name {margin-top:1cqw}
@@ -579,8 +629,11 @@
 }
 @container (max-width:60px) {
   .fighter-caption {padding-block:0;line-height:1.2}
+  .fighter-caption:has(.judge-card:nth-child(2)) .position {display:none}
+  .fighter-caption:has(.judge-card:nth-child(3)) {padding-inline:0;gap:1px}
+  .judge-zone {gap:0}
+  .judge-card {width:1.05em}
   .role-badge {font-size:9px;line-height:1.1;top:0}
-  .field-flags {font-size:8px;line-height:1.15;bottom:28px}
   .fighter-name {font-size:13cqw}
   .fighter-name.long-name {font-size:10cqw}
   .fighter-state.fighter-choice::before {content:'选'}
@@ -621,11 +674,7 @@ button.fighter-equip-row[aria-pressed=true] {
 .fighter-frame:has(.fighter-equipment) .fighter-count {left:2%;bottom:2%;width:20%;justify-content:center;padding-inline:0}
 .fighter-frame:has(.fighter-equipment) .fighter-count svg {display:none}
 .fighter-frame:has(.fighter-equipment) .fighter-state {inset:2% auto auto 24%}
-.fighter-frame:has(.fighter-equipment) .field-flags {
-  bottom:calc(3% + 49cqw);right:16%;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
 .fighter-frame:has(.fighter-equipment) .fighter-skill {top:34%}
-.fighter-frame:has(.fighter-skill) .field-flags {visibility:hidden}
 @container (max-width:135px) {
   .fighter-frame:has(.fighter-equipment) .life:has(b) {
     inset:auto 0 0 auto;padding:2cqw 0;width:14%;border-radius:8cqw 8cqw 0 0;flex-direction:column;
@@ -633,7 +682,6 @@ button.fighter-equip-row[aria-pressed=true] {
   .fighter-frame:has(.fighter-equipment) .life b {writing-mode:vertical-rl;text-orientation:upright;font-size:11cqw}
   .fighter-frame:has(.fighter-equipment) .role-badge {font-size:min(10px,12cqw);padding:0 1px}
   .fighter-frame:has(.fighter-equipment) .fighter-choice {padding-inline:1px}
-  .fighter-frame:has(.fighter-equipment) .field-flags {padding-inline:1px;font-size:8cqw}
   .fighter-equip-row svg {display:none}
   .equip-name {font-size:7.8cqw}
   .fighter-equip-row[aria-pressed=true] .equip-name {font-size:7.2cqw}
@@ -656,7 +704,8 @@ button.fighter-equip-row[aria-pressed=true] {
   .fighter-frame:has(.fighter-equipment) .fighter-state {padding:0 1px;font-size:10cqw}
   .fighter-frame:has(.fighter-equipment) .fighter-choice {font-size:0}
   .fighter-frame:has(.fighter-equipment) .fighter-choice::before {font-size:11cqw}
-  .fighter-frame:has(.fighter-equipment) .field-flags {bottom:calc(2% + 56cqw);font-size:8.2cqw}
+  .fighter-frame:has(.fighter-equipment) .fighter-chain {top:calc(98% - 66cqw)}
+  .linked .fighter-frame:has(.fighter-equipment) .fighter-back::before {top:23%;font-size:14cqw}
   .fighter-equipment {left:22%;right:14%;grid-template-rows:repeat(4,13.4cqw)}
   .equip-name {font-size:9.6cqw}
 }

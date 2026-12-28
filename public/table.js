@@ -120,6 +120,16 @@ export function renderTable(container, view, hooks, previous) {
     root.append(panel);
   } else if (view.game) {
     table = battleView(view, hooks, send, results,sameDecision ? last?.table?.readSelection() : null);
+    // The whole table is rebuilt on a room update. Only animate actual state changes.
+    if (sameGame && !oldGame.draft) {
+      for (const fighter of table.node.querySelectorAll('.fighter[data-seat]')) {
+        const seat = fighter.dataset.seat;
+        const before = oldGame.players[seat], after = game.players[seat];
+        if (!before || before.hero !== after.hero) continue;
+        if (before.flipped !== after.flipped) fighter.classList.add('turning');
+        if (!before.linked && after.linked) fighter.classList.add('linking');
+      }
+    }
     root.append(table.node);
   } else {
     root.append(titleBar(view, hooks), waiting(view, hooks));

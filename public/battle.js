@@ -71,6 +71,23 @@ function portraitEquipment(player, byCard, selection) {
   return items;
 }
 
+function judgmentZone(cards) {
+  const zone = el('span','judge-zone');
+  const labels = [];
+  // The most recently placed trick is judged first.
+  for (const card of [...cards].reverse()) {
+    const mark = el('span','judge-card',card.name[0]);
+    mark.dataset.kind = card.kind;
+    const face = (ranks[card.rank] || card.rank || '') + (suits[card.suit] || '');
+    mark.title = [card.name,face].filter(Boolean).join(' ');
+    labels.push(mark.title);
+    zone.append(mark);
+  }
+  zone.setAttribute('role','group');
+  zone.setAttribute('aria-label','判定区，' + labels.join('、'));
+  return zone;
+}
+
 function fighter(view, player, selection, inspect, byCard) {
   const me = player.seat === view.seat;
   const acting = view.status === 'playing' && view.game.actor === player.seat;
@@ -79,6 +96,8 @@ function fighter(view, player, selection, inspect, byCard) {
   const name = player.hero || '待选将';
   const pos = player.position ?? player.seat + 1;
   const node = el('div',css);
+  node.classList.toggle('flipped',player.flipped);
+  node.classList.toggle('linked',player.linked);
   const caption = button(null,'fighter-caption',() => {
     if (!selection.pickSeat(player.seat)) inspect('seat-' + player.seat);
   }, 'seat-' + player.seat);
@@ -88,7 +107,6 @@ function fighter(view, player, selection, inspect, byCard) {
   });
   node.dataset.seat = player.seat;
   node.dataset.seatLabel = pos + '号位 ' + name + '，' + (view.names[player.seat] || '') + (me ? '，你' : '');
-  caption.setAttribute('aria-label', '查看' + node.dataset.seatLabel);
   const frame = el('span', 'fighter-frame');
   const artNotice = el('small', 'battle-portrait-note');
   artNotice.id = 'seat-portrait-note-' + player.seat;
@@ -96,8 +114,22 @@ function fighter(view, player, selection, inspect, byCard) {
   const hand = el('span', 'fighter-count');
   hand.append(icon('cards'), document.createTextNode(String(player.handCount)));
   hand.setAttribute('aria-label', '手牌 ' + player.handCount + ' 张');
-  frame.append(portrait(player.portrait || player.hero,player.skinId,artNotice), heroBanner(name,player.kingdom || '将'), roleBadge(player.role));
-  frame.append(hand);
+  const art = el('span','fighter-portrait');
+  const back = el('span','fighter-back');
+  back.setAttribute('aria-hidden','true');
+  art.append(portrait(player.portrait || player.hero,player.skinId,artNotice),back);
+  frame.append(art);
+  if (player.flipped) {
+    art.title = '武将牌已翻面';
+    node.dataset.seatLabel += '，已翻面';
+  }
+  if (player.linked) {
+    const chain = el('span','fighter-chain');
+    chain.title = '铁索连环';
+    frame.append(chain);
+    node.dataset.seatLabel += '，已连环';
+  }
+  frame.append(heroBanner(name,player.kingdom || '将'), roleBadge(player.role), hand);
   if (player.maxHp) {
     const life = healthMeter(player.hp,player.maxHp,{compact:player.maxHp > 5 || player.hp < 0});
     life.classList.add('life');
@@ -110,15 +142,13 @@ function fighter(view, player, selection, inspect, byCard) {
   if (state) frame.append(el('span','fighter-state',state));
   frame.append(el('span','fighter-state fighter-choice'));
   if (!player.alive) frame.append(el('strong', 'fallen-seal', '阵亡'));
-  const flags = [];
-  if (player.linked) flags.push('连环');
-  if (player.flipped) flags.push('翻面');
-  if (player.judges.length) flags.push(...player.judges.map(c=>c.name[0]));
-  if (flags.length) {
-    const label = el('span','field-flags',flags.length > 2 ? flags.map(f => f[0]).join('') : flags.join(' · '));
-    label.title = flags.join('、');
-    frame.append(label);
+  if (player.judges.length) {
+    const zone = judgmentZone(player.judges);
+    zone.id = 'seat-judges-' + player.seat;
+    describedBy.push(zone.id);
+    caption.append(zone);
   }
+  caption.setAttribute('aria-label','查看' + node.dataset.seatLabel);
   caption.append(el('span', 'position', String(pos)), el('span','seat-label', (view.names[player.seat] || '玩家') + (me ? ' · 我' : '')));
   if (acting) caption.append(el('i', 'activity-pip'));
   if (player.equip.length || player.disabledSlots?.length) {
