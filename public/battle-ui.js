@@ -28,8 +28,7 @@ function portrait(name, skinId = 'classic', noticeTarget) {
   return box;
 }
 
-function heroBanner(name, kingdom) {
-  const badge = el('span', 'faction-mark', kingdom);
+function heroBanner(name) {
   const banner = el('span','fighter-banner');
   const nameplate = el('strong', 'fighter-name', name);
   if (name.length > 3) nameplate.classList.add('long-name');
@@ -37,7 +36,7 @@ function heroBanner(name, kingdom) {
     const [prefix,rest] = name.split('SP');
     nameplate.replaceChildren(prefix,el('span','name-prefix','SP'),rest);
   }
-  banner.append(badge,nameplate);
+  banner.append(nameplate);
   return banner;
 }
 

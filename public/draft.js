@@ -35,7 +35,7 @@ function showCard(card, option, skinId, noticeId) {
   card.setAttribute('aria-describedby', noticeId);
   const face = portrait(option.value, skinId, notice);
   face.classList.add(factions[kingdom] || 'neutral');
-  face.append(heroBanner(name, kingdom), healthLine(hp));
+  face.append(heroBanner(name), healthLine(hp));
   card.replaceChildren(face, notice);
 }
 

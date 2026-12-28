@@ -9,7 +9,6 @@ import { battleCard, publicCardFace } from './battle-cards.js';
 import { cardArtKey } from './card-art.js';
 
 const modeNames = { duel: '1V1', landlord: '斗地主', identity: '身份场' };
-const roles = { 主公: 'lord', 忠臣: 'loyal', 反贼: 'rebel', 内奸: 'spy', 地主: 'lord', 农民: 'rebel' };
 const suits = { spade: '♠', heart: '♥', club: '♣', diamond: '♦' };
 const ranks = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
 const equipmentSlots = {weapon:'武器', armor:'防具', defhorse:'防御马', offhorse:'进攻马'};
@@ -31,7 +30,11 @@ function who(view, seat) {
 }
 
 function roleBadge(role) {
-  return el('span', 'role-badge role-' + (roles[role] || 'unknown'), role || '暗');
+  const badge = el('span', 'role-badge', role?.[0] || '暗');
+  if (role) badge.dataset.role = role;
+  badge.title = role || '身份未公开';
+  badge.setAttribute('aria-hidden','true');
+  return badge;
 }
 
 function portraitEquipment(player, byCard, selection) {
@@ -129,7 +132,10 @@ function fighter(view, player, selection, inspect, byCard) {
     frame.append(chain);
     node.dataset.seatLabel += '，已连环';
   }
-  frame.append(heroBanner(name,player.kingdom || '将'), roleBadge(player.role), hand);
+  const badge = roleBadge(player.role);
+  node.dataset.seatLabel += '，' + badge.title;
+  if (player.kingdom) node.dataset.seatLabel += '，' + player.kingdom + '势力';
+  frame.append(heroBanner(name), badge, hand);
   if (player.maxHp) {
     const life = healthMeter(player.hp,player.maxHp,{compact:player.maxHp > 5 || player.hp < 0});
     life.classList.add('life');

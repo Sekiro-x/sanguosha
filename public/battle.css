@@ -101,7 +101,7 @@
 .wei {--faction:#265d90;--edge:#9fc7ed}
 .shu {--faction:#a63a24;--edge:#f3b57c}
 .wu {--faction:#277255;--edge:#b3d396}
-.qun {--faction:#6e537c;--edge:#dabedd}
+.qun {--faction:#5c6168;--edge:#d7d4cd}
 .divine {--faction:#93651c;--edge:#ffe08e}
 .portrait-art {position:absolute;display:block;inset:0;overflow:hidden}
 .portrait-art>.hero-likeness,.portrait-art img {display:block;width:100%;height:100%}
@@ -165,27 +165,28 @@
 .fighter-banner,.role-badge,.fighter-state,.fallen-seal,.life,.fighter-count,.fighter-equipment {position:absolute;z-index:1}
 .fighter-banner {
   display:flex;align-items:center;flex-direction:column;left:2%;top:0;padding:0 1px 6cqw;
-  width:20cqw;max-height:79%;background:linear-gradient(var(--faction),color-mix(in srgb,var(--faction) 62%,#050907) 70%);
+  width:20cqw;max-height:79%;background:linear-gradient(var(--faction) 24%,color-mix(in srgb,var(--faction) 68%,#050907));
   border-inline:1px solid #f7d496a8;clip-path:polygon(0 0,100% 0,100% 93%,50% 100%,0 93%);
   text-shadow:0 1px 3px #08080c;
 }
-.faction-mark {
-  flex:none;display:grid;place-items:center;width:100%;padding:1.5cqw 0;
-  border-bottom:1px solid #ffe9aab0;background:linear-gradient(150deg,#ffffff42,transparent);
-  font:700 15.5cqw/1.04 var(--serif);color:#ffe8b8;
-}
 .fighter-name {
-  margin-top:3cqw;writing-mode:vertical-rl;white-space:nowrap;color:#fff3d7;
+  margin-top:4cqw;writing-mode:vertical-rl;white-space:nowrap;color:#fff3d7;
   font:700 14.7cqw/1.13 var(--serif);letter-spacing:.015em;text-orientation:upright;
 }
 .fighter-name.long-name {font-size:11.5cqw;letter-spacing:0}
 .fighter-name .name-prefix {text-combine-upright:all;font-family:Georgia,var(--serif)}
+/* 选将身份牌和对局角标共用身份色。 */
+.battle-view :is([data-role="主公"],[data-role="地主"]) {--role:#b31e18}
+.battle-view :is([data-role="忠臣"],[data-role="先手"]) {--role:#af5100}
+.battle-view :is([data-role="反贼"],[data-role="农民"],[data-role="后手"]) {--role:#127039}
+.battle-view [data-role="内奸"] {--role:#204fab}
 .role-badge {
-  top:2%;right:2%;padding:1px 4px;border:1px solid #dcc092;border-radius:3px;
-  background:#232a31ed;color:#fff0ce;font:600 clamp(10px,8.1cqw,16px)/1.4 var(--serif);text-shadow:0 1px 1px #0008;
+  top:2%;right:2%;display:grid;place-items:center;width:1.55em;height:1.55em;
+  border:1px solid #95713c;border-radius:50%;
+  background:radial-gradient(circle at 40% 30%,#fffef5 15%,#faedce 65%,#d0af71);
+  box-shadow:0 1px 3px #160d07b3,0 0 0 1px #38210fa6,inset 0 0 0 1px #fff6dc;
+  color:var(--role,#725537);font:700 clamp(9px,11.8cqw,26px)/1 var(--serif);text-shadow:0 1px #fff9e5;
 }
-.role-lord {background:#962e20}.role-loyal{background:#8a601c}
-.role-rebel{background:#216143}.role-spy{background:#5f3b73}
 .life {
   --jade-size:11cqw;
   flex-direction:column-reverse;gap:.5cqw;bottom:0;right:0;padding:1.5cqw;
@@ -592,7 +593,6 @@
   .fighter-caption {padding:1px 2px;gap:2px;line-height:1.4}
   .fighter-count {font-size:11px;gap:1px;padding:1px 2px}
   .fighter-state {font-size:10px;padding:1px 3px;line-height:1.2}
-  .role-badge {padding:0 2px}
   .fighter-state.fighter-choice {padding-inline:2px}
 }
 @container (max-width:86px) {
@@ -608,7 +608,6 @@
   .fighter.target-chosen .fighter-choice::before {content:'已选'}
   .fighter-count {font-size:10px;left:23%;padding:0 1px}
   .fighter-banner {left:0;border:0;max-height:calc(100% - 13px);padding:0 0 2cqw;clip-path:none}
-  .faction-mark {padding:0}
   .fighter-name {margin-top:1cqw}
   .fighter-frame:has(.life) :is(.fighter-count,.fighter-state) {bottom:14px}
   .life {
@@ -624,7 +623,6 @@
   .fighter-caption:has(.judge-card:nth-child(3)) {padding-inline:0;gap:1px}
   .judge-zone {gap:0}
   .judge-card {width:1.05em}
-  .role-badge {font-size:9px;line-height:1.1;top:0}
   .fighter-name {font-size:13cqw}
   .fighter-name.long-name {font-size:10cqw}
   .fighter-state.fighter-choice::before {content:'选'}
@@ -671,7 +669,6 @@ button.fighter-equip-row[aria-pressed=true] {
     inset:auto 0 0 auto;padding:2cqw 0;width:14%;border-radius:8cqw 8cqw 0 0;flex-direction:column;
   }
   .fighter-frame:has(.fighter-equipment) .life b {writing-mode:vertical-rl;text-orientation:upright;font-size:11cqw}
-  .fighter-frame:has(.fighter-equipment) .role-badge {font-size:min(10px,12cqw);padding:0 1px}
   .fighter-frame:has(.fighter-equipment) .fighter-choice {padding-inline:1px}
   .fighter-equip-row svg {display:none}
   .equip-name {font-size:7.8cqw}
