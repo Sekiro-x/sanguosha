@@ -1,3 +1,4 @@
+import { lowerMusic } from './battle-music.js';
 import { hasVoiceCatalog } from './local-media.js';
 
 const skinRequests = new Map();
@@ -50,9 +51,9 @@ function stopAudio() {
   const previous = playback;
   playback = null;
   if (player) {
-    player.onended = null;
-    player.onerror = null;
+    player.onplaying = player.onended = player.onerror = null;
     player.pause();
+    lowerMusic(false);
   }
   previous?.finish?.('stopped');
 }
@@ -65,10 +66,11 @@ function playClip(url, mode, finish) {
   const complete = status => {
     if (playback !== request) return;
     playback = null;
-    player.onended = null;
-    player.onerror = null;
+    player.onplaying = player.onended = player.onerror = null;
+    lowerMusic(false);
     finish?.(status);
   };
+  player.onplaying = () => lowerMusic(true);
   player.onended = () => complete('ended');
   player.onerror = () => complete('error');
   player.src = url;

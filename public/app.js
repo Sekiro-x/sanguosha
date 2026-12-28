@@ -1,3 +1,4 @@
+import { prepareMusic, setMusicActive } from './battle-music.js';
 import { resetBattleVoice, updateBattleVoice } from './hero-media.js';
 import { renderTable } from './table.js';
 import { showGuide } from './guide.js';
@@ -108,6 +109,7 @@ function openMode(mode) {
 async function enterRoom(button, path, data, requestId, nickname) {
   if (entering || session) return;
   entering = true;
+  prepareMusic();
   const controls = dialog.querySelectorAll('button');
   for (const control of controls) control.disabled = true;
   const title = button.textContent;
@@ -125,6 +127,7 @@ async function enterRoom(button, path, data, requestId, nickname) {
     dialog.close();
     draw(result.view);
   } catch (error) {
+    if (!session) setMusicActive(false);
     message.textContent = error.message;
   } finally {
     entering = false;
@@ -173,6 +176,7 @@ function entryForm({hostMode, code = ''} = {}) {
 
 function lobby() {
   syncTurnClock(null,null);
+  setMusicActive(false);
   resetBattleVoice();
   document.body.classList.remove('in-battle');
   session = null;
@@ -201,6 +205,7 @@ function draw(view) {
   document.title = view.ai ? '三国杀 · ' + modes[view.mode].name + ' · 对战 AI' : '三国杀 · 房间 ' + view.code;
   renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog}, previous);
   syncTurnClock($('#table .turn-clock-slot'),view.game,refresh);
+  if (view.status !== 'waiting') setMusicActive(!!view.game && view.status !== 'closed');
   updateBattleVoice(view);
 }
 

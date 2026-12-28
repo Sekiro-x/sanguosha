@@ -69,6 +69,11 @@
 .battle-tool {min-height:36px;padding:4px 8px;font-size:.88rem;white-space:nowrap}
 .battle-tool:hover,.dock-tool:hover {background:#a9864938;border-color:#a1885e}
 .battle-tool[aria-pressed=false] {color:#a2aeb9}
+.battle-tool[aria-pressed=false] svg {color:#8b99a5}
+.battle-tool[data-control="tool-music"][aria-pressed=false] {position:relative}
+.battle-tool[data-control="tool-music"][aria-pressed=false]::after {
+  content:"";position:absolute;width:1.45em;height:2px;left:50%;transform:translateX(-50%) rotate(45deg);background:#c8b99e;box-shadow:0 1px #162334;
+}
 .phase-track {position:absolute;left:50%;transform:translateX(-50%);gap:3px;align-self:stretch;inset-block:0;white-space:nowrap;color:#b2bcc6;font:500 .88rem/1.4 var(--serif)}
 .phase-track span {position:relative;display:grid;place-items:center;padding:0 clamp(5px,.68vw,13px);height:100%}
 .phase-track span+span::before {content:'';position:absolute;left:-3px;width:3px;height:3px;transform:rotate(45deg);background:#bc9e6978}
@@ -384,11 +389,17 @@ button.equip-slot.filled:enabled:hover {filter:brightness(1.18)}
 .combat-log li {padding:7px 1px;border-top:1px solid #364753;font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;color:#d1d7d9}
 .combat-log li:first-child {color:#f4d59a}
 
+@container board (min-width:811px) and (max-width:1550px) {
+  .phase-track {position:static;transform:none;margin-left:auto}
+}
 @container board (max-width:1320px) {
   .battle-header {gap:12px}
   .battle-tool {padding-inline:5px;font-size:.81rem}
   .phase-track {gap:2px;font-size:.82rem}
   .phase-track span {padding-inline:6px}
+}
+@container board (min-width:1191px) {
+  .battle-tool[data-control="tool-music"][aria-pressed=false]::after {display:none}
 }
 @container board (max-width:1190px) {
   .battle-tools {gap:2px}

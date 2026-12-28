@@ -371,7 +371,8 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       return json(res, 200, referenceGuide());
     }
     if (pathname === '/api/local-media' && req.method === 'GET') {
-      return json(res, 200, localMedia);
+      const track = await stat(path.join(publicDirectory,'music/custom.mp3')).catch(() => null);
+      return json(res, 200, {...localMedia, customMusic:!!track?.isFile()});
     }
     if (pathname === '/api/card-image') {
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new RequestError(405,'不支持此请求方式');

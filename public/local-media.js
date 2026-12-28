@@ -16,6 +16,7 @@ async function readInventory() {
 
 const inventory = await readInventory();
 
+export const hasCustomMusic = inventory?.customMusic === true;
 export const hasVoiceCatalog = inventory?.voices === true;
 
 export function skinChoices(hero) {
