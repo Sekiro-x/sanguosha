@@ -301,7 +301,7 @@ async function serveFile(req, res, pathname) {
   catch { throw new RequestError(400, '页面地址格式有误'); }
   const filename = path.resolve(publicDirectory, '.' + (decoded === '/' ? '/index.html' : decoded));
   if (!filename.startsWith(publicDirectory) || filename.includes('\0')) throw new RequestError(404, '页面不存在');
-  return sendFile(req,res,filename,contentTypes[path.extname(filename).toLowerCase()] || 'application/octet-stream',pathname.startsWith('/art/'));
+  return sendFile(req,res,filename,contentTypes[path.extname(filename).toLowerCase()] || 'application/octet-stream',pathname.startsWith('/art/') || pathname.startsWith('/music/'));
 }
 
 async function sendFile(req,res,filename,type,cacheable) {
@@ -371,8 +371,13 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       return json(res, 200, referenceGuide());
     }
     if (pathname === '/api/local-media' && req.method === 'GET') {
-      const track = await stat(path.join(publicDirectory,'music/custom.mp3')).catch(() => null);
-      return json(res, 200, {...localMedia, customMusic:!!track?.isFile()});
+      const files = ['gwyn.ogg','gwyn.mp3','gwyn.m4a','gwyn.wav'];
+      const [customMusic,...available] = await Promise.all(['custom.mp3',...files].map(async name => {
+        const file = await stat(path.join(publicDirectory,'music',name)).catch(() => null);
+        return !!file?.isFile() && file.size > 0;
+      }));
+      const gwynMusic = files.filter((_,i) => available[i]);
+      return json(res, 200, {...localMedia, customMusic, gwynMusic});
     }
     if (pathname === '/api/card-image') {
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new RequestError(405,'不支持此请求方式');
