@@ -15,7 +15,7 @@ export function* guolun(ctx,seat){
   const other=others(ctx,seat);
   const to=yield* target(ctx,seat,other.filter(i=>ctx.p(i).hand.length),'过论 · 展示谁的手牌？');
   const h=ctx.p(to).hand,shown=h[randomInt(h.length)];
-  ctx.log(ctx.name(to)+'展示'+ctx.label(shown)+'。');
+  ctx.showCards(to,[shown]);
   const gift=yield* cardPick(ctx,seat,own,'过论 · 可用一张牌交换'+ctx.label(shown),true);
   if(!gift)return;
   const a=face(ctx,seat,gift).rank,b=face(ctx,to,shown).rank;

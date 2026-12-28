@@ -171,7 +171,7 @@ function* zaiqi(ctx,seat,data) {
   ctx.voice?.(seat,'zaiqi');
   const revealed=[];
   for(let i=0;i<lost;i++)revealed.push(ctx.takeTop());
-  ctx.log(ctx.name(seat)+'发动再起，展示'+revealed.map(c=>ctx.label(c)).join('、')+'。');
+  ctx.showCards(seat,revealed);
   const hearts=revealed.filter(c=>c.suit==='heart');
   if(hearts.length)yield* ctx.recover(seat,hearts.length);
   for(const c of hearts)ctx.discard(c);

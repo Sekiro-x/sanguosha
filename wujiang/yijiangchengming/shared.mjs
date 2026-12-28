@@ -19,7 +19,7 @@ export const flag = (ctx, s, id) => {
   ctx.voice(s, id);
 };
 export const show = (ctx, s, cards) => {
-  if (cards.length) ctx.log(ctx.name(s) + '展示了' + cards.map((c) => ctx.label(c)).join('、') + '。');
+  if (cards.length) ctx.showCards(s,cards);
 };
 export const normalSha = () => ({ kind: 'sha', virtual: true, subcards: [] });
 export const virtual = (kind, cards = [], nature) => ({
@@ -80,7 +80,7 @@ export function give(ctx, from, to, cards, actor = from) {
 export function top(ctx, cards) {
   for (const c of cards) {
     ctx.remove(c);
-    ctx.g.deck.push(ctx.printed(c));
+    if(!ctx.isDestroyed(c.id)&&!c.ephemeralDelay)ctx.g.deck.push(ctx.printed(c));
   }
 }
 export function discard(ctx, cards, actor) {

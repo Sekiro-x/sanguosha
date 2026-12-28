@@ -13,6 +13,7 @@ import * as annualEarly from './yijiangchengming/early-rules.mjs';
 import * as annualLate from './yijiangchengming/late-rules.mjs';
 import * as starsFirst from './xinghuoliaoyuan/first-rules.mjs';
 import * as starsLast from './xinghuoliaoyuan/last-rules.mjs';
+import { extensionRulesets, extensionRulesByDirectory } from './extensions.mjs';
 
 export const packs = [
   {name:'神话再临-风包', rules:wind}, {name:'神话再临-火包', rules:fire},
@@ -22,10 +23,19 @@ export const packs = [
 ];
 
 export const variantRules = [jieWei, jieShu, jieWu];
-export const rulesets = [...packs.map(pack => pack.rules), gods, ...variantRules, annualEarly, annualLate, starsFirst, starsLast];
+export const rulesets = [...packs.map(pack => pack.rules), gods, ...variantRules, annualEarly, annualLate, starsFirst, starsLast, ...extensionRulesets];
 
 // Mountain awakenings can grant skills that trigger in this same preparation phase.
 export const awakeningRulesets = [mountain, ...rulesets.filter(rules => rules !== mountain)];
+
+export function rulesForGeneral(id,hero) {
+  if(hero?.directory)return [extensionRulesByDirectory[hero.directory]].filter(Boolean);
+  if(hero?.series==='标准')return variantRules.filter(r=>r.variants?.[id]);
+  if(hero?.series==='神话再临')return [packs.find(p=>p.name===hero.pack)?.rules,gods].filter(Boolean);
+  if(hero?.series==='一将成名')return [Number(hero.pack.split('-').at(-1))<=2012?annualEarly:annualLate];
+  if(hero?.series==='星火燎原')return [/天府|天梁|天机/.test(hero.pack)?starsFirst:starsLast];
+  return [];
+}
 
 export function responseChoices(ctx, seat, kind, opts) {
   return rulesets.flatMap(rules => {

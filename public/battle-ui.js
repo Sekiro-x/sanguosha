@@ -1,6 +1,6 @@
 import { portraitImage } from './local-media.js';
 
-const factions = { 魏: 'wei', 蜀: 'shu', 吴: 'wu', 群: 'qun', 神: 'divine' };
+const factions = { 魏: 'wei', 蜀: 'shu', 吴: 'wu', 群: 'qun', 晋: 'jin', 神: 'divine', 冥: 'ming' };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);

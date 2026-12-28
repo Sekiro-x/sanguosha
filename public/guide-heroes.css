@@ -58,6 +58,8 @@
 .guide-shell [data-kingdom="吴"] {--crest: #8de1b6; --field: #176451}
 .guide-shell [data-kingdom="群"] {--crest: #e0d1f6; --field: #534667}
 .guide-shell [data-kingdom="神"] {--crest: #ffd277; --field: #885821}
+.guide-shell [data-kingdom="晋"] {--crest: #d1c0f1; --field: #64538c}
+.guide-shell [data-kingdom="冥"] {--crest: #d8accc; --field: #583e56}
 .guide-shell .guide-kingdoms button[aria-pressed="true"]:not([data-kingdom=""]) {
   background: linear-gradient(#ffffff20, #0002), var(--field);
   color: #fff2db;

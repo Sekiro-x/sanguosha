@@ -42,6 +42,11 @@ const groups = {
     ['hanbing', '寒冰剑', 'illustration'],
     ['guding', '古锭刀', 'illustration'],
     ['zhuque', '朱雀羽扇', 'illustration', 'https://wiki.biligame.com/sgs/index.php?curid=6500'],
+    ['qyhunduwanbi','混毒弯匕','face',clientCards],
+    ['qytianleiren','天雷刃','face',clientCards],
+    ['qyshuibojian','水波剑','face',clientCards],
+    ['qyhongduanqiang','红缎枪','face',clientCards],
+    ['qyliecuidao','烈淬刀','face',clientCards],
   ],
   防具: [
     ['bagua', '八卦阵', 'illustration'],
@@ -59,6 +64,10 @@ const groups = {
     ['dilu', '的卢', 'face', clientCards],
     ['zhuahuang', '爪黄飞电', 'face', clientCards],
     ['hualiu', '骅骝', 'face', clientCards],
+  ],
+  宝物: [
+    ['piliche','霹雳车','illustration',wiki + encodeURIComponent('霹雳车')],
+    ['dagongche','大攻车','illustration',wiki + encodeURIComponent('大攻车')],
   ],
 };
 

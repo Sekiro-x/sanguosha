@@ -57,4 +57,4 @@ export function* giveOne(ctx,s,to,t,pool=personal(ctx.p(s))){
   if(c)give(ctx,to,[c]);yield* ctx.flush();return c;
 }
 export const owners=(ctx,id,first)=>ordered(ctx,first).filter(s=>ctx.has(s,id));
-export const shown=(ctx,s,list)=>ctx.log(ctx.name(s)+'展示了'+list.map(ctx.label).join('、')+'。');
+export const shown=(ctx,s,list)=>ctx.showCards(s,list);

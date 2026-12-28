@@ -11,8 +11,8 @@ import { cardArtKey } from './card-art.js';
 const modeNames = { duel: '1V1', landlord: '斗地主', identity: '身份场' };
 const suits = { spade: '♠', heart: '♥', club: '♣', diamond: '♦' };
 const ranks = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
-const equipmentSlots = {weapon:'武器', armor:'防具', defhorse:'防御马', offhorse:'进攻马'};
-const slotIcons = {weapon:'swords', armor:'armor', offhorse:'horse', defhorse:'horse'};
+const equipmentSlots = {weapon:'武器', armor:'防具', defhorse:'防御马', offhorse:'进攻马', treasure:'宝物'};
+const slotIcons = {weapon:'swords', armor:'armor', offhorse:'horse', defhorse:'horse', treasure:'armor'};
 const events = { use: '使用', respond: '响应', judge: '判定' };
 const phases = ['准备', '判定', '摸牌', '出牌', '弃牌', '结束'];
 
@@ -41,17 +41,22 @@ function portraitEquipment(player, byCard, selection) {
   const items = el('span','fighter-equipment');
   items.id = 'seat-equipment-' + player.seat;
   const descriptions = [];
+  const extraWeapons=Math.max(0,player.equip.filter(c=>c.slot==='weapon').length-1);
+  const rows={weapon:1,armor:2+extraWeapons,defhorse:3+extraWeapons,offhorse:4+extraWeapons,treasure:5+extraWeapons};
+  items.style.setProperty('--equipment-rows',String((player.equip.some(c=>c.slot==='treasure')?5:4)+extraWeapons));
   for (const [slot,label] of Object.entries(equipmentSlots)) {
-    const card = player.equip.find(c => c.slot === slot);
-    if (!card) {
+    const equipped = player.equip.filter(c => c.slot === slot);
+    if (!equipped.length) {
       if (player.disabledSlots?.includes(slot)) {
         const row = el('span','fighter-equip-row abolished',label + '已废除');
         row.dataset.slot = slot;
+        row.style.gridRow=rows[slot];
         descriptions.push(row.textContent);
         items.append(row);
       }
       continue;
     }
+    for(const [index,card] of equipped.entries()){
     const red = card.suit === 'diamond' || card.suit === 'heart';
     const face = (ranks[card.rank] || card.rank || '') + (suits[card.suit] || '');
     const description = [label,card.name,face].join(' ');
@@ -60,6 +65,7 @@ function portraitEquipment(player, byCard, selection) {
       ? button(null,'fighter-equip-row',() => selection.pickCard(card.id),'card-' + card.id)
       : el('span','fighter-equip-row');
     row.dataset.slot = slot;
+    row.style.gridRow=rows[slot]+index;
     if (option) {
       row.dataset.card = card.id;
       row.setAttribute('aria-label',description + '，' + option.label);
@@ -67,6 +73,7 @@ function portraitEquipment(player, byCard, selection) {
     row.append(icon(slotIcons[slot]), el('span','equip-name',card.name), el('span',red ? 'equip-face red' : 'equip-face',face));
     items.append(row);
     descriptions.push(description);
+    }
   }
   items.title = descriptions.join('，');
   items.setAttribute('role','group');
@@ -216,6 +223,7 @@ function journal(game) {
 }
 
 function cardThumbnail(card) {
+  if(card.weaponHero){const image=portraitImage(card.weaponHero);image.classList.add('zone-card-art');return image;}
   const url = cardImageUrl(cardArtKey(card));
   if (!url) return null;
   const image = el('img','zone-card-art');
@@ -693,8 +701,9 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
       ? planCardSet(container,game,send,previousSelection)
       : planCards(container,view,options,byCard,byTarget,send,previousSelection);
     field.dataset.seats = game.players.length;
+    const seatOrder=game.seatOrder??game.players.map(p=>p.seat),ownIndex=seatOrder.indexOf(view.seat);
     for (let offset=1; offset<game.players.length; offset++) {
-      const seat = (view.seat + offset) % game.players.length;
+      const seat = seatOrder[(ownIndex + offset) % seatOrder.length];
       const slot = el('div','opponent-slot');
       slot.style.gridArea = 's' + offset;
       slot.append(fighter(view,game.players[seat],selection,inspector.open));

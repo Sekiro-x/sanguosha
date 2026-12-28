@@ -136,7 +136,7 @@ function* gongxin(ctx,seat) {
   const option=yield* ctx.choose(seat,'攻心 · 展示'+ctx.label(face(ctx,target,actual))+'并选择去向',[
     {value:'discard',label:'弃置'},{value:'top',label:'放在牌堆顶'},
   ]);
-  ctx.log('攻心展示了'+ctx.label(face(ctx,target,actual))+'。');
+  ctx.showCards(target,[face(ctx,target,actual)]);
   if(option==='discard') ctx.discard(actual,seat);
   else {ctx.remove(actual);ctx.g.deck.push(ctx.printed(actual));}
   yield* ctx.flush();

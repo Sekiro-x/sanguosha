@@ -1,0 +1,660 @@
+{
+  "卑弥呼": {
+    "classic": {
+      "name": "卑弥呼",
+      "source": "https://wiki.biligame.com/sgs/%E5%8D%91%E5%BC%A5%E5%91%BC#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/c/c2/jyd6po2msk4ert1qm59l83gdp7xq8gi.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%8D%91%E5%BC%A5%E5%91%BC-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "纵傀",
+          "text": "准备好，听候女王的差遣了吗？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_zongkui_01.mp3"
+        },
+        {
+          "skill": "纵傀",
+          "text": "契约已定！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_zongkui_02.mp3"
+        },
+        {
+          "skill": "骨疽",
+          "text": "我能看到，你的灵魂在颤抖。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_guqu_01.mp3"
+        },
+        {
+          "skill": "骨疽",
+          "text": "你死后，我将超度你的亡魂。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_guqu_02.mp3"
+        },
+        {
+          "skill": "拜假",
+          "text": "以邪马台的名义！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_baijia_01.mp3"
+        },
+        {
+          "skill": "拜假",
+          "text": "我要摧毁你的一切，然后建立我的国度。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_baijia_02.mp3"
+        },
+        {
+          "skill": "蚕食",
+          "text": "是你在召唤我吗？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_01.mp3"
+        },
+        {
+          "skill": "蚕食",
+          "text": "这片土地的人真是太有趣了。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "我还会从黄泉比良坂，回来的。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "4422532ff7a856b2",
+        "skinName": "逐鹿天下",
+        "source": "https://wiki.biligame.com/sgs/%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B%2A%E5%8D%91%E5%BC%A5%E5%91%BC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/c/c4/t6rfrqap8jfielvq25vr9aw9c5pr1z5.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B-%E5%8D%91%E5%BC%A5%E5%91%BC-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "纵傀",
+            "text": "不要抵抗，接受我的操纵吧。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_zongkui_01.mp3"
+          },
+          {
+            "skill": "纵傀",
+            "text": "当我的傀儡，你将受益良多。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu02/beimihu_zongkui_02.mp3"
+          },
+          {
+            "skill": "骨疽",
+            "text": "你还没有见过真正的恐惧。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu02/beimihu_guqu_01.mp3"
+          },
+          {
+            "skill": "骨疽",
+            "text": "这些，你就感到害怕了吗？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu02/beimihu_guqu_02.mp3"
+          },
+          {
+            "skill": "拜假",
+            "text": "没有人能够阻止我的觉醒！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_baijia_01.mp3"
+          },
+          {
+            "skill": "拜假",
+            "text": "这才是我的真面目。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu02/beimihu_baijia_02.mp3"
+          },
+          {
+            "skill": "蚕食",
+            "text": "此患不足为惧，可蚕食而尽。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_01.mp3"
+          },
+          {
+            "skill": "蚕食",
+            "text": "小则蚕食，大则溃坝。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "鬼道破灭，我有何寄托……",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "adb2f4d9cc37f113",
+        "skinName": "缘法耀世",
+        "source": "https://wiki.biligame.com/sgs/%E7%BC%98%E6%B3%95%E8%80%80%E4%B8%96%2A%E5%8D%91%E5%BC%A5%E5%91%BC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/a/a4/3qz68z5jhz2ycphnngnmrokjx3q5fmm.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%BC%98%E6%B3%95%E8%80%80%E4%B8%96-%E5%8D%91%E5%BC%A5%E5%91%BC-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "纵傀",
+            "text": "叫我女王大人。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu03/beimihu_zongkui_01.mp3"
+          },
+          {
+            "skill": "纵傀",
+            "text": "跪倒吧，在你的女王面前。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu03/beimihu_zongkui_02.mp3"
+          },
+          {
+            "skill": "骨疽",
+            "text": "惧怕我吧，毕竟你只是人类。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu03/beimihu_guqu_01.mp3"
+          },
+          {
+            "skill": "骨疽",
+            "text": "即便你烧成灰，也是我的傀儡。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu03/beimihu_guqu_02.mp3"
+          },
+          {
+            "skill": "拜假",
+            "text": "哪有八百万神明，真正的神只有我。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_baijia_01.mp3"
+          },
+          {
+            "skill": "拜假",
+            "text": "颤抖吧，害怕吧，然后坠入深渊吧！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu03/beimihu_baijia_02.mp3"
+          },
+          {
+            "skill": "蚕食",
+            "text": "逃跑或者是死！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_01.mp3"
+          },
+          {
+            "skill": "蚕食",
+            "text": "弱者，就不该存在于这个世界。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "相信我，你会后悔的。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "54667aeb9204072c",
+        "skinName": "忘川迷途",
+        "source": "https://wiki.biligame.com/sgs/%E5%BF%98%E5%B7%9D%E8%BF%B7%E9%80%94%2A%E5%8D%91%E5%BC%A5%E5%91%BC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/b6/d2d745bhc57a90we6db1614c8zpqqnu.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%BF%98%E5%B7%9D%E8%BF%B7%E9%80%94-%E5%8D%91%E5%BC%A5%E5%91%BC-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "纵傀",
+            "text": "你是我的人吗？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_zongkui_01.mp3"
+          },
+          {
+            "skill": "纵傀",
+            "text": "向你的女王低头。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_zongkui_02.mp3"
+          },
+          {
+            "skill": "骨疽",
+            "text": "看到黄泉比良坂了吗？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu04/beimihu_guqu_01.mp3"
+          },
+          {
+            "skill": "骨疽",
+            "text": "我可以行走在生死两界。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu04/beimihu_guqu_02.mp3"
+          },
+          {
+            "skill": "拜假",
+            "text": "跪下求饶吧，我会让你们死的没有痛苦。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_baijia_01.mp3"
+          },
+          {
+            "skill": "拜假",
+            "text": "吞噬日月，我将带来永恒的黑暗。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_baijia_02.mp3"
+          },
+          {
+            "skill": "蚕食",
+            "text": "求饶吧，看看我会不会同意。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_01.mp3"
+          },
+          {
+            "skill": "蚕食",
+            "text": "你在颤抖，你害怕我吗？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "你们的力量，我认可了。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "ee7990678497821f",
+        "skinName": "殿坐回想",
+        "source": "https://wiki.biligame.com/sgs/%E6%AE%BF%E5%9D%90%E5%9B%9E%E6%83%B3%2A%E5%8D%91%E5%BC%A5%E5%91%BC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/2/23/jiyk8frnfvcyi3qhck7sw5nib0qmqyi.jpg",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%AE%BF%E5%9D%90%E5%9B%9E%E6%83%B3-%E5%8D%91%E5%BC%A5%E5%91%BC-%E9%9D%99%E6%80%81.jpg"
+        },
+        "lines": [
+          {
+            "skill": "纵傀",
+            "text": "你是我的人吗？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu04/beimihu_zongkui_01.mp3"
+          },
+          {
+            "skill": "纵傀",
+            "text": "向你的女王低头。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu04/beimihu_zongkui_02.mp3"
+          },
+          {
+            "skill": "骨疽",
+            "text": "看到黄泉比良坂了吗？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu04/beimihu_guqu_01.mp3"
+          },
+          {
+            "skill": "骨疽",
+            "text": "我可以行走在生死两界。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu04/beimihu_guqu_02.mp3"
+          },
+          {
+            "skill": "拜假",
+            "text": "跪下求饶吧，我会让你们死的没有痛苦。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_baijia_01.mp3"
+          },
+          {
+            "skill": "拜假",
+            "text": "吞噬日月，我将带来永恒的黑暗。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_baijia_02.mp3"
+          },
+          {
+            "skill": "蚕食",
+            "text": "求饶吧，看看我会不会同意。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_01.mp3"
+          },
+          {
+            "skill": "蚕食",
+            "text": "你在颤抖，你害怕我吗？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_canshi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "你们的力量，我认可了。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/beimihu_dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "卫温诸葛直": {
+    "classic": {
+      "name": "卫温诸葛直",
+      "source": "https://wiki.biligame.com/sgs/%E5%8D%AB%E6%B8%A9%E8%AF%B8%E8%91%9B%E7%9B%B4#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/7/77/dpuqmzu7brepys821v2ysju39zllavf.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%8D%AB%E6%B8%A9%E8%AF%B8%E8%91%9B%E7%9B%B4-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "浮海",
+          "text": "宦海沉浮，生死难料！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi01/weiwenzhugezhi_fuhai_01.mp3"
+        },
+        {
+          "skill": "浮海",
+          "text": "跨海南征，波涛起浮。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi01/weiwenzhugezhi_fuhai_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "吾皆海岱清士，岂料生死易逝。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi01/weiwenzhugezhi_dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "5e28a1660eb5f9d5",
+        "skinName": "逐鹿天下",
+        "source": "https://wiki.biligame.com/sgs/%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B%2A%E5%8D%AB%E6%B8%A9%E8%AF%B8%E8%91%9B%E7%9B%B4",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/bb/58gcomzneufito8hkzae6lr9qjrdi8u.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B-%E5%8D%AB%E6%B8%A9%E8%AF%B8%E8%91%9B%E7%9B%B4-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "浮海",
+            "text": "此征艰险，万事小心为慎。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi02/weiwenzhugezhi_fuhai_01.mp3"
+          },
+          {
+            "skill": "浮海",
+            "text": "苦海茫茫，渡心无边。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi02/weiwenzhugezhi_fuhai_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "吾死不足惜，只愿四海升平。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi01/weiwenzhugezhi_dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "d8ef5a74ced7f6d7",
+        "skinName": "岸桌思策",
+        "source": "https://wiki.biligame.com/sgs/%E5%B2%B8%E6%A1%8C%E6%80%9D%E7%AD%96%2A%E5%8D%AB%E6%B8%A9%E8%AF%B8%E8%91%9B%E7%9B%B4",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/5/52/sqhudgmvybe4uk1ly1uygnwoebrqetr.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%B2%B8%E6%A1%8C%E6%80%9D%E7%AD%96-%E5%8D%AB%E6%B8%A9%E8%AF%B8%E8%91%9B%E7%9B%B4-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "浮海",
+            "text": "寻觅良久，终见生机。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi03/weiwenzhugezhi_fuhai_01.mp3"
+          },
+          {
+            "skill": "浮海",
+            "text": "舟行海漂，人心浮动。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi03/weiwenzhugezhi_fuhai_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "何日，才能上岸。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiwenzhugezhi01/weiwenzhugezhi_dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "吕凯": {
+    "classic": {
+      "name": "吕凯",
+      "source": "https://wiki.biligame.com/sgs/%E5%90%95%E5%87%AF#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/3/33/loiv1ncryco0alco0koy9wwf72emdzb.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%90%95%E5%87%AF-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "图南",
+          "text": "敢问丞相，何时挥师南下？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai01/lvkai_tunan_01.mp3"
+        },
+        {
+          "skill": "图南",
+          "text": "攻伐之道，一念之间。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai01/lvkai_tunan_02.mp3"
+        },
+        {
+          "skill": "闭境",
+          "text": "拒吴闭境，臣，誓保永昌！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai01/lvkai_bijing_01.mp3"
+        },
+        {
+          "skill": "闭境",
+          "text": "一臣无二主，可战不可降！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai01/lvkai_bijing_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "守节不易，吾愿舍身为蜀。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai01/lvkai_dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "6ece42170e411e6f",
+        "skinName": "逐鹿天下",
+        "source": "https://wiki.biligame.com/sgs/%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B%2A%E5%90%95%E5%87%AF",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/6/6e/m0kqrjvknroxdj6o45rtibvr9rac57d.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B-%E5%90%95%E5%87%AF-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "图南",
+            "text": "不日我军将至，南下贼众可击！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai02/lvkai_tunan_01.mp3"
+          },
+          {
+            "skill": "图南",
+            "text": "强敌在一朝侧，则吾三日难眠。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai02/lvkai_tunan_02.mp3"
+          },
+          {
+            "skill": "闭境",
+            "text": "敌占天险，强攻不利，须当固守以待援。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai02/lvkai_bijing_01.mp3"
+          },
+          {
+            "skill": "闭境",
+            "text": "虽无进取之力，但保一郡无忧。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai02/lvkai_bijing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "边境多战事，文臣廊下几人知。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai01/lvkai_dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "7e42f9bb4c28fa4e",
+        "skinName": "与闿密书",
+        "source": "https://wiki.biligame.com/sgs/%E4%B8%8E%E9%97%BF%E5%AF%86%E4%B9%A6%2A%E5%90%95%E5%87%AF",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/4/43/dsq3p89gr1uls3gwr4r8brl805yomlm.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E4%B8%8E%E9%97%BF%E5%AF%86%E4%B9%A6-%E5%90%95%E5%87%AF-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "图南",
+            "text": "崩于江浦，何足可悲！惟将军察焉！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai04/lvkai_tunan_01.mp3"
+          },
+          {
+            "skill": "图南",
+            "text": "天降丧乱，奸雄乘衅，天下切齿！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai04/lvkai_tunan_02.mp3"
+          },
+          {
+            "skill": "闭境",
+            "text": "闭境拒闿，上以报国家，下不负先人。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai04/lvkai_bijing_01.mp3"
+          },
+          {
+            "skill": "闭境",
+            "text": "窃惟古义，臣无越境之交。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai04/lvkai_bijing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "人心不古啊！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai04/lvkai_dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "05388493edb8efcf",
+        "skinName": "执忠绝域",
+        "source": "https://wiki.biligame.com/sgs/%E6%89%A7%E5%BF%A0%E7%BB%9D%E5%9F%9F%2A%E5%90%95%E5%87%AF",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/7/77/cja12um8mxqeyl84zo03n24ivvghojw.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%89%A7%E5%BF%A0%E7%BB%9D%E5%9F%9F-%E5%90%95%E5%87%AF-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "图南",
+            "text": "化外之地，君亦可图之。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai03/lvkai_tunan_01.mp3"
+          },
+          {
+            "skill": "图南",
+            "text": "南疆既定，可拓野万里。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai03/lvkai_tunan_02.mp3"
+          },
+          {
+            "skill": "闭境",
+            "text": "封城阻路，自保安国。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai03/lvkai_bijing_01.mp3"
+          },
+          {
+            "skill": "闭境",
+            "text": "悖主之贼，吾耻见之。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai03/lvkai_bijing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "北望王师又一年。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvkai01/lvkai_dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "张恭": {
+    "classic": {
+      "name": "张恭",
+      "source": "https://wiki.biligame.com/sgs/%E5%BC%A0%E6%81%AD#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/a/ae/ebsh9ia6o8r8ejfla2rctgtdgmt2a9e.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%BC%A0%E6%81%AD-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "遣信",
+          "text": "兵困绝地，将至如归！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong01/zhanggong_qianxin_01.mp3"
+        },
+        {
+          "skill": "遣信",
+          "text": "临危之际，速速来援！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong01/zhanggong_qianxin_02.mp3"
+        },
+        {
+          "skill": "镇行",
+          "text": "东征西讨，募军百里挑一。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong01/zhanggong_zhenxing_01.mp3"
+        },
+        {
+          "skill": "镇行",
+          "text": "众口铄金，积毁销骨。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong01/zhanggong_zhenxing_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "大漠孤烟，孤立无援啊。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong01/zhanggong_dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "f0d73aa5ec52a0b9",
+        "skinName": "逐鹿天下",
+        "source": "https://wiki.biligame.com/sgs/%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B%2A%E5%BC%A0%E6%81%AD",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/1/14/mp7gd3b7lr9xa0v4ezzcvtct5q4h1ve.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B-%E5%BC%A0%E6%81%AD-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "遣信",
+            "text": "军令如山，兵将万不可违！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong02/zhanggong_qianxin_01.mp3"
+          },
+          {
+            "skill": "遣信",
+            "text": "望丞相能解一时之困。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong02/zhanggong_qianxin_02.mp3"
+          },
+          {
+            "skill": "镇行",
+            "text": "攻城而夺寨，行万里无虞。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong02/zhanggong_zhenxing_01.mp3"
+          },
+          {
+            "skill": "镇行",
+            "text": "在此镇守，定叫敌军不敢进犯。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong02/zhanggong_zhenxing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "沙漠日暮迟，独留青冢立。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong01/zhanggong_dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "483449b05206278d",
+        "skinName": "夜读密信",
+        "source": "https://wiki.biligame.com/sgs/%E5%A4%9C%E8%AF%BB%E5%AF%86%E4%BF%A1%2A%E5%BC%A0%E6%81%AD",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/c/c0/9ao03knp1q6qjxrlogkg182tcrsvq1t.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A4%9C%E8%AF%BB%E5%AF%86%E4%BF%A1-%E5%BC%A0%E6%81%AD-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "遣信",
+            "text": "遣信求援，前后合围。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong04/zhanggong_qianxin_01.mp3"
+          },
+          {
+            "skill": "遣信",
+            "text": "信中所言，吾知计策一二。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong04/zhanggong_qianxin_02.mp3"
+          },
+          {
+            "skill": "镇行",
+            "text": "边境镇威，万军难进。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong04/zhanggong_zhenxing_01.mp3"
+          },
+          {
+            "skill": "镇行",
+            "text": "兵行万土，得御安危。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong04/zhanggong_zhenxing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "边关失守，我之过失。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong01/zhanggong_dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "aa527b2a44c975a0",
+        "skinName": "沙漠巡查",
+        "source": "https://wiki.biligame.com/sgs/%E6%B2%99%E6%BC%A0%E5%B7%A1%E6%9F%A5%2A%E5%BC%A0%E6%81%AD",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/1/10/mcnepgwm3ydta5onu7iqoaeb8peyrue.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%B2%99%E6%BC%A0%E5%B7%A1%E6%9F%A5-%E5%BC%A0%E6%81%AD-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "遣信",
+            "text": "此信，请速速送去。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong03/zhanggong_qianxin_01.mp3"
+          },
+          {
+            "skill": "遣信",
+            "text": "见信知计，观势而动。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong03/zhanggong_qianxin_02.mp3"
+          },
+          {
+            "skill": "镇行",
+            "text": "行军千里，镇守边域。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong03/zhanggong_zhenxing_01.mp3"
+          },
+          {
+            "skill": "镇行",
+            "text": "镇边御敌，吾谨慎而行。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong03/zhanggong_zhenxing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "密信未达，恐有不测。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanggong01/zhanggong_dead.mp3"
+          }
+        ]
+      }
+    ]
+  }
+}

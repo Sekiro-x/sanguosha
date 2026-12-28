@@ -1,0 +1,116 @@
+{
+  "威关银屏": {
+    "classic": {
+      "name": "威关银屏",
+      "source": "https://wiki.biligame.com/sgs/%E5%A8%81%E5%85%B3%E9%93%B6%E5%B1%8F#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/c/c9/ajb6p8diuo6h0bj57u21zfhuow8jkrp.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A8%81%E5%85%B3%E9%93%B6%E5%B1%8F-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "绍威",
+          "text": "打得平兴索，拳下不饶人！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiguanyinping01/WeiGuanYinPing_ShaoWei_01.mp3"
+        },
+        {
+          "skill": "绍威",
+          "text": "咳咳，这天下英雄，唯我关氏父女耳！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiguanyinping01/WeiGuanYinPing_ShaoWei_02.mp3"
+        },
+        {
+          "skill": "涤仇",
+          "text": "不绣鸳鸯绣鹿布，一刀明月一刀秋！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiguanyinping01/WeiGuanYinPing_DiChou_01.mp3"
+        },
+        {
+          "skill": "涤仇",
+          "text": "枪作钗，甲为裳，何须对镜贴花黄！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiguanyinping01/WeiGuanYinPing_DiChou_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "不听不听，我就不听！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weiguanyinping01/WeiGuanYinPing_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  },
+  "威孙尚香": {
+    "classic": {
+      "name": "威孙尚香",
+      "source": "https://wiki.biligame.com/sgs/%E5%A8%81%E5%AD%99%E5%B0%9A%E9%A6%99#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/4/43/ln7e2hisx4j6j6k8qd6adqg43mqvrj7.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A8%81%E5%AD%99%E5%B0%9A%E9%A6%99-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "淑任",
+          "text": "嫁舟过江浦，荷花犹记女儿红。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weisunshangxiang01/WeiSunShangXiang_ShuRen_01.mp3"
+        },
+        {
+          "skill": "淑任",
+          "text": "玉锁枷春风，却惊小荷角上蜓。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weisunshangxiang01/WeiSunShangXiang_ShuRen_02.mp3"
+        },
+        {
+          "skill": "飒然",
+          "text": "愈创愈狂愈烈，越伤越战越凶！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weisunshangxiang01/WeiSunShangXiang_SaRan_01.mp3"
+        },
+        {
+          "skill": "飒然",
+          "text": "阵前女儿怒，一步一杀一雷霆！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weisunshangxiang01/WeiSunShangXiang_SaRan_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "荷残风住时，无物可赠君。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weisunshangxiang01/WeiSunShangXiang_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  },
+  "威张星彩": {
+    "classic": {
+      "name": "威张星彩",
+      "source": "https://wiki.biligame.com/sgs/%E5%A8%81%E5%BC%A0%E6%98%9F%E5%BD%A9#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/8/87/gtt8n763eisl2iodze8n5m48rxns4g5.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A8%81%E5%BC%A0%E6%98%9F%E5%BD%A9-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "煌怒",
+          "text": "豺狼叩关，我辈岂有退让之理！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weizhangxingcai01/WeiZhangXingCai_HuangNu_01.mp3"
+        },
+        {
+          "skill": "煌怒",
+          "text": "我大汉山河，不容沦丧半分！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weizhangxingcai01/WeiZhangXingCai_HuangNu_02.mp3"
+        },
+        {
+          "skill": "贤贶",
+          "text": "陛下夜嬉到明，明嬉到夜，能乐死曹叡否？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weizhangxingcai01/WeiZhangXingCai_XianKuang_01.mp3"
+        },
+        {
+          "skill": "贤贶",
+          "text": "相父字字珠玑，奈何汝看在眼里、忘之脑后！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weizhangxingcai01/WeiZhangXingCai_XianKuang_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "陛下良善，请诸公容之辅之。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/weizhangxingcai01/WeiZhangXingCai_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  }
+}

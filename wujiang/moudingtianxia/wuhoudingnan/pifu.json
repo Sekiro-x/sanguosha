@@ -1,0 +1,152 @@
+{
+  "谋王平": {
+    "classic": {
+      "name": "谋王平",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E7%8E%8B%E5%B9%B3#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/8/80/evu3365qa77bxzcxpr41nxgea3qe9m5.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E7%8E%8B%E5%B9%B3-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "诱夷",
+          "text": "败名一人担之，全胜三军同享！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping01/MouWangPing_YouYi_01.mp3"
+        },
+        {
+          "skill": "诱夷",
+          "text": "蛮兵势大，不可力敌，撤！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping01/MouWangPing_YouYi_02.mp3"
+        },
+        {
+          "skill": "返攻",
+          "text": "伏兵何在！起！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping01/MouWangPing_FanGong_01.mp3"
+        },
+        {
+          "skill": "返攻",
+          "text": "忍汝数日，便为此时！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping01/MouWangPing_FanGong_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "南疆多瘴气，未战身先休。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping01/MouWangPing_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "7a8d0646d6daa53b",
+        "skinName": "得胜班师",
+        "source": "https://wiki.biligame.com/sgs/%E5%BE%97%E8%83%9C%E7%8F%AD%E5%B8%88%2A%E8%B0%8B%E7%8E%8B%E5%B9%B3",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/5/5a/rhwfqosseutuft5zbi0tf9kyro6mogh.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%BE%97%E8%83%9C%E7%8F%AD%E5%B8%88-%E8%B0%8B%E7%8E%8B%E5%B9%B3-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "诱夷",
+            "text": "饵若不香，鱼何上钩？败若不真，敌怎入瓮？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping02/MouWangPing_YouYi_01.mp3"
+          },
+          {
+            "skill": "诱夷",
+            "text": "追兵必骄，骄兵必败，似贼追我，实我擒贼！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping02/MouWangPing_YouYi_02.mp3"
+          },
+          {
+            "skill": "返攻",
+            "text": "今日便让尔等蛮夷知晓，我大汉雄兵天威！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping02/MouWangPing_FanGong_01.mp3"
+          },
+          {
+            "skill": "返攻",
+            "text": "一路忍辱，只为此日扬眉，该某出手了！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping02/MouWangPing_FanGong_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "既已擒得贼首，何故释之作恶？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouwangping02/MouWangPing_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "谋马谡": {
+    "classic": {
+      "name": "谋马谡",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E9%A9%AC%E8%B0%A1#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/1/10/6l97mv9261ptvyqzi6uthp6g49z60ks.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E9%A9%AC%E8%B0%A1-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "呈策",
+          "text": "孟优此来，必怀虎狼之心。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu01/MouMaSu_ChengCe_01.mp3"
+        },
+        {
+          "skill": "呈策",
+          "text": "目有戾气，言藏金铁，恐为诈降。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu01/MouMaSu_ChengCe_02.mp3"
+        },
+        {
+          "skill": "心战",
+          "text": "蛮王七纵终归汉，我思一计定乾坤。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu01/MouMaSu_XinZhan_01.mp3"
+        },
+        {
+          "skill": "心战",
+          "text": "平夷在乎心，其心既羁，其行当效。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu01/MouMaSu_XinZhan_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "谡万死难辞失地败军之咎！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu01/MouMaSu_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "44fa9f93d84cb927",
+        "skinName": "识蛮破诈",
+        "source": "https://wiki.biligame.com/sgs/%E8%AF%86%E8%9B%AE%E7%A0%B4%E8%AF%88%2A%E8%B0%8B%E9%A9%AC%E8%B0%A1",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/e/ed/8q0g31wfj7wvmsihie9gtilf9ventv4.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%AF%86%E8%9B%AE%E7%A0%B4%E8%AF%88-%E8%B0%8B%E9%A9%AC%E8%B0%A1-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "呈策",
+            "text": "既知其诈，可假意纳降，待其昏醉，反袭其后！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu02/MouMaSu_ChengCe_01.mp3"
+          },
+          {
+            "skill": "呈策",
+            "text": "诈者，言多不实，入营左顾右盼，暗数我兵马粮秣。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu02/MouMaSu_ChengCe_02.mp3"
+          },
+          {
+            "skill": "心战",
+            "text": "蛮夷之勇，血气尔，克其心城，必不战而屈。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu02/MouMaSu_XinZhan_01.mp3"
+          },
+          {
+            "skill": "心战",
+            "text": "孟获恃勇，诸部怀怨，一纸盟书可换刀戈。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu02/MouMaSu_XinZhan_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "昔丞相初出而天下惊，我何逊于大方。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu02/MouMaSu_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  }
+}

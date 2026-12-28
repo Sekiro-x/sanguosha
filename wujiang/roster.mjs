@@ -2,12 +2,13 @@ import { heroes as standardHeroes } from './biaozhun/roster.mjs';
 import { heroes as annualHeroes } from './yijiangchengming/roster.mjs';
 import { heroes as starHeroes } from './xinghuoliaoyuan/roster.mjs';
 import { packs, rulesets, variantRules } from './packs.mjs';
+import { extensionHeroes } from './extensions.mjs';
 
 export const HEROES = {...standardHeroes};
 for (const {name:pack, rules, divine} of packs) {
   for (const [name, general] of Object.entries({...rules.heroes, ...divine})) HEROES[name] = {...general, series:'神话再临', pack};
 }
-for (const roster of [annualHeroes, starHeroes]) {
+for (const roster of [annualHeroes, starHeroes, extensionHeroes]) {
   for (const [id, general] of Object.entries(roster)) {
     if (HEROES[id]) throw new Error('武将编号重复 ' + id);
     HEROES[id] = general;

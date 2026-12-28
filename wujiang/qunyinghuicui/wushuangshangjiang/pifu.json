@@ -1,0 +1,988 @@
+{
+  "周善": {
+    "classic": {
+      "name": "周善",
+      "source": "https://wiki.biligame.com/sgs/%E5%91%A8%E5%96%84#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/1/15/s4mv2txz8dezu1q7ja92zf7gyipd016.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%91%A8%E5%96%84-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "密运",
+          "text": "不要大张旗鼓，要神不知鬼不觉。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan01/ZhouShan_MiYun_01.mp3"
+        },
+        {
+          "skill": "密运",
+          "text": "小阿斗，跟本将军走一趟吧。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan01/ZhouShan_MiYun_02.mp3"
+        },
+        {
+          "skill": "胆迎",
+          "text": "早就想会会你常山赵子龙了。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan01/ZhouShan_DanYing_01.mp3"
+        },
+        {
+          "skill": "胆迎",
+          "text": "赵子龙是吧？兜鍪给你打掉。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan01/ZhouShan_DanYing_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "夫人救我！夫人救我！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan01/ZhouShan_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "95cb13096a66d6bf",
+        "skinName": "战场荣耀",
+        "source": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E8%8D%A3%E8%80%80%2A%E5%91%A8%E5%96%84",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/d/d9/fhbkgwwtd33m91j76c3sl9ycw2co1xa.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%88%98%E5%9C%BA%E8%8D%A3%E8%80%80-%E5%91%A8%E5%96%84-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "密运",
+            "text": "江蛟入虎穴，擒得虎子，一跃化真龙！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan06/ZhouShan_MiYun_01.mp3"
+          },
+          {
+            "skill": "密运",
+            "text": "上将捣黄龙，至尊功劳簿上，当有我名！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan06/ZhouShan_MiYun_02.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "怒涛熔金，胆气冲云梦，狂澜掌中平！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan06/ZhouShan_DanYing_01.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "铁胆劈开千层浪，江涛作酒饮豪肠！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan06/ZhouShan_DanYing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "千斛胆魄沉舟底，江鸥衔落旗。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan06/ZhouShan_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "11948c100d8f776e",
+        "skinName": "骁勇金衔",
+        "source": "https://wiki.biligame.com/sgs/%E9%AA%81%E5%8B%87%E9%87%91%E8%A1%94%2A%E5%91%A8%E5%96%84",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/ba/f4d9c2xkf4zp91m28rrbks5nfbysf12.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%AA%81%E5%8B%87%E9%87%91%E8%A1%94-%E5%91%A8%E5%96%84-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "密运",
+            "text": "昔年关云长于万军之众取敌将首级，我岂逊他？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan03/ZhouShan_MiYun_01.mp3"
+          },
+          {
+            "skill": "密运",
+            "text": "纵是龙潭虎穴，也要学他赵子龙来个七进七出。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan03/ZhouShan_MiYun_02.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "江东健儿无惧天下，况张飞赵云之流乎？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan03/ZhouShan_DanYing_01.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "扬帆迎敌击巨浪，我舞干戚效刑天！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan03/ZhouShan_DanYing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "残舟行大江，难过三重浪。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan03/ZhouShan_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "bac64b287fb02feb",
+        "skinName": "小猪猪侠",
+        "source": "https://wiki.biligame.com/sgs/%E5%B0%8F%E7%8C%AA%E7%8C%AA%E4%BE%A0%2A%E5%91%A8%E5%96%84",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/3/3a/isiksxn9ppxykjs2kkksvuutgepzr0l.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%B0%8F%E7%8C%AA%E7%8C%AA%E4%BE%A0-%E5%91%A8%E5%96%84-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "密运",
+            "text": "不要大张旗鼓，要神不知鬼不觉。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan07/ZhouShan_MiYun_01.mp3"
+          },
+          {
+            "skill": "密运",
+            "text": "小阿斗，跟本将军走一趟吧！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan07/ZhouShan_MiYun_02.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "早就想会会你常山赵子龙了！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan07/ZhouShan_DanYing_01.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "赵子龙是吧？兜鍪给你打掉！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan07/ZhouShan_DanYing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "夫人救我！夫人救我！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan07/ZhouShan_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "39f11cd19a973ae4",
+        "skinName": "挽弓巡猎",
+        "source": "https://wiki.biligame.com/sgs/%E6%8C%BD%E5%BC%93%E5%B7%A1%E7%8C%8E%2A%E5%91%A8%E5%96%84",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/4/44/j1tdrhwfk64ji9wmmfccpg0pkbjqcnk.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%8C%BD%E5%BC%93%E5%B7%A1%E7%8C%8E-%E5%91%A8%E5%96%84-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "密运",
+            "text": "此去荆州，必于万军丛中擒阿斗而还。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan05/ZhouShan_MiYun_01.mp3"
+          },
+          {
+            "skill": "密运",
+            "text": "今捕得刘阿斗，可擒得那刘玄德命门！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan05/ZhouShan_MiYun_02.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "时长坂无英雄，遂使赵云之流成名！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan05/ZhouShan_DanYing_01.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "行走江湖凭一腔胆气，定要搏出个功名。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan05/ZhouShan_DanYing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "我乃孙家旧人，你可敢，啊！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan05/ZhouShan_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "664719ba24836bb7",
+        "skinName": "啸战惊涛",
+        "source": "https://wiki.biligame.com/sgs/%E5%95%B8%E6%88%98%E6%83%8A%E6%B6%9B%2A%E5%91%A8%E5%96%84",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/d/d2/muv7xwjqvpgz8y1s0nawyi8ag5zg45h.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%95%B8%E6%88%98%E6%83%8A%E6%B6%9B-%E5%91%A8%E5%96%84-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "密运",
+            "text": "过了这长江天险，刘备就是想追也追不上喽。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan04/ZhouShan_MiYun_01.mp3"
+          },
+          {
+            "skill": "密运",
+            "text": "什么刘备诸葛亮，还不是被本大爷戏于股掌。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan04/ZhouShan_MiYun_02.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "江上风浪大，小心闪了你们的舌头。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan04/ZhouShan_DanYing_01.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "今日有我在，除了满身伤痕、你啥都带不走。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan04/ZhouShan_DanYing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "一切都是孙权指使的，与我无关。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan04/ZhouShan_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "9a76df0265512b18",
+        "skinName": "截江搏蟒",
+        "source": "https://wiki.biligame.com/sgs/%E6%88%AA%E6%B1%9F%E6%90%8F%E8%9F%92%2A%E5%91%A8%E5%96%84",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/9/97/kgekpmthmu61tgvcuuv9bhpgtb9dvy2.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%88%AA%E6%B1%9F%E6%90%8F%E8%9F%92-%E5%91%A8%E5%96%84-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "密运",
+            "text": "夫人夫人，国太病危，请速随我来！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan02/ZhouShan_MiYun_01.mp3"
+          },
+          {
+            "skill": "密运",
+            "text": "今儿擒住了阿斗，来日必加官进爵。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan02/ZhouShan_MiYun_02.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "几百钱的月俸，将军玩什么命呀。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan02/ZhouShan_DanYing_01.mp3"
+          },
+          {
+            "skill": "胆迎",
+            "text": "什么动静？哎呦，赵云来了！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan02/ZhouShan_DanYing_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "你这黑厮，不讲武德。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoushan02/ZhouShan_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "夏侯恩": {
+    "classic": {
+      "name": "夏侯恩",
+      "source": "https://wiki.biligame.com/sgs/%E5%A4%8F%E4%BE%AF%E6%81%A9#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/1/1d/01qyi5ni2zyrnn86hk9ah597hs9prkk.jpg",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A4%8F%E4%BE%AF%E6%81%A9-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.jpg"
+      },
+      "lines": [
+        {
+          "skill": "持剑",
+          "text": "嘎达！他赵云算个屁呀！出来混要讲实力！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouen01/XiaHouEn_ChiJian_01.mp3"
+        },
+        {
+          "skill": "持剑",
+          "text": "嘎达！这叫大青釭！寻常人可背不起！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouen01/XiaHouEn_ChiJian_02.mp3"
+        },
+        {
+          "skill": "恃武",
+          "text": "唔！剑你背过吗？人你杀过吗？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouen01/XiaHouEn_ShiWu_01.mp3"
+        },
+        {
+          "skill": "恃武",
+          "text": "唔！这叫实力！你懂吗！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouen01/XiaHouEn_ShiWu_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "啊！我的剑！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouen01/XiaHouEn_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  },
+  "夏侯杰": {
+    "classic": {
+      "name": "夏侯杰",
+      "source": "https://wiki.biligame.com/sgs/%E5%A4%8F%E4%BE%AF%E6%9D%B0#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/b/b6/a2iuhoyo6v8b1zyxpsc9umghjlof1f4.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A4%8F%E4%BE%AF%E6%9D%B0-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "裂胆",
+          "text": "声若洪钟，振胆发聩！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie01/XiaHouJie_LieDan_01.mp3"
+        },
+        {
+          "skill": "裂胆",
+          "text": "音雷滚滚，肝胆俱颤。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie01/XiaHouJie_LieDan_02.mp3"
+        },
+        {
+          "skill": "壮胆",
+          "text": "假丞相虎威，壮豪将龙胆！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie01/XiaHouJie_ZhuangDan_01.mp3"
+        },
+        {
+          "skill": "壮胆",
+          "text": "我家丞相在此，哪个有胆敢动我！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie01/XiaHouJie_ZhuangDan_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "你吼那么大声干嘛！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie01/XiaHouJie_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "2ec4e70060d002d5",
+        "skinName": "虎贲冠勇",
+        "source": "https://wiki.biligame.com/sgs/%E8%99%8E%E8%B4%B2%E5%86%A0%E5%8B%87%2A%E5%A4%8F%E4%BE%AF%E6%9D%B0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/6/62/gklssqevyqsiysr9g1xzg01pkmc5l9l.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%99%8E%E8%B4%B2%E5%86%A0%E5%8B%87-%E5%A4%8F%E4%BE%AF%E6%9D%B0-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "裂胆",
+            "text": "驾长车、横长枪，曾饮马长江，今日平长坂。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie06/XiaHouJie_LieDan_01.mp3"
+          },
+          {
+            "skill": "裂胆",
+            "text": "降张辽、纳张郃，战宛城张绣，何惧他张飞!",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie06/XiaHouJie_LieDan_02.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "丞相已定中原，有带甲百万，投鞭可断长江！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie06/XiaHouJie_ZhuangDan_01.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "天下北高南低，向来征南者胜、北伐者败！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie06/XiaHouJie_ZhuangDan_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "匹夫，匹夫好大口气!",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie06/XiaHouJie_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "23197ba9c92f01ab",
+        "skinName": "战场绝版",
+        "source": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88%2A%E5%A4%8F%E4%BE%AF%E6%9D%B0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/7/76/edt5b6uxnid10rrt5zm4yzcbt6iwhmw.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88-%E5%A4%8F%E4%BE%AF%E6%9D%B0-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "裂胆",
+            "text": "苟且偷生之辈，胆裂之不暇。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie02/XiaHouJie_LieDan_01.mp3"
+          },
+          {
+            "skill": "裂胆",
+            "text": "口出狂言之徒，落马而胆裂。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie02/XiaHouJie_LieDan_02.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "好一个聒噪的家伙！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie02/XiaHouJie_ZhuangDan_01.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "虚张声势而已，无需在意！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie02/XiaHouJie_ZhuangDan_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "原来是动真格的！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie02/XiaHouJie_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "f5120661ab8e4cbf",
+        "skinName": "匹马当先",
+        "source": "https://wiki.biligame.com/sgs/%E5%8C%B9%E9%A9%AC%E5%BD%93%E5%85%88%2A%E5%A4%8F%E4%BE%AF%E6%9D%B0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/d/df/4204dm6atfzktmx00bwh0185516fnze.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%8C%B9%E9%A9%AC%E5%BD%93%E5%85%88-%E5%A4%8F%E4%BE%AF%E6%9D%B0-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "裂胆",
+            "text": "本将军立于阵前，可叫贼酋膝行、敌将破胆！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie05/XiaHouJie_LieDan_01.mp3"
+          },
+          {
+            "skill": "裂胆",
+            "text": "区区黑厮，以屠猪为业，也配上阵为将？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie05/XiaHouJie_LieDan_02.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "行走江湖，门户为重，你是谁家小儿？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie05/XiaHouJie_ZhuangDan_01.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "我麾下健儿跺脚，可叫你江东地动山摇！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie05/XiaHouJie_ZhuangDan_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "啊，我的心肝呀。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie05/XiaHouJie_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "e6b3e2b892bb2d25",
+        "skinName": "千骑掣电",
+        "source": "https://wiki.biligame.com/sgs/%E5%8D%83%E9%AA%91%E6%8E%A3%E7%94%B5%2A%E5%A4%8F%E4%BE%AF%E6%9D%B0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/4/48/9yfg8f8gdculstcpe8qqulvmhab35e1.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%8D%83%E9%AA%91%E6%8E%A3%E7%94%B5-%E5%A4%8F%E4%BE%AF%E6%9D%B0-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "裂胆",
+            "text": "晴天霹雳，其声倒海、揉碎心肝！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie04/XiaHouJie_LieDan_01.mp3"
+          },
+          {
+            "skill": "裂胆",
+            "text": "吾惧有三，丈八矛、高嗓门、黑大汉。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie04/XiaHouJie_LieDan_02.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "百万大军之中，你还能取我首级不成！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie04/XiaHouJie_ZhuangDan_01.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "你要战，我便战！我有兄弟千千万！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie04/XiaHouJie_ZhuangDan_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "张飞之吼，摧肝砺胆！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie04/XiaHouJie_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "31566df937a2538b",
+        "skinName": "骠骑流电",
+        "source": "https://wiki.biligame.com/sgs/%E9%AA%A0%E9%AA%91%E6%B5%81%E7%94%B5%2A%E5%A4%8F%E4%BE%AF%E6%9D%B0",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/2/25/ggn3z9v2ynfzhamg41jcz8vm7dvr57h.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%AA%A0%E9%AA%91%E6%B5%81%E7%94%B5-%E5%A4%8F%E4%BE%AF%E6%9D%B0-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "裂胆",
+            "text": "凡夫俗子，哪里能听得九霄雷鸣！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie03/XiaHouJie_LieDan_01.mp3"
+          },
+          {
+            "skill": "裂胆",
+            "text": "听闻那张翼德有万夫不当之勇。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie03/XiaHouJie_LieDan_02.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "百万之众为盾，你能奈我何？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie03/XiaHouJie_ZhuangDan_01.mp3"
+          },
+          {
+            "skill": "壮胆",
+            "text": "犬仗人势吠三声，人仗虎威胆气横！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie03/XiaHouJie_ZhuangDan_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "丞相，救我！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahoujie03/XiaHouJie_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "曹性": {
+    "classic": {
+      "name": "曹性",
+      "source": "https://wiki.biligame.com/sgs/%E6%9B%B9%E6%80%A7#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/a/a7/ejb0o84wd46c11eb9ihrxoch7p5cwj4.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%9B%B9%E6%80%A7-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "流矢",
+          "text": "就你叫夏侯惇？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing01/CaoXing_LiuShi_1.mp3"
+        },
+        {
+          "skill": "流矢",
+          "text": "兀那贼将，且吃我一箭！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing01/CaoXing_LiuShi_2.mp3"
+        },
+        {
+          "skill": "斩腕",
+          "text": "郝萌！尔敢造反不成！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing01/CaoXing_ZhanWan_1.mp3"
+        },
+        {
+          "skill": "斩腕",
+          "text": "健儿护主，奸逆断腕！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing01/CaoXing_ZhanWan_2.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "夏侯将军，有话好说。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing01/CaoXing_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "848a230d9b2ebbd9",
+        "skinName": "横马张弓",
+        "source": "https://wiki.biligame.com/sgs/%E6%A8%AA%E9%A9%AC%E5%BC%A0%E5%BC%93%2A%E6%9B%B9%E6%80%A7",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/0/07/d3tmy46geod0qu2m9vmfhvydmhz8dok.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%A8%AA%E9%A9%AC%E5%BC%A0%E5%BC%93-%E6%9B%B9%E6%80%A7-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "流矢",
+            "text": "健将挽弓，一发入魂！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing03/CaoXing_LiuShi_1.mp3"
+          },
+          {
+            "skill": "流矢",
+            "text": "流矢啄目，暗箭伤人。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing03/CaoXing_LiuShi_2.mp3"
+          },
+          {
+            "skill": "斩腕",
+            "text": "逆贼！吾必斫汝臂、枭汝首！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing03/CaoXing_ZhanWan_1.mp3"
+          },
+          {
+            "skill": "斩腕",
+            "text": "伤其四肢，不如断其一腕。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing03/CaoXing_ZhanWan_2.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "健将亦有衰亡时。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing03/CaoXing_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "4c08bf9515ebcc97",
+        "skinName": "平郝叛乱",
+        "source": "https://wiki.biligame.com/sgs/%E5%B9%B3%E9%83%9D%E5%8F%9B%E4%B9%B1%2A%E6%9B%B9%E6%80%A7",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/c/cf/gtot00vr7ccfagxd1ikuqy0qfvc3pm1.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%B9%B3%E9%83%9D%E5%8F%9B%E4%B9%B1-%E6%9B%B9%E6%80%A7-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "流矢",
+            "text": "平明寻流矢，没入石棱中。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing02/CaoXing_LiuShi_1.mp3"
+          },
+          {
+            "skill": "流矢",
+            "text": "引弓无虚发，插羽破天骄。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing02/CaoXing_LiuShi_2.mp3"
+          },
+          {
+            "skill": "斩腕",
+            "text": "讨伐逆贼，断腕陪灵！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing02/CaoXing_ZhanWan_1.mp3"
+          },
+          {
+            "skill": "斩腕",
+            "text": "斩腕断臂，生不如死！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing02/CaoXing_ZhanWan_2.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "死而无撼矣！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoxing02/CaoXing_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "淳于琼": {
+    "classic": {
+      "name": "淳于琼",
+      "source": "https://wiki.biligame.com/sgs/%E6%B7%B3%E4%BA%8E%E7%90%BC#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/9/90/gmpchvopsk051cunfeneawmicn3cmdi.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%B7%B3%E4%BA%8E%E7%90%BC-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "仓储",
+          "text": "广积粮草，有备无患。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong01/ChunYuQiong_CangChu_01.mp3"
+        },
+        {
+          "skill": "仓储",
+          "text": "吾奉命于此建仓储粮。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong01/ChunYuQiong_CangChu_02.mp3"
+        },
+        {
+          "skill": "粮营",
+          "text": "酒气上涌，精神倍长。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong01/ChunYuQiong_LiangYing_01.mp3"
+        },
+        {
+          "skill": "粮营",
+          "text": "仲简在此，谁敢来犯？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong01/ChunYuQiong_LiangYing_02.mp3"
+        },
+        {
+          "skill": "失守",
+          "text": "腹痛骤发，痛不可当。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong01/ChunYuQiong_ShiShou_01.mp3"
+        },
+        {
+          "skill": "失守",
+          "text": "火光冲天，悔不当初。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong01/ChunYuQiong_ShiShou_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "这酒饮不得啊！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong01/ChunYuQiong_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "bc24203b73d6bb73",
+        "skinName": "一锤定战",
+        "source": "https://wiki.biligame.com/sgs/%E4%B8%80%E9%94%A4%E5%AE%9A%E6%88%98%2A%E6%B7%B3%E4%BA%8E%E7%90%BC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/e/e9/5dsv7vd1kghmb4ksbzq94fg8p1ntpe2.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E4%B8%80%E9%94%A4%E5%AE%9A%E6%88%98-%E6%B7%B3%E4%BA%8E%E7%90%BC-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "仓储",
+            "text": "会同师役之事，则治其粮与其食。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong04/ChunYuQiong_CangChu_01.mp3"
+          },
+          {
+            "skill": "仓储",
+            "text": "我军之众，数以万计，需保粮草充实。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong04/ChunYuQiong_CangChu_02.mp3"
+          },
+          {
+            "skill": "粮营",
+            "text": "军粮辎重，尽积乌巢，唯吾可守之！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong04/ChunYuQiong_LiangYing_01.mp3"
+          },
+          {
+            "skill": "粮营",
+            "text": "吾引兵为君守乌巢，君可无后顾之忧。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong04/ChunYuQiong_LiangYing_02.mp3"
+          },
+          {
+            "skill": "失守",
+            "text": "常酒者，天子失天下，将军失其营！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong04/ChunYuQiong_ShiShou_01.mp3"
+          },
+          {
+            "skill": "失守",
+            "text": "终日与众将聚饮，终酿恶果！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong04/ChunYuQiong_ShiShou_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "明吾鉴于镜，此益不忘人。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong04/ChunYuQiong_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "e737af4dab671d4f",
+        "skinName": "乌巢火起",
+        "source": "https://wiki.biligame.com/sgs/%E4%B9%8C%E5%B7%A2%E7%81%AB%E8%B5%B7%2A%E6%B7%B3%E4%BA%8E%E7%90%BC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/7/79/nkwpp5yivjr7xbilj4wgv19bvz1s0or.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E4%B9%8C%E5%B7%A2%E7%81%AB%E8%B5%B7-%E6%B7%B3%E4%BA%8E%E7%90%BC-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "仓储",
+            "text": "曹军虽精，而粮草不如我军。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong02/ChunYuQiong_CangChu_01.mp3"
+          },
+          {
+            "skill": "仓储",
+            "text": "粮草充盈，可保军力强健！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong02/ChunYuQiong_CangChu_02.mp3"
+          },
+          {
+            "skill": "粮营",
+            "text": "待我痛饮一番，以家传醉拳镇守乌巢。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong02/ChunYuQiong_LiangYing_01.mp3"
+          },
+          {
+            "skill": "粮营",
+            "text": "乌巢固若金汤，将军不必担心！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong02/ChunYuQiong_LiangYing_02.mp3"
+          },
+          {
+            "skill": "失守",
+            "text": "乌巢之仇，仲简定当加倍奉还！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong02/ChunYuQiong_ShiShou_01.mp3"
+          },
+          {
+            "skill": "失守",
+            "text": "醉卧而不能御敌，吾之过也。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong02/ChunYuQiong_ShiShou_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "胜负自天，何用为问乎？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chunyuqiong01/ChunYuQiong_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "潘凤": {
+    "classic": {
+      "name": "潘凤",
+      "source": "https://wiki.biligame.com/sgs/%E6%BD%98%E5%87%A4#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/d/df/hpjiiivmsvsm6qyxj1dtcekw6ji5loh.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%BD%98%E5%87%A4-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "狂斧",
+          "text": "吾乃上将潘凤，可斩华雄。"
+        },
+        {
+          "skill": "狂斧",
+          "text": "这家伙还是给我用吧。"
+        },
+        {
+          "skill": "阵亡",
+          "text": "潘凤又被华雄斩了。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_2058.mp3"
+        },
+        {
+          "skill": "狂斧",
+          "text": "本将阵前逞豪威，一枪一斧再一矛。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng05/PanFeng_KuangFu_01.mp3",
+          "audioFallbackSkin": "阵前威豪",
+          "audioSourcePage": "https://wiki.biligame.com/sgs/%E9%98%B5%E5%89%8D%E5%A8%81%E8%B1%AA%2A%E6%BD%98%E5%87%A4"
+        },
+        {
+          "skill": "狂斧",
+          "text": "杀敌何须宰牛力，跃马提刀夸兵骄。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng05/PanFeng_KuangFu_02.mp3",
+          "audioFallbackSkin": "阵前威豪",
+          "audioSourcePage": "https://wiki.biligame.com/sgs/%E9%98%B5%E5%89%8D%E5%A8%81%E8%B1%AA%2A%E6%BD%98%E5%87%A4"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "4ec6136ba5366a6d",
+        "skinName": "战场绝版",
+        "source": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88%2A%E6%BD%98%E5%87%A4",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/6/69/rqs61pkkigfpof74xfuz79vwl6gwwqo.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88-%E6%BD%98%E5%87%A4-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "狂斧",
+            "text": "狂敌在前，必以斧破之。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng06/PanFeng_KuangFu_01.mp3"
+          },
+          {
+            "skill": "狂斧",
+            "text": "这一斧下去可不是开玩笑的！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng06/PanFeng_KuangFu_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "这斧子好重！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng06/PanFeng_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "c7d3631e7436a99f",
+        "skinName": "阵前威豪",
+        "source": "https://wiki.biligame.com/sgs/%E9%98%B5%E5%89%8D%E5%A8%81%E8%B1%AA%2A%E6%BD%98%E5%87%A4",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/c/c0/rfsyqndzpzlfc4ef1297ddu9vdxm842.jpg",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%98%B5%E5%89%8D%E5%A8%81%E8%B1%AA-%E6%BD%98%E5%87%A4-%E9%9D%99%E6%80%81.jpg"
+        },
+        "lines": [
+          {
+            "skill": "狂斧",
+            "text": "本将阵前逞豪威，一枪一斧再一矛。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng05/PanFeng_KuangFu_01.mp3"
+          },
+          {
+            "skill": "狂斧",
+            "text": "杀敌何须宰牛力，跃马提刀夸兵骄。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng05/PanFeng_KuangFu_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "哎，我才是口出狂言之人。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng05/PanFeng_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "a1df28029b4ebbc8",
+        "skinName": "摧锋挽澜",
+        "source": "https://wiki.biligame.com/sgs/%E6%91%A7%E9%94%8B%E6%8C%BD%E6%BE%9C%2A%E6%BD%98%E5%87%A4",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/e/e3/sn6ozdgqklsebd98p962jqhksk6o5d3.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%91%A7%E9%94%8B%E6%8C%BD%E6%BE%9C-%E6%BD%98%E5%87%A4-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "狂斧",
+            "text": "大斧将出鬼神泣，谁人不识吾威名！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng02/PanFeng_KuangFu_01.mp3"
+          },
+          {
+            "skill": "狂斧",
+            "text": "三尺斧锋震天下，登台拜将西凉惊！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng02/PanFeng_KuangFu_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "且慢！容我换把兵器！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panfeng02/PanFeng_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "蔡阳": {
+    "classic": {
+      "name": "蔡阳",
+      "source": "https://wiki.biligame.com/sgs/%E8%94%A1%E9%98%B3#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/4/43/s8kn0rjkean37ulivw4cbg0qgcvmitk.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%94%A1%E9%98%B3-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "寻嫉",
+          "text": "待拿下你，再找丞相谢罪！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang01/CaiYang_XunJi_01.mp3"
+        },
+        {
+          "skill": "寻嫉",
+          "text": "姓关的，我现在就来抓你！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang01/CaiYang_XunJi_02.mp3"
+        },
+        {
+          "skill": "交锋",
+          "text": "此击透骨，一解骨肉之痛！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang01/CaiYang_JiaoFeng_01.mp3"
+        },
+        {
+          "skill": "交锋",
+          "text": "关羽？哼，不过如此！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang01/CaiYang_JiaoFeng_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "何处来的鼓声？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang01/CaiYang_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "12238843fde8194b",
+        "skinName": "急攻先锋",
+        "source": "https://wiki.biligame.com/sgs/%E6%80%A5%E6%94%BB%E5%85%88%E9%94%8B%2A%E8%94%A1%E9%98%B3",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/d/da/bh6s5niwn2qjl2d33f6v9rrlb5fom9z.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%80%A5%E6%94%BB%E5%85%88%E9%94%8B-%E8%94%A1%E9%98%B3-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "寻嫉",
+            "text": "关云长！今日便是你的死期！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang02/CaiYang_XunJi_01.mp3"
+          },
+          {
+            "skill": "寻嫉",
+            "text": "长髯贼，速来与我决一死战！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang02/CaiYang_XunJi_02.mp3"
+          },
+          {
+            "skill": "交锋",
+            "text": "恶贼，此番看汝往何处逃！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang02/CaiYang_JiaoFeng_01.mp3"
+          },
+          {
+            "skill": "交锋",
+            "text": "古城交兵，当折青龙之首！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang02/CaiYang_JiaoFeng_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "臭小子，你正月里剃头了？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyang02/CaiYang_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "邢道荣": {
+    "classic": {
+      "name": "邢道荣",
+      "source": "https://wiki.biligame.com/sgs/%E9%82%A2%E9%81%93%E8%8D%A3#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/6/69/lktjtgpc8ovo435mdzp605bk40k0ys2.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%82%A2%E9%81%93%E8%8D%A3-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "虚猲",
+          "text": "说出吾名，吓汝一跳！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xingdaorong01/XingDaoRong_XuHe_1.mp3"
+        },
+        {
+          "skill": "虚猲",
+          "text": "我乃是零陵上将军！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xingdaorong01/XingDaoRong_XuHe_2.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "孔明之计，我难猜透啊。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xingdaorong01/XingDaoRong_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  }
+}

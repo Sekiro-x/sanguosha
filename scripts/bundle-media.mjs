@@ -25,8 +25,8 @@ const extensions = {
 if (process.argv.includes('--help')) {
   console.log(`Usage: npm run bundle:media [-- --dry-run]
 
-Downloads every portrait and speech source in the skin catalog, the 33 individual
-card images, and the official atlas used to extract the remaining 10 cards.
+Downloads every portrait and speech source in the skin catalog, individual card
+images, and the official atlas used for the remaining card illustrations.
 Source bytes, image dimensions, and audio quality are retained. No music is fetched.
 
 Environment:

@@ -27,6 +27,14 @@ const voices = {
   shandian: [21.29, 0.82], // 闪电
 };
 const equipmentSounds = {
+  heroWeapon:[27.86,1.00], // 神典韦武将武器
+  qyhunduwanbi:[23.71,0.93], // 混毒弯匕 · 刀刃出鞘
+  qytianleiren:[29.91,1.17], // 天雷刃 · 兵刃交击
+  qyshuibojian:[22.86,0.85], // 水波剑 · 长剑挥动
+  qyhongduanqiang:[25.72,0.99], // 红缎枪 · 长兵器挥动
+  qyliecuidao:[31.08,1.10], // 烈淬刀 · 长刀出鞘
+  piliche: [26.71, 1.15], // 霹雳车 · 装备落下的撞击声
+  dagongche: [26.71, 1.15], // 大攻车 · 宝物装备声
   zhuge: [22.11, 0.75], // 诸葛连弩
   cixiong: [22.86, 0.85], // 雌雄双股剑
   qinggang: [23.71, 0.93], // 青釭剑

@@ -41,8 +41,9 @@ function heroSkins(hero, classic, outfits) {
   return skins;
 }
 
-for (const series of ['biaozhun', 'shenhuazailin', 'yijiangchengming', 'xinghuoliaoyuan']) {
+for (const series of ['biaozhun', 'shenhuazailin', 'yijiangchengming', 'xinghuoliaoyuan', 'qunyinghuicui', 'xinghecuican', 'moudingtianxia', 'weizhentianxia', 'xianding']) {
   const directory = new URL('../' + series + '/', import.meta.url);
+  if (!existsSync(directory)) continue;
   for (const pack of readdirSync(directory, {withFileTypes: true})) {
     if (!pack.isDirectory()) continue;
     const file = new URL(pack.name + '/pifu.json', directory);

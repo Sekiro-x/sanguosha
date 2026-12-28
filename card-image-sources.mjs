@@ -34,6 +34,8 @@ export const wikiCards = {
   renwang: 'https://patchwiki.biligame.com/images/sgs/3/3b/rra0bp9vwjpmtawapdf7m6yo3ea5pp8.png',
   tengjia: 'https://patchwiki.biligame.com/images/sgs/6/65/bpu62y78tx1wywloozwed3zph3i0qsn.png',
   baiyin: 'https://patchwiki.biligame.com/images/sgs/4/45/20pe6x5o6a33maur4p7ch4lbp5uq2jc.png',
+  piliche: 'https://patchwiki.biligame.com/images/sgs/d/da/omqewwhw70o71qtkq9184k0ttiakpmf.png',
+  dagongche: 'https://patchwiki.biligame.com/images/sgs/1/19/m6rnbeugqle0cqmnbpcflwck025gygl.png',
 };
 
 // The client publishes these top-left pixel bounds in card.atlas next to card.png.
@@ -42,6 +44,11 @@ export const clientAtlas = {
   url: 'https://web.sanguosha.com/10/pc/res/assets/cards/normal/card.png',
   sha256: '16e7509e46588c47ea0f11e615db04627abe9a9077f7f7e0b50f20aa6cf4b49d',
   cards: {
+    qyhunduwanbi:{x:544,y:764,width:135,height:190},
+    qytianleiren:{x:1360,y:573,width:135,height:190},
+    qyshuibojian:{x:1632,y:382,width:135,height:190},
+    qyhongduanqiang:{x:544,y:191,width:135,height:190},
+    qyliecuidao:{x:1768,y:0,width:135,height:190},
     jiu: { x: 816, y: 0, width: 135, height: 190 },
     taoyuan: { x: 952, y: 1719, width: 135, height: 190 },
     shandian: { x: 272, y: 1146, width: 135, height: 190 },

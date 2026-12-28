@@ -1,0 +1,773 @@
+{
+  "南华老仙": {
+    "classic": {
+      "name": "南华老仙",
+      "source": "https://wiki.biligame.com/sgs/%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/f/fd/huvkk5h462ou69h63o3kctjpyzdb2tf.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "共修",
+          "text": "福祸与共，业山可移。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian01/NanHuaLaoXian_GongXiu_01.mp3"
+        },
+        {
+          "skill": "共修",
+          "text": "修行退智，遂之道也。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian01/NanHuaLaoXian_GongXiu_02.mp3"
+        },
+        {
+          "skill": "经合",
+          "text": "大哉乾元，万物资始。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian01/NanHuaLaoXian_JingHe_01.mp3"
+        },
+        {
+          "skill": "经合",
+          "text": "无极之外，复无无极。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian01/NanHuaLaoXian_JingHe_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "道亦有穷时！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian01/NanHuaLaoXian_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "35735bd0ea64388d",
+        "skinName": "丰年映雪",
+        "source": "https://wiki.biligame.com/sgs/%E4%B8%B0%E5%B9%B4%E6%98%A0%E9%9B%AA%2A%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/3/3e/nc3w1aiqu2c6vvg06qolyi9sfmxdl2s.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E4%B8%B0%E5%B9%B4%E6%98%A0%E9%9B%AA-%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "共修",
+            "text": "寒风凌冽，若风刀霜剑，有祸者难全其身。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian04/NanHuaLaoXian_GongXiu_01.mp3"
+          },
+          {
+            "skill": "共修",
+            "text": "瑞雪漫天，兆丰年足粟，有福者可保安泰。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian04/NanHuaLaoXian_GongXiu_02.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "读经宜冬，其神专也，可参天地至理。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian04/NanHuaLaoXian_JingHe_01.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "寒冬腊月，雪漫九天，当悟煌煌大道。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian04/NanHuaLaoXian_JingHe_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "北风呼啸，化飞雪而去。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian01/NanHuaLaoXian_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "bcc92d8bd3edddb9",
+        "skinName": "山川释卷",
+        "source": "https://wiki.biligame.com/sgs/%E5%B1%B1%E5%B7%9D%E9%87%8A%E5%8D%B7%2A%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/9/96/t63q1w8wbim65r7v9wrd67u9aj8i9oe.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%B1%B1%E5%B7%9D%E9%87%8A%E5%8D%B7-%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "共修",
+            "text": "代天宣化，普救世人。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian05/NanHuaLaoXian_GongXiu_01.mp3"
+          },
+          {
+            "skill": "共修",
+            "text": "虚而不屈，动而俞出。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian05/NanHuaLaoXian_GongXiu_02.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "道谓之蕴，则包含众义。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian05/NanHuaLaoXian_JingHe_01.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "穷尽阴阳，备物成功。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian05/NanHuaLaoXian_JingHe_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "吾化清风而去矣。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian05/NanHuaLaoXian_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "9f9423e92b6af784",
+        "skinName": "悟道三才",
+        "source": "https://wiki.biligame.com/sgs/%E6%82%9F%E9%81%93%E4%B8%89%E6%89%8D%2A%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/b3/iwnilshkjqxn96emspmal8orvj3hmlx.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%82%9F%E9%81%93%E4%B8%89%E6%89%8D-%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "共修",
+            "text": "含气求道，祸福难料，且与阁下共参之。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian03/NanHuaLaoXian_GongXiu_01.mp3"
+          },
+          {
+            "skill": "共修",
+            "text": "蕴气修德，其理易现，容吾为君讲解一二。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian03/NanHuaLaoXian_GongXiu_02.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "此经所书晦涩难明，吾偶有所悟，愿为君陈之。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian03/NanHuaLaoXian_JingHe_01.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "大音希声，大象无形，天理难明，以经合之。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian03/NanHuaLaoXian_JingHe_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "此理闻所未闻，参不透啊。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian03/NanHuaLaoXian_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "6f32339c7f35f904",
+        "skinName": "烽火连天",
+        "source": "https://wiki.biligame.com/sgs/%E7%83%BD%E7%81%AB%E8%BF%9E%E5%A4%A9%2A%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/8/85/ajtebt5use554kt186jydf2787qkmx5.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%83%BD%E7%81%AB%E8%BF%9E%E5%A4%A9-%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "共修",
+            "text": "道冲而用之或不盈，似万物之宗。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian02/NanHuaLaoXian_GongXiu_01.mp3"
+          },
+          {
+            "skill": "共修",
+            "text": "修行无有，而外其形骸。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian02/NanHuaLaoXian_GongXiu_02.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "阳气施化，阴气结成，成化相合。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian02/NanHuaLaoXian_JingHe_01.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "以有穷之姿，通无穷之变。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian02/NanHuaLaoXian_JingHe_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "吾以天地为棺椁，以日月为连璧。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian02/NanHuaLaoXian_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "9aaaa117b48d234e",
+        "skinName": "天书化雷",
+        "source": "https://wiki.biligame.com/sgs/%E5%A4%A9%E4%B9%A6%E5%8C%96%E9%9B%B7%2A%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/7/7f/czv4id8p8d1u1fm8zzpfelvnv07o9al.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A4%A9%E4%B9%A6%E5%8C%96%E9%9B%B7-%E5%8D%97%E5%8D%8E%E8%80%81%E4%BB%99-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "共修",
+            "text": "天人之理，与君共参。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian06/NanHuaLaoXian_GongXiu_01.mp3"
+          },
+          {
+            "skill": "共修",
+            "text": "同修大道，盈亏自得。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian06/NanHuaLaoXian_GongXiu_02.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "此经之理，汝可有悟？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian06/NanHuaLaoXian_JingHe_01.mp3"
+          },
+          {
+            "skill": "经合",
+            "text": "指天画地，度彼参此。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian06/NanHuaLaoXian_JingHe_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "舍弃凡蜕，兵解飞升。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/nanhualaoxian06/NanHuaLaoXian_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "庞德公": {
+    "classic": {
+      "name": "庞德公",
+      "source": "https://wiki.biligame.com/sgs/%E5%BA%9E%E5%BE%B7%E5%85%AC#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/7/7b/l28nxaielhl7z56kgccqzo2pfxv6j6z.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%BA%9E%E5%BE%B7%E5%85%AC-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "和洽",
+          "text": "和洽不基，贵贱无司。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong01/PangDeGong_HeQia_01.mp3"
+        },
+        {
+          "skill": "和洽",
+          "text": "教化大行，天下和洽。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong01/PangDeGong_HeQia_02.mp3"
+        },
+        {
+          "skill": "隐逸",
+          "text": "采山饮河，所以养性。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong01/PangDeGong_YinYi_01.mp3"
+        },
+        {
+          "skill": "隐逸",
+          "text": "隐于鱼梁，率尔休畅。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong01/PangDeGong_YinYi_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "终无可避。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong01/PangDeGong_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "aa12d92d51d78073",
+        "skinName": "鹿鸣丹枫",
+        "source": "https://wiki.biligame.com/sgs/%E9%B9%BF%E9%B8%A3%E4%B8%B9%E6%9E%AB%2A%E5%BA%9E%E5%BE%B7%E5%85%AC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/2/29/qr1kgoz1iyek1r3cg520zq35eqecaz2.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%B9%BF%E9%B8%A3%E4%B8%B9%E6%9E%AB-%E5%BA%9E%E5%BE%B7%E5%85%AC-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "和洽",
+            "text": "趁三秋宣大道，得群士欢颜。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong04/PangDeGong_HeQia_01.mp3"
+          },
+          {
+            "skill": "和洽",
+            "text": "于霜天颂高歌，闻笑语和洽。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong04/PangDeGong_HeQia_02.mp3"
+          },
+          {
+            "skill": "隐逸",
+            "text": "秋叶隐迹，乐享太平盛世。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong04/PangDeGong_YinYi_01.mp3"
+          },
+          {
+            "skill": "隐逸",
+            "text": "倚松观景，喜见天下大同。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong04/PangDeGong_YinYi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "入山采药去，云深不知处。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong04/PangDeGong_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "ecaed6bb12bebc0c",
+        "skinName": "镜鉴乾坤",
+        "source": "https://wiki.biligame.com/sgs/%E9%95%9C%E9%89%B4%E4%B9%BE%E5%9D%A4%2A%E5%BA%9E%E5%BE%B7%E5%85%AC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/7/79/psivxmji5z3doa385ttc3pxvwe5z2iw.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%95%9C%E9%89%B4%E4%B9%BE%E5%9D%A4-%E5%BA%9E%E5%BE%B7%E5%85%AC-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "和洽",
+            "text": "守望相助，则百姓和洽。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong02/PangDeGong_HeQia_01.mp3"
+          },
+          {
+            "skill": "和洽",
+            "text": "阳方仁爱，全真敦笃，物咸和洽。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong02/PangDeGong_HeQia_02.mp3"
+          },
+          {
+            "skill": "隐逸",
+            "text": "但求得其栖宿而已，天下非所保也。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong02/PangDeGong_YinYi_01.mp3"
+          },
+          {
+            "skill": "隐逸",
+            "text": "居岘山之南，沔水上，未尝入城府。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong02/PangDeGong_YinYi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "天地闭，贤人隐。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong02/PangDeGong_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "f47ff2f758fc0fa2",
+        "skinName": "俯首耕耘",
+        "source": "https://wiki.biligame.com/sgs/%E4%BF%AF%E9%A6%96%E8%80%95%E8%80%98%2A%E5%BA%9E%E5%BE%B7%E5%85%AC",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/5/5c/f3t2h473fmpj1gcngtjmklzprqleo00.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E4%BF%AF%E9%A6%96%E8%80%95%E8%80%98-%E5%BA%9E%E5%BE%B7%E5%85%AC-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "和洽",
+            "text": "上下和洽，周旋不逆。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong03/PangDeGong_HeQia_01.mp3"
+          },
+          {
+            "skill": "和洽",
+            "text": "怡然和洽，涣然冰释。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong03/PangDeGong_HeQia_02.mp3"
+          },
+          {
+            "skill": "隐逸",
+            "text": "欢情自接，所以安己不惧。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong03/PangDeGong_YinYi_01.mp3"
+          },
+          {
+            "skill": "隐逸",
+            "text": "世人皆遗之以危，今独遗之以安。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong03/PangDeGong_YinYi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "鹿门采药而去。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangdegong03/PangDeGong_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "张宁": {
+    "classic": {
+      "name": "张宁",
+      "source": "https://wiki.biligame.com/sgs/%E5%BC%A0%E5%AE%81#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/8/86/n5rs6w1av6fr28qxvpi4qg12rupf2jw.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%BC%A0%E5%AE%81-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "天则",
+          "text": "观天则，以断人事。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning01/ZhangNing_TianZe_01.mp3"
+        },
+        {
+          "skill": "天则",
+          "text": "乾元用九，乃见天则。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning01/ZhangNing_TianZe_02.mp3"
+        },
+        {
+          "skill": "地法",
+          "text": "地蕴天成，微妙玄通。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning01/ZhangNing_DiFa_01.mp3"
+        },
+        {
+          "skill": "地法",
+          "text": "观地之法，吉在其中。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning01/ZhangNing_DiFa_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "全气之地，当葬其止。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning01/ZhangNing_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "62a023296e0d6054",
+        "skinName": "撷雷紫鸢",
+        "source": "https://wiki.biligame.com/sgs/%E6%92%B7%E9%9B%B7%E7%B4%AB%E9%B8%A2%2A%E5%BC%A0%E5%AE%81",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/0/08/itws5ixj5thtatvosobkibpd7hs4tcf.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%92%B7%E9%9B%B7%E7%B4%AB%E9%B8%A2-%E5%BC%A0%E5%AE%81-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "天则",
+            "text": "黄巾作翎，符水绘篆，书要术济民！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning03/ZhangNing_TianZe_01.mp3"
+          },
+          {
+            "skill": "天则",
+            "text": "黄天为则，雷法成纲，开太平大道！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning03/ZhangNing_TianZe_02.mp3"
+          },
+          {
+            "skill": "地法",
+            "text": "春种秋收乃大地之法，可循之而不可逆之。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning03/ZhangNing_DiFa_01.mp3"
+          },
+          {
+            "skill": "地法",
+            "text": "厚土有德，生万木、哺万物、泽万民！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning03/ZhangNing_DiFa_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "雷遁雨霏，太平不在。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning03/ZhangNing_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "97c5bc6f0e07a405",
+        "skinName": "烽火连天",
+        "source": "https://wiki.biligame.com/sgs/%E7%83%BD%E7%81%AB%E8%BF%9E%E5%A4%A9%2A%E5%BC%A0%E5%AE%81",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/9/91/395h6bbsvcgyppaky0q1l5fghhtcvue.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%83%BD%E7%81%AB%E8%BF%9E%E5%A4%A9-%E5%BC%A0%E5%AE%81-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "天则",
+            "text": "独立而不改，周行而不殆。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning02/ZhangNing_TianZe_01.mp3"
+          },
+          {
+            "skill": "天则",
+            "text": "四时变化，日月更替，天之则也。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning02/ZhangNing_TianZe_02.mp3"
+          },
+          {
+            "skill": "地法",
+            "text": "地之法，土形气形，物因以生。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning02/ZhangNing_DiFa_01.mp3"
+          },
+          {
+            "skill": "地法",
+            "text": "气行乎地中，其行也因地之势。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning02/ZhangNing_DiFa_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "天地之变，畏之非也。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning02/ZhangNing_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "2a76c7edb8cdb3e7",
+        "skinName": "灿姝漫野",
+        "source": "https://wiki.biligame.com/sgs/%E7%81%BF%E5%A7%9D%E6%BC%AB%E9%87%8E%2A%E5%BC%A0%E5%AE%81",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/a/a8/dcopk4qcqp05cgnn3729iymmdlyhxcf.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%81%BF%E5%A7%9D%E6%BC%AB%E9%87%8E-%E5%BC%A0%E5%AE%81-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "天则",
+            "text": "顺天者存，逆天者亡。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning04/ZhangNing_TianZe_01.mp3"
+          },
+          {
+            "skill": "天则",
+            "text": "天法道，道法自然，此乃天则也！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning04/ZhangNing_TianZe_02.mp3"
+          },
+          {
+            "skill": "地法",
+            "text": "化生万物，地之法也。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning04/ZhangNing_DiFa_01.mp3"
+          },
+          {
+            "skill": "地法",
+            "text": "形止气蓄，为我所用。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning04/ZhangNing_DiFa_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "阴阳失和，支之所终。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangning04/ZhangNing_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "童渊": {
+    "classic": {
+      "name": "童渊",
+      "source": "https://wiki.biligame.com/sgs/%E7%AB%A5%E6%B8%8A#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/6/68/tlkjv5jlg46wuririw1pemne69i57ls.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%AB%A5%E6%B8%8A-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "朝凤",
+          "text": "鸾凤归巢，百鸟齐鸣。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_ChaoFeng_01.mp3"
+        },
+        {
+          "skill": "朝凤",
+          "text": "鸾凤之响，所闻皆朝。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_ChaoFeng_02.mp3"
+        },
+        {
+          "skill": "传术",
+          "text": "此术不传子，独传于贤。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_ChuanShu_01.mp3"
+        },
+        {
+          "skill": "传术",
+          "text": "定倾之术，贤者可习之。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_ChuanShu_02.mp3"
+        },
+        {
+          "skill": "龙胆",
+          "text": "能进能退，方显名将本色。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_LongDan_01.mp3"
+        },
+        {
+          "skill": "从谏",
+          "text": "察言纳谏，安身立命之道也。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_CongJian_01.mp3"
+        },
+        {
+          "skill": "穿云",
+          "text": "吾枪所至，人马俱亡！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_ChuanYun_01.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "一门三杰，无憾矣！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "4da6a7b98e0eeab4",
+        "skinName": "长乐未央",
+        "source": "https://wiki.biligame.com/sgs/%E9%95%BF%E4%B9%90%E6%9C%AA%E5%A4%AE%2A%E7%AB%A5%E6%B8%8A",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/bb/svoal6pt48j2r20zremymu8pzu3kjxf.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%95%BF%E4%B9%90%E6%9C%AA%E5%A4%AE-%E7%AB%A5%E6%B8%8A-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "朝凤",
+            "text": "凤翔于野，栖梧桐、饮醴泉、戾八荒。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan03/TongYuan_ChaoFeng_01.mp3"
+          },
+          {
+            "skill": "朝凤",
+            "text": "武蕴于胸，掌弄云、拳啸风、枪点苍。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan03/TongYuan_ChaoFeng_02.mp3"
+          },
+          {
+            "skill": "传术",
+            "text": "吾术习之二三可万人敌，习之八九则无人敌。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan03/TongYuan_ChuanShu_01.mp3"
+          },
+          {
+            "skill": "传术",
+            "text": "一家之术，授于二三子，传于千万年。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan03/TongYuan_ChuanShu_02.mp3"
+          },
+          {
+            "skill": "龙胆",
+            "text": "枪出雷惊、豪胆龙姿，可定一国之虞。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan03/TongYuan_LongDan_01.mp3"
+          },
+          {
+            "skill": "从谏",
+            "text": "纳言受谏、虚怀明智，可据一城之地。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan03/TongYuan_CongJian_01.mp3"
+          },
+          {
+            "skill": "穿云",
+            "text": "义气干云、武略兼备，可守一州之疆。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan03/TongYuan_ChuanYun_01.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "乱世值英雄，可怜白发生。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan03/TongYuan_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "3f673001edca8d79",
+        "skinName": "游刃精益",
+        "source": "https://wiki.biligame.com/sgs/%E6%B8%B8%E5%88%83%E7%B2%BE%E7%9B%8A%2A%E7%AB%A5%E6%B8%8A",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/9/90/075x7jerb4s9o7uvm3lds67fopvqq1a.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%B8%B8%E5%88%83%E7%B2%BE%E7%9B%8A-%E7%AB%A5%E6%B8%8A-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "朝凤",
+            "text": "鸣九韶之音，朝百鸟之尊。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan04/TongYuan_ChaoFeng_01.mp3"
+          },
+          {
+            "skill": "朝凤",
+            "text": "振群禽之舞，献凤凰之仪。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan04/TongYuan_ChaoFeng_02.mp3"
+          },
+          {
+            "skill": "传术",
+            "text": "得吾传术，尔等可称万人之敌。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan04/TongYuan_ChuanShu_01.mp3"
+          },
+          {
+            "skill": "传术",
+            "text": "习吾枪法，徒儿天下皆可去得。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan04/TongYuan_ChuanShu_02.mp3"
+          },
+          {
+            "skill": "龙胆",
+            "text": "长枪在手，虽八门金锁十面埋伏又有何惧？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan04/TongYuan_LongDan_01.mp3"
+          },
+          {
+            "skill": "从谏",
+            "text": "取纳良谏，虽泰山倾覆江海倒流亦可相拒。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan04/TongYuan_CongJian_01.mp3"
+          },
+          {
+            "skill": "穿云",
+            "text": "一点寒芒，入守备森严之城亦如无人之地。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan04/TongYuan_ChuanYun_01.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "有子龙得吾真传，可瞑目矣。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan04/TongYuan_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "905e03ab8e086b79",
+        "skinName": "烽火连天",
+        "source": "https://wiki.biligame.com/sgs/%E7%83%BD%E7%81%AB%E8%BF%9E%E5%A4%A9%2A%E7%AB%A5%E6%B8%8A",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/c/c2/nnj8onkskvt551vskus32a50u9okmb1.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%83%BD%E7%81%AB%E8%BF%9E%E5%A4%A9-%E7%AB%A5%E6%B8%8A-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "朝凤",
+            "text": "凤者，居其所而众禽朝之。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan02/TongYuan_ChaoFeng_01.mp3"
+          },
+          {
+            "skill": "朝凤",
+            "text": "年弥高而德弥劭，如凤清啸。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan02/TongYuan_ChaoFeng_02.mp3"
+          },
+          {
+            "skill": "传术",
+            "text": "此百鸟朝凤枪，今日特传与汝。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan02/TongYuan_ChuanShu_01.mp3"
+          },
+          {
+            "skill": "传术",
+            "text": "吾之术，非天赋异禀者不可习。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan02/TongYuan_ChuanShu_02.mp3"
+          },
+          {
+            "skill": "龙胆",
+            "text": "龙游沙场铭千古，胆震群雄笑众宵。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_LongDan_01.mp3"
+          },
+          {
+            "skill": "从谏",
+            "text": "殷勤纳谏论兴废，山河犹带英雄气。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_CongJian_01.mp3"
+          },
+          {
+            "skill": "穿云",
+            "text": "寒芒先至展鳞爪，枪出如龙腾云间。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_ChuanYun_01.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "枪术已传，后继有人！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan01/TongYuan_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "9679adbc1fcbc49c",
+        "skinName": "枪出惊澜",
+        "source": "https://wiki.biligame.com/sgs/%E6%9E%AA%E5%87%BA%E6%83%8A%E6%BE%9C%2A%E7%AB%A5%E6%B8%8A",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/c/ce/e7txm9m1haikv9lllovnbinufvn0088.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%9E%AA%E5%87%BA%E6%83%8A%E6%BE%9C-%E7%AB%A5%E6%B8%8A-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "朝凤",
+            "text": "百鸟率舞，凤凰来仪。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan05/TongYuan_ChaoFeng_01.mp3"
+          },
+          {
+            "skill": "朝凤",
+            "text": "锋如玄冰，声若凤鸣。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan05/TongYuan_ChaoFeng_02.mp3"
+          },
+          {
+            "skill": "传术",
+            "text": "徒儿，可要瞧仔细了。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan05/TongYuan_ChuanShu_01.mp3"
+          },
+          {
+            "skill": "传术",
+            "text": "薪火相传，吾道不绝。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan05/TongYuan_ChuanShu_02.mp3"
+          },
+          {
+            "skill": "龙胆",
+            "text": "枪出破敌寇，傲然立阵前。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan05/TongYuan_LongDan_01.mp3"
+          },
+          {
+            "skill": "从谏",
+            "text": "听君一言，受益良多。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan05/TongYuan_CongJian_01.mp3"
+          },
+          {
+            "skill": "穿云",
+            "text": "立马横枪，笑看风云。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan05/TongYuan_ChuanYun_01.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "生不逢时，奈何奈何？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tongyuan05/TongYuan_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  }
+}

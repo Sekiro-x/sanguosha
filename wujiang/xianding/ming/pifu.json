@@ -1,0 +1,202 @@
+{
+  "冥赵云": {
+    "classic": {
+      "name": "冥赵云",
+      "source": "https://wiki.biligame.com/sgs/%E5%86%A5%E8%B5%B5%E4%BA%91#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/5/5a/b00ozrktxzw6cpoyo991tcnuo1jws6z.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%86%A5%E8%B5%B5%E4%BA%91-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "惩魄",
+          "text": "龙枪破冥狱，万罪皆当休！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun01/MingZhaoYun_ChengPo_01.mp3"
+        },
+        {
+          "skill": "惩魄",
+          "text": "窃天食义者，当乞今日命定之死！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun01/MingZhaoYun_ChengPo_02.mp3"
+        },
+        {
+          "skill": "冥袭",
+          "text": "龙胆翻作修罗怒，杀尽尘寰有罪徒！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun01/MingZhaoYun_MingXi_01.mp3"
+        },
+        {
+          "skill": "冥袭",
+          "text": "一身恶业难脱负，送尔重入鬼门关！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun01/MingZhaoYun_MingXi_02.mp3"
+        },
+        {
+          "skill": "黯击",
+          "text": "黄泉蚀尽七情，唯余一腔杀念！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun01/MingZhaoYun_AnJi_01.mp3"
+        },
+        {
+          "skill": "黯击",
+          "text": "三界无公道，四海我独行！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun01/MingZhaoYun_AnJi_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "善者退，恶者嚎，黄泉路上谁可逃？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun01/MingZhaoYun_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "42decd1dbd4789e8",
+        "skinName": "镇狱冥王",
+        "source": "https://wiki.biligame.com/sgs/%E9%95%87%E7%8B%B1%E5%86%A5%E7%8E%8B%2A%E5%86%A5%E8%B5%B5%E4%BA%91",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/d/d8/0xeone2h3tp0fgjnfqjla7wcp4vcvhu.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%95%87%E7%8B%B1%E5%86%A5%E7%8E%8B-%E5%86%A5%E8%B5%B5%E4%BA%91-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "惩魄",
+            "text": "万鬼同证，天地为凭，纵十殿皆默，岂容魍魉偷生！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun02/MingZhaoYun_ChengPo_01.mp3"
+          },
+          {
+            "skill": "惩魄",
+            "text": "现匕割鹿，吞脂而肥，天当执刑，地当惩罪！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun02/MingZhaoYun_ChengPo_02.mp3"
+          },
+          {
+            "skill": "冥袭",
+            "text": "六道不昧，因果可咎，一十八层刀山剑树，乃汝来偿！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun02/MingZhaoYun_MingXi_01.mp3"
+          },
+          {
+            "skill": "冥袭",
+            "text": "天可倾，地可覆，汝罪不可移！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun02/MingZhaoYun_MingXi_02.mp3"
+          },
+          {
+            "skill": "黯击",
+            "text": "孽镜台前藏罪影，业火自焚，刑自来咎！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun02/MingZhaoYun_AnJi_01.mp3"
+          },
+          {
+            "skill": "黯击",
+            "text": "阳律可避，黄泉无舟，凡世之罪，当以血终！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun02/MingZhaoYun_AnJi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "天下恶人未尽，吾何甘入轮回？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun02/MingZhaoYun_Dead.mp3"
+          },
+          {
+            "skill": "惩魄",
+            "text": "惊雷裂九幽，滚滚天怒，当刑万恶以死！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun03/MingZhaoYun_ChengPo_01.mp3"
+          },
+          {
+            "skill": "惩魄",
+            "text": "镇冥司，持天罚，雷鼓鸣，斩罪旌！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun03/MingZhaoYun_ChengPo_02.mp3"
+          },
+          {
+            "skill": "冥袭",
+            "text": "天网有疏，冥雷无缺，龙胆破夜，必诛汝三生！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun03/MingZhaoYun_MingXi_01.mp3"
+          },
+          {
+            "skill": "冥袭",
+            "text": "紫电横冥，天威落判，一枪诛邪、孤身镇魂！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun03/MingZhaoYun_MingXi_02.mp3"
+          },
+          {
+            "skill": "黯击",
+            "text": "九幽敕令，紫电横空，冥雷之下，罪骨无存！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun03/MingZhaoYun_AnJi_01.mp3"
+          },
+          {
+            "skill": "黯击",
+            "text": "雷啸九天，荡尽不平事，枪走龙蛇，杀尽有罪人！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun03/MingZhaoYun_AnJi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "若闻惊雷，便是我来。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun03/MingZhaoYun_Dead.mp3"
+          },
+          {
+            "skill": "惩魄",
+            "text": "十殿九泉三生，玄甲龙枪火影！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun04/MingZhaoYun_ChengPo_01.mp3"
+          },
+          {
+            "skill": "惩魄",
+            "text": "业火焚天照罪魂，吾枪所指即黄泉！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun04/MingZhaoYun_ChengPo_02.mp3"
+          },
+          {
+            "skill": "冥袭",
+            "text": "火尽方见清白，罪销才许轮回！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun04/MingZhaoYun_MingXi_01.mp3"
+          },
+          {
+            "skill": "冥袭",
+            "text": "踏火缉魂，千里一瞬，贪者焚其欲，恶者焚其骨！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun04/MingZhaoYun_MingXi_02.mp3"
+          },
+          {
+            "skill": "黯击",
+            "text": "火海三千丈，焚尽不义人！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun04/MingZhaoYun_AnJi_01.mp3"
+          },
+          {
+            "skill": "黯击",
+            "text": "枪出如龙，业火随行，且释冥焰照长夜！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun04/MingZhaoYun_AnJi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "火尽之处，善道长生。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun04/MingZhaoYun_Dead.mp3"
+          },
+          {
+            "skill": "惩魄",
+            "text": "冥河倒卷洗人间，冰心玉壶照黄泉！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun05/MingZhaoYun_ChengPo_01.mp3"
+          },
+          {
+            "skill": "惩魄",
+            "text": "阴风卷地，冰河倒悬，霜天万里，万恶皆寂！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun05/MingZhaoYun_ChengPo_02.mp3"
+          },
+          {
+            "skill": "冥袭",
+            "text": "寒天幕，冰狱牢，霜龙踞九幽，长啸万骨销！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun05/MingZhaoYun_MingXi_01.mp3"
+          },
+          {
+            "skill": "冥袭",
+            "text": "龙胆寒，冥雪乱，一枪涤尽人间怨！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun05/MingZhaoYun_MingXi_02.mp3"
+          },
+          {
+            "skill": "黯击",
+            "text": "一枪霜华起，万恶俱成冰！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun05/MingZhaoYun_AnJi_01.mp3"
+          },
+          {
+            "skill": "黯击",
+            "text": "银甲覆冥霜，寒光霜刃，昭雪人间正道！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun05/MingZhaoYun_AnJi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "冰魄在彼，当是常山。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mingzhaoyun05/MingZhaoYun_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  }
+}

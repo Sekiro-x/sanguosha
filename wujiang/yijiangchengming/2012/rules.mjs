@@ -159,7 +159,7 @@ function* anxu(c,i){
   const h=c.p(rich).hand,k=h[randomInt(h.length)];
   c.remove(k,poor);c.gain(poor,k);
   const equal=c.p(rich).hand.length===c.p(poor).hand.length;
-  c.log(c.name(poor)+'以安恤获得并展示'+c.label(k)+'。');
+  c.showCards(poor,[k]);
   yield* c.flush();if(!c.p(i).alive)return;
   if(face(c,poor,k).suit!=='spade')c.draw(i,1);
   if(equal)yield* c.recover(i,1);
@@ -251,7 +251,7 @@ function* qice(c,i,kind){
 function* zhiyu(c,i,data){
   if(!(yield* offer(c,i,'智愚 · 摸一张牌并展示全部手牌？')))return;
   const p=c.p(i),s=data.source;c.voice(i,'智愚');c.draw(i,1);yield* c.flush();
-  c.log(c.name(i)+'以智愚展示'+shown(c,i)+'。');
+  c.showCards(i,c.p(i).hand);
   const same=p.hand.length>0&&new Set(p.hand.map(k=>color(face(c,i,k)))).size===1;
   let card=null;
   if(s!=null&&c.p(s).alive){

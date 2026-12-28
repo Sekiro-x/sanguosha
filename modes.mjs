@@ -54,7 +54,7 @@ function assignHero(player, name) {
   const bonus = Number(player.role === '主公' || player.role === '地主');
   player.hero = name;
   player.maxHp = hero.hp + bonus;
-  player.hp = (hero.startHp ?? hero.hp) + bonus;
+  player.hp = Math.min(player.maxHp,(hero.startHp ?? hero.hp) + bonus);
 }
 
 function* heroDraft(ctx, seats, candidates, stage) {
@@ -122,7 +122,12 @@ export function* setup(ctx) {
       player.kingdom = yield* ctx.choose(seat,'选择本局势力',['魏','蜀','吴','群'].map(value=>({value,label:value})));
     }
   }
-  for (const seat of ctx.order(g.first)) ctx.draw(seat, 4);
+  for (const seat of ctx.order(g.first)) {
+    const initial={count:4};
+    yield* ctx.hook('initialDraw',seat,initial);
+    ctx.draw(seat,Math.max(0,Math.floor(initial.count)));
+  }
+  yield* ctx.hook('initialHandsDealt',g.first);
   g.started = true;
   g.setupStage = null;
   ctx.log('武将亮相，每名角色获得四张起始手牌。');
@@ -184,6 +189,9 @@ export function* onDeath(ctx,target,source) {
   if (ctx.g.over || checkVictory(ctx,target)) return;
   const role = ctx.p(target).role;
   if (source === null || source === undefined || !ctx.p(source)?.alive) return;
+  const reward={source,target,cancelled:false};
+  yield* ctx.hook('deathReward',source,reward);
+  if(reward.cancelled)return;
   if (role === '反贼') {
     ctx.draw(source, 3);
     ctx.log(ctx.name(source) + ' 击败反贼，摸三张牌。');

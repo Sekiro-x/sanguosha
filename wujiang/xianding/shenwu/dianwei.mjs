@@ -1,0 +1,17 @@
+import {cardInfo,damage} from '../../../cards.mjs';
+import {active,ask,discard,gainSkill,many,named,others,own,pick,seat,turn} from '../shared.mjs';
+import {dianweiPool} from './dianwei-pool.mjs';
+export const skillState={swJuanjia:[],swQiexie:[],swCuijue:['marks.qyExpansionTurn.swCuijue']};
+export const equipmentCapacity=(c,s,slot)=>slot==='weapon'&&c.p(s).marks.swJuanjia?2:undefined;
+export function dianweiCandidates(c){return dianweiPool.filter(x=>!x.missing&&c.heroes[x.hero]).map(x=>({...x,ids:Object.entries(x.skills).map(([name,entry])=>entry.classicId||Object.keys(c.heroes[x.hero].skills||{}).find(id=>named(c,id)===name)).filter(Boolean)}));}
+export function grantsSkill(c,s,id){return (c.activeEquipment(s)||[]).some(k=>k.kind==='heroWeapon'&&k.swSkillIds?.includes(id));}
+function sync(c,s){const p=c.p(s),ids=[...new Set(p.equip.filter(k=>k.kind==='heroWeapon').flatMap(k=>k.swSkillIds||[]))],old=p.marks.swWeaponSkills||[];for(const id of old)if(!ids.includes(id))p.extraSkills=(p.extraSkills||[]).filter(x=>x!==id);for(const id of ids)if(!c.heroes[p.hero]?.skills?.[id]&&!p.extraSkills?.includes(id))(p.extraSkills??=[]).push(id);p.marks.swWeaponSkills=ids;}
+export function skillDisabled(c,s,id){return !!c.p(s).marks.swWeaponSkills?.includes(id)&&!c.heroes[c.p(s).hero]?.skills?.[id]&&c.equipmentDisabled(s);}
+const farthest=(c,s)=>{const ts=others(c,s).filter(t=>c.inAttackRange(s,t)),max=Math.max(-Infinity,...ts.map(t=>c.distance(s,t)));return ts.filter(t=>c.distance(s,t)===max&&!turn(c,s).swCuijue?.includes(t));};
+export function activeSkills(c,s){return c.has(s,'swCuijue')&&own(c.p(s)).some(k=>c.canDiscard(s,s,k))&&farthest(c,s).length?[active('swCuijue','摧决')]:[];}
+export function* useSkill(c,s,id){if(id!=='swCuijue'||!activeSkills(c,s).length)return false;const k=yield* pick(c,s,own(c.p(s)).filter(k=>c.canDiscard(s,s,k)),'摧决 · 弃置一张牌');c.voice(s,id);c.discard(k,s);yield* c.flush();if(!c.p(s).alive)return true;const t=yield* seat(c,s,farthest(c,s),'摧决 · 选择攻击范围内最远角色');if(t!=null){(turn(c,s).swCuijue??=[]).push(t);if(c.p(t).alive)yield* damage(c,s,t,1);}return true;}
+export function* heroHook(c,e,s,d={}){const p=c.p(s);if(!p)return;
+ if(e==='gameStart'&&c.has(s,'swJuanjia')){c.voice(s,'swJuanjia');p.marks.swJuanjia=true;(p.disabledSlots??=[]).push('armor');discard(c,p.equip.filter(k=>cardInfo(k.kind)?.slot==='armor'),s);yield* c.flush();}
+ if(e==='equipmentPlaced'||e==='lostEquipment'||e==='equipmentCountChanged'||e==='skillsReset'){sync(c,s);}
+ if(e==='preparePhase'&&c.has(s,'swQiexie')){let empty=c.equipmentCapacity(s,'weapon')-p.equip.filter(k=>c.equipmentSlot(k)==='weapon').length;if(empty<=0)return;const pool=dianweiCandidates(c),choices=[];while(pool.length&&choices.length<5)choices.push(pool.splice(c.random(pool.length),1)[0]);c.voice(s,'swQiexie');while(empty>0&&choices.length){const chosen=yield* c.choose(s,'挈挟 · 可将所见武将置入武器栏',[...choices.map(x=>({value:x.name,label:x.name+' · 范围'+x.hp+' · '+Object.keys(x.skills).join('、')})),{value:'pass',label:'完成'}]);if(chosen==='pass')break;const index=choices.findIndex(x=>x.name===chosen),x=choices.splice(index,1)[0],k={kind:'heroWeapon',id:'swWeapon-'+s+'-'+(c.g.swWeaponSerial=(c.g.swWeaponSerial||0)+1),suit:null,rank:null,range:x.hp,weaponRange:x.hp,hero:x.hero,name:x.name,swSkillIds:x.ids,destroyOnLeaveEquip:true};c.g.originals.set(k.id,{...k});c.placeFieldCard(s,'equip',k);sync(c,s);empty--;yield* c.flush();}}
+}

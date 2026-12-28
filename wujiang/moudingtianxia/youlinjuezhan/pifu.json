@@ -1,0 +1,281 @@
+{
+  "谋胡烈": {
+    "classic": {
+      "name": "谋胡烈",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E8%83%A1%E7%83%88#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/d/d3/171vqhrb9fnah0jsnqcrdiig2nsap30.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E8%83%A1%E7%83%88-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "传舆",
+          "text": "传下去，钟会那厮已挖好了大坑！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouhulie01/MouHuLie_ChuanYu_01.mp3"
+        },
+        {
+          "skill": "传舆",
+          "text": "再不动手，姓钟的就把咱们都埋了！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouhulie01/MouHuLie_ChuanYu_02.mp3"
+        },
+        {
+          "skill": "倚投",
+          "text": "将军威震西土，某愿效犬马之劳！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouhulie01/MouHuLie_YiTou_01.mp3"
+        },
+        {
+          "skill": "倚投",
+          "text": "雪中送炭？不如锦上添花！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouhulie01/MouHuLie_YiTou_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "不曾想，竟死在蛮夷刀下！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouhulie01/MouHuLie_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  },
+  "谋邓艾": {
+    "classic": {
+      "name": "谋邓艾",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E9%82%93%E8%89%BE#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/b/b1/2r9lbsauwm4evmuepyajvyjpzi97nvs.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E9%82%93%E8%89%BE-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "骤袭",
+          "text": "不战胜，毋宁死！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai01/MouDengAi_ZhouXi_01.mp3"
+        },
+        {
+          "skill": "骤袭",
+          "text": "疾风卷赤帜，山雨摧危楼！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai01/MouDengAi_ZhouXi_02.mp3"
+        },
+        {
+          "skill": "恃矜",
+          "text": "哈哈哈哈，灭国擒主之功，古来几人？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai01/MouDengAi_ShiJin_01.mp3"
+        },
+        {
+          "skill": "恃矜",
+          "text": "天下鼎立久矣，今吾折其一足！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai01/MouDengAi_ShiJin_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "此处，名三造亭。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai01/MouDengAi_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "21da4b3cccf4e37a",
+        "skinName": "曜武云骧",
+        "source": "https://wiki.biligame.com/sgs/%E6%9B%9C%E6%AD%A6%E4%BA%91%E9%AA%A7%2A%E8%B0%8B%E9%82%93%E8%89%BE",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/6/66/0g0jmx9waewn51pb3rv94r5tlyaykj4.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%9B%9C%E6%AD%A6%E4%BA%91%E9%AA%A7-%E8%B0%8B%E9%82%93%E8%89%BE-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "骤袭",
+            "text": "哈哈哈！旌旗入锦官之日，便是孤名扬天下之时！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai05/MouDengAi_ZhouXi_01.mp3"
+          },
+          {
+            "skill": "骤袭",
+            "text": "提兵蹈险，志倾蜀土，定斩赤帝之子、使西南再无汉祚！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai05/MouDengAi_ZhouXi_02.mp3"
+          },
+          {
+            "skill": "恃矜",
+            "text": "冠军寥寥，淮阴尔尔，天下可肩吾者，后五百载未之有！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai05/MouDengAi_ShiJin_01.mp3"
+          },
+          {
+            "skill": "恃矜",
+            "text": "吾破万山之阻，一朝倾覆汉祀，此等雄迹，尚谁忌哉？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai05/MouDengAi_ShiJin_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "阴平危崖尚能往，朝堂罗网无处逃！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai05/MouDengAi_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "f7f14505d6d4181c",
+        "skinName": "小猪猪侠",
+        "source": "https://wiki.biligame.com/sgs/%E5%B0%8F%E7%8C%AA%E7%8C%AA%E4%BE%A0%2A%E8%B0%8B%E9%82%93%E8%89%BE",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/9/94/pmld6jx2abq1en8oghhpv3rrevnbrji.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%B0%8F%E7%8C%AA%E7%8C%AA%E4%BE%A0-%E8%B0%8B%E9%82%93%E8%89%BE-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "骤袭",
+            "text": "不战胜，毋宁死！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai04/MouDengAi_ZhouXi_01.mp3"
+          },
+          {
+            "skill": "骤袭",
+            "text": "疾风卷赤帜，山雨摧危楼！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai04/MouDengAi_ZhouXi_02.mp3"
+          },
+          {
+            "skill": "恃矜",
+            "text": "哈哈哈哈，灭国擒主之功，古来几人？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai04/MouDengAi_ShiJin_01.mp3"
+          },
+          {
+            "skill": "恃矜",
+            "text": "天下鼎立久矣，今吾折其一足！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai04/MouDengAi_ShiJin_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "此处，名三造亭？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai04/MouDengAi_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "131a82283b1f4b01",
+        "skinName": "引水熄炎",
+        "source": "https://wiki.biligame.com/sgs/%E5%BC%95%E6%B0%B4%E7%86%84%E7%82%8E%2A%E8%B0%8B%E9%82%93%E8%89%BE",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/5/5c/o7jcki9c6i4nr3s4osqjejyixsvg4s7.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%BC%95%E6%B0%B4%E7%86%84%E7%82%8E-%E8%B0%8B%E9%82%93%E8%89%BE-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "骤袭",
+            "text": "此战，非争一城一地，乃定鼎破国之功！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai02/MouDengAi_ZhouXi_01.mp3"
+          },
+          {
+            "skill": "骤袭",
+            "text": "摩天绝壁，难断脊梁，蜀道青云，安阻锋芒！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai02/MouDengAi_ZhouXi_02.mp3"
+          },
+          {
+            "skill": "恃矜",
+            "text": "此去成都，七百里险途，便是吾等青云路!",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai02/MouDengAi_ShiJin_01.mp3"
+          },
+          {
+            "skill": "恃矜",
+            "text": "锦官城头尽悬魏帜，吾笑淮阴竟请封假王。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai02/MouDengAi_ShiJin_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "胜兵必骄，骄兵必败。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai02/MouDengAi_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "d89a02acf6cbf0f8",
+        "skinName": "横眉殿陛",
+        "source": "https://wiki.biligame.com/sgs/%E6%A8%AA%E7%9C%89%E6%AE%BF%E9%99%9B%2A%E8%B0%8B%E9%82%93%E8%89%BE",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/ba/scibvi9rx7cw9brs6di2ndqvhgnhrni.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%A8%AA%E7%9C%89%E6%AE%BF%E9%99%9B-%E8%B0%8B%E9%82%93%E8%89%BE-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "骤袭",
+            "text": "存亡之分，在此一举，何不可之有？！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai03/MouDengAi_ZhouXi_01.mp3"
+          },
+          {
+            "skill": "骤袭",
+            "text": "凿山辟道，裹毡滚崖！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai03/MouDengAi_ZhouXi_02.mp3"
+          },
+          {
+            "skill": "恃矜",
+            "text": "登临峨眉巅，始觉众山皆小。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai03/MouDengAi_ShiJin_01.mp3"
+          },
+          {
+            "skill": "恃矜",
+            "text": "人不类我，难胜高处之寒。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai03/MouDengAi_ShiJin_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "艾有功于国，怎可死于荒野？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudengai03/MouDengAi_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "谋钟会": {
+    "classic": {
+      "name": "谋钟会",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E9%92%9F%E4%BC%9A#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/9/97/ep7enkxt3sltvfgwfac7x9kja3t8dqe.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E9%92%9F%E4%BC%9A-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "精练",
+          "text": "何为魏阙堂中客？我本司马座上卿！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_JingLian_01.mp3"
+        },
+        {
+          "skill": "精练",
+          "text": "晋道之昌将始，会敢不殚精竭虑！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_JingLian_02.mp3"
+        },
+        {
+          "skill": "挟术",
+          "text": "朝堂如渊，某立崖畔，何敢问高深？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_XieShu_01.mp3"
+        },
+        {
+          "skill": "挟术",
+          "text": "欲使其亡，先令其狂，而后摧之。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_XieShu_02.mp3"
+        },
+        {
+          "skill": "纵恣",
+          "text": "艾艾言不能顺，功功皆出我谋！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_ZongZi_01.mp3"
+        },
+        {
+          "skill": "纵恣",
+          "text": "天下才俊，能及吾者，岂新野牧犊尔！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_ZongZi_02.mp3"
+        },
+        {
+          "skill": "矜祸",
+          "text": "独统大众，功名盖世，不可复为人下！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_JinHuo_01.mp3"
+        },
+        {
+          "skill": "矜祸",
+          "text": "事成，可得天下，事不成，亦不失作刘备也。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_JinHuo_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "我谋无恙，实天不助我！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouzhonghui01/MouZhongHui_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  }
+}

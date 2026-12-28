@@ -1,0 +1,76 @@
+// Skill-owned counters for the original packs. Card piles, equipment slots,
+// damage history and effects already applied to other players are not rewound.
+const entries={
+  jijiang:['turnMarks.jijiangFailed'],
+  jieQingjian:['marks.qingjianLimit','turnMarks.qingjianLimit','qingjianStamp'],
+  jieQingnang:['turnMarks.jieQingnangSpent'],
+  jieLuoyi:['jieLuoyiBuff'],
+  jieRende:['turnMarks.rendeCount','turnMarks.rendeSeats'],
+  jiePaoxiao:['marks.jiePaoxiaoNext'],
+  jieJizhi:['marks.jieJizhiLimit'],
+  tishen:['marks.tishen'],fenwei:['marks.fenwei'],qinxue:['marks.qinxue'],
+  qimou:['marks.qimouUsed'],guhuo:['marks.guhuoTurn'],niepan:['marks.niepan'],yeyan:['marks.yeyan'],
+  luanwu:['marks.luanwu'],kuangbao:['marks.kuangbao'],wuqian:['turnMarks.wuqianTargets'],
+  zaoxian:['marks.zaoxian'],zhiji:['marks.zhiji'],ruoyu:['marks.ruoyu'],hunzi:['marks.hunzi'],
+  renjie:['marks.ren'],baiyin:['marks.baiyin'],
+  jilue:['turnMarks.jilueLimit','turnMarks.jilueZhiheng'],
+  huashen:['avatarPool','avatarHero','avatarSkill','avatarBorrowed'],
+  shenshi:['marks.shenshiYin'],juzhan:['marks.juzhanYin'],
+  binglue:['marks.feijunTargets'],
+  chenglue:['marks.chenglueYin','turnMarks.chenglueUsed','turnMarks.chenglueSuits'],
+  zhenliang:['marks.zhenliangYin','turnMarks.zhenliangUsed'],
+  chezheng:['turnMarks.chezhengCount'],
+  longnu:['marks.longnuNext','turnMarks.longnu'],junlve:['marks.junlve'],zhanhuo:['marks.zhanhuoUsed'],
+  hongju:['marks.hongju'],poshi:['marks.poshi'],xiongluan:['marks.xiongluan','turnMarks.xiongluanTarget'],
+  jueyan:['turnMarks.jueyanGranted','turnMarks.jueyanHand','turnMarks.jueyanRange','turnMarks.jueyanSlash'],
+  wanglie:['turnMarks.wanglieNoUse'],weidi:['turnMarks.weidiRecipients'],
+  poxi:['turnMarks.poxiEndPlay'],cuxi:['turnMarks.cuxiSkip'],
+  '荐言':['turnMarks.jyType','turnMarks.jyColor'],
+  '酒诗':['marks.annualJiushiSlash'],
+  '潜心':['marks.潜心'],'勇进':['marks.勇进'],'绝情':['marks.绝情'],
+  '陷阵':['turnMarks.xianzhenLost','turnMarks.xianzhenNames','turnMarks.xianzhenTarget'],
+  '父魂':['turnMarks.fuhunGranted'],'伏枥':['marks.fuli'],
+  '安恤':['turnMarks.anxu'],'弓骑':['turnMarks.gongqi'],'解烦':['marks.jiefan','turnMarks.jiefanRenew'],
+  '奇策':['marks.qiceBonus','turnMarks.qiceCount'],'自立':['marks.zili'],
+  '将驰':['turnMarks.jiangchiBan','turnMarks.jiangchiBoost'],
+  '自守':['turnMarks.zishou','turnMarks.zishouTargeted'],
+  '排异':['turnMarks.paiyidraw','turnMarks.paiyihit'],
+  '焚城':['marks.annualFencheng'],'竭忠':['marks.jiezhongUsed'],
+  '巧说':['turnMarks.qiaoshui','turnMarks.qiaoshuiFail'],
+  '胆守':['marks.annualTurn.danshouUsed'],
+  '品第':['marks.annualTurn.pindiTypes','marks.annualTurn.pindiTargets'],
+  '奔袭':['turnMarks.benxi'],'强识':['turnMarks.qiangshi'],
+  '谮毁':['marks.annualTurn.zenhuiUsed'],'骄矜':['marks.annualTurn.jiaojinDisabled'],
+  '慎行':['turnMarks.shenxing'],'献州':['marks.xianzhouUsed'],
+  '兴衰':['marks.xingshuaiUsed'],'活墨':['marks.annualTurn.huomo'],
+  '勤王':['marks.annualTurn.qinwangCards'],'战绝':['turnMarks.zhanjueDraw'],
+  '燕语':['turnMarks.yanyuRecast'],'宴诛':['marks.yanzhuChanged'],
+  '怀异':['turnMarks.huaiyiUses','turnMarks.huaiyiTwice'],
+  '急攻':['turnMarks.jigong','turnMarks.jigongLimit'],
+  '邀名':['marks.annualTurn.yaoming'],
+  '枪舞':['turnMarks.qiangwu','turnMarks.qiangwuUsed'],
+  '福绵':['marks.fumian','turnMarks.fumian'],
+  '怠宴':['marks.daiyan'],'匡弼':['turnMarks.kuangbi'],
+  '定叛':['turnMarks.dingpan'],'举义':['marks.juyi'],'密诏':['turnMarks.mizhao'],
+  '守玺':['marks.shouxi'],'甚贤':['marks.shenxian'],
+  '观潮':['turnMarks.starGuanChao'],'逊贤':['marks.xunxian'],'去疾':['turnMarks.quji'],
+  '安东':['marks.andongStamp','marks.andongChoice'],
+  '矫诏':['turnMarks.jiaozhaoCards','turnMarks.jiaozhaoTypes'],
+  '殚心':['marks.danxin'],'散文':['marks.sanwen'],'七哀':['marks.qiai'],'登楼':['marks.denglou'],
+  '观微':['marks.guanwei'],'诫训':['marks.jiexun','marks.funanUpgraded'],
+  '返乡':['marks.返乡'],'送丧':['marks.送丧'],'逢亮':['marks.逢亮'],
+  '陈情':['marks.陈情轮'],'击虚':['turnMarks.击虚猜错','turnMarks.击虚额外'],
+  '断发':['turnMarks.断发'],'戡难':['turnMarks.戡难','turnMarks.戡难赢','marks.戡难'],
+  '武继':['marks.武继'],'赠刀':['marks.赠刀用'],'乱战':['marks.乱战'],
+};
+export const skillState=entries;
+
+export function* resetSkillState(ctx,seat,{removed}){
+  // Acquired incarnation skills disappear on reset; their avatar display must
+  // not continue claiming that the removed ability is active.
+  const p=ctx.p(seat);
+  if(removed.includes(p.avatarSkill)){
+    p.avatarHero=null;p.avatarSkill=null;p.avatarBorrowed=false;
+    p.kingdom=null;p.gender=null;
+  }
+}

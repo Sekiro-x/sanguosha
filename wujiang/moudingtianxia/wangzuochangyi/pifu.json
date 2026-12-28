@@ -1,0 +1,211 @@
+{
+  "谋刘协": {
+    "classic": {
+      "name": "谋刘协",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E5%88%98%E5%8D%8F#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/5/55/5unjp452ildjhrkzw4xe051qxfxm9tg.jpg",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E5%88%98%E5%8D%8F-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.jpg"
+      },
+      "lines": [
+        {
+          "skill": "斩绊",
+          "text": "君岂不闻飞则冲天，鸣则惊人。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouliuxie01/MouLiuXie_ZhanBan_01.mp3"
+        },
+        {
+          "skill": "斩绊",
+          "text": "困龙将出，朕再也不受羁绊了。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouliuxie01/MouLiuXie_ZhanBan_02.mp3"
+        },
+        {
+          "skill": "沉声",
+          "text": "请卿取狐狸，为天子裘。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouliuxie01/MouLiuXie_ChenSheng_01.mp3"
+        },
+        {
+          "skill": "沉声",
+          "text": "朕客居许昌，唯仰丞相鼻息。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouliuxie01/MouLiuXie_ChenSheng_02.mp3"
+        },
+        {
+          "skill": "天承",
+          "text": "大汉良臣，必得大汉天子护佑。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouliuxie01/MouLiuXie_TianCheng_01.mp3"
+        },
+        {
+          "skill": "天承",
+          "text": "忠臣不可罪，义士不可轻。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouliuxie01/MouLiuXie_TianCheng_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "前有董贼、李贼，今有曹贼!",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouliuxie01/MouLiuXie_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  },
+  "谋曹洪": {
+    "classic": {
+      "name": "谋曹洪",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E6%9B%B9%E6%B4%AA#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/a/af/1bsejt82p4zwcwu95gf66alvx7dvw3n.jpg",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E6%9B%B9%E6%B4%AA-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.jpg"
+      },
+      "lines": [
+        {
+          "skill": "迎驾",
+          "text": "洪奉兖州牧将令，迎陛下于许昌。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong01/MouCaoHong_YingJia_01.mp3"
+        },
+        {
+          "skill": "迎驾",
+          "text": "吾兄不忍天子蒙尘，已扫榻相待。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong01/MouCaoHong_YingJia_02.mp3"
+        },
+        {
+          "skill": "险拒",
+          "text": "董承、苌奴！尔等这是何意！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong01/MouCaoHong_XianJu_01.mp3"
+        },
+        {
+          "skill": "险拒",
+          "text": "挟天子、却忠良，匹夫与李郭何异！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong01/MouCaoHong_XianJu_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "董承，这仇便结下了!",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong01/MouCaoHong_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "401f5f626210c62d",
+        "skinName": "洪天巨擘",
+        "source": "https://wiki.biligame.com/sgs/%E6%B4%AA%E5%A4%A9%E5%B7%A8%E6%93%98%2A%E8%B0%8B%E6%9B%B9%E6%B4%AA",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/f/fa/iuccj2s72zvk669ymy4t9tz62uy9dds.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%B4%AA%E5%A4%A9%E5%B7%A8%E6%93%98-%E8%B0%8B%E6%9B%B9%E6%B4%AA-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "迎驾",
+            "text": "我等皆为忠臣勇士，迎驾于此，必保陛下周全！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong02/MouCaoHong_YingJia_01.mp3"
+          },
+          {
+            "skill": "迎驾",
+            "text": "许昌已备龙楼凤阙，只待真龙天子栖于梧桐。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong02/MouCaoHong_YingJia_02.mp3"
+          },
+          {
+            "skill": "险拒",
+            "text": "尔等若再执迷不悟、据险困守，休怪我刀剑无情！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong02/MouCaoHong_XianJu_01.mp3"
+          },
+          {
+            "skill": "险拒",
+            "text": "若不是怕惊扰了陛下，区区险隘岂会拦住我等!",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong02/MouCaoHong_XianJu_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "天寒地冻，使命未达，为之奈何?",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moucaohong02/MouCaoHong_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  "谋杨奉": {
+    "classic": {
+      "name": "谋杨奉",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E6%9D%A8%E5%A5%89#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/8/8f/qx5tsj1rlq98mfsycw9boirm35czc8x.jpg",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E6%9D%A8%E5%A5%89-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.jpg"
+      },
+      "lines": [
+        {
+          "skill": "逐波",
+          "text": "初为民，后为匪，再从军。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_ZhuBo_01.mp3"
+        },
+        {
+          "skill": "逐波",
+          "text": "民生多艰，唯刀口过活尔。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_ZhuBo_02.mp3"
+        },
+        {
+          "skill": "挟势",
+          "text": "圣驾在我军中，来人安敢造次！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_XieShi_01.mp3"
+        },
+        {
+          "skill": "挟势",
+          "text": "天子銮驾在此，尔等敢不奉诏？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_XieShi_02.mp3"
+        },
+        {
+          "skill": "歧抉",
+          "text": "当年为贼，今日为将，我知此心已定！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_QiJue_01.mp3"
+        },
+        {
+          "skill": "歧抉",
+          "text": "昔日之过，今日之忠，请天鉴之！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_QiJue_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "匹夫，不可为大汉忠臣乎？！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  },
+  "谋董承": {
+    "classic": {
+      "name": "谋董承",
+      "source": "https://wiki.biligame.com/sgs/%E8%B0%8B%E8%91%A3%E6%89%BF#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/a/a7/plwzwmfpp8y967z6datj0hzygmznhwa.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E8%B0%8B%E8%91%A3%E6%89%BF-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "保驾",
+          "text": "臣一息尚存，必保陛下无虞！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudongcheng01/MouDongCheng_BaoJia_01.mp3"
+        },
+        {
+          "skill": "保驾",
+          "text": "此心向汉，虽九死犹未悔！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudongcheng01/MouDongCheng_BaoJia_02.mp3"
+        },
+        {
+          "skill": "斗围",
+          "text": "挥戈止争渡，解绢困龙出！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudongcheng01/MouDongCheng_DouWei_01.mp3"
+        },
+        {
+          "skill": "斗围",
+          "text": "君于马上揖，怀刃在背乎？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudongcheng01/MouDongCheng_DouWei_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "东都破败，非龙栖之所。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moudongcheng01/MouDongCheng_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  }
+}

@@ -5,7 +5,7 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createGame, gameView, act, modeSizes, decisionTimeoutMs, pendingHeroSeats, timeoutChoice } from './game.mjs';
+import { createGame, gameView, act, modeSizes, decisionTimeoutMs, pendingHeroSeats, pendingDecisionSeats, timeoutChoice } from './game.mjs';
 import { chooseAI } from './ai.mjs';
 import { referenceGuide } from './reference.mjs';
 import { getSkin, skinDetails, skinOptions } from './wujiang/pifu/index.mjs';
@@ -206,7 +206,7 @@ function clearDecisionTimer(room) {
 // an AI choice while the human is deciding, on the same shared deadline.
 function scheduleAI(room, timer) {
   if (!room.ai || timer.aiHandle || timer.expired) return;
-  const seat = timer.seat ?? pendingHeroSeats(room.game).find(i => i > 0);
+  const seat = timer.seat ?? pendingDecisionSeats(room.game).find(i => i > 0);
   if (!seat) return;
   timer.aiHandle = setTimeout(() => {
     timer.aiHandle = null;
@@ -235,7 +235,7 @@ function syncDecisionTimer(room) {
   if (!prompt) return;
   const durationMs = decisionTimeoutMs(room.game);
   const timer = {
-    prompt, seat: prompt.kind === 'heroSelection' ? null : prompt.seat,
+    prompt, seat: prompt.offers ? null : prompt.seat,
     deadline: Date.now() + durationMs, durationMs, id: room.revision, startRevision: room.revision,
   };
   room.timer = timer;
@@ -270,7 +270,7 @@ function advanceExpiredDecision(room, now) {
   try {
     const announce = !timer.expired;
     timer.expired = true;
-    const seats = timer.seat === null ? pendingHeroSeats(room.game) : [timer.seat];
+    const seats = timer.seat === null ? pendingDecisionSeats(room.game) : [timer.seat];
     for (const seat of seats) {
       if (room.timer !== timer) break;
       commitAction(room, seat, { type: 'choose', value: timeoutChoice(room.game, seat) }, { timedOut: announce });

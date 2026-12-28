@@ -159,7 +159,7 @@ function* buyi(ctx,target){
     if(!p.alive||p.hp>0||!p.hand.length)break;
     if(!ctx.has(s,'补益')||!(yield* accept(ctx,s,'补益 · 是否展示濒死角色的一张手牌？')))continue;
     const [c]=yield* zoneCards(ctx,s,target,p.hand,1,1,'补益 · 选择要展示的手牌');
-    voice(ctx,s,'补益');ctx.log(ctx.name(target)+'展示了'+ctx.label(c)+'。');
+    voice(ctx,s,'补益');ctx.showCards(target,[c]);
     if(category(ctx.cardFace?.(target,c)||c)==='basic')continue;
     const last=p.hand.length===1;
     ctx.discard(c,target);yield* ctx.flush();

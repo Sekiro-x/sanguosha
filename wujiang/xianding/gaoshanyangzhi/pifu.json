@@ -1,0 +1,233 @@
+{
+  "刘徽": {
+    "classic": {
+      "name": "刘徽",
+      "source": "https://wiki.biligame.com/sgs/%E5%88%98%E5%BE%BD#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/6/65/iw1oyrh1wekvb2op1m466t8sdwgvaot.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%88%98%E5%BE%BD-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "割圆",
+          "text": "绘同径之矩，置内圆而割之。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuhui01/LiuHui_GeYuan_01.mp3"
+        },
+        {
+          "skill": "割圆",
+          "text": "矩割弥细，圆失弥少，以至不可割。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuhui01/LiuHui_GeYuan_02.mp3"
+        },
+        {
+          "skill": "解术",
+          "text": "累乘除以成九数者，可以加减解之。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuhui01/LiuHui_JieShu_01.mp3"
+        },
+        {
+          "skill": "解术",
+          "text": "数有其理，见筹一可知沙数。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuhui01/LiuHui_JieShu_02.mp3"
+        },
+        {
+          "skill": "股算",
+          "text": "幻中容横，股中容直，可知其玄五。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuhui01/LiuHui_GuSuan_01.mp3"
+        },
+        {
+          "skill": "股算",
+          "text": "累矩连索，类推衍化，开立而得法。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuhui01/LiuHui_GuSuan_02.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "算学如海，穷我一生，只得杯水。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuhui01/LiuHui_Dead.mp3"
+        }
+      ]
+    },
+    "outfits": []
+  },
+  "王朗": {
+    "classic": {
+      "name": "王朗",
+      "source": "https://wiki.biligame.com/sgs/%E7%8E%8B%E6%9C%97#经典版本",
+      "art": {
+        "url": "https://patchwiki.biligame.com/images/sgs/7/7b/36wn409ixklgl7epncwiic6bz1cpeh0.png",
+        "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E7%8E%8B%E6%9C%97-%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1.png"
+      },
+      "lines": [
+        {
+          "skill": "鼓舌",
+          "text": "你若倒戈卸甲，以礼来降，仍不失封侯之位，国安民乐，岂不美哉？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell280_1.mp3"
+        },
+        {
+          "skill": "鼓舌",
+          "text": "公既知天命，识时务，为何要兴无名之师，犯我疆界？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell280_2.mp3"
+        },
+        {
+          "skill": "激词",
+          "text": "谅尔等腐草之荧光，如何比得上天空之皓月？",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell281_1.mp3"
+        },
+        {
+          "skill": "激词",
+          "text": "你！诸葛村夫，你敢！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell281_2.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "你！你！额啊！啊！啊！（坠马声）",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_350.mp3"
+        }
+      ]
+    },
+    "outfits": [
+      {
+        "id": "d6ad8214c8c3c66a",
+        "skinName": "处尊居显",
+        "source": "https://wiki.biligame.com/sgs/%E5%A4%84%E5%B0%8A%E5%B1%85%E6%98%BE%2A%E7%8E%8B%E6%9C%97",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/9/9b/b6ydjvphxd210764izdnfpgdm1o1um4.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E5%A4%84%E5%B0%8A%E5%B1%85%E6%98%BE-%E7%8E%8B%E6%9C%97-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "鼓舌",
+            "text": "君之心思，期得高爵、享厚禄、寝美眷，当偃旗易帜、以礼来降！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang04/WangLang_GuShe_01.mp3"
+          },
+          {
+            "skill": "鼓舌",
+            "text": "吾之唇舌，曾尝百味、斥千军、读万卷，今携威布武、与尔一辩！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang04/WangLang_GuShe_02.mp3"
+          },
+          {
+            "skill": "激词",
+            "text": "观汝疲汉，一君不振、贰臣作恶，致三军辟易、四面受敌，可谓五毒俱全！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang04/WangLang_JiCi_01.mp3"
+          },
+          {
+            "skill": "激词",
+            "text": "想我大魏，五谷丰登、四海升平，似三阳开泰、二分明月，如此一鸣惊人！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang04/WangLang_JiCi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "阵前狺狺，此鲜廉寡耻之徒世所罕有！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang04/WangLang_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "b37a522c60e50ac8",
+        "skinName": "骧龙御宇",
+        "source": "https://wiki.biligame.com/sgs/%E9%AA%A7%E9%BE%99%E5%BE%A1%E5%AE%87%2A%E7%8E%8B%E6%9C%97",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/b/bb/dfvks3h9pjwlisec2pig24o4f9fba30.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%AA%A7%E9%BE%99%E5%BE%A1%E5%AE%87-%E7%8E%8B%E6%9C%97-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "鼓舌",
+            "text": "承寇贼之要，相时而后动，择地而后行，一举更无余事。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang02/WangLang_GuShe_01.mp3"
+          },
+          {
+            "skill": "鼓舌",
+            "text": "春秋之义，求诸侯莫如勤王。今天王在魏都，宜遣使奉承王命。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang02/WangLang_GuShe_02.mp3"
+          },
+          {
+            "skill": "激词",
+            "text": "天数有变，神器更易，而归于有德之人，此自然之理也。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang02/WangLang_JiCi_01.mp3"
+          },
+          {
+            "skill": "激词",
+            "text": "王命之师，囊括五湖，席卷三江，威取中国，定霸华夏。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang02/WangLang_JiCi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "我本东海弄墨客，如何枉做沙场魂。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang02/WangLang_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "c01ffb4d1f91f462",
+        "skinName": "渊薮临危",
+        "source": "https://wiki.biligame.com/sgs/%E6%B8%8A%E8%96%AE%E4%B8%B4%E5%8D%B1%2A%E7%8E%8B%E6%9C%97",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/7/7b/mmouvaeu6kjami1yrz11rg6rpgsa723.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E6%B8%8A%E8%96%AE%E4%B8%B4%E5%8D%B1-%E7%8E%8B%E6%9C%97-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "鼓舌",
+            "text": "万姓倾心，四方仰德。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang03/WangLang_GuShe_01.mp3"
+          },
+          {
+            "skill": "鼓舌",
+            "text": "饶舌之蛊心，敌自败也！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang03/WangLang_GuShe_02.mp3"
+          },
+          {
+            "skill": "激词",
+            "text": "应天合人，岂非天心人意乎？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang03/WangLang_JiCi_01.mp3"
+          },
+          {
+            "skill": "激词",
+            "text": "非以权势取之，实天命所归也！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang03/WangLang_JiCi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "荒谬之言！荒谬之言！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang03/WangLang_Dead.mp3"
+          }
+        ]
+      },
+      {
+        "id": "802cb43a67d880d0",
+        "skinName": "镇守会稽",
+        "source": "https://wiki.biligame.com/sgs/%E9%95%87%E5%AE%88%E4%BC%9A%E7%A8%BD%2A%E7%8E%8B%E6%9C%97",
+        "art": {
+          "url": "https://patchwiki.biligame.com/images/sgs/e/eb/ar9sff62xrmj1ax4v2bvhqgtg4env5l.png",
+          "filePage": "https://wiki.biligame.com/sgs/%E6%96%87%E4%BB%B6:%E9%95%87%E5%AE%88%E4%BC%9A%E7%A8%BD-%E7%8E%8B%E6%9C%97-%E9%9D%99%E6%80%81.png"
+        },
+        "lines": [
+          {
+            "skill": "鼓舌",
+            "text": "清扫六合，席卷八荒。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang01/WangLang_GuShe_01.mp3"
+          },
+          {
+            "skill": "鼓舌",
+            "text": "神文圣武，以应大统。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang01/WangLang_GuShe_02.mp3"
+          },
+          {
+            "skill": "激词",
+            "text": "闻公大名，不过尔尔。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang01/WangLang_JiCi_01.mp3"
+          },
+          {
+            "skill": "激词",
+            "text": "公之言辞，道听途说！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang01/WangLang_JiCi_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "额啊！啊！啊！（坠马声）",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wanglang01/WangLang_Dead.mp3"
+          }
+        ]
+      }
+    ]
+  }
+}

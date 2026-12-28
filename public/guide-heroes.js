@@ -189,7 +189,7 @@ export function renderHeroDetail(body,hero) {
 let lastSeries = '';
 let lastPack = '';
 
-function filterFields(filters) {
+function filterFields(filters, availableKingdoms) {
   const fields = element('div');
   fields.className = 'guide-hero-fields';
   const search = element('input');
@@ -211,7 +211,7 @@ function filterFields(filters) {
   kingdoms.className = 'guide-kingdoms';
   kingdoms.setAttribute('role','group');
   kingdoms.setAttribute('aria-label','按势力筛选');
-  for (const id of ['','魏','蜀','吴','群','神']) {
+  for (const id of ['',...['魏','蜀','吴','群','晋','神','冥'].filter(k=>availableKingdoms.has(k))]) {
     const option = element('button',id || '全部');
     option.type = 'button';
     option.dataset.kingdom = id;
@@ -230,7 +230,7 @@ function filterFields(filters) {
 }
 
 export function renderHeroes(filters,body,heroes,openHero) {
-  const {search,series,pack,kingdoms,count,reset} = filterFields(filters);
+  const {search,series,pack,kingdoms,count,reset} = filterFields(filters,new Set(heroes.map(h=>h.kingdom)));
   let kingdom = '';
   const grid = element('div');
   grid.className = 'guide-hero-grid';
@@ -260,7 +260,8 @@ export function renderHeroes(filters,body,heroes,openHero) {
     pack.disabled = !series.value;
     for (const [name,packSeries] of packs) {
       if (packSeries === series.value) {
-        const label = name.startsWith(packSeries + '-') ? name.slice(packSeries.length + 1) : name;
+        const separator = name.indexOf('-');
+        const label = separator >= 0 ? name.slice(separator + 1) : name;
         pack.add(new Option(label,name));
       }
     }
