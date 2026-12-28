@@ -149,12 +149,13 @@ export function renderHeroDetail(body,hero) {
     try {
       const media = await loadSkin(hero.portrait,skinId);
       if (request !== selection || media?.id !== skinId) return;
-      if (media.editionNote) {
-        editionNote.textContent = media.editionNote;
+      const notes = [media.art?.original && '本项目原创立绘。',media.editionNote].filter(Boolean);
+      if (notes.length) {
+        editionNote.textContent = notes.join('');
         editionNote.hidden = false;
       }
       appendVoices(voices,media.lines,audio);
-      if (skinId !== 'classic' && !media.lines?.some(line => line.audio)) {
+      if (!media.lines?.some(line => line.audio)) {
         voices.append(element('small','这款皮肤暂未收录可试听的配音。'));
       }
     } catch {

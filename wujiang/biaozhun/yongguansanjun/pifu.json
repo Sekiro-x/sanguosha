@@ -1076,5 +1076,28 @@
         ]
       }
     ]
+  },
+  "华雄": {
+    "classic": {
+      "name": "界华雄",
+      "source": "https://wiki.biligame.com/sgs/华雄#界限突破版本",
+      "art": {
+        "original": true,
+        "url": "/art/wujiang/huaxiong/jie.webp"
+      },
+      "lines": []
+    },
+    "outfits": [
+      {
+        "id": "37d623903cb9c1af",
+        "skinName": "斩将攫石",
+        "source": "https://wiki.biligame.com/sgs/斩将攫石*华雄",
+        "art": {
+          "original": true,
+          "url": "/art/wujiang/huaxiong/zhanjiangjueshi.webp"
+        },
+        "lines": []
+      }
+    ]
   }
 }

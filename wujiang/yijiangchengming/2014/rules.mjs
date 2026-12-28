@@ -30,7 +30,7 @@ const hp = (p) => p.hp;
 const legalTypes = (ctx, s) =>
   own(ctx.p(s)).filter((c) => !(perTurn(ctx, s).pindiTypes || []).includes(category(c)));
 const pindiTargets = (ctx, s) =>
-  ctx.alive().filter((t) => !(ctx.p(s).turnMarks.pindiTargets || []).includes(t));
+  ctx.alive().filter((t) => !(perTurn(ctx, s).pindiTargets || []).includes(t));
 export function activeSkills(ctx, s) {
   const p = ctx.p(s),
     res = [];
@@ -47,7 +47,7 @@ export function* useSkill(ctx, s, id) {
       cost = yield* pick(ctx, s, legalTypes(ctx, s), '品第 · 弃置本回合未选类别的牌');
     const flags = perTurn(ctx, s);
     (flags.pindiTypes ??= []).push(category(cost));
-    (p.turnMarks.pindiTargets ??= []).push(t);
+    (flags.pindiTargets ??= []).push(t);
     const n = flags.pindiTypes.length;
     ctx.voice(s, id);
     ctx.discard(cost, s);
@@ -390,7 +390,7 @@ export function* heroHook(ctx, e, s, d = {}) {
         ctx.draw(s, 1);
       }
   if (e === 'enterPlayPhase') {
-    for (const k of ['shenxing', 'pindiTargets', 'annualSlash', 'annualTrick', 'annualDamage']) delete m[k];
+    for (const k of ['shenxing', 'annualSlash', 'annualTrick', 'annualDamage']) delete m[k];
   }
   if (e === 'playPhase') yield* startPlay(ctx, s);
   if (e === 'afterPlayPhase') yield* afterPlay(ctx, s);

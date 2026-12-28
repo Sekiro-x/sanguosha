@@ -36,4 +36,10 @@ export const heroes = {
       wushuang: "无双：锁定技。你的杀需两张闪抵消。与你决斗的角色每次须连续打出两张杀。",
     },
   },
+  华雄: {
+    order: 26, hp: 6, kingdom: "群", gender: "male",
+    skills: {
+      yaowu: "耀武：锁定技。你受到红色杀的伤害时，来源选择摸一张牌或回复一点体力。",
+    },
+  },
 };

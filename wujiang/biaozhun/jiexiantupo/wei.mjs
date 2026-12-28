@@ -2,11 +2,11 @@ import { randomInt } from 'node:crypto';
 import { cardInfo, damage, isRed, judge, playable, useCard } from '../../../cards.mjs';
 import { 曹操 } from '../xianjunmingzhu/variants.mjs';
 import { 司马懿, 郭嘉, 华佗 } from '../lingxinhuixing/variants.mjs';
-import { 夏侯惇, 张辽, 许褚, 吕布 } from '../yongguansanjun/variants.mjs';
+import { 夏侯惇, 张辽, 许褚, 吕布, 华雄 } from '../yongguansanjun/variants.mjs';
 import { 甄姬, 貂蝉 } from '../guosetianxiang/variants.mjs';
 
 // 魏、群共用此规则模块，保持两组既有的技能结算顺序。
-export const variants = { 曹操, 司马懿, 夏侯惇, 张辽, 许褚, 郭嘉, 甄姬, 华佗, 吕布, 貂蝉 };
+export const variants = { 曹操, 司马懿, 夏侯惇, 张辽, 许褚, 郭嘉, 甄姬, 华佗, 吕布, 貂蝉, 华雄 };
 
 const pass = {value:'pass',label:'放弃'};
 const yes = {value:'yes',label:'发动'};
@@ -201,17 +201,51 @@ function* liyu(ctx,seat,data) {
   yield* useCard(ctx,seat,duel,{target:chosen,virtual:true});
 }
 
+function* yaowu(ctx,seat,{card,source}) {
+  const upgraded=ctx.has(seat,'jieYaowu');
+  if(!upgraded && (card.kind!=='sha' || !ctx.has(seat,'yaowu'))) return;
+  const red=isRed(card) || (card.subcards?.length && card.subcards.every(isRed));
+  if(!upgraded && !red) return;
+  const recipient=red ? source : seat;
+  if(recipient==null || !ctx.p(recipient)?.alive) return;
+  ctx.voice?.(seat,'耀武');
+  const p=ctx.p(recipient);
+  const heal=!upgraded && p.hp<p.maxHp && (yield* ctx.choose(recipient,'耀武 · 选择一项',[
+    {value:'draw',label:'摸一张牌'}, {value:'recover',label:'回复一点体力'},
+  ]))==='recover';
+  if(heal) yield* ctx.recover(recipient,1);
+  else ctx.draw(recipient,1);
+  yield* ctx.flush();
+}
+
+function shizhanUsers(ctx,seat) {
+  return others(ctx,seat).filter(i=>playable(ctx,i,{kind:'juedou',virtual:true},{target:seat}));
+}
 function healTargets(ctx,p) {
   return ctx.alive().filter(i=>ctx.p(i).hp<ctx.p(i).maxHp && !p.turnMarks.jieQingnang?.includes(i));
 }
 export function activeSkills(ctx,seat) {
-  const p=ctx.p(seat);
-  return (ctx.has(seat,'jieQingnang') && ctx.g.inPlay && ctx.g.turn===seat && p.hand.length &&
-    !p.turnMarks.jieQingnangSpent && healTargets(ctx,p).length) ? [{value:'skill:jieQingnang',label:'青囊'}] : [];
+  const p=ctx.p(seat), actions=[];
+  if(!ctx.g.inPlay || ctx.g.turn!==seat || !p.alive) return actions;
+  if(ctx.has(seat,'jieQingnang') && p.hand.length && !p.turnMarks.jieQingnangSpent && healTargets(ctx,p).length)
+    actions.push({value:'skill:jieQingnang',label:'青囊'});
+  if(ctx.has(seat,'shizhan') && (p.turnMarks.shizhan || 0)<2) {
+    const duelUsers=shizhanUsers(ctx,seat);
+    if(duelUsers.length) actions.push({value:'skill:shizhan',label:'势斩',duelUsers});
+  }
+  return actions;
 }
 export function* useSkill(ctx,seat,id) {
-  if(id!=='jieQingnang' || !activeSkills(ctx,seat).length) return;
-  const p=ctx.p(seat),targets=healTargets(ctx,p);
+  const option=activeSkills(ctx,seat).find(action=>action.value==='skill:'+id);
+  if(!option) return;
+  const p=ctx.p(seat);
+  if(id==='shizhan') {
+    const user=yield* pickSeat(ctx,seat,option.duelUsers,'势斩 · 选择一名角色对你使用决斗');
+    ctx.voice?.(seat,'势斩');
+    p.turnMarks.shizhan=(p.turnMarks.shizhan || 0)+1;
+    return yield* useCard(ctx,user,{kind:'juedou',virtual:true},{target:seat});
+  }
+  const targets=healTargets(ctx,p);
   const target=yield* pickSeat(ctx,seat,targets,'青囊 · 选择本阶段尚未治疗的角色');
   const idCard=yield* ctx.choose(seat,'青囊 · 弃置一张手牌',p.hand.map(c=>cardChoice(ctx,c)));
   const card=p.hand.find(c=>c.id===idCard);
@@ -233,6 +267,7 @@ export function* heroHook(ctx,event,seat,data={}) {
       if(has('jieLuoshen')) yield* luoshen(ctx,seat);
       break;
     case 'playPhase':
+      delete p.turnMarks.shizhan;
       delete p.turnMarks.jieQingnang;
       delete p.turnMarks.jieQingnangSpent;
       break;
@@ -277,6 +312,9 @@ export function* heroHook(ctx,event,seat,data={}) {
       break;
     case 'afterDealDamage':
       if(has('jieLiyu')) yield* liyu(ctx,seat,data);
+      break;
+    case 'damageLanded':
+      if(data.card) yield* yaowu(ctx,seat,data);
       break;
     case 'afterDamage':
       if(has('jieJianxiong')) yield* jianxiong(ctx,seat,data);

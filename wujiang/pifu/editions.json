@@ -3355,5 +3355,17 @@
         }
       ]
     }
+  },
+  "华雄": {
+    "classicEdition": "jie",
+    "base": {
+      "name": "华雄",
+      "source": "https://wiki.biligame.com/sgs/华雄#经典版本",
+      "art": {
+        "original": true,
+        "url": "/art/wujiang/huaxiong/base.webp"
+      },
+      "lines": []
+    }
   }
 }

@@ -31,6 +31,12 @@ function vulnerability(p) {
   return (p.hp <= 1 ? 12 : 0) - 2 * p.hp - Math.min(p.handCount, 5);
 }
 
+// 势斩由对方发起决斗，华雄要先出杀。
+function canAnswerDuel(hand, opponent) {
+  const required = opponent.skills.some(skill => skill.startsWith('无双：')) ? 2 : 1;
+  return hand.filter(card => card.kind === 'sha').length >= required;
+}
+
 function attackScore(card, me, target) {
   const armor = target.equip.find(c => c.slot === 'armor')?.kind;
   const pierce = me.equip.some(c => c.kind === 'qinggang');
@@ -68,6 +74,8 @@ function play(view, me, memory) {
       // Restrict costly, optional activations to situations with a useful payoff.
       if (/^(仁德|资援|明策|举荐|眩惑|缔盟|结姻|密诏|明鉴)/.test(label)) {
         if (partner && hand.length > 1) offer(18);
+      } else if (value === 'skill:shizhan') {
+        if (enemies.some(enemy => option.duelUsers.includes(enemy.seat) && canAnswerDuel(hand,enemy))) offer(48);
       } else if (/^安国/.test(label)) {
         if (partner) offer(42);
       } else if (/^(苦肉|强袭|奇谋|雄乱|诈降)/.test(label)) {
@@ -120,7 +128,7 @@ function play(view, me, memory) {
     memory.turn = null;
     return {value:'end'};
   }
-  memory.tried.add(pick.value);
+  if (pick.value !== 'skill:shizhan') memory.tried.add(pick.value);
   return {value:pick.value, targetChoice:pick.targetChoice};
 }
 
@@ -157,7 +165,8 @@ function followUp(view, me, cost) {
       /仁德|资援|结姻|明策|举荐|密诏|明鉴|安国|好施|秉正|补牌|令其摸|令一名角色摸|交给谁|分配|回复体力/.test(prompt);
     const good = targets.filter(o=>ally(me,players[o.target]) === help);
     if (!good.length && decline) return decline;
-    const chosen = best(good.length ? good : targets, o=>vulnerability(players[o.target]));
+    const safe = prompt.startsWith('势斩') ? good.filter(o=>canAnswerDuel(view.hand,players[o.target])) : [];
+    const chosen = best(safe.length ? safe : good.length ? good : targets, o=>vulnerability(players[o.target]));
     return chosen.value;
   }
   if (has('yes')) {
