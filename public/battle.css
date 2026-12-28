@@ -131,15 +131,6 @@
   position:absolute;inset:0;transform:rotateY(180deg);
   background:#142738 url('/art/general-back.svg') center / 100% 100% no-repeat;
 }
-.fighter-back::before {
-  content:'将';position:absolute;left:55%;top:49%;transform:translate(-50%,-50%);
-  display:grid;place-items:center;width:2.55em;aspect-ratio:1;
-  background:url('/art/general-seal.svg') center / contain no-repeat;
-  color:#ffe3a3;text-shadow:0 1px 1px #410b04,0 2px 4px #341300;
-  font:700 26cqw/1 var(--serif);
-}
-.linked .fighter-back::before,.fighter-frame:has(.fighter-equipment) .fighter-back::before {top:33%;font-size:20cqw}
-.linked .fighter-frame:has(.fighter-equipment) .fighter-back::before {top:27%;font-size:16cqw}
 .fighter-chain {
   position:absolute;top:62%;left:0;width:100%;height:21cqw;transform:translateY(-50%);
   background:url('/art/iron-chain.svg') center / 100% 100% no-repeat;
@@ -705,7 +696,6 @@ button.fighter-equip-row[aria-pressed=true] {
   .fighter-frame:has(.fighter-equipment) .fighter-choice {font-size:0}
   .fighter-frame:has(.fighter-equipment) .fighter-choice::before {font-size:11cqw}
   .fighter-frame:has(.fighter-equipment) .fighter-chain {top:calc(98% - 66cqw)}
-  .linked .fighter-frame:has(.fighter-equipment) .fighter-back::before {top:23%;font-size:14cqw}
   .fighter-equipment {left:22%;right:14%;grid-template-rows:repeat(4,13.4cqw)}
   .equip-name {font-size:9.6cqw}
 }

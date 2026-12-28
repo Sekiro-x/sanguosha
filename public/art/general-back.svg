@@ -1,25 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 224" preserveAspectRatio="none">
   <defs>
-    <radialGradient id="ink" cx=".56" cy=".38" r=".72">
-      <stop stop-color="#425264"/><stop offset=".6" stop-color="#142738"/><stop offset="1" stop-color="#060e19"/>
+    <radialGradient id="ink" cy=".4" r=".75">
+      <stop stop-color="#284659"/><stop offset="1" stop-color="#081523"/>
     </radialGradient>
-    <linearGradient id="gold" x2=".35" y2="1">
-      <stop stop-color="#825431"/><stop offset=".32" stop-color="#ffdf96"/>
-      <stop offset=".62" stop-color="#b98241"/><stop offset=".86" stop-color="#ffe6a3"/><stop offset="1" stop-color="#a7682e"/>
-    </linearGradient>
-    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M0 0 24 24M24 0 0 24M5 12 12 5 19 12 12 19ZM0 5 5 0M19 0 24 5M0 19 5 24M19 24 24 19" fill="none" stroke="#cfa76f" stroke-width=".8"/>
+    <pattern id="waves" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 10Q20-8 40 10M-20 20Q0 2 20 20Q40 2 60 20" fill="none" stroke="#99bcc6" stroke-opacity=".14"/>
     </pattern>
-    <g id="corner" stroke="#d0a262" fill="none">
-      <path d="M7 42V7H42M14 52V29H29V14H52M19 24V19H24V24ZM7 14H37V7M14 7V37H7" stroke-width="2"/>
-      <path d="M33 33V21H74L82 13H118L126 21H167V33M40 28H77L85 20H100"/>
-      <path d="M94 27 100 21 106 27 100 33Z" fill="#dbb277"/>
-    </g>
   </defs>
   <rect width="200" height="224" fill="url(#ink)"/>
-  <rect width="200" height="224" fill="url(#weave)" opacity=".185"/>
-  <rect x="7" y="7" width="186" height="210" rx="2" fill="none" stroke="url(#gold)" stroke-width="2"/>
-  <rect x="11" y="11" width="178" height="202" fill="none" stroke="#b38d56"/>
-  <use href="#corner"/><use href="#corner" transform="translate(200 0) scale(-1 1)"/>
-  <use href="#corner" transform="translate(0 224) scale(1 -1)"/><use href="#corner" transform="translate(200 224) scale(-1)"/>
+  <rect width="200" height="224" fill="url(#waves)"/>
+  <path d="M18 8H182L192 18V206L182 216H18L8 206V18Z" fill="none" stroke="#c7aa74" stroke-width="1.5"/>
+  <path d="M94 8l6-4 6 4-6 4ZM94 216l6-4 6 4-6 4Z" fill="#e5c88c"/>
 </svg>
