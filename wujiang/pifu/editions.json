@@ -3362,10 +3362,32 @@
       "name": "华雄",
       "source": "https://wiki.biligame.com/sgs/华雄#经典版本",
       "art": {
-        "original": true,
-        "url": "/art/wujiang/huaxiong/base.webp"
+        "url": "https://patchwiki.biligame.com/images/sgs/9/9d/jrjxlcko08g1grgt1etj7nh0o6hdizn.png"
       },
-      "lines": []
+      "lines": [
+        {
+          "skill": "耀武",
+          "text": "哼，先让你尝点甜头！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao05/HuaXiongBiao_YaoWu_02.mp3"
+        },
+        {
+          "skill": "耀武",
+          "text": "大人有大量，不和你计较！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao05/HuaXiongBiao_YaoWu_01.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "这，怎么可能……",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao05/HuaXiongBiao_Dead.mp3"
+        }
+      ],
+      "officialSource": "https://x.sanguosha.com/hero/26.html"
+    },
+    "outfitEditions": {
+      "37d623903cb9c1af": {
+        "edition": "base",
+        "source": "https://wiki.biligame.com/sgs/斩将攫石*华雄"
+      }
     }
   }
 }

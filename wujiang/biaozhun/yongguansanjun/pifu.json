@@ -1082,10 +1082,36 @@
       "name": "界华雄",
       "source": "https://wiki.biligame.com/sgs/华雄#界限突破版本",
       "art": {
-        "original": true,
-        "url": "/art/wujiang/huaxiong/jie.webp"
+        "url": "https://patchwiki.biligame.com/images/sgs/6/66/j8iik1kwhadhes3oonbozfx281w5s0a.png"
       },
-      "lines": []
+      "lines": [
+        {
+          "skill": "耀武",
+          "text": "这些杂兵，我有何惧！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao02/HuaXiongBiao_YaoWu_02.mp3"
+        },
+        {
+          "skill": "耀武",
+          "text": "有吾在此，解太师烦忧。",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao02/HuaXiongBiao_YaoWu_01.mp3"
+        },
+        {
+          "skill": "势斩",
+          "text": "兀那汉子，且报上名来！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao02/HuaXiongBiao_ShiZhan_02.mp3"
+        },
+        {
+          "skill": "势斩",
+          "text": "看你能坚持几个回合！",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao02/HuaXiongBiao_ShiZhan_01.mp3"
+        },
+        {
+          "skill": "阵亡",
+          "text": "我掉以轻心了……",
+          "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao02/HuaXiongBiao_Dead.mp3"
+        }
+      ],
+      "officialSource": "https://x.sanguosha.com/hero/26.html"
     },
     "outfits": [
       {
@@ -1093,10 +1119,26 @@
         "skinName": "斩将攫石",
         "source": "https://wiki.biligame.com/sgs/斩将攫石*华雄",
         "art": {
-          "original": true,
-          "url": "/art/wujiang/huaxiong/zhanjiangjueshi.webp"
+          "url": "https://patchwiki.biligame.com/images/sgs/9/95/eb6cfqk3160dt7036cnq17ynhs3s794.png"
         },
-        "lines": []
+        "lines": [
+          {
+            "skill": "耀武",
+            "text": "别得意得太早。",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao03/HuaXiongBiao_YaoWu_01.mp3"
+          },
+          {
+            "skill": "耀武",
+            "text": "黄毛小儿，就这两下子吗？",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao03/HuaXiongBiao_YaoWu_02.mp3"
+          },
+          {
+            "skill": "阵亡",
+            "text": "错失先机，呃啊！",
+            "audioSource": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiongbiao03/HuaXiongBiao_Dead.mp3"
+          }
+        ],
+        "officialSource": "https://x.sanguosha.com/hero/26.html"
       }
     ]
   }

@@ -23,10 +23,6 @@ export function createAssetResolver(publicDirectory,cacheDir) {
     const kind = portrait ? 'portrait' : 'audio';
     const url = portrait ? skin.art?.url : skin.lines[file]?.audioSource;
     if (!url) return null;
-    // Bundled artwork and recordings are available even on a fresh offline host.
-    if (/^\/art\/wujiang\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|mp3)$/.test(url)) {
-      return readMediaFile(path.join(publicDirectory,url),kind);
-    }
     const local = portrait
       ? skin.portraitSkinId === 'classic' && path.join(publicDirectory,'art','wiki-portraits',hero + '.webp')
       : localAudio.get(url);

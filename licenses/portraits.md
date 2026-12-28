@@ -6,7 +6,7 @@
 
 武将包归属、技能、经典形象和皮肤参考《三国杀一将成名》BWIKI 与游卡图鉴。立绘优先采用 BWIKI 收录的对应皮肤，缺图时采用游卡的同款原图。各扩展包的 `pifu.json` 和版本索引 `wujiang/pifu/editions.json` 记录素材来源。[BWIKI 武将图鉴](https://wiki.biligame.com/sgs/武将图鉴) · [BWIKI 皮肤资料](https://wiki.biligame.com/sgs/皮肤) · [游卡武将图鉴](https://x.sanguosha.com/hero/index.html)
 
-华雄的普通版、界限突破版和「斩将攫石」使用本项目通过 AI 生成的原创立绘，随主机一同安装，文件在 `public/art/wujiang/huaxiong/`。武将与皮肤名称参照 [BWIKI 华雄词条](https://wiki.biligame.com/sgs/华雄)。
+华雄的普通版、界限突破版和「斩将攫石」采用 BWIKI 收录的对应立绘。配音按游卡图鉴核对皮肤与录音的对应关系，分别收录 3、5、3 条原配音，与其他武将共用素材加载和缓存机制。普通版和「斩将攫石」使用界华雄的「势斩」录音补充当前牌局的技能配音。[华雄资料](https://wiki.biligame.com/sgs/华雄) · [斩将攫石资料](https://wiki.biligame.com/sgs/斩将攫石%2A华雄) · [游卡华雄图鉴](https://x.sanguosha.com/hero/26.html)
 
 ## 查看皮肤和试听
 
