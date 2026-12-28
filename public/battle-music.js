@@ -1,8 +1,11 @@
 import { hasCustomMusic } from './local-media.js';
 
 const key = 'sanguosha.music.enabled';
-let track = hasCustomMusic ? '/music/custom.mp3' : null;
-let failed = false;
+const theme = ['/music/sanguosha.mp3'];
+if (document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"')) {
+  theme.unshift('/music/sanguosha.ogg');
+}
+let tracks = hasCustomMusic ? ['/music/custom.mp3', ...theme] : theme;
 let enabled = true;
 try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
 let active = false;
@@ -12,10 +15,10 @@ let player;
 function paint() {
   const button = document.querySelector('[data-control="tool-music"]');
   if (!button) return;
-  if (!track) {
+  if (!tracks.length) {
     button.removeAttribute('aria-pressed');
-    button.querySelector('span').textContent = failed ? '重选音乐' : '选音乐';
-    button.title = failed ? '无法播放此音频，请重新选择' : '选择本机背景音乐，仅在本标签页播放';
+    button.querySelector('span').textContent = '重选音乐';
+    button.title = '无法播放此音频，请重新选择';
     button.setAttribute('aria-label', button.title);
     return;
   }
@@ -23,13 +26,13 @@ function paint() {
   const on = enabled && player?.context.state === 'running';
   button.setAttribute('aria-pressed', String(on));
   button.querySelector('span').textContent = on ? '音乐开' : '音乐关';
-  button.title = on ? '关闭背景音乐' : '开启背景音乐';
+  button.title = (on ? '关闭背景音乐' : '开启背景音乐') + ' · 右键选择本机音乐';
 }
 
 // Unlock audio during the room button gesture, before waiting for the server.
 // The track itself isn't loaded until the table opens.
 export function prepareMusic() {
-  if (!track || !enabled || document.hidden || !window.AudioContext) return;
+  if (!tracks.length || !enabled || document.hidden || !window.AudioContext) return;
   if (!player) {
     try {
       const context = new AudioContext();
@@ -52,30 +55,36 @@ export function lowerMusic(value) {
 async function playLoop(current) {
   const {context,gain,controller} = current;
   current.started = true;
-  try {
-    // Locally picked files never leave this tab.
-    let audio = track;
-    if (typeof track === 'string') {
-      const response = await fetch(track, {signal:controller.signal});
-      if (!response.ok) throw new Error('无法读取房主的背景音乐');
-      audio = response;
+  for (const track of tracks) {
+    try {
+      // Locally picked files never leave this tab.
+      let audio = track;
+      if (typeof track === 'string') {
+        audio = await fetch(track, {signal:controller.signal});
+        if (!audio.ok) continue;
+      }
+      const buffer = await context.decodeAudioData(await audio.arrayBuffer());
+      if (player !== current) return;
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      if (theme.includes(track)) {
+        // Skip only the quiet lead-in and tail of the bundled recording.
+        source.loopStart = 1.7;
+        source.loopEnd = 217.7;
+      }
+      source.connect(gain);
+      gain.gain.value = 0;
+      lowerMusic(speaking);
+      source.start(0, source.loopStart);
+      return;
+    } catch {
+      if (player !== current) return;
     }
-    const buffer = await context.decodeAudioData(await audio.arrayBuffer());
-    if (player !== current) return;
-    const source = context.createBufferSource();
-    source.buffer = buffer;
-    source.loop = true;
-    source.connect(gain);
-    gain.gain.value = 0;
-    lowerMusic(speaking);
-    source.start();
-  } catch {
-    if (player !== current) return;
-    dispose();
-    track = null;
-    failed = true;
-    paint();
   }
+  dispose();
+  tracks = [];
+  paint();
 }
 
 function dispose() {
@@ -96,20 +105,22 @@ function sync() {
   paint();
 }
 
+export function pickMusic(event) {
+  event?.preventDefault();
+  const picker = document.createElement('input');
+  picker.type = 'file';
+  picker.accept = 'audio/*';
+  picker.onchange = () => {
+    if (!active || !picker.files.length) return;
+    dispose();
+    tracks = [picker.files[0]];
+    setEnabled(true);
+  };
+  picker.click();
+}
+
 export function toggleMusic() {
-  if (!track) {
-    const picker = document.createElement('input');
-    picker.type = 'file';
-    picker.accept = 'audio/*';
-    picker.onchange = () => {
-      if (!active || !picker.files.length) return;
-      track = picker.files[0];
-      failed = false;
-      setEnabled(true);
-    };
-    picker.click();
-    return;
-  }
+  if (!tracks.length) return pickMusic();
   setEnabled(!enabled || player?.context.state !== 'running');
 }
 

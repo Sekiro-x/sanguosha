@@ -1,6 +1,6 @@
 import { el, button, portrait, factions, icon, healthMeter, heroBanner } from './battle-ui.js';
 import { draftPanel } from './draft.js';
-import { toggleMusic } from './battle-music.js';
+import { pickMusic, toggleMusic } from './battle-music.js';
 import { toggleBattleSound } from './hero-media.js';
 import { cardImageUrl, hasVoiceCatalog, portraitImage, skinChoices } from './local-media.js';
 import { skinPicker } from './skin-picker.js';
@@ -100,6 +100,7 @@ function header(view, hooks, inspect) {
   counts.append(icon('cards'), el('span','','牌堆 ' + game.deckCount), el('span','','弃牌 ' + game.discardCount));
   const music = toolButton('音乐开','music',toggleMusic);
   music.setAttribute('aria-label','背景音乐');
+  music.addEventListener('contextmenu', pickMusic);
   buttons.append(music);
   if (hasVoiceCatalog) {
     const voice = button(null, 'battle-tool', toggleBattleSound, 'tool-voice');
