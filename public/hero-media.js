@@ -22,6 +22,15 @@ let enabled = true;
 try { enabled = localStorage.getItem(soundKey) !== 'off'; } catch {}
 let blocked = false;
 let player, playback;
+let cardSpeaking = false;
+
+export function setCardSpeaking(value) {
+  if (cardSpeaking === value) return;
+  cardSpeaking = value;
+  lowerMusic(value, 'card');
+  if (playback?.mode === 'battle') player.volume = value ? 0.35 : 1;
+}
+
 let gameKey, cursor = 0;
 let current, pending = [], timer;
 let loadingCues = Promise.resolve();
@@ -43,7 +52,7 @@ function paint() {
     const label = enabled && !blocked ? '语音开' : '语音关';
     toggle.querySelector('span').textContent = label;
     toggle.setAttribute('aria-pressed', String(enabled && !blocked));
-    toggle.title = enabled && !blocked ? '关闭牌局配音' : '开启牌局配音';
+    toggle.title = enabled && !blocked ? '关闭武将语音' : '开启武将语音';
   }
 }
 
@@ -73,6 +82,7 @@ function playClip(url, mode, finish) {
   player.onplaying = () => lowerMusic(true);
   player.onended = () => complete('ended');
   player.onerror = () => complete('error');
+  player.volume = mode === 'battle' && cardSpeaking ? 0.35 : 1;
   player.src = url;
   player.play().catch(error => {
     if (playback !== request) return;

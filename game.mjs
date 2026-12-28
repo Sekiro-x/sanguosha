@@ -363,8 +363,18 @@ export function makeContext(g) {
     },
     *hook(event, seat, data = {}) {
       if (g.over) throw closed;
-      if (event === 'useCard') ctx.recordPublicCard(data.responseUse?'respond':'use', seat, data.card);
-      if (event === 'respondCard') ctx.recordPublicCard('respond', seat, data.card);
+      if (event === 'useCard' || event === 'respondCard') {
+        ctx.recordPublicCard(event === 'respondCard' || data.responseUse ? 'respond' : 'use', seat, data.card);
+        if (!data.skipCardSound) {
+          // Only the declared face is public. A converted card's materials stay private.
+          const {kind} = data.card;
+          const nature = kind === 'sha' ? data.card.nature ?? null : null;
+          const sounds = g.cardSoundEvents ??= [];
+          const id = (sounds.at(-1)?.id ?? 0) + 1;
+          sounds.push({id,kind,nature});
+          if (sounds.length > 32) sounds.shift();
+        }
+      }
       yield* heroHook(ctx, event, seat, data);
     },
     *flush() {
@@ -837,6 +847,7 @@ export function gameView(g, seat) {
     pendingSeats, submitted:!!g.players[seat].hero} : null;
   const actor = ownOptions ? seat : pendingSeats.length > 1 ? null : g.prompt?.seat ?? null;
   return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.setupStage === 'bid' ? '叫地主' : g.phase,setupStage:g.setupStage ?? null,draft,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
+    cardSoundEvents:(g.cardSoundEvents || []).map(event => ({...event})),
     players,hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),promptId:g.prompt ? g.promptId : null,prompt:ownOptions ? g.prompt.prompt : null,
     promptKind:ownOptions ? g.prompt.kind : undefined, response:ownOptions ? g.prompt.response : undefined,
     cardSelection:ownOptions && g.prompt.cardSelection ? {...g.prompt.cardSelection} : undefined,

@@ -6,7 +6,7 @@ if (document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"')) {
 let enabled = true;
 try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
 let active = false;
-let speaking = false;
+const speakers = new Set();
 let player;
 
 function paint() {
@@ -34,8 +34,14 @@ export function prepareMusic() {
   player.context.resume().catch(paint);
 }
 
-export function lowerMusic(value) {
-  speaking = value;
+export function lowerMusic(value, channel = 'hero') {
+  if (value) speakers.add(channel);
+  else speakers.delete(channel);
+  adjustVolume();
+}
+
+function adjustVolume() {
+  const speaking = speakers.size > 0;
   if (!player) return;
   const {context,gain} = player;
   gain.gain.setTargetAtTime(speaking ? 0.08 : 0.28, context.currentTime, speaking ? 0.04 : 0.25);
@@ -58,7 +64,7 @@ async function playLoop(current) {
       source.loopEnd = 217.7;
       source.connect(gain);
       gain.gain.value = 0;
-      lowerMusic(speaking);
+      adjustVolume();
       source.start(0, source.loopStart);
       return;
     } catch {

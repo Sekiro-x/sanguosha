@@ -301,7 +301,7 @@ async function serveFile(req, res, pathname) {
   catch { throw new RequestError(400, '页面地址格式有误'); }
   const filename = path.resolve(publicDirectory, '.' + (decoded === '/' ? '/index.html' : decoded));
   if (!filename.startsWith(publicDirectory) || filename.includes('\0')) throw new RequestError(404, '页面不存在');
-  return sendFile(req,res,filename,contentTypes[path.extname(filename).toLowerCase()] || 'application/octet-stream',pathname.startsWith('/art/') || pathname.startsWith('/music/'));
+  return sendFile(req,res,filename,contentTypes[path.extname(filename).toLowerCase()] || 'application/octet-stream',pathname.startsWith('/art/') || pathname.startsWith('/music/') || pathname.startsWith('/audio/'));
 }
 
 async function sendFile(req,res,filename,type,cacheable) {

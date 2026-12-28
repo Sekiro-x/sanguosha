@@ -157,11 +157,12 @@ function virtualCard(kind, cards) {
   return {kind,suit:only?.suit??null,rank:only?.rank??null,color,virtual:true,subcards:cards};
 }
 // A dodge against Slash is used. A dodge supplied for Arrows or for a lord is played out.
-function* useDodge(ctx,seat,card,fromHand,againstCard) {
+function* useDodge(ctx,seat,card,fromHand,againstCard,supplied=false) {
   try {
     if(ctx.flush) yield* ctx.flush();
     ctx.log(ctx.name(seat)+'使用【闪】响应【杀】。');
-    yield* hook(ctx,'useCard',seat,{card,targets:[],fromHand,responseUse:true,againstCard});
+    // 护驾的闪已由提供者打出，主公视为使用时不重复报牌。
+    yield* hook(ctx,'useCard',seat,{card,targets:[],fromHand,responseUse:true,againstCard,skipCardSound:supplied});
   } finally {
     const discardedMaterials=yield* finishUsedCard(ctx,seat,card);
     if(!ctx.g.over) yield* hook(ctx,'cardFinished',seat,{card,targets:[],discardedMaterials,againstCard});
@@ -174,7 +175,7 @@ export function* respond(ctx,seat,kind,message,opts={}) {
   if(!p.alive || (kind==='sha' && opts.forUse && !opts.provider && tianyi(ctx,seat)==='lose')) return null;
   const data={kind,message,card:null,source:opts.source??null,allowLord:opts.allowLord!==false,forUse:!!opts.forUse};
   yield* hook(ctx,'beforeRespond',seat,data);
-  if(data.card) return opts.useDodge ? yield* useDodge(ctx,seat,data.card,false,opts.againstCard) : data.card;
+  if(data.card) return opts.useDodge ? yield* useDodge(ctx,seat,data.card,false,opts.againstCard,true) : data.card;
   const mode=opts.forUse || opts.useDodge ? 'use':'respond';
   const allowed=c=>ctx.cardAllowed?.(seat,c,mode)!==false;
   const denyPeach=opts.blockSelfPeach&&kind==='tao';
@@ -237,7 +238,8 @@ export function* respond(ctx,seat,kind,message,opts={}) {
     if(ctx.flush) yield* ctx.flush();
     ctx.log(ctx.name(seat)+'响应了【'+(cardNames[result.kind]||result.kind)+'】。');
     const materials=materialsOf(result);
-    yield* hook(ctx,'respondCard',seat,{card:result,kind,fromHand:!!materials.length && materials.every(c=>handBeforeUse.includes(c.id))});
+    // 激将代为提供的杀若随后要使用，等最终属性确定后再报牌。
+    yield* hook(ctx,'respondCard',seat,{card:result,kind,skipCardSound:!!opts.forUse,fromHand:!!materials.length && materials.every(c=>handBeforeUse.includes(c.id))});
   } catch(error) {
     if(opts.forUse) releaseMaterials(ctx,result);
     throw error;

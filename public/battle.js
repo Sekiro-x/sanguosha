@@ -1,5 +1,6 @@
 import { el, button, portrait, factions, icon, healthMeter, heroBanner } from './battle-ui.js';
 import { draftPanel } from './draft.js';
+import { toggleCardVoice } from './card-voice.js';
 import { toggleMusic } from './battle-music.js';
 import { toggleBattleSound } from './hero-media.js';
 import { cardImageUrl, hasVoiceCatalog, portraitImage, skinChoices } from './local-media.js';
@@ -98,11 +99,11 @@ function header(view, hooks, inspect) {
   const buttons = el('div', 'battle-tools');
   const counts = el('div', 'deck-counts');
   counts.append(icon('cards'), el('span','','牌堆 ' + game.deckCount), el('span','','弃牌 ' + game.discardCount));
-  buttons.append(toolButton('背景音乐','music',toggleMusic));
+  buttons.append(toolButton('背景音乐','music',toggleMusic), toolButton('报牌声','sfx',toggleCardVoice));
   if (hasVoiceCatalog) {
     const voice = button(null, 'battle-tool', toggleBattleSound, 'tool-voice');
     voice.hidden = true;
-    voice.setAttribute('aria-label','切换牌局语音');
+    voice.setAttribute('aria-label','切换武将语音');
     voice.append(icon('voice'),el('span','','语音开'));
     buttons.append(voice);
   }
