@@ -371,13 +371,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       return json(res, 200, referenceGuide());
     }
     if (pathname === '/api/local-media' && req.method === 'GET') {
-      const files = ['gwyn.ogg','gwyn.mp3','gwyn.m4a','gwyn.wav'];
-      const [customMusic,...available] = await Promise.all(['custom.mp3',...files].map(async name => {
-        const file = await stat(path.join(publicDirectory,'music',name)).catch(() => null);
-        return !!file?.isFile() && file.size > 0;
-      }));
-      const gwynMusic = files.filter((_,i) => available[i]);
-      return json(res, 200, {...localMedia, customMusic, gwynMusic});
+      return json(res, 200, localMedia);
     }
     if (pathname === '/api/card-image') {
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new RequestError(405,'不支持此请求方式');

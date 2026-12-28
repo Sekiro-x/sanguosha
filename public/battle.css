@@ -68,45 +68,11 @@
 }
 .battle-tool {min-height:36px;padding:4px 8px;font-size:.88rem;white-space:nowrap}
 .battle-tool:hover,.dock-tool:hover {background:#a9864938;border-color:#a1885e}
-.battle-tool:is([aria-pressed=false],[data-muted=true]) {color:#a2aeb9}
-.battle-tool:is([aria-pressed=false],[data-muted=true]) svg {color:#8b99a5}
-.battle-tool[data-muted=true] {position:relative}
-.battle-tool[data-muted=true]::after {
+.battle-tool[aria-pressed=false] {color:#a2aeb9}
+.battle-tool[aria-pressed=false] svg {color:#8b99a5}
+.battle-tool[data-control="tool-music"][aria-pressed=false] {position:relative}
+.battle-tool[data-control="tool-music"][aria-pressed=false]::after {
   content:"";position:absolute;width:1.45em;height:2px;left:50%;transform:translateX(-50%) rotate(45deg);background:#c8b99e;box-shadow:0 1px #162334;
-}
-
-/* Anchor inside the rotated board so the picker follows phone orientation. */
-.music-control {position:relative}
-.battle-header:has(.music-menu:not([hidden])) {z-index:6}
-.battle-tool[aria-expanded=true] {background:#a9864938;border-color:#a1885e}
-.music-menu {
-  position:absolute;top:calc(100% + 5px);right:max(-72px,-14cqw);width:min(262px,90cqw);
-  max-height:calc(100cqh - 54px);overflow:auto;padding:6px;
-  background:linear-gradient(140deg,#1c3042,#0d1925 76%);border:1px solid #b7945d;border-radius:4px;
-  box-shadow:inset 0 0 0 3px #101c29,inset 0 0 0 4px #bfa06347,0 9px 26px #030709a6;
-  color:var(--ivory);font-size:.87rem;line-height:1.4;
-}
-.music-menu button {border:1px solid transparent;border-radius:2px;color:inherit;background:none}
-.music-menu button:focus-visible,.music-menu a:focus-visible {outline:2px solid var(--foil);outline-offset:-2px}
-.music-heading {display:flex;align-items:center;justify-content:space-between;margin:0 7px 4px;padding:5px 0 7px;border-bottom:1px solid #c8a4654a}
-.music-heading b {font:700 1rem var(--serif);letter-spacing:.06em;color:#ffe4ae}
-.music-menu .music-toggle {color:#efce93;border-color:#a1885e91;font-size:.8rem;min-height:32px;padding:3px 9px}
-.music-track {
-  display:flex;align-items:center;text-align:left;width:100%;min-height:42px;padding:8px 9px;gap:9px;
-}
-.music-track::before {content:"";width:9px;height:9px;border:1px solid #b5a485;transform:rotate(45deg);flex:none}
-.music-track span {min-width:0}
-.music-track b {display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.music-track small {display:block;color:#b8c4d0;font-size:.76rem}
-.music-origin {margin-left:auto;white-space:nowrap}
-.music-menu .music-track[aria-pressed=true] {color:#ffe2a6;background:linear-gradient(90deg,#a67b3a54,#b38a4320);border-color:#d1ab625e}
-.music-track[aria-pressed=true]::before {background:#f4cf8b;border-color:#edca87;box-shadow:inset 0 0 0 2px #473a27}
-.music-listen {display:block;padding:6px 10px 8px 29px;color:#e9c68b;text-underline-offset:3px;font-size:.79rem}
-.music-menu .music-open {width:100%;min-height:38px;margin-top:4px;color:#e9ca92;border-top-color:#c8a4654a}
-.music-message {margin:6px 9px;color:#ffc1a0;font-size:.8rem}
-.music-message:empty {display:none}
-@media (hover:hover) {
-  .music-menu button:hover,.music-menu a:hover {background-color:#ffffff10;color:#ffdf9c}
 }
 .phase-track {position:absolute;left:50%;transform:translateX(-50%);gap:3px;align-self:stretch;inset-block:0;white-space:nowrap;color:#b2bcc6;font:500 .88rem/1.4 var(--serif)}
 .phase-track span {position:relative;display:grid;place-items:center;padding:0 clamp(5px,.68vw,13px);height:100%}
@@ -433,7 +399,7 @@ button.equip-slot.filled:enabled:hover {filter:brightness(1.18)}
   .phase-track span {padding-inline:6px}
 }
 @container board (min-width:1191px) {
-  .battle-tool[data-muted=true]::after {display:none}
+  .battle-tool[data-control="tool-music"][aria-pressed=false]::after {display:none}
 }
 @container board (max-width:1190px) {
   .battle-tools {gap:2px}
