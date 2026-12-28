@@ -225,11 +225,23 @@ async function load(filename, url, kind) {
   }
 }
 
-export async function cachedAsset({ url, kind, cacheDir }) {
+function cacheLocation({ url, kind, cacheDir }) {
   if (!limits.has(kind)) throw new Error('未知的媒体类别');
   const source = sourceUrl(url);
   const key = createHash('sha256').update(kind + '\n' + source.href).digest('hex');
   const filename = path.resolve(cacheDir, key);
+  return {source,filename};
+}
+
+// Runtime fallback is read-only: a missing cache entry must never start a download.
+export async function readCachedAsset(options) {
+  const {filename} = cacheLocation(options);
+  return readMediaFile(filename,options.kind);
+}
+
+// Only the explicit maintenance packager downloads source assets.
+export async function cachedAsset({ url, kind, cacheDir }) {
+  const {source,filename} = cacheLocation({url,kind,cacheDir});
   let task = pending.get(filename);
   if (!task) {
     task = load(filename, source, kind).finally(() => pending.delete(filename));

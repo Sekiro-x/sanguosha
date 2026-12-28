@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { cachedAsset, readMediaFile } from './cache.mjs';
+import { readCachedAsset, readMediaFile } from './cache.mjs';
+import { createBundledMediaReader } from '../../bundled-media.mjs';
 
 // A host can keep its v2.8 files. Match recordings by their credited source,
 // so replacing a skin or changing the order of its lines cannot mix voices.
 export function createAssetResolver(publicDirectory,cacheDir) {
+  const readBundled = createBundledMediaReader(publicDirectory);
   const localAudio = new Map();
   const voices = path.join(publicDirectory,'art','voices') + path.sep;
   try {
@@ -16,13 +18,15 @@ export function createAssetResolver(publicDirectory,cacheDir) {
         if (filename.startsWith(voices)) localAudio.set(line.audioSource,filename);
       }
     }
-  } catch { /* Hosts without an optional v2.8 catalog use the published sources. */ }
+  } catch { /* The v2.8 voice catalog is optional. */ }
 
   return async function resolveAsset(hero,skin,file) {
     const portrait = file === 'portrait';
     const kind = portrait ? 'portrait' : 'audio';
     const url = portrait ? skin.art?.url : skin.lines[file]?.audioSource;
     if (!url) return null;
+    const bundled = await readBundled('assets',url,kind);
+    if (bundled) return bundled;
     const local = portrait
       ? skin.portraitSkinId === 'classic' && path.join(publicDirectory,'art','wiki-portraits',hero + '.webp')
       : localAudio.get(url);
@@ -30,6 +34,6 @@ export function createAssetResolver(publicDirectory,cacheDir) {
       const installed = await readMediaFile(local, kind).catch(() => null);
       if (installed) return installed;
     }
-    return cachedAsset({url, kind, cacheDir});
+    return readCachedAsset({url, kind, cacheDir});
   };
 }

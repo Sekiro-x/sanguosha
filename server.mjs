@@ -390,11 +390,8 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       if (!asset) return json(res,200,skinDetails(hero,skin));
       const file = searchParams.get('file') ?? '';
       if (file !== 'portrait' && !/^(0|[1-9]\d{0,3})$/.test(file)) throw new RequestError(404,'没有这项皮肤素材');
-      const media = await resolveAsset(hero,skin,file).catch(error => {
-        if (error.status === 404 || error.status === 410) {
-          throw new RequestError(503,'素材来源暂未提供这份文件，请稍后重试');
-        }
-        throw new RequestError(503,'主机无法读取此素材，请检查主机网络和缓存目录后重试');
+      const media = await resolveAsset(hero,skin,file).catch(() => {
+        throw new RequestError(503,'主机无法读取此素材，请检查本地素材文件后重试');
       });
       if (!media) throw new RequestError(404,'没有这项皮肤素材');
       if (file === 'portrait') {

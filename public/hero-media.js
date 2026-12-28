@@ -128,7 +128,7 @@ function playCurrent() {
     timer = setTimeout(nextCue, skillDurationMs);
     return;
   }
-  // The host may still be fetching this recording for the first time.
+  // Bound playback if the local connection or audio player stalls.
   timer = setTimeout(nextCue, 45000);
   playClip(cue.audio, 'battle', status => {
     if (current !== cue) return;
