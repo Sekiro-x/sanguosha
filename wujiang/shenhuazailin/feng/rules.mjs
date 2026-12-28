@@ -245,7 +245,7 @@ function* moveAfterFlipping(ctx,seat) {
   const {c,zone,targets}=moves.find(move=>move.c.id===pick);
   const to=yield* pickSeat(ctx,seat,targets,'解围 · 移动给谁？');
   ctx.remove(c);
-  ctx.p(to)[zone].push(c);
+  ctx.placeFieldCard(to,zone,c);
   ctx.log('解围将'+ctx.label(c)+'移给'+ctx.name(to)+'。');
   yield* ctx.flush();
 }

@@ -67,7 +67,7 @@ function* moveBoard(ctx,seat){
   const c=yield* cardChoice(ctx,seat,movable(from),'巧变 · 选择要移动的装备或延时锦囊');
   const to=yield* seatChoice(ctx,seat,boardDestinations(ctx,from,c),'巧变 · 选择移至的角色');
   const zone=cardInfo(c.kind)?.slot?'equip':'judges';
-  ctx.remove(c);ctx.p(to)[zone].push(c);ctx.log(ctx.name(seat)+'将'+ctx.label(c)+'移至'+ctx.name(to)+'。');
+  ctx.remove(c);ctx.placeFieldCard(to,zone,c);ctx.log(ctx.name(seat)+'将'+ctx.label(c)+'移至'+ctx.name(to)+'。');
   yield* ctx.flush();
 }
 function* qiaobian(ctx,seat,data){
@@ -258,7 +258,7 @@ export function* useSkill(ctx,seat,skill){
     const card=yield* cardChoice(ctx,seat,zhijianCards(ctx,seat),'直谏 · 从手牌选择一张装备');
     const to=yield* seatChoice(ctx,seat,equipRecipients(ctx,seat,card),'直谏 · 选择有对应空装备栏的其他角色');
     ctx.voice?.(seat,'zhijian');
-    ctx.remove(card);ctx.p(to).equip.push(card);yield* ctx.flush();ctx.draw(seat,1);
+    ctx.remove(card);ctx.placeFieldCard(to,'equip',card);yield* ctx.flush();ctx.draw(seat,1);
     ctx.log(ctx.name(seat)+'为'+ctx.name(to)+'装备了'+ctx.label(card)+'。');return true;
   }
   if(id==='zhibaChallenge'){

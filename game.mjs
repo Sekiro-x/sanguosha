@@ -33,6 +33,11 @@ function visibleCard(card) {
   return {id:card.id, kind:card.kind, name:cardName(card), rank:card.rank, suit:card.suit, nature:card.nature};
 }
 
+function visibleEquipment(card) {
+  const {slot,range} = cards.cardInfo(card.kind) ?? {};
+  return {...visibleCard(card),slot,...(slot === 'weapon' && {range})};
+}
+
 function seatPosition(g, seat) {
   if (g.first == null) return null;
   return (seat - g.first + g.players.length) % g.players.length + 1;
@@ -54,6 +59,13 @@ export function makeContext(g) {
     return [player.hand,player.equip,player.judges,...heroPiles(player)];
   }
   const recent = g.recent ??= [];
+  function recordCardSound({kind,nature}) {
+    // Only the declared face is public. A converted card's materials stay private.
+    const sounds = g.cardSoundEvents ??= [];
+    const id = (sounds.at(-1)?.id ?? 0) + 1;
+    sounds.push({id,kind,nature:kind === 'sha' ? nature ?? null : null});
+    if (sounds.length > 32) sounds.shift();
+  }
   let playPreparation = null;
   function commitPlayAction() {
     playPreparation = null;
@@ -107,6 +119,10 @@ export function makeContext(g) {
       return !!slot && !p.disabledSlots?.includes(slot) && !p.marks?.duoruiSlots?.some(entry=>entry.slot===slot);
     },
     canEquip(seat,card) { return ctx.slotAvailable(seat,typeof card==='string'?card:cards.cardInfo(card.kind)?.slot); },
+    placeFieldCard(seat,zone,card) {
+      ctx.p(seat)[zone].push(card);
+      if (zone === 'equip') recordCardSound(card);
+    },
     canJudge(seat) { return !ctx.p(seat).judgeDisabled; },
     canReceiveDelay(seat) { return ctx.canJudge(seat) && !ctx.has(seat,'qianjie'); },
     canPindian(from,to) { return from!==to && !ctx.has(to,'qianjie'); },
@@ -365,15 +381,8 @@ export function makeContext(g) {
       if (g.over) throw closed;
       if (event === 'useCard' || event === 'respondCard') {
         ctx.recordPublicCard(event === 'respondCard' || data.responseUse ? 'respond' : 'use', seat, data.card);
-        if (!data.skipCardSound) {
-          // Only the declared face is public. A converted card's materials stay private.
-          const {kind} = data.card;
-          const nature = kind === 'sha' ? data.card.nature ?? null : null;
-          const sounds = g.cardSoundEvents ??= [];
-          const id = (sounds.at(-1)?.id ?? 0) + 1;
-          sounds.push({id,kind,nature});
-          if (sounds.length > 32) sounds.shift();
-        }
+        // Equipment may be redirected before placement or installed by a skill without being played.
+        if (!data.skipCardSound && cards.cardInfo(data.card.kind)?.type !== 'equip') recordCardSound(data.card);
       }
       yield* heroHook(ctx, event, seat, data);
     },
@@ -839,7 +848,7 @@ export function gameView(g, seat) {
     if (p.role === '地主') skills.push('飞扬：判定阶段可弃两张手牌，弃置判定区所有牌。','跋扈：摸牌阶段多摸一张，出牌阶段可多出一张杀。');
     const state = showHero ? publicGeneralState(g,p,seat) : {marks:[],piles:[]};
     return {...state,seat:p.seat,position:seatPosition(g,p.seat),hero:showHero?generalName(p.hero):null,portrait:showHero?p.hero:null,skinId:showHero && p.hero ? (p.skinId ?? 'classic') : null,kingdom:showHero?(p.kingdom || HEROES[p.hero]?.kingdom || null):null,role:showRole?p.role:null,skills,hp:showHero?p.hp:0,maxHp:showHero?p.maxHp:0,alive:p.alive,
-      handCount:p.hand.length,equip:p.equip.map(card => ({...visibleCard(card), slot:cards.cardInfo(card.kind)?.slot})),judges:p.judges.map(visibleCard),linked:p.linked,flipped:p.flipped};
+      handCount:p.hand.length,equip:p.equip.map(visibleEquipment),judges:p.judges.map(visibleCard),linked:p.linked,flipped:p.flipped};
   });
   const ownOptions = optionsForSeat(g.prompt, seat);
   const pendingSeats = pendingHeroSeats(g);

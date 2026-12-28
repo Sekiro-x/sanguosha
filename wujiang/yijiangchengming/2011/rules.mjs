@@ -146,7 +146,7 @@ function* ganlu(ctx,s){
   p.turnMarks.甘露=true;voice(ctx,s,'甘露');
   for(const c of [...ea,...eb])ctx.remove(c);
   for(const [receiver,cards] of [[a,eb],[b,ea]]){
-    for(const c of cards){if(ctx.canEquip(receiver,c))ctx.p(receiver).equip.push(c);else ctx.discard(c);}
+    for(const c of cards){if(ctx.canEquip(receiver,c))ctx.placeFieldCard(receiver,'equip',c);else ctx.discard(c);}
   }
   yield* ctx.flush();
   if(p.alive&&Math.abs(ea.length-eb.length)>p.maxHp-p.hp){
@@ -197,7 +197,7 @@ function* yongjin(ctx,s){
     const {s:owner,c}=items.find(i=>i.c.id===id);
     const t=yield* seat(ctx,s,destinations(ctx,owner,c),'勇进 · 选择新的装备者');
     if(!moved.size){ctx.p(s).marks.勇进=true;voice(ctx,s,'勇进');}
-    moved.add(id);ctx.remove(c);ctx.p(t).equip.push(c);yield* ctx.flush();
+    moved.add(id);ctx.remove(c);ctx.placeFieldCard(t,'equip',c);yield* ctx.flush();
   }
 }
 function* pojun(ctx,s,data){

@@ -117,7 +117,7 @@ function* jieyin(ctx,seat) {
   if(choice.startsWith('discard:'))ctx.discard(card);
   else{
     ctx.remove(card);
-    ctx.p(target).equip.push(ctx.printed(card));
+    ctx.placeFieldCard(target,'equip',ctx.printed(card));
     ctx.log(ctx.name(seat)+'将'+ctx.label(card)+'置入'+ctx.name(target)+'的装备区。');
   }
   yield* ctx.flush();

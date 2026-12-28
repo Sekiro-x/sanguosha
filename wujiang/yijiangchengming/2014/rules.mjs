@@ -320,7 +320,7 @@ function* investigate(ctx, s) {
             ctx.discard(old);
           }
           ctx.remove(c, i);
-          ctx.p(i).equip.push(c);
+          ctx.placeFieldCard(i,'equip',c);
           yield* ctx.flush();
         }
       }

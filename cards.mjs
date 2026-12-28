@@ -816,7 +816,7 @@ export function* useCard(ctx,seat,card,opts={}) {
       if(claimed || ctx.canEquip?.(seat,card)===false) return;
       const old=equipment(p,info.slot);
       if(old) {ctx.remove(old);ctx.discard(old);}
-      p.equip.push(physical||card);
+      ctx.placeFieldCard(seat,'equip',physical||card);
       yield* ctx.flush();
     } else if(info.type==='delay') {
       if(targets.length && !declaration.ineffectiveTargets.includes(targets[0]) && ctx.p(targets[0]).alive && ctx.canReceiveDelay?.(targets[0],card)!==false) ctx.p(targets[0]).judges.push(card);

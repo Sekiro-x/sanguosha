@@ -34,6 +34,42 @@ function roleBadge(role) {
   return el('span', 'role-badge role-' + (roles[role] || 'unknown'), role || '暗');
 }
 
+function equipmentValue(card) {
+  if (card.slot === 'defhorse') return '+1';
+  if (card.slot === 'offhorse') return '−1';
+  return card.range;
+}
+
+function equipmentLabel(card) {
+  const detail = card.range ? '攻击范围 ' + card.range : equipmentValue(card);
+  return [equipmentSlots[card.slot], detail].filter(Boolean).join(' ');
+}
+
+function portraitEquipment(player) {
+  const items = el('span','fighter-equipment');
+  items.id = 'seat-equipment-' + player.seat;
+  const descriptions = [];
+  for (const slot of ['weapon', 'armor', 'defhorse', 'offhorse']) {
+    const card = player.equip.find(c => c.slot === slot);
+    if (!card) continue;
+    const row = el('span','fighter-equip-row');
+    row.dataset.slot = slot;
+    const value = equipmentValue(card);
+    const badge = el('span','equip-badge');
+    badge.append(icon(slotIcons[slot]));
+    if (value) badge.append(String(value));
+    const red = card.suit === 'diamond' || card.suit === 'heart';
+    const face = (ranks[card.rank] || card.rank || '') + (suits[card.suit] || '');
+    row.append(badge, el('span','equip-name',card.name), el('span',red ? 'equip-face red' : 'equip-face',face));
+    items.append(row);
+    descriptions.push([equipmentLabel(card),card.name,face].join(' '));
+  }
+  items.title = descriptions.join('，');
+  items.setAttribute('role','group');
+  items.setAttribute('aria-label',items.title);
+  return items;
+}
+
 function fighter(view, player, selection, inspect) {
   const me = player.seat === view.seat;
   const acting = view.status === 'playing' && view.game.actor === player.seat;
@@ -72,15 +108,17 @@ function fighter(view, player, selection, inspect) {
   if (player.linked) flags.push('连环');
   if (player.flipped) flags.push('翻面');
   if (player.judges.length) flags.push(...player.judges.map(c=>c.name[0]));
-  if (flags.length) frame.append(el('span', 'field-flags', flags.join(' · ')));
+  if (flags.length) {
+    const label = el('span','field-flags',flags.length > 2 ? flags.map(f => f[0]).join('') : flags.join(' · '));
+    label.title = flags.join('、');
+    frame.append(label);
+  }
   const caption = el('span', 'fighter-caption');
   caption.append(el('span', 'position', String(pos)), el('span','seat-label', (view.names[player.seat] || '玩家') + (me ? ' · 我' : '')));
   if (acting) caption.append(el('i', 'activity-pip'));
   if (!me && player.equip.length) {
-    const items = el('span','fighter-equipment');
-    items.title = player.equip.map(c=>c.name).join('、');
-    items.setAttribute('aria-label',items.title);
-    for (const card of player.equip) items.append(icon(slotIcons[card.slot] || 'cards'));
+    const items = portraitEquipment(player);
+    node.setAttribute('aria-describedby',node.getAttribute('aria-describedby') + ' ' + items.id);
     frame.append(items);
   }
   node.append(frame, caption, artNotice);
@@ -99,7 +137,7 @@ function header(view, hooks, inspect) {
   const buttons = el('div', 'battle-tools');
   const counts = el('div', 'deck-counts');
   counts.append(icon('cards'), el('span','','牌堆 ' + game.deckCount), el('span','','弃牌 ' + game.discardCount));
-  buttons.append(toolButton('背景音乐','music',toggleMusic), toolButton('报牌声','sfx',toggleCardVoice));
+  buttons.append(toolButton('背景音乐','music',toggleMusic), toolButton('卡牌语音和装备音效','sfx',toggleCardVoice));
   if (hasVoiceCatalog) {
     const voice = button(null, 'battle-tool', toggleBattleSound, 'tool-voice');
     voice.hidden = true;
@@ -159,7 +197,7 @@ function visibleCards(cards) {
       card.kind === 'sha' && card.nature === 'thunder' ? '雷杀' : card.name;
     description.append(el('strong','',name),el('b',shade,face));
     if (card.slot && equipmentSlots[card.slot]) {
-      description.append(document.createTextNode(' ' + equipmentSlots[card.slot]));
+      description.append(document.createTextNode(' ' + equipmentLabel(card)));
     }
     item.append(description);
     list.append(item);
