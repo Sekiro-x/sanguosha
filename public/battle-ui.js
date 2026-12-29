@@ -28,8 +28,15 @@ function portrait(name, skinId = 'classic', noticeTarget) {
   return box;
 }
 
-function heroBanner(name) {
-  const banner = el('span','fighter-banner');
+function heroBanner(name, changeSkin) {
+  const banner = changeSkin
+    ? button(null,'fighter-banner',changeSkin,'my-skin')
+    : el('span','fighter-banner');
+  if (changeSkin) {
+    banner.title = '点击更换皮肤';
+    banner.setAttribute('aria-label',name + '，更换皮肤');
+    banner.setAttribute('aria-haspopup','dialog');
+  }
   const nameplate = el('strong', 'fighter-name', name);
   if (name.length > 3) nameplate.classList.add('long-name');
   if (name.includes('SP')) {

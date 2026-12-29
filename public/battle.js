@@ -110,7 +110,7 @@ function fighter(view, player, selection, inspect, byCard) {
   const caption = button(null,'fighter-caption',() => {
     if (!selection.pickSeat(player.seat)) inspect('seat-' + player.seat);
   }, 'seat-' + player.seat);
-  // Keep selectable equipment and the seat action as separate native buttons.
+  // Nameplate, equipment and seat actions are separate native buttons.
   node.addEventListener('click',event => {
     if (!event.target.closest('button')) caption.click();
   });
@@ -141,7 +141,8 @@ function fighter(view, player, selection, inspect, byCard) {
   const badge = roleBadge(player.role);
   node.dataset.seatLabel += '，' + badge.title;
   if (player.kingdom) node.dataset.seatLabel += '，' + player.kingdom + '势力';
-  frame.append(heroBanner(name), badge, hand);
+  const canReskin = me && view.status === 'playing' && player.portrait && skinChoices(player.portrait).length > 1;
+  frame.append(heroBanner(name, canReskin ? () => inspect('skin') : null), badge, hand);
   if (player.maxHp) {
     const life = healthMeter(player.hp,player.maxHp,{compact:player.maxHp > 5 || player.hp < 0});
     life.classList.add('life');
@@ -265,7 +266,8 @@ function infoPanel(view, key, send) {
     }
     return {title:'选项说明',body};
   }
-  const seat = Number(key.split('-')[1]);
+  const skinOnly = key === 'skin';
+  const seat = skinOnly ? view.seat : Number(key.split('-')[1]);
   const player = view.game.players[seat];
   const body = el('div', 'general-info');
   const stat = el('p', 'general-stats');
@@ -289,6 +291,10 @@ function infoPanel(view, key, send) {
     const artNotice = el('small','battle-portrait-note');
     appearance.append(portraitImage(player.portrait,{skinId:current,noticeTarget:artNotice}),
       skinPicker(skinChoices(player.portrait),current,canChange ? change : null),artNotice);
+    if (skinOnly) {
+      appearance.querySelector('select')?.setAttribute('autofocus','');
+      return {title:player.hero + ' · 换肤',body:appearance};
+    }
     body.append(appearance);
   }
   if (player.marks?.length) {
@@ -639,13 +645,7 @@ function handDock(view, byCard, skills, selection, send, inspect) {
   const me = game.players[seat];
   const dock = el('div','hand-dock');
   const handheld = el('section','handheld');
-  const top = el('div','handheld-top');
-  top.append(el('h2','','手牌'),el('span','hand-total',game.hand.length + ' 张'));
-  if (view.status === 'playing' && me.portrait && skinChoices(me.portrait).length > 1) {
-    const skin = button('换肤','dock-tool',()=>inspect('seat-' + seat),'my-skin');
-    skin.prepend(icon('coat'));
-    top.append(skin);
-  }
+  handheld.setAttribute('aria-label','手牌');
   const row = el('div','hand-row' + (byCard.size ? ' has-actions' : ''));
   row.dataset.scroll = 'hand';
   row.style.setProperty('--hand-gaps',Math.max(1,game.hand.length - 1));
@@ -655,7 +655,7 @@ function handDock(view, byCard, skills, selection, send, inspect) {
     row.append(battleCard(card,option,selection.pickCard));
   }
   if (!game.hand.length) row.append(el('span','empty-hand',game.round ? '暂无手牌' : '等待发牌'));
-  handheld.append(top,row);
+  handheld.append(row);
   dock.append(handheld,skillTray(me,skills,send,inspect),fighter(view,me,selection,inspect,byCard));
   return dock;
 }

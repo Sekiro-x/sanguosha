@@ -31,8 +31,8 @@
 .battle-view {
   --brass:var(--foil);--edge:#a88d5c;--faction:#655744;
   --rim:linear-gradient(120deg,#786347,#ffdfa0 23%,#9a703f 50%,#ffe0a3 78%,#846132);
-  --battle-card-width:clamp(82px,min(8.6vw,13dvh),147px);
-  --dock-height:calc(var(--battle-card-width) * 1.54 + 72px);
+  --battle-card-width:clamp(88px,min(9.5vw,14.4dvh),158px);
+  --dock-height:calc(var(--battle-card-width) * 1.54 + 46px);
   --side:clamp(12px,1.65vw,38px);
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;
   height:100cqh;min-height:500px;color:var(--ivory);
@@ -62,12 +62,12 @@
 .deck-counts {gap:10px;margin-left:auto}
 .battle-header svg {color:var(--foil)}
 .battle-tools {gap:5px}
-.battle-tool,.dock-tool {
+.battle-tool {
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   border:1px solid transparent;background:transparent;color:#eee2c6;border-radius:2px;
+  min-height:36px;padding:4px 8px;font-size:.88rem;white-space:nowrap;
 }
-.battle-tool {min-height:36px;padding:4px 8px;font-size:.88rem;white-space:nowrap}
-.battle-tool:hover,.dock-tool:hover {background:#a9864938;border-color:#a1885e}
+.battle-tool:hover {background:#a9864938;border-color:#a1885e}
 .battle-tool[aria-pressed=false] {color:#a2aeb9}
 .battle-tool[aria-pressed=false] svg {color:#8b99a5}
 .battle-tool:is([data-control="tool-music"],[data-control="tool-sfx"])[aria-pressed=false] {position:relative}
@@ -172,6 +172,11 @@
   border-inline:1px solid #f7d496a8;clip-path:polygon(0 0,100% 0,100% 93%,50% 100%,0 93%);
   text-shadow:0 1px 3px #08080c;
 }
+button.fighter-banner {appearance:none;border-block:0;border-radius:0;min-width:24px}
+button.fighter-banner:is(:hover,:focus-visible) {
+  filter:brightness(1.2);box-shadow:inset 0 0 0 2px #ffdd95;
+}
+.battle-view button.fighter-banner:focus-visible {outline-offset:-2px}
 .fighter-name {
   margin-top:4cqw;writing-mode:vertical-rl;white-space:nowrap;color:#fff3d7;
   font:700 14.7cqw/1.13 var(--serif);letter-spacing:.015em;text-orientation:upright;
@@ -323,18 +328,16 @@
 }
 .handheld,.skill-tray {min-width:0;min-height:0}
 .skill-tray {display:grid;grid-template-rows:26px;grid-auto-rows:minmax(0,1fr);gap:5px}
-.dock-heading,.handheld h2 {font:700 clamp(16px,1.4vw,22px)/1.2 var(--serif);color:#f2cf8f;letter-spacing:.06em}
-.dock-heading {display:flex;align-items:center;justify-content:center;gap:.45em}
+.dock-heading {
+  display:flex;align-items:center;justify-content:center;gap:.45em;padding:0;border:0;background:none;
+  font:700 clamp(16px,1.4vw,22px)/1.2 var(--serif);color:#f2cf8f;letter-spacing:.06em;
+}
 .dock-heading::before,.dock-heading::after {content:'';width:5px;height:5px;background:#ccb27a;transform:rotate(45deg)}
 .selection-option[aria-pressed=true] {
   border-color:#ffdc84;color:#fff5cf;background:linear-gradient(#a64a23,#702611);
   box-shadow:inset 0 0 0 1px #ffe9a0,0 0 7px #f6b04d99;
 }
-.handheld {display:grid;container-type:inline-size;grid-template-rows:auto minmax(0,1fr)}
-.handheld-top {display:flex;align-items:center;justify-content:center;gap:6px;height:26px}
-.hand-total {font-size:.8rem;color:#d4cbbb;font-variant-numeric:tabular-nums}
-.dock-tool {min-height:25px;margin-left:6px;padding:1px 7px;border-color:#a9935e85;color:#e1cfb1;font:.78rem/1.35 var(--serif)}
-.dock-tool svg {color:#d7b477}
+.handheld {display:grid;container-type:inline-size}
 .hand-row {
   display:flex;align-items:end;min-width:0;min-height:0;overflow-x:auto;overscroll-behavior-x:contain;
   padding:0 5px 5px;scroll-padding-inline:5px;
@@ -363,7 +366,6 @@
   box-shadow:inset 0 1px #deb871,inset 0 -1px #deb871;pointer-events:none;
 }
 .empty-hand {margin:auto;color:#acb7c2;font-size:.92rem}
-.dock-heading {padding:0;border:0;background:none}
 .dock-heading:hover {color:#fff2ca}
 .skill-list {display:flex;flex-direction:column;gap:6px;overflow:auto;padding:2px 3px 4px}
 .skill-button {
@@ -400,6 +402,10 @@
 .skill-line b {margin-right:.65em;color:#f8ca7b}
 .inspect-appearance {display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:12px;margin:12px 0}
 .inspect-appearance>.hero-likeness {width:86px;aspect-ratio:.76;border:1px solid #bea66d}
+.inspect-sheet>.inspect-appearance {
+  grid-template-columns:min(42%,24cqh) minmax(0,1fr);gap:18px;margin:18px 0 0;
+}
+.inspect-sheet>.inspect-appearance>.hero-likeness {width:100%}
 .inspect-appearance>.skin-picker {margin:0}
 .inspect-appearance select {background:#091522}
 .inspect-appearance>.battle-portrait-note {grid-column:1/-1}
@@ -475,17 +481,15 @@
 }
 @container board (max-width:700px) {
   .battle-view {
-    --battle-card-width:clamp(63px,min(20.5vw,10dvh),94px);
-    --dock-height:calc(var(--battle-card-width) * 1.54 + 111px);
+    --battle-card-width:clamp(69px,min(22vw,11.25dvh),102px);
+    --dock-height:calc(var(--battle-card-width) * 1.54 + 84px);
   }
   .battle-brand .room-no {display:none}
   .hand-dock {
     grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 37px;
     grid-template-areas:"hand self" "skills skills";gap:4px 8px;align-items:stretch;padding:5px 8px;
   }
-  .handheld {grid-area:hand}.handheld-top {justify-content:start;height:28px;gap:5px}
-  .handheld h2,.dock-heading {font-size:1rem}.hand-total,.dock-tool {font-size:.72rem}
-  .dock-tool {margin:0;padding:2px 7px}
+  .handheld {grid-area:hand}
   .hand-row {--max-overlap:.46;--gap:5px}
   .hand-dock>.fighter {grid-area:self;width:min(25vw,calc(var(--battle-card-width) * 1.3))}
   .skill-tray {grid-area:skills;display:flex;gap:8px;align-items:center;border-top:1px solid #b3a27a4a;padding-top:4px}
@@ -535,7 +539,7 @@
   .battlefield:not(.drafting) {padding-block:10px 5px;gap:6px}
 }
 @container board (max-height:530px) and (min-aspect-ratio:5/4) {
-  .battle-view {--battle-card-width:clamp(44px,15cqh,76px);--dock-height:calc(var(--battle-card-width) * 1.54 + 52px);--card-lift:10px;min-height:0}
+  .battle-view {--battle-card-width:clamp(50px,17.5cqh,86px);--dock-height:calc(var(--battle-card-width) * 1.54 + 31px);--card-lift:10px;min-height:0}
   .battle-header {min-height:34px;padding:0 8px;flex-wrap:nowrap}
   .battle-seal {width:22px;height:23px;font-size:16px}
   .battle-brand {gap:6px}.battle-brand h1 {font-size:1.2rem}
@@ -554,8 +558,8 @@
     grid-template-columns:minmax(0,1fr) 84px auto;grid-template-rows:minmax(0,1fr);
     grid-template-areas:"hand skills self";gap:7px;padding:3px 8px 2px;
   }
-  .handheld {grid-area:hand}.handheld-top {height:21px}
-  .handheld h2,.dock-heading {font-size:.89rem}.dock-tool {font-size:.69rem;min-height:19px}
+  .handheld {grid-area:hand}
+  .dock-heading {font-size:.89rem}
   .hand-dock>.fighter {grid-area:self;width:calc((var(--dock-height) - 10px) * .8)}
   .skill-tray {display:grid;grid-area:skills;grid-template-rows:20px minmax(0,1fr);align-items:stretch;gap:1px;padding:0;border:0}
   .skill-list {flex-direction:column;gap:3px;padding:1px}
