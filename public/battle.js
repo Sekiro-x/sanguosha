@@ -531,7 +531,7 @@ function planCards(container,view,options,byCard,byTarget,send,restored) {
     planning.replaceChildren();
     for (const skill of container.querySelectorAll('.skill-button.available')) skill.disabled = !!plan;
     if (!plan) {
-      if (prompt) prompt.textContent = game.prompt;
+      if (prompt) prompt.textContent = game.promptKind === 'playMenu' ? '' : game.prompt;
       return;
     }
 
@@ -582,7 +582,8 @@ function commandBar(view, choices, hasTargets, inspect, send, selection) {
   const active = view.status === 'playing' && game.actor === view.seat;
   const strip = el('section','command-bar' + (active ? ' active' : ''));
   const state = el('div','command-state');
-  const status = view.status === 'over' ? '本局结束' : game.discardRequired ? '弃牌阶段' : active ? '你的行动' :
+  const status = view.status === 'over' ? '本局结束' : game.discardRequired ? '弃牌阶段' :
+    active ? (game.promptKind === 'playMenu' ? game.phase : '你的行动') :
     game.actor != null ? '等待' + who(view,game.actor) : '结算中';
   const heading = el('h2','',status);
   if (game.cardSelection && !game.discardRequired) heading.setAttribute('aria-live','polite');
@@ -621,12 +622,10 @@ function commandBar(view, choices, hasTargets, inspect, send, selection) {
 
 function skillTray(me, choices, send, inspect) {
   const tray = el('section','skill-tray');
+  tray.setAttribute('aria-label','武将技能');
   const open = () => inspect('seat-' + me.seat);
-  const title = button('武将技能','dock-heading',open,'my-skills');
-  title.title = '查看武将技能说明';
-  const list = el('div','skill-list');
   for (const opt of choices) {
-    list.append(button(opt.label,'skill-button available',()=>send({type:'choose',value:opt.value}),'choice-' + opt.value));
+    tray.append(button(opt.label,'skill-button available',()=>send({type:'choose',value:opt.value}),'choice-' + opt.value));
   }
   for (const [i,skill] of me.skills.entries()) {
     const name = skill.split('：',1)[0];
@@ -634,9 +633,8 @@ function skillTray(me, choices, send, inspect) {
     const detail = button(name,'skill-button',open,'my-skill-' + i);
     detail.title = skill;
     detail.setAttribute('aria-label','查看' + name + '说明');
-    list.append(detail);
+    tray.append(detail);
   }
-  tray.append(title,list);
   return tray;
 }
 
