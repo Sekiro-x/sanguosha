@@ -6,7 +6,7 @@ import { toggleBattleSound } from './hero-media.js';
 import { cardImageUrl, hasVoiceCatalog, portraitImage, skinChoices } from './local-media.js';
 import { skinPicker } from './skin-picker.js';
 import { battleCard, publicCardFace } from './battle-cards.js';
-import { cardArtKey } from './card-art.js';
+import { cardArtKey, compareCardFaces } from './card-art.js';
 
 const suits = { spade: '♠', heart: '♥', club: '♣', diamond: '♦' };
 const ranks = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
@@ -649,7 +649,7 @@ function handDock(view, byCard, skills, selection, send, inspect) {
   const row = el('div','hand-row' + (byCard.size ? ' has-actions' : ''));
   row.dataset.scroll = 'hand';
   row.style.setProperty('--hand-gaps',Math.max(1,game.hand.length - 1));
-  for (const card of game.hand) {
+  for (const card of [...game.hand].sort(compareCardFaces)) {
     const opts = byCard.get(card.id) || [];
     const option = opts.length === 1 ? opts[0] : opts.length ? {label:'选择此牌的用途'} : null;
     row.append(battleCard(card,option,selection.pickCard));

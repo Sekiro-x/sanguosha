@@ -75,6 +75,7 @@ const entries = Object.entries(groups).flatMap(([type,cards]) => cards.map(([key
   [key,{name,type,format,source:source ?? wiki + encodeURIComponent('文件:' + name + '.png')}]));
 export const CARD_ART = Object.fromEntries(entries);
 const byName = new Map(entries.map(([key,{name}]) => [name,key]));
+const faceOrder = new Map(entries.map(([key],index) => [key,index]));
 
 const aliases = {
   zhugeliannu: 'zhuge', zhuahuangfeidian: 'zhuahuang', baiyinshizi: 'baiyin', qinggangjian: 'qinggang',
@@ -90,4 +91,13 @@ export function cardArtKey(card) {
     else if (card.nature === 'thunder') key = 'thundersha';
   }
   return Object.hasOwn(CARD_ART, key) ? key : null;
+}
+
+// Use the same face order in the hand and deck guide. Equal faces keep their draw order.
+export function compareCardFaces(a, b) {
+  const left = faceOrder.get(cardArtKey(a)), right = faceOrder.get(cardArtKey(b));
+  if (left == null && right == null) {
+    return (a.name || a.kind || '').localeCompare(b.name || b.kind || '', 'zh-CN');
+  }
+  return (left ?? faceOrder.size) - (right ?? faceOrder.size);
 }

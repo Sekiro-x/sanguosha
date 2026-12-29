@@ -1,5 +1,5 @@
 import {publicCardFace} from './battle-cards.js';
-import {CARD_ART, cardArtKey} from './card-art.js';
+import {CARD_ART, cardArtKey, compareCardFaces} from './card-art.js';
 
 const types = {basic:'基本牌', trick:'普通锦囊', delay:'延时锦囊', equip:'装备牌'};
 const suits = {
@@ -7,7 +7,6 @@ const suits = {
   club:{symbol:'♣', name:'梅花'}, diamond:{symbol:'♦', name:'方块'}
 };
 const ranks = {1:'A', 11:'J', 12:'Q', 13:'K'};
-const cardOrder = new Map(Object.values(CARD_ART).map((art,index) => [art.name,index]));
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -106,7 +105,7 @@ export function renderDeck(body, deck) {
   for (const [type,name] of Object.entries(types)) {
     const cards = deck.cards.filter(card => card.type === type);
     if (!cards.length) continue;
-    cards.sort((a,b) => (cardOrder.get(a.name) ?? cardOrder.size) - (cardOrder.get(b.name) ?? cardOrder.size));
+    cards.sort(compareCardFaces);
     addFilter(type,name);
     const group = element('section','deck-index-group');
     const header = element('div','deck-index-heading');
