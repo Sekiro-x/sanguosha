@@ -86,22 +86,10 @@ function center(node) {
   if (rect.width && rect.height) return {x:rect.left + rect.width/2, y:rect.top + rect.height/2};
 }
 
-// Bend toward the board so a shot down a row doesn't run through every portrait.
-function path(from, to, middle, scale) {
-  const dx = to.x - from.x, dy = to.y - from.y;
-  const distance = Math.hypot(dx,dy);
-  if (!distance) return null;
-  const offset = (dx * (middle.y-from.y) - dy * (middle.x-from.x)) / distance;
-  const bend = Math.sign(offset) * Math.min(.56, 2*Math.abs(offset)/distance, Math.sqrt(78*scale/distance));
-  const control = {x:(from.x+to.x)/2 - dy*bend, y:(from.y+to.y)/2 + dx*bend};
-  return {from,to,control,scale};
-}
-
 function placeArrows() {
   // Both the fixed SVG and DOM rectangles are in viewport coordinates, even
   // when the phone's table is rotated. The SVG survives table.replaceChildren().
   if (!arrows.length) return;
-  const middle = center(table);
   const seats = new Map();
   for (const player of table.querySelectorAll('.fighter[data-seat]')) {
     seats.set(Number(player.dataset.seat), center(player.querySelector('.fighter-frame') || player));
@@ -109,8 +97,12 @@ function placeArrows() {
   const scale = Math.max(.55,Math.min(1.25,Math.min(innerWidth,innerHeight)/650));
   for (const arrow of arrows) {
     const from = seats.get(arrow.source), to = seats.get(arrow.target);
-    arrow.path = from && to && middle ? path(from,to,middle,scale) : null;
-    if (!arrow.path) continue;
+    if (!from || !to || (from.x === to.x && from.y === to.y)) {
+      arrow.path = null;
+      continue;
+    }
+    const dx = to.x - from.x, dy = to.y - from.y;
+    arrow.path = {from,dx,dy,angle:Math.atan2(dy,dx),scale};
     arrow.origin.setAttribute('cx',from.x);
     arrow.origin.setAttribute('cy',from.y);
     arrow.origin.setAttribute('r',scale*4);
@@ -119,17 +111,12 @@ function placeArrows() {
   }
 }
 
-function paint({group,tail,head,impact,path:{from,to,control,scale}}, age) {
-  // Split the quadratic at the current time. The last segment also gives
-  // the direction of the arrowhead, without a layout read on every frame.
-  const t = 1 - (1 - Math.min(1,age/travel)) ** 2, u = 1-t;
-  const cx = u*from.x + t*control.x, cy = u*from.y + t*control.y;
-  const dx = u*control.x + t*to.x - cx, dy = u*control.y + t*to.y - cy;
-  const x = cx+t*dx, y = cy+t*dy;
-  const angle = Math.atan2(dy,dx);
+function paint({group,tail,head,impact,path:{from,dx,dy,angle,scale}}, age) {
+  const t = 1 - (1 - Math.min(1,age/travel)) ** 2;
+  const x = from.x + t*dx, y = from.y + t*dy;
   const size = scale * Math.min(1,age/90);
   const nx = -Math.sin(angle)*size*3, ny = Math.cos(angle)*size*3;
-  tail.setAttribute('d',`M${from.x} ${from.y} Q${cx} ${cy} ${x+nx} ${y+ny} L${x-nx} ${y-ny} Q${cx} ${cy} ${from.x} ${from.y}Z`);
+  tail.setAttribute('d',`M${from.x} ${from.y} L${x+nx} ${y+ny} L${x-nx} ${y-ny}Z`);
   head.setAttribute('transform',`translate(${x} ${y}) rotate(${angle*180/Math.PI}) scale(${size})`);
   if (age >= travel) {
     const p = (age-travel)/(lifetime-travel);
