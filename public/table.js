@@ -46,6 +46,13 @@ function waiting(view, hooks) {
     el('strong', 'sgt-code', view.code),
     button('复制邀请链接', hooks.copyInvite, 'sgt-primary'),
   );
+  const packs = el('details', 'sgt-packs');
+  packs.append(el('summary', '', `武将包 · ${view.heroPacks.length} 包 · ${view.heroCount} 名`));
+  const packList = el('div', 'sgt-pack-list');
+  for (const name of view.heroPackNames) packList.append(el('span', '', name));
+  packs.append(packList);
+  invite.append(packs);
+  if (view.seat === 0) invite.append(button('修改武将包', hooks.packs));
   const roster = el('section', 'sgt-wait-roster');
   roster.append(el('h3', '', '入座 ' + count + ' / ' + view.capacity));
   const list = el('ol', 'sgt-seat-list');

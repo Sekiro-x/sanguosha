@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto';
 import { HEROES, generalName, skillAvailableForRole } from './wujiang/index.mjs';
+import { heroIdsForPacks } from './wujiang/selection.mjs';
 
 const identityRoles = {
   5: ['主公', '忠臣', '反贼', '反贼', '内奸'],
@@ -79,7 +80,7 @@ export function* setup(ctx) {
   const g = ctx.g;
   const seats = g.players.length;
   for (const player of g.players) player.alive = true;
-  let pool = shuffled(Object.keys(HEROES));
+  let pool = shuffled(heroIdsForPacks(g.heroPacks));
   let frames;
   if (g.mode === 'landlord') {
     if (seats !== 3) throw new Error('斗地主需要三位玩家。');
@@ -106,8 +107,9 @@ export function* setup(ctx) {
   if (g.mode !== 'duel') {
     const leader = draftOrder.shift();
     const lord = g.mode === 'identity';
+    const eligibleSovereigns = sovereigns.filter(name=>pool.includes(name));
     const candidates = lord
-      ? [...sovereigns, ...pool.filter(name => !sovereigns.includes(name)).slice(0, 2)]
+      ? [...eligibleSovereigns, ...pool.filter(name => !eligibleSovereigns.includes(name)).slice(0, 5-eligibleSovereigns.length)]
       : frames[leader];
     yield* heroDraft(ctx, [leader], () => candidates, 'leader');
     const name = ctx.p(leader).hero;

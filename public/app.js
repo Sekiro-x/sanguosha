@@ -4,6 +4,7 @@ import { resetBattleVoice, updateBattleVoice } from './hero-media.js';
 import { renderTable } from './table.js';
 import { showGuide } from './guide.js';
 import { syncTurnClock } from './turn-clock.js';
+import { loadHeroPacks, heroPackPicker } from './hero-packs.js';
 
 const $ = (selector) => document.querySelector(selector);
 const dialog = $('#dialog');
@@ -99,12 +100,27 @@ function openMode(mode) {
     ${canPlayAI ? '<button class="cta" type="button" id="play-ai">对战 AI</button><p class="error" role="alert"></p>' : ''}`);
   $('#host').onclick = () => entryForm({hostMode:mode});
   $('#join').onclick = () => entryForm();
-  if (canPlayAI) {
-    const button = $('#play-ai');
-    const data = {mode, capacity:modes[mode].seats[0], name:safeName().trim() || '玩家', ai:true};
-    const requestId = key();
-    button.onclick = () => enterRoom(button, '/api/rooms', data, requestId);
-  }
+  if (canPlayAI) $('#play-ai').onclick = () => entryForm({hostMode:mode, ai:true});
+}
+
+function mountHeroPacks(slot, options, ready) {
+  slot.textContent = '正在读取武将包…';
+  loadHeroPacks(request).then(catalog => {
+    if (!slot.isConnected || !dialog.open) return;
+    const picker = heroPackPicker(catalog, options);
+    slot.replaceChildren(picker.node);
+    ready(picker);
+  }).catch(error => {
+    if (!slot.isConnected || !dialog.open) return;
+    const message = document.createElement('p');
+    message.textContent = error.message;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'pack-shortcut';
+    retry.textContent = '重新加载';
+    retry.onclick = () => mountHeroPacks(slot, options, ready);
+    slot.replaceChildren(message, retry);
+  });
 }
 
 async function enterRoom(button, path, data, requestId, nickname) {
@@ -112,8 +128,8 @@ async function enterRoom(button, path, data, requestId, nickname) {
   entering = true;
   prepareMusic();
   prepareCardVoice();
-  const controls = dialog.querySelectorAll('button');
-  for (const control of controls) control.disabled = true;
+  const controls = [...dialog.querySelectorAll('button,input,select')].map(control => [control, control.disabled]);
+  for (const [control] of controls) control.disabled = true;
   const title = button.textContent;
   button.textContent = data.ai ? '正在开局…' : data.mode ? '正在开房…' : '正在入座…';
   const message = content.querySelector('.error');
@@ -136,15 +152,15 @@ async function enterRoom(button, path, data, requestId, nickname) {
     message.textContent = error.message;
   } finally {
     entering = false;
-    for (const control of controls) control.disabled = false;
+    for (const [control, disabled] of controls) control.disabled = disabled;
     button.textContent = title;
   }
 }
 
-function entryForm({hostMode, code = ''} = {}) {
+function entryForm({hostMode, code = '', ai = false} = {}) {
   const mode = modes[hostMode];
   const joining = !mode;
-  const title = joining ? '加入房间' : '创建房间';
+  const title = joining ? '加入房间' : ai ? '对战 AI' : '创建房间';
   let roomField = '';
   if (joining) {
     roomField = '<label>房间号<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="六位数字" required></label>';
@@ -158,24 +174,75 @@ function entryForm({hostMode, code = ''} = {}) {
   modal(`<h2 id="dialog-title">${heading}</h2>${hint ? '<p>' + hint + '</p>' : ''}
     <form id="room-form">${roomField}
       <label>你的昵称<input name="nickname" maxlength="16" autocomplete="nickname" placeholder="选填，默认使用${joining ? '访客' : '房主'}"></label>
+      ${joining ? '' : '<div class="hero-pack-slot"></div>'}
       <p class="error" role="alert"></p>
-      <button class="cta ${joining ? 'secondary' : 'primary'}" type="submit">${title}</button>
+      <button class="cta ${joining ? 'secondary' : 'primary'}" type="submit" ${joining ? '' : 'disabled'}>${ai ? '开始对战' : title}</button>
     </form>`);
   const form = $('#room-form');
   form.elements.nickname.value = safeName();
   if (joining) form.elements.code.value = code;
   (joining && !code ? form.elements.code : form.elements.nickname).focus();
+  const submit = form.querySelector('[type=submit]');
+  let picker;
+  const capacity = () => Number(form.elements.capacity?.value || mode?.seats[0]);
+  if (!joining) {
+    mountHeroPacks(form.querySelector('.hero-pack-slot'), {
+      mode:hostMode, capacity:capacity(), onChange:state => {submit.disabled = !state.valid || entering;},
+    }, value => {picker = value; picker.setCapacity(capacity());});
+    if (form.elements.capacity) form.elements.capacity.onchange = () => picker?.setCapacity(capacity());
+  }
   let lastIntent = '', requestId = '';
   form.onsubmit = (event) => {
     event.preventDefault();
+    if (!joining && !picker?.read().valid) return;
     const roomCode = joining ? form.elements.code.value.trim() : '';
     const nickname = form.elements.nickname.value.trim();
     const name = nickname || (joining ? '访客' : '房主');
     const path = joining ? '/api/rooms/' + roomCode + '/join' : '/api/rooms';
-    const data = joining ? {name} : {name, mode:hostMode, capacity:Number(form.elements.capacity?.value || mode.seats[0])};
+    const data = joining ? {name} : {name, mode:hostMode, capacity:capacity(), heroPacks:picker.read().ids, ...(ai ? {ai:true} : {})};
     const intent = path + JSON.stringify(data);
     if (lastIntent !== intent) { lastIntent = intent; requestId = key(); }
-    return enterRoom(form.querySelector('[type=submit]'), path, data, requestId, nickname);
+    return enterRoom(submit, path, data, requestId, nickname);
+  };
+}
+
+function editHeroPacks() {
+  if (currentView?.status !== 'waiting' || currentView.seat !== 0) return;
+  const view = currentView;
+  modal('<h2 id="dialog-title">选择武将包</h2><p>开局选将从所选包中抽取，人数到齐后锁定。</p><form class="room-pack-editor"><div class="hero-pack-slot"></div><p class="error" role="alert"></p><button type="button" class="pack-shortcut" data-reload hidden>载入最新设置</button><button class="cta primary" type="submit" disabled>保存设置</button></form>');
+  const form = content.querySelector('form');
+  const submit = form.querySelector('[type=submit]');
+  const error = form.querySelector('.error');
+  const reload = form.querySelector('[data-reload]');
+  reload.onclick = editHeroPacks;
+  let picker, saving = false, stale = false;
+  mountHeroPacks(form.querySelector('.hero-pack-slot'), {
+    selected:view.heroPacks, mode:view.mode, capacity:view.capacity, expanded:true,
+    onChange:state => {submit.disabled = !state.valid || saving || stale;},
+  }, value => {picker = value;});
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (saving || !picker?.read().valid) return;
+    if (JSON.stringify(currentView?.heroPacks) !== JSON.stringify(view.heroPacks)) {
+      stale = true;
+      submit.disabled = true;
+      error.textContent = '另一页面已修改武将包，请载入最新设置后再选择。';
+      reload.hidden = false;
+      return;
+    }
+    saving = true;
+    error.textContent = '';
+    const controls = [...form.querySelectorAll('input,button')];
+    controls.forEach(control => {control.disabled = true;});
+    submit.textContent = '正在保存…';
+    const saved = await action({type:'heroPacks', heroPacks:picker.read().ids}, '', message => {error.textContent = message;});
+    saving = false;
+    if (saved) {if (form.isConnected) dialog.close(); notify('武将包已更新');}
+    else {
+      controls.forEach(control => {control.disabled = false;});
+      submit.disabled = !picker.read().valid;
+      submit.textContent = '保存设置';
+    }
   };
 }
 
@@ -206,11 +273,15 @@ function draw(view) {
   }
   const previous = currentView;
   currentView = view;
+  if (view.status !== 'waiting' && dialog.open && content.querySelector('.room-pack-editor')) {
+    dialog.close();
+    if (view.status === 'playing') notify('人数已齐，武将包已锁定。');
+  }
   document.body.classList.toggle('in-battle', !!view.game && view.status !== 'closed');
   $('#lobby').hidden = true;
   $('#table').hidden = false;
   document.title = view.ai ? '三国杀 · ' + modes[view.mode].name + ' · 对战 AI' : '三国杀 · 房间 ' + view.code;
-  renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog}, previous);
+  renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog, packs:editHeroPacks}, previous);
   syncTurnClock($('#table .turn-clock-slot'),view.game,refresh);
   if (view.status !== 'waiting') {
     const game = view.status === 'closed' ? null : view.game;
@@ -251,8 +322,8 @@ async function refresh() {
   } finally { polling = false; }
 }
 
-async function action(payload, nextRoom = '') {
-  if (!session || !currentView || posting) return;
+async function action(payload, nextRoom = '', reportError = notify) {
+  if (!session || !currentView || posting) return false;
   const active = session;
   posting = true;
   try {
@@ -261,15 +332,17 @@ async function action(payload, nextRoom = '') {
     if (active !== session) {
       // A poll may notice the departed guest before its successful POST returns.
       if (nextRoom && !session) entryForm({code:nextRoom});
-      return;
+      return true;
     }
     if (payload.type === 'leave') {
       lobby();
       if (nextRoom) entryForm({code:nextRoom});
     } else draw(view);
+    return true;
   } catch (error) {
-    notify(error.message);
+    reportError(error.message);
     await refresh();
+    return false;
   } finally { posting = false; }
 }
 

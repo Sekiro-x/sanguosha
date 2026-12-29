@@ -5,6 +5,7 @@ import { createDeck } from './decks.mjs';
 import * as cards from './cards.mjs';
 import { HEROES, generalName, activeSkills, useSkill, heroHook, skillAvailableForRole, currentSkills, skillTexts, rulesForHero, rememberInitialSkills, captureInitialSkillState, resetHeroSkills } from './wujiang/index.mjs';
 import { hasSkin } from './wujiang/pifu/index.mjs';
+import { heroPackSettings } from './wujiang/selection.mjs';
 import { setup, onDeath, checkVictory, modeJudge, modeShaBonus, modeDrawBonus } from './modes.mjs';
 
 export const modeSizes = Object.freeze({duel:[2], landlord:[3], identity:[5,8]});
@@ -996,12 +997,13 @@ export function timeoutChoice(g, seat = g.prompt?.seat) {
   return values.find(value => value !== 'back' && value !== 'undo') ?? values[0];
 }
 
-export function createGame(mode='duel', capacity=mode === 'identity' ? 8 : mode === 'landlord' ? 3 : 2) {
+export function createGame(mode='duel', capacity=mode === 'identity' ? 8 : mode === 'landlord' ? 3 : 2, {heroPacks}={}) {
   if (!Object.hasOwn(modeSizes,mode) || !modeSizes[mode].includes(capacity)) throw new Error('模式与人数不匹配');
+  const selected = heroPackSettings(mode,capacity,heroPacks);
   const players = Array.from({length:capacity},(_,seat) => ({
     seat, alive:true, hp:0, maxHp:0, hand:[], equip:[], judges:[], hero:null, skinId:'classic', role:null, linked:false, flipped:false, marks:{}, turnMarks:{}, piles:{}, extraSkills:[], disabledSkills:[]
   }));
-  const g = {mode,players,voiceGameId:randomUUID(),deck:shuffle(createDeck(mode)),discard:[],turn:null,first:null,round:0,phase:phaseNames.setup,
+  const g = {mode,heroPacks:selected.heroPacks,players,voiceGameId:randomUUID(),deck:shuffle(createDeck(mode)),discard:[],turn:null,first:null,round:0,phase:phaseNames.setup,
     started:false,over:false,inPlay:false,winners:[],log:[],prompt:null};
   g.originals = new Map(g.deck.map(card => [card.id,card]));
   const ctx = makeContext(g);

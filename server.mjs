@@ -11,6 +11,7 @@ import { referenceGuide } from './reference.mjs';
 import { getSkin, skinDetails, skinOptions } from './wujiang/pifu/index.mjs';
 import { cardImageKeys, cardImageResolver } from './card-images.mjs';
 import { createAssetResolver } from './wujiang/pifu/assets.mjs';
+import { heroPackCatalog, heroPackSettings, heroPackNames } from './wujiang/selection.mjs';
 
 export { modeSizes };
 
@@ -80,7 +81,10 @@ function roomSettings(body) {
   if (typeof ai !== 'boolean' || (ai && mode !== 'duel' && mode !== 'landlord')) {
     throw new RequestError(400, '仅 1V1 和斗地主支持对战 AI');
   }
-  return { mode, capacity, ai };
+  let selected;
+  try { selected=heroPackSettings(mode,capacity,body.heroPacks); }
+  catch(error) { throw new RequestError(400,error.message); }
+  return { mode, capacity, ai, ...selected };
 }
 
 function requestKey(req) {
@@ -112,6 +116,7 @@ function view(room, seat) {
   }
   return {
     code: room.code, seat, mode: room.mode, capacity: room.capacity, ai: room.ai, names: room.names, status: room.status,
+    heroPacks:[...room.heroPacks], heroPackNames:heroPackNames(room.heroPacks), heroCount:room.heroCount,
     game,
     revision: room.revision, rematch: room.rematch,
   };
@@ -132,7 +137,7 @@ function authenticate(room, token) {
 }
 
 function startGame(room) {
-  room.game = createGame(room.mode, room.capacity);
+  room.game = createGame(room.mode, room.capacity, {heroPacks:room.heroPacks});
   room.status = 'playing';
   room.endRevision = null;
   room.rematch.fill(false);
@@ -152,6 +157,17 @@ function applyAction(room, seat, action, context) {
     throw new RequestError(409, '牌桌状态已更新，请刷新牌桌后重试');
   }
   if (room.status === 'closed') throw new RequestError(409, '房间已关闭');
+  if (action.type === 'heroPacks') {
+    if (seat !== 0) throw new RequestError(403,'只有房主可以设置武将拓展包');
+    if (room.status !== 'waiting') throw new RequestError(409,'对局已开始，不能更改武将拓展包');
+    if (!Array.isArray(action.heroPacks)) throw new RequestError(400,'请选择要使用的武将拓展包');
+    let selected;
+    try { selected=heroPackSettings(room.mode,room.capacity,action.heroPacks); }
+    catch(error) { throw new RequestError(400,error.message); }
+    room.heroPacks=selected.heroPacks;
+    room.heroCount=selected.heroCount;
+    return;
+  }
   if (action.type === 'leave') {
     const canVacate = room.status === 'waiting' && seat !== 0;
     if (action.onlyVacate && !canVacate) {
@@ -370,6 +386,9 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
     if (pathname === '/api/guide' && req.method === 'GET') {
       return json(res, 200, referenceGuide());
     }
+    if (pathname === '/api/hero-packs' && req.method === 'GET') {
+      return json(res, 200, heroPackCatalog());
+    }
     if (pathname === '/api/local-media' && req.method === 'GET') {
       return json(res, 200, localMedia);
     }
@@ -403,11 +422,12 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
     if (pathname === '/api/rooms' && req.method === 'POST') {
       const body = await readObject(req);
       const name = playerName(body.name);
-      const { mode, capacity, ai } = roomSettings(body);
+      const { mode, capacity, ai, heroPacks, heroCount } = roomSettings(body);
       const key = requestKey(req);
       const existing = key && created.get(key);
       if (existing) {
-        if (existing.names[0] !== name || existing.mode !== mode || existing.capacity !== capacity || existing.ai !== ai) {
+        if (existing.names[0] !== name || existing.mode !== mode || existing.capacity !== capacity || existing.ai !== ai ||
+            JSON.stringify(existing.creationHeroPacks)!==JSON.stringify(heroPacks)) {
           throw new RequestError(409, '请求标识已用于其他房间设置');
         }
         return json(res, 200, grant(existing, 0));
@@ -417,7 +437,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       let code;
       do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
       const room = {
-        code, mode, capacity, ai, creationKey: key, joins: new Map(), departures: new Map(),
+        code, mode, capacity, ai, heroPacks, heroCount, creationHeroPacks:[...heroPacks], creationKey: key, joins: new Map(), departures: new Map(),
         names: Array(capacity).fill(null), tokens: Array(capacity).fill(null),
         status: 'waiting', game: null, revision: 0, endRevision: null, rematch: Array(capacity).fill(false),
         skinRevisions: Array(capacity).fill(0), timer: null, hasTimedOut: false,
