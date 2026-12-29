@@ -250,7 +250,6 @@ button.fighter-banner:is(:hover,:focus-visible) {
 }
 
 /* Cards resolved on the central play area */
-.desk-center {max-width:100%;display:grid;place-items:center}
 .public-plays {display:flex;align-items:center;justify-content:center;gap:clamp(4px,2cqw,20px);max-width:100%}
 .public-play {display:grid;justify-items:center;min-width:0;gap:6px;margin:0;--battle-public-card-width:min(24cqw,45cqh,98px)}
 .public-play.latest {--battle-public-card-width:min(29cqw,52cqh,112px)}
@@ -263,16 +262,10 @@ button.fighter-banner:is(:hover,:focus-visible) {
 }
 .public-play figcaption span {min-width:0;overflow:hidden;text-overflow:ellipsis}
 .public-play figcaption b {flex:none;color:#f3c981;font-weight:500}
-.stock {display:grid;place-items:center;gap:12px;max-width:100%}
-.stock-back {
-  display:grid;place-items:center;position:relative;isolation:isolate;width:min(42cqh,35cqw,82px);aspect-ratio:.68;
-  transform:rotate(-6deg);background:repeating-linear-gradient(45deg,transparent 0 5px,#e8c79916 6px 7px),repeating-linear-gradient(-45deg,transparent 0 5px,#e8c79916 6px 7px),#172b3b;
-  border:4px double #d7b26f;border-radius:4px;color:#ffdf9b;box-shadow:2px 2px #e1cfac,3px 3px #4e4937,5px 5px #b9ad8f,7px 7px 7px #020a14a1;
-  font:700 min(23cqh,21cqw,44px)/1 var(--serif);text-shadow:0 1px 4px #050b10;
+.setup-idle {
+  padding:.2em 1em;color:#f5dfb6;background:#0c1927db;border-block:1px solid #b09c6f88;
+  font:700 clamp(1.4rem,4vw,2.7rem)/1.4 var(--serif);letter-spacing:.1em;
 }
-.stock-back::before {content:'';position:absolute;z-index:-1;inset:21% 6%;border-radius:50%;border:3px double #e4bf7a;background:radial-gradient(#9c3925,#57221c)}
-.stock-label,.setup-idle {padding:2px 12px;color:#f5dfb6;background:#0c1927db;border-block:1px solid #b09c6f88;font:600 .86rem/1.5 var(--serif)}
-.setup-idle {padding:.2em 1em;font:700 clamp(1.4rem,4vw,2.7rem)/1.4 var(--serif);letter-spacing:.1em}
 
 /* Actions stay close to the cards, including multi-use choices. */
 .command-bar {
@@ -555,13 +548,11 @@ button.fighter-banner:is(:hover,:focus-visible) {
 }
 @container board (max-height:530px) and (max-width:730px) and (min-aspect-ratio:5/4) {
   .hand-dock {grid-template-columns:minmax(0,1fr) 76px auto}
-  .battle-header:has(.phase-track) .deck-counts {display:none}
-  .phase-track {margin-inline:auto}
   .phase-track span:not(.current) {display:none}
   .command-bar:has(.selection-option) .command-state h2 {font-size:.82rem}
   .selection-option {padding-inline:5px}
 }
-/* 横屏空间紧张时把牌堆放在两组对手之间，较高的多人桌单独留一行给桌面牌。 */
+/* 横屏空间紧张时在两组对手之间展示出牌，较高的多人桌单独留一行给桌面牌。 */
 @container board (max-height:470px) and (min-aspect-ratio:5/4) {
   .battlefield[data-seats] {display:flex;flex-flow:row-reverse wrap}
   .opponent-slot {flex:1}
@@ -704,7 +695,6 @@ button.fighter-equip-row[aria-pressed=true] {
   .public-play {gap:3px}
   .public-play figcaption {display:grid;justify-items:center;gap:0;max-width:var(--battle-public-card-width);padding:1px 2px;font-size:.61rem;line-height:1.25}
   .public-play figcaption span {max-width:100%}
-  .stock-label {padding-inline:5px;font-size:.67rem}
 }
 @container (max-width:205px) {
   .public-play:not(.latest) {display:none}
@@ -714,11 +704,6 @@ button.fighter-equip-row[aria-pressed=true] {
   .public-play {gap:3px;--battle-public-card-width:min(24cqw,42cqh)}
   .public-play.latest {--battle-public-card-width:min(29cqw,46cqh)}
   .public-play figcaption {font-size:10px;line-height:1.2;padding:1px 2px;max-width:86px}
-  .stock {gap:6px}
-  .stock-label {font-size:.65rem;padding:0 6px}
-}
-@container (max-height:65px) {
-  .stock {display:flex;align-items:center}
 }
 @container (max-height:65px) and (min-width:330px) {
   .public-play {display:flex;align-items:center}

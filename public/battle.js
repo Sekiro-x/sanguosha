@@ -338,18 +338,8 @@ function createInspector(view, send) {
   return {dialog,open};
 }
 
-function deskCenter(view) {
-  const {game} = view;
-  const zone = el('div','desk-center');
-  const cards = (game.recent || []).slice(0,3).reverse();
-  if (!cards.length) {
-    const stock = el('div','stock');
-    const back = el('span','stock-back','杀');
-    back.setAttribute('aria-hidden','true');
-    stock.append(back,el('span','stock-label','摸牌堆 · ' + game.deckCount));
-    zone.append(stock);
-    return zone;
-  }
+function recentPlays(view) {
+  const cards = view.game.recent.slice(0,3).reverse();
   const recent = el('div','public-plays');
   recent.setAttribute('aria-label','最近结算的牌');
   for (const [i, card] of cards.entries()) {
@@ -359,8 +349,7 @@ function deskCenter(view) {
     figure.append(publicCardFace(card),caption);
     recent.append(figure);
   }
-  zone.append(recent);
-  return zone;
+  return recent;
 }
 
 // A skill cost or discard is one decision. The click order is also the card order.
@@ -709,11 +698,10 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
     }
     const center = el('div','center-space');
     if (view.status === 'over') center.append(resultPanel(view,send));
-    else if (game.round) center.append(deskCenter(view));
-    else {
+    else if (!game.round) {
       const setupLabel = game.setupStage === 'kingdom' ? '选择势力' : '准备开局';
       center.append(el('strong','setup-idle',setupLabel));
-    }
+    } else if (game.recent?.length) center.append(recentPlays(view));
     field.append(center);
     container.append(field,commandBar(view,commands,byTarget.size > 0,inspector.open,send,selection),
       handDock(view,byCard,skills,selection,send,inspector.open));
