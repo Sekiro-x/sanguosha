@@ -74,9 +74,6 @@ dialog::backdrop{background:#060b0acc;backdrop-filter:blur(4px)}
 .dialog-wrap .cta{margin-top:18px}
 .dialog-wrap .error{color:#ffc0ad;margin:10px 0 0;min-height:0}
 .dialog-wrap .dialog-actions{display:flex;gap:10px}
-#dialog-content:has(#play-ai) h2{margin-bottom:0}
-#play-ai{margin-top:10px;border:1px solid #a58a59;background:linear-gradient(100deg,#493a22,#3c301f);color:#f4daa6}
-#play-ai + .error:empty{display:none}
 #notice{position:fixed;z-index:6;bottom:22px;left:50%;transform:translateX(-50%);max-width:calc(100% - 28px);min-width:min(220px,calc(100% - 28px));text-align:center;padding:10px 20px;border:1px solid #8f825e;background:#26332c;color:#fff1d0;border-radius:3px;box-shadow:0 6px 30px #0007}
 @media(max-width:600px){.dialog-wrap{padding:25px 20px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

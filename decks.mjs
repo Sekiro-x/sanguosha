@@ -64,14 +64,6 @@ const militaryDeck = {
   ],
 };
 
-// The duel deck keeps all three ♦5 cards and removes one card at every other suit/rank.
-const duelCuts = {
-  spade:   ['shandian', 'tengjia', 'shunshou', 'guohe', 'jueying', 'lebu', 'nanman', 'sha', 'sha', 'sha', 'tiesuo', 'tiesuo', 'dayuan'],
-  club:    ['zhuge', 'bagua', 'sha', 'bingliang', 'sha', 'sha', 'nanman', 'sha', 'sha', 'sha', 'sha', 'jiedao', 'tiesuo'],
-  heart:   ['taoyuan', 'shan', 'wugu', 'wugu', 'chitu', 'tao', 'fireSha', 'wuzhong', 'tao', 'sha', 'shan', 'shandian', 'zhuahuang'],
-  diamond: ['juedou', 'shan', 'tao', 'shan', null, 'shan', 'shan', 'shan', 'jiu', 'shan', 'shan', 'fangtian', 'hualiu'],
-};
-
 function physicalCard(face, suit, rank) {
   if (face === 'fireSha' || face === 'thunderSha') {
     return { id: randomUUID(), kind: 'sha', rank, suit, nature: face === 'fireSha' ? 'fire' : 'thunder' };
@@ -79,8 +71,8 @@ function physicalCard(face, suit, rank) {
   return { id: randomUUID(), kind: face, rank, suit };
 }
 
-export function createDeck(mode) {
-  if (!['identity', 'landlord', 'duel'].includes(mode)) {
+export function createDeck(mode = 'identity') {
+  if (mode !== 'identity') {
     throw new Error('未知牌堆模式。');
   }
 
@@ -88,12 +80,6 @@ export function createDeck(mode) {
   for (const [suit, ranks] of Object.entries(militaryDeck)) {
     for (const [index, faces] of ranks.entries()) {
       const cards = faces.split(' ');
-      const excludedFace = mode === 'duel' ? duelCuts[suit][index] : null;
-      if (excludedFace !== null) {
-        const cut = cards.indexOf(excludedFace);
-        if (cut === -1) throw new Error('1V1 牌堆移除清单与军争牌表不一致。');
-        cards.splice(cut, 1);
-      }
       for (const face of cards) {
         deck.push(physicalCard(face, suit, index + 1));
       }

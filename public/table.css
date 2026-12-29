@@ -35,6 +35,8 @@
 .sgt-wait-roster { padding: clamp(1.2rem,3vw,2.2rem); background: #1d2923; border-left: 1px solid var(--line); }
 .sgt-wait-roster h3 { font-size: 1.25rem; }
 .sgt-seat-list { list-style: none; padding: .6rem 0; }
+.sgt-wait-controls {display:grid;gap:10px;margin-top:10px}
+.sgt-root[aria-busy=true] .sgt-wait-controls button {pointer-events:none;opacity:.55}
 .sgt-seat-list li { display: flex; align-items: center; gap: .7rem; min-height: 43px; padding: .45rem 0; border-bottom: 1px solid #414a3c; overflow-wrap: anywhere; }
 .sgt-vacant { color: #a5ad9d; }
 .sgt-seat-number { display: inline-grid; place-items: center; width: 2rem; min-height: 2rem; flex: none; border: 1px solid #827250; background: #303a2c; color: #e3ca93; font: 600 1.02rem/1 Georgia,serif; }
@@ -44,6 +46,10 @@
 .sgt-result-actions,.sgt-result>.sgt-button { margin-top: .9rem; }
 .sgt-error { color: #ffb49d; padding: .6rem 0; }
 .sgt-error:empty { display: none; }
+@media (min-width:900px) {
+  .sgt-seat-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+  .sgt-seat-list li {min-width:0;flex-wrap:wrap;gap:6px}
+}
 @media (max-width:550px) {
   .sgt-wait { grid-template-columns: 1fr; }
   .sgt-wait-roster { border-left: 0; border-top: 1px solid var(--line); }
@@ -71,6 +77,7 @@
   }
   .sgt-wait-roster h3 { font-size: 1.1rem; }
   .sgt-seat-list { padding: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .sgt-wait-controls {margin-top:0;gap:4px}
   .sgt-seat-list li { min-height: clamp(34px,10dvh,46px); padding: 3px 0; line-height: 1.35; }
   .sgt-seat-number { width: 1.5rem; min-height: 1.5rem; font-size: .9rem; }
 }

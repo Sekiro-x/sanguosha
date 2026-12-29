@@ -8,7 +8,6 @@ import { skinPicker } from './skin-picker.js';
 import { battleCard, publicCardFace } from './battle-cards.js';
 import { cardArtKey } from './card-art.js';
 
-const modeNames = { duel: '1V1', landlord: '斗地主', identity: '身份场' };
 const suits = { spade: '♠', heart: '♥', club: '♣', diamond: '♦' };
 const ranks = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
 const equipmentSlots = {weapon:'武器', armor:'防具', defhorse:'防御马', offhorse:'进攻马', treasure:'宝物'};
@@ -182,7 +181,7 @@ function header(view, hooks, inspect) {
   const {game} = view;
   const bar = el('header', 'battle-header');
   const brand = el('div', 'battle-brand');
-  brand.append(el('b', 'battle-seal', '杀'), el('h1','',modeNames[view.mode]), el('span','capacity', view.capacity + '人桌'));
+  brand.append(el('b', 'battle-seal', '杀'), el('h1','','身份场'), el('span','capacity', game.players.length + '人桌'));
   const buttons = el('div', 'battle-tools');
   const counts = el('div', 'deck-counts');
   counts.append(icon('cards'), el('span','','牌堆 ' + game.deckCount), el('span','','弃牌 ' + game.discardCount));
@@ -195,7 +194,7 @@ function header(view, hooks, inspect) {
     buttons.append(voice);
   }
   buttons.append(toolButton('战报','scroll',()=>inspect('log')), toolButton('规则','book',hooks.rules), toolButton('离开','door',hooks.leave));
-  brand.append(el('span','room-no',view.ai ? '对战 AI' : '房间 ' + view.code));
+  brand.append(el('span','room-no','房间 ' + view.code));
   bar.append(brand);
   if (game.round && !game.draft) {
     const phaseTrack = el('div','phase-track');
@@ -706,6 +705,7 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
       const seat = seatOrder[(ownIndex + offset) % seatOrder.length];
       const slot = el('div','opponent-slot');
       slot.style.gridArea = 's' + offset;
+      if (offset * 2 >= seatOrder.length) slot.classList.add('left-half');
       slot.append(fighter(view,game.players[seat],selection,inspector.open));
       field.append(slot);
     }
@@ -713,7 +713,7 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
     if (view.status === 'over') center.append(resultPanel(view,send));
     else if (game.round) center.append(deskCenter(view));
     else {
-      const setupLabel = game.setupStage === 'bid' ? '竞叫地主' : game.setupStage === 'kingdom' ? '选择势力' : '准备开局';
+      const setupLabel = game.setupStage === 'kingdom' ? '选择势力' : '准备开局';
       center.append(el('strong','setup-idle',setupLabel));
     }
     field.append(center);

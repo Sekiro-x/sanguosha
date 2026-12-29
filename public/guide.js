@@ -3,21 +3,12 @@ import {renderDeck} from './guide-deck.js';
 import {publicCardFace} from './battle-cards.js';
 import {galleryClassicId, portraitImage} from './local-media.js';
 
-const modes = {identity:'身份场', landlord:'斗地主', duel:'1V1'};
-const rules = {
-  identity:[
-    '主公先从五名候选中选一名，立即亮将。其余玩家看到主公的武将后，同时从各自的三名候选中选一名。全员确认后一起亮将，其他玩家的身份仍然保密。',
-    '支持五人或八人。主忠消灭所有反贼和内奸获胜。主公阵亡时，若只剩内奸则内奸独胜，否则反贼阵营获胜。击败反贼摸三张。主公误杀忠臣，弃掉所有手牌和装备。'
-  ],
-  landlord:[
-    '三人叫分确定地主。地主先从五名候选中选一名，立即亮将。两名农民看到地主的武将后，同时从各自的三名候选中选一名，双方确认后一起亮将。',
-    '地主先行动，一人对抗两名农民，阵营共同胜负。地主体力上限加一。飞扬可弃两张手牌清空自己的判定区。跋扈使地主本回合摸牌阶段多摸一张、出牌阶段可多用一张杀。'
-  ],
-  duel:[
-    '双方同时盲选，各自从三名候选中选一名。先确认的一方等待对手，双方都确认后才同时亮将。',
-    '一号位忠臣先行，二号位反贼后行，击败对手即胜。先手首回合的摸牌阶段少摸一张。'
-  ]
-};
+const rules = [
+  '房间最多十人，至少四人入座后由房主开始，以实际入座人数分配身份。只有主公公开身份，主公从随机座位中产生，并从主公开始行动。',
+  '主公先从五名候选中选一名，立即亮将。其余玩家看到主公的武将后，同时选将：四至九人局三选一，十人局二选一，全员确认后一起亮将。候选只从房主选定的武将包中抽取。四人局主公不额外增加体力；五至十人局，主公体力和上限各加一。',
+  '主公与忠臣消灭所有反贼和内奸获胜。主公阵亡时，若只剩一名内奸，该内奸独自获胜；否则反贼阵营获胜。十人局两名内奸各自为战，不能共同获胜。击败反贼摸三张牌；主公误杀忠臣，弃置所有手牌和装备。',
+  '使用军争牌堆，每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段。体力降到零或更低时，从当前回合角色开始依次求桃。'
+];
 
 const titles = {home:'图鉴', heroes:'武将', deck:'牌表', rules:'玩法规则'};
 let reference;
@@ -58,7 +49,6 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
   const back = shell.querySelector('.guide-back');
   const pageArea = shell.querySelector('.guide-page');
   const dialog = host.closest('dialog');
-  let mode = activeMode;
   let stopAudio;
   function cleanup() {
     stopAudio?.();
@@ -134,9 +124,8 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
     function display() {
       body.scrollTop = 0;
       if (page === 'rules') {
-        const common = '每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段。体力降到零或更低时，从当前回合角色开始依次求桃。';
-        const headings = ['选将','对局与胜负','回合流程'];
-        body.replaceChildren(...[...rules[mode],common].map((text,index) => {
+        const headings = ['人数与身份','选将与体力','对局与胜负','回合流程'];
+        body.replaceChildren(...rules.map((text,index) => {
           const section = document.createElement('section');
           const title = document.createElement('h3');
           title.textContent = headings[index];
@@ -145,8 +134,24 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
           section.append(title,paragraph);
           return section;
         }));
+        const table = document.createElement('table');
+        table.className = 'identity-role-table';
+        const caption = table.createCaption();
+        caption.textContent = '身份配置';
+        const header = table.createTHead().insertRow();
+        const roles = ['主公','忠臣','反贼','内奸'];
+        for (const text of ['人数',...roles]) {
+          const cell = document.createElement('th');
+          cell.scope = 'col'; cell.textContent = text; header.append(cell);
+        }
+        const rows = table.createTBody();
+        for (const [count, identities] of Object.entries(data.identityRoles)) {
+          const row = rows.insertRow();
+          for (const value of [count,...roles.map(role => identities.filter(item => item === role).length)]) row.insertCell().textContent = value;
+        }
+        body.querySelector('section').append(table);
       } else if (data && page === 'deck') {
-        renderDeck(body,data.decks[mode]);
+        renderDeck(body,data.decks.identity);
       } else if (data) {
         renderHeroes(filters,body,data.heroes,openHero);
       }
@@ -154,25 +159,9 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
 
     if (page !== 'heroes') {
       filters.className = 'guide-mode-bar';
-      const modeGroup = document.createElement('div');
-      modeGroup.className = 'guide-modes';
-      modeGroup.setAttribute('role','group');
-      modeGroup.setAttribute('aria-label','玩法');
-      filters.append(modeGroup);
-      for (const [id,name] of Object.entries(modes)) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = name;
-        button.dataset.mode = id;
-        button.setAttribute('aria-pressed',String(id === mode));
-        button.onclick = () => {
-          if (mode === id) return;
-          mode = id;
-          for (const item of modeGroup.children) item.setAttribute('aria-pressed',String(item === button));
-          display();
-        };
-        modeGroup.append(button);
-      }
+      const label = document.createElement('span');
+      label.textContent = '身份场 · 4—10 人';
+      filters.append(label);
       if (page === 'deck') {
         const rulesButton = document.createElement('button');
         rulesButton.type = 'button';
@@ -181,11 +170,6 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
         rulesButton.onclick = () => navigate('rules','deck');
         filters.append(rulesButton);
       }
-    }
-
-    if (page === 'rules') {
-      display();
-      return;
     }
 
     async function load() {

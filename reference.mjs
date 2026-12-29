@@ -3,12 +3,13 @@
 import { createDeck } from './decks.mjs';
 import { cardInfo } from './cards.mjs';
 import { heroGuide } from './wujiang/guide.mjs';
+import { identityRoles } from './modes.mjs';
 
 let guide;
 export function referenceGuide() {
   if (guide) return guide;
   const decks = {};
-  for (const mode of ['identity','landlord','duel']) {
+  for (const mode of ['identity']) {
     const deck = createDeck(mode);
     const groups = new Map();
     for (const card of deck) {
@@ -20,6 +21,6 @@ export function referenceGuide() {
     }
     decks[mode] = {total:deck.length, cards:[...groups.values()]};
   }
-  guide = {decks, heroes:heroGuide()};
+  guide = {decks, identityRoles, heroes:heroGuide()};
   return guide;
 }

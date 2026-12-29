@@ -263,6 +263,9 @@
 .guide-shell :is(button, select, input, a):focus-visible {outline: 2px solid #f4cb83; outline-offset: 1px}
 .guide-shell [aria-pressed="false"]:hover {border-color: #b49761}
 .guide-shell[data-page="rules"] #guide-body section {border-top: 1px solid var(--guide-line); padding: .7rem 0}
+.identity-role-table {width:100%;border-collapse:collapse;margin-top:12px;text-align:center;font-size:.9rem}
+.identity-role-table caption {text-align:left;color:var(--guide-gold);padding-bottom:6px}
+.identity-role-table :is(th,td) {padding:5px 8px;border:1px solid var(--guide-line)}
 .guide-shell[data-page="rules"] #guide-body h3 {color: #f6cf88; font: 600 1.14rem/1.8 var(--serif)}
 .guide-shell[data-page="rules"] #guide-body p {color: #e1ddd0; line-height: 1.75}
 

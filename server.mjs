@@ -6,7 +6,6 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGame, gameView, act, modeSizes, decisionTimeoutMs, pendingHeroSeats, pendingDecisionSeats, timeoutChoice } from './game.mjs';
-import { chooseAI } from './ai.mjs';
 import { referenceGuide } from './reference.mjs';
 import { getSkin, skinDetails, skinOptions } from './wujiang/pifu/index.mjs';
 import { cardImageKeys, cardImageResolver } from './card-images.mjs';
@@ -15,6 +14,8 @@ import { heroPackCatalog, heroPackSettings, heroPackNames } from './wujiang/sele
 
 export { modeSizes };
 
+const minimumPlayers = modeSizes.identity[0];
+const maximumPlayers = modeSizes.identity.at(-1);
 const publicDirectory = fileURLToPath(new URL('./public/', import.meta.url));
 const roomLifetime = 24 * 60 * 60 * 1000;
 const contentTypes = {
@@ -68,23 +69,19 @@ function playerName(value) {
 }
 
 function roomSettings(body) {
-  const mode = body.mode === undefined ? 'duel' : body.mode;
-  if (typeof mode !== 'string' || !Object.hasOwn(modeSizes, mode)) {
-    throw new RequestError(400, '请选择身份场、斗地主或 1V1');
+  if (body.mode !== undefined && body.mode !== 'identity') {
+    throw new RequestError(400, '当前仅开放身份场');
   }
-  const sizes = modeSizes[mode];
-  const capacity = body.capacity === undefined ? sizes[sizes.length - 1] : body.capacity;
-  if (!sizes.includes(capacity)) {
-    throw new RequestError(400, '该模式支持的人数为 ' + sizes.join(' 或 ') + ' 人');
+  if (body.capacity !== undefined && body.capacity !== maximumPlayers) {
+    throw new RequestError(400, '房间最多容纳10人，开局人数由实际入座玩家数确定，无需预选人数');
   }
-  const ai = body.ai === undefined ? false : body.ai;
-  if (typeof ai !== 'boolean' || (ai && mode !== 'duel' && mode !== 'landlord')) {
-    throw new RequestError(400, '仅 1V1 和斗地主支持对战 AI');
+  if (body.ai !== undefined && body.ai !== false) {
+    throw new RequestError(400, '身份场暂不开放对战 AI，请邀请玩家加入');
   }
   let selected;
-  try { selected=heroPackSettings(mode,capacity,body.heroPacks); }
+  try { selected=heroPackSettings('identity',minimumPlayers,body.heroPacks); }
   catch(error) { throw new RequestError(400,error.message); }
-  return { mode, capacity, ai, ...selected };
+  return { mode:'identity', capacity:maximumPlayers, ai:false, ...selected };
 }
 
 function requestKey(req) {
@@ -114,8 +111,12 @@ function view(room, seat) {
     game.timer = timer ? { id: timer.id, seat: timer.seat, deadline: timer.deadline, durationMs: timer.durationMs } : null;
     game.serverNow = Date.now();
   }
+  const playerCount = room.tokens.filter(Boolean).length;
+  const startError = room.status === 'waiting' ? startProblem(room,playerCount) : null;
   return {
     code: room.code, seat, mode: room.mode, capacity: room.capacity, ai: room.ai, names: room.names, status: room.status,
+    playerCount, minPlayers:minimumPlayers, maxPlayers:maximumPlayers,
+    canStart:room.status === 'waiting' && seat === 0 && !startError, startError,
     heroPacks:[...room.heroPacks], heroPackNames:heroPackNames(room.heroPacks), heroCount:room.heroCount,
     game,
     revision: room.revision, rematch: room.rematch,
@@ -136,13 +137,36 @@ function authenticate(room, token) {
   return seat;
 }
 
+function startProblem(room, playerCount) {
+  if (playerCount < minimumPlayers) return '身份场至少需要4名玩家，当前有'+playerCount+'人';
+  if (playerCount > maximumPlayers) return '身份场最多支持10名玩家';
+  try { heroPackSettings(room.mode,playerCount,room.heroPacks); }
+  catch(error) { return error.message; }
+  return null;
+}
+
 function startGame(room) {
-  room.game = createGame(room.mode, room.capacity, {heroPacks:room.heroPacks});
+  const seats = room.tokens.flatMap((token,seat)=>token ? [seat] : []);
+  const problem = startProblem(room,seats.length);
+  if (problem) throw new RequestError(409,problem);
+  let game;
+  try { game = createGame(room.mode,seats.length,{heroPacks:room.heroPacks}); }
+  catch(error) { throw new RequestError(400,error.message); }
+  // Keep each seat's credentials and idempotency history together when empty
+  // waiting-room seats disappear. The host remains at seat 0.
+  room.names = seats.map(seat=>room.names[seat]);
+  room.tokens = seats.map(seat=>room.tokens[seat]);
+  room.requests = seats.map(seat=>room.requests[seat]);
+  room.capacity = seats.length;
+  for (const joined of room.joins.values()) {
+    const seat = room.tokens.indexOf(joined.token);
+    if (seat >= 0) joined.seat = seat;
+  }
+  room.game = game;
   room.status = 'playing';
   room.endRevision = null;
-  room.rematch.fill(false);
-  room.skinRevisions.fill(0);
-  if (room.ai) room.aiMemory = room.names.map(() => ({}));
+  room.rematch = Array(room.capacity).fill(false);
+  room.skinRevisions = Array(room.capacity).fill(0);
 }
 
 function applyAction(room, seat, action, context) {
@@ -157,12 +181,18 @@ function applyAction(room, seat, action, context) {
     throw new RequestError(409, '牌桌状态已更新，请刷新牌桌后重试');
   }
   if (room.status === 'closed') throw new RequestError(409, '房间已关闭');
+  if (action.type === 'start') {
+    if (seat !== 0) throw new RequestError(403,'只有房主可以开始游戏');
+    if (room.status !== 'waiting') throw new RequestError(409,'对局已经开始或结束，不能重复开局');
+    startGame(room);
+    return;
+  }
   if (action.type === 'heroPacks') {
     if (seat !== 0) throw new RequestError(403,'只有房主可以设置武将拓展包');
     if (room.status !== 'waiting') throw new RequestError(409,'对局已开始，不能更改武将拓展包');
     if (!Array.isArray(action.heroPacks)) throw new RequestError(400,'请选择要使用的武将拓展包');
     let selected;
-    try { selected=heroPackSettings(room.mode,room.capacity,action.heroPacks); }
+    try { selected=heroPackSettings(room.mode,minimumPlayers,action.heroPacks); }
     catch(error) { throw new RequestError(400,error.message); }
     room.heroPacks=selected.heroPacks;
     room.heroCount=selected.heroCount;
@@ -207,45 +237,23 @@ function applyAction(room, seat, action, context) {
   if (room.game.over) {
     room.status = 'over';
     room.endRevision = room.revision + 1;
-    if (room.ai) room.rematch.fill(true, 1);
   }
 }
 
 function clearDecisionTimer(room) {
   if (!room.timer) return;
   clearTimeout(room.timer.handle);
-  clearTimeout(room.timer.aiHandle);
   room.timer = null;
-}
-
-// Only seat 0 is human in a solo room. A simultaneous draft can still need
-// an AI choice while the human is deciding, on the same shared deadline.
-function scheduleAI(room, timer) {
-  if (!room.ai || timer.aiHandle || timer.expired) return;
-  const seat = timer.seat ?? pendingDecisionSeats(room.game).find(i => i > 0);
-  if (!seat) return;
-  timer.aiHandle = setTimeout(() => {
-    timer.aiHandle = null;
-    if (room.timer !== timer || timer.expired) return;
-    if (Date.now() >= timer.deadline) return advanceExpiredDecision(room, Date.now());
-    try {
-      const action = chooseAI(gameView(room.game, seat), room.aiMemory[seat]);
-      commitAction(room, seat, action);
-    } catch (error) {
-      console.error('房间 ' + room.code + ' 的 AI 操作失败', error);
-      // Keep the normal deadline and automatic resolution as a last resort.
-    }
-  }, 650).unref();
 }
 
 function syncDecisionTimer(room) {
   const prompt = room.status === 'playing' ? room.game.prompt : null;
   const current = room.timer;
-  if (prompt && current?.prompt === prompt) return scheduleAI(room, current);
+  if (prompt && current?.prompt === prompt) return;
   if (prompt?.clockGroup && current?.prompt.clockGroup === prompt.clockGroup) {
     current.prompt = prompt;
     current.startRevision = room.revision;
-    return scheduleAI(room, current);
+    return;
   }
   clearDecisionTimer(room);
   if (!prompt) return;
@@ -256,7 +264,6 @@ function syncDecisionTimer(room) {
   };
   room.timer = timer;
   scheduleDecisionTimer(room, timer, durationMs);
-  scheduleAI(room, timer);
 }
 
 function scheduleDecisionTimer(room, timer, delay) {
@@ -426,7 +433,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       const key = requestKey(req);
       const existing = key && created.get(key);
       if (existing) {
-        if (existing.names[0] !== name || existing.mode !== mode || existing.capacity !== capacity || existing.ai !== ai ||
+        if (existing.names[0] !== name || existing.mode !== mode || existing.ai !== ai ||
             JSON.stringify(existing.creationHeroPacks)!==JSON.stringify(heroPacks)) {
           throw new RequestError(409, '请求标识已用于其他房间设置');
         }
@@ -445,11 +452,6 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       };
       room.names[0] = name;
       room.tokens[0] = randomBytes(32).toString('base64url');
-      if (ai) {
-        for (let i = 1; i < capacity; i++) room.names[i] = 'AI ' + i;
-        startGame(room);
-        syncDecisionTimer(room);
-      }
       rooms.set(code, room);
       if (key) created.set(key, room);
       return json(res, 201, grant(room, 0));
@@ -471,16 +473,14 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
         if (room.tokens[joined.seat] !== joined.token) throw new RequestError(409, '此前的座位已退出，请重新加入');
         return json(res, 200, grant(room, joined.seat));
       }
-      if (room.status !== 'waiting') throw new RequestError(409, '房间已满或已关闭');
+      if (room.status !== 'waiting') throw new RequestError(409, '对局已开始或房间已关闭，不能加入');
+      if (room.tokens.every(Boolean)) throw new RequestError(409, '房间已满，最多容纳10名玩家');
       const seat = body.seat === undefined ? room.tokens.indexOf(null) : body.seat;
       if (!Number.isInteger(seat) || seat < 1 || seat >= room.capacity) {
         throw new RequestError(400, '请选择房间内的空闲客席');
       }
       if (room.tokens[seat]) throw new RequestError(409, '这个座位已有人加入');
       const token = randomBytes(32).toString('base64url');
-      if (room.tokens.every((value, i) => value || i === seat)) {
-        startGame(room);
-      }
       room.names[seat] = name;
       room.tokens[seat] = token;
       if (key) room.joins.set(key, { name, seat, token, requestedSeat: body.seat });

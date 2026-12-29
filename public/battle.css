@@ -84,16 +84,19 @@
 /* The seat cells take the available space after the command strip and hand have been measured. */
 .battlefield:not(.drafting) {
   display:grid;position:relative;isolation:isolate;align-items:stretch;
-  grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(var(--columns,5),minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
   gap:clamp(6px,1.6cqh,18px) 10px;min-width:0;min-height:0;
   padding:clamp(10px,2.3cqh,30px) clamp(12px,3.1vw,74px) 6px;
 }
 .battlefield.drafting {position:relative;min-height:0;min-width:0}
-.battlefield[data-seats="8"] {grid-template-areas:"s6 s5 s4 s3 s2" "s7 desk desk desk s1"}
+/* 从自己的下家 s1 起，按座次从右往左排列。 */
+.battlefield[data-seats="4"] {grid-template-areas:". . s2 . ." "s3 desk desk desk s1"}
 .battlefield[data-seats="5"] {grid-template-areas:". s3 . s2 ." "s4 desk desk desk s1"}
-.battlefield[data-seats="3"] {grid-template-areas:". s2 . s1 ." "desk desk desk desk desk"}
-.battlefield[data-seats="2"] {grid-template-areas:". . s1 . ." "desk desk desk desk desk"}
-.battlefield:is([data-seats="2"],[data-seats="3"]) {grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
+.battlefield[data-seats="6"] {grid-template-areas:". s4 s3 s2 ." "s5 desk desk desk s1"}
+.battlefield[data-seats="7"] {--columns:6;grid-template-areas:". s5 s4 s3 s2 ." "s6 desk desk desk desk s1"}
+.battlefield[data-seats="8"] {grid-template-areas:"s6 s5 s4 s3 s2" "s7 desk desk desk s1"}
+.battlefield[data-seats="9"] {--columns:6;grid-template-areas:"s7 s6 s5 s4 s3 s2" "s8 desk desk desk desk s1"}
+.battlefield[data-seats="10"] {--columns:7;grid-template-areas:"s8 s7 s6 s5 s4 s3 s2" "s9 desk desk desk desk desk s1"}
 .opponent-slot,.center-space {display:grid;min-width:0;min-height:0;place-items:center;container-type:size}
 .opponent-slot>.fighter {width:min(94cqw,76cqh,226px)}
 .center-space {grid-area:desk}
@@ -178,9 +181,9 @@
 .fighter-name.long-name {font-size:11.5cqw;letter-spacing:0}
 .fighter-name .name-prefix {text-combine-upright:all;font-family:Georgia,var(--serif)}
 /* 选将身份牌和对局角标共用身份色。 */
-.battle-view :is([data-role="主公"],[data-role="地主"]) {--role:#b31e18}
-.battle-view :is([data-role="忠臣"],[data-role="先手"]) {--role:#af5100}
-.battle-view :is([data-role="反贼"],[data-role="农民"],[data-role="后手"]) {--role:#127039}
+.battle-view [data-role="主公"] {--role:#b31e18}
+.battle-view [data-role="忠臣"] {--role:#af5100}
+.battle-view [data-role="反贼"] {--role:#127039}
 .battle-view [data-role="内奸"] {--role:#204fab}
 .role-badge {
   top:2%;right:2%;display:grid;place-items:center;width:1.55em;height:1.55em;
@@ -379,7 +382,7 @@
 
 /* Post-game and inspection panels */
 .center-space .sgt-result {
-  width:min(100%,460px);max-height:100cqh;overflow:auto;padding:clamp(8px,1.8vw,24px);
+  width:min(100%,460px);max-height:100cqh;overflow:auto;margin:0;padding:clamp(8px,1.8vw,24px);
   text-align:center;background:linear-gradient(140deg,#1c3043f5,#0b151fef);
   border:1px solid var(--foil);box-shadow:inset 0 0 0 3px #091422,inset 0 0 0 4px #aa845991;
 }
@@ -457,13 +460,6 @@
   .phase-track {position:static;order:1;transform:none;width:100%;height:25px;justify-content:center;border-top:1px solid #beab852b}
   .phase-track span {padding-inline:clamp(5px,1.8vw,12px)}
   .battlefield:not(.drafting) {padding:12px 9px 4px;gap:9px 5px}
-  .battlefield[data-seats="2"] {grid-template-columns:1fr 2fr 1fr;grid-template-areas:". s1 ." "desk desk desk"}
-  .battlefield[data-seats="3"] {grid-template-columns:1fr 10px 1fr;grid-template-areas:"s2 . s1" "desk desk desk"}
-  .battlefield[data-seats="5"] {grid-template-columns:1fr 1.4fr 1fr;grid-template-areas:"s3 . s2" "s4 desk s1"}
-  .battlefield[data-seats="8"] {
-    grid-template-columns:1fr 1.18fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));
-    grid-template-areas:"s5 s4 s3" "s6 desk s2" "s7 desk s1";
-  }
   .command-bar {padding:6px 8px 9px;gap:8px 11px;min-height:56px}
   .command-state h2 {font-size:1.22rem}.command-state p {font-size:.82rem}
   .command-bar .turn-clock {--dial:38px}
@@ -471,6 +467,16 @@
   .battle-btn {padding:5px 11px;min-height:36px;font-size:.88rem}
   .target-hint {font-size:.76rem}
   .card-planning :is([data-control="confirm-card"],[data-control="cancel-card"]) {min-width:66px;font-size:.92rem}
+}
+@container board (max-width:810px) and (min-height:531px) {
+  .battlefield[data-seats="4"] {--columns:3;grid-template-areas:". s2 ." "s3 desk s1"}
+  .battlefield[data-seats="5"] {--columns:3;grid-template-areas:"s3 . s2" "s4 desk s1"}
+  .battlefield[data-seats="6"] {--columns:3;grid-template-areas:"s4 s3 s2" "s5 desk s1"}
+  .battlefield[data-seats="7"] {--columns:4;grid-template-areas:"s5 s4 s3 s2" "s6 desk desk s1"}
+  .battlefield:is([data-seats="8"],[data-seats="9"],[data-seats="10"]) {grid-template-rows:repeat(3,minmax(0,1fr))}
+  .battlefield[data-seats="8"] {--columns:3;grid-template-areas:"s5 s4 s3" "s6 desk s2" "s7 desk s1"}
+  .battlefield[data-seats="9"] {--columns:4;grid-template-areas:"s6 s5 s4 s3" "s7 desk desk s2" "s8 desk desk s1"}
+  .battlefield[data-seats="10"] {--columns:5;grid-template-areas:"s7 s6 s5 s4 s3" "s8 desk desk desk s2" "s9 desk desk desk s1"}
 }
 @container board (max-width:700px) {
   .battle-view {
@@ -543,9 +549,6 @@
   .phase-track span {padding-inline:4px}
   .capacity {display:none}.deck-counts span+span {display:none}
   .battlefield:not(.drafting) {padding:6px 10px 3px;gap:5px}
-  .battlefield[data-seats] {grid-template-rows:repeat(2,minmax(0,1fr))}
-  .battlefield[data-seats="8"] {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"s6 s5 s4 s3 s2" "s7 desk desk desk s1"}
-  .battlefield[data-seats="5"] {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:". s3 . s2 ." "s4 desk desk desk s1"}
   .setup-idle {padding:.12em .6em;font-size:clamp(16px,3.8cqw,30px)}
   .command-bar {gap:8px;padding:2px 7px 4px;min-height:41px}
   .command-options,.card-planning {max-height:68px;gap:4px;padding:1px}
@@ -571,24 +574,35 @@
   .command-bar:has(.selection-option) .command-state h2 {font-size:.82rem}
   .selection-option {padding-inline:5px}
 }
-/* 横屏高度不足时，给立绘下方的装备留出空间。 */
+/* 横屏空间紧张时把牌堆放在两组对手之间，较高的多人桌单独留一行给桌面牌。 */
 @container board (max-height:470px) and (min-aspect-ratio:5/4) {
-  .battlefield[data-seats] {grid-template-rows:minmax(0,1fr)}
-  .battlefield[data-seats="2"] {grid-template-columns:1fr 1fr;grid-template-areas:"s1 desk"}
-  .battlefield[data-seats="3"] {grid-template-columns:1fr 1.5fr 1fr;grid-template-areas:"s2 desk s1"}
-  .battlefield[data-seats="5"] {grid-template-columns:1fr 1fr 2fr 1fr 1fr;grid-template-areas:"s4 s3 desk s2 s1"}
-  .battlefield[data-seats="8"] {
-    grid-template-rows:minmax(0,1.9fr) minmax(0,1fr);
-    grid-template-columns:repeat(7,minmax(0,1fr));
-    grid-template-areas:"s7 s6 s5 s4 s3 s2 s1" "desk desk desk desk desk desk desk";
-  }
+  .battlefield[data-seats] {display:flex;flex-flow:row-reverse wrap}
+  .opponent-slot {flex:1}
+  .opponent-slot.left-half {order:1}
+  .center-space {flex:1.8}
 }
-@container board (max-height:375px) and (min-aspect-ratio:5/4) {
-  .battlefield[data-seats="8"] {
-    grid-template-rows:minmax(0,1fr);
-    grid-template-columns:repeat(4,1fr) 1.8fr repeat(3,1fr);
-    grid-template-areas:"s7 s6 s5 s4 desk s3 s2 s1";
+@container board (360px <= height <= 470px) and (min-aspect-ratio:5/4) {
+  .battlefield:where([data-seats="7"],[data-seats="8"],[data-seats="9"],[data-seats="10"]) .opponent-slot {height:calc(67% - 5px)}
+  .battlefield:where([data-seats="7"],[data-seats="8"],[data-seats="9"],[data-seats="10"]) .center-space {order:2;flex-basis:100%;height:33%}
+}
+/* 小屏结算复用操作栏的空间，所有座次和再战按钮都能直接点到。 */
+@container board (max-height:470px) and (min-aspect-ratio:5/4) {
+  .battle-view:has(.sgt-result) .command-bar {display:none}
+  .battlefield:has(.sgt-result) .opponent-slot {height:calc(100% - 53px)}
+  .center-space:has(.sgt-result) {order:2;flex-basis:100%;height:48px}
+}
+@container (max-height:168px) and (min-width:360px) {
+  .center-space .sgt-result {
+    display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,640px);padding:5px 10px;
   }
+  .center-space .sgt-result h2 {flex:none;font-size:1.12rem}
+  .center-space .sgt-result p {max-height:34px;overflow:auto;padding:0;font-size:.75rem;line-height:1.4}
+  .center-space .sgt-result-actions {flex:none;margin:0;gap:6px}
+  .center-space .sgt-result-actions span {font-size:.75rem}
+  .center-space .sgt-result-actions button {min-height:34px;padding:2px 7px;font-size:.82rem}
+}
+@container (max-width:70px) {
+  .opponent-slot>.fighter {height:min(95cqh,155cqw);aspect-ratio:auto}
 }
 @container (max-width:124px) {
   .fighter-banner {width:21cqw}

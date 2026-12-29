@@ -85,22 +85,18 @@ function openCatalog() {
 }
 
 const modes = {
-  identity: {name:'身份场', seats:[5,8]},
-  landlord: {name:'斗地主', seats:[3]},
-  duel: {name:'1V1', seats:[2]}
+  identity: {name:'身份场'}
 };
 
 function openMode(mode) {
-  const canPlayAI = mode === 'duel' || mode === 'landlord';
   modal(`<h2 id="dialog-title">${modes[mode].name}</h2>
+    <p>4—10 人，按实际入座人数开始。</p>
     <div class="dialog-actions">
       <button class="cta primary" type="button" id="host">创建房间</button>
       <button class="cta secondary" type="button" id="join">加入房间</button>
-    </div>
-    ${canPlayAI ? '<button class="cta" type="button" id="play-ai">对战 AI</button><p class="error" role="alert"></p>' : ''}`);
+    </div>`);
   $('#host').onclick = () => entryForm({hostMode:mode});
   $('#join').onclick = () => entryForm();
-  if (canPlayAI) $('#play-ai').onclick = () => entryForm({hostMode:mode, ai:true});
 }
 
 function mountHeroPacks(slot, options, ready) {
@@ -131,7 +127,7 @@ async function enterRoom(button, path, data, requestId, nickname) {
   const controls = [...dialog.querySelectorAll('button,input,select')].map(control => [control, control.disabled]);
   for (const [control] of controls) control.disabled = true;
   const title = button.textContent;
-  button.textContent = data.ai ? '正在开局…' : data.mode ? '正在开房…' : '正在入座…';
+  button.textContent = data.mode ? '正在开房…' : '正在入座…';
   const message = content.querySelector('.error');
   message.textContent = '';
   try {
@@ -157,26 +153,23 @@ async function enterRoom(button, path, data, requestId, nickname) {
   }
 }
 
-function entryForm({hostMode, code = '', ai = false} = {}) {
+function entryForm({hostMode, code = ''} = {}) {
   const mode = modes[hostMode];
   const joining = !mode;
-  const title = joining ? '加入房间' : ai ? '对战 AI' : '创建房间';
+  const title = joining ? '加入房间' : '创建房间';
   let roomField = '';
   if (joining) {
     roomField = '<label>房间号<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="六位数字" required></label>';
-  } else if (mode.seats.length > 1) {
-    const options = mode.seats.map(n => `<option value="${n}">${n} 人</option>`).join('');
-    roomField = `<label>房间人数<select name="capacity">${options}</select></label>`;
   }
   const heading = joining ? title : mode.name + ' · ' + title;
   const hint = joining ? '连接房主所在的局域网，输入六位房间号入座。'
-    : mode.seats.length === 1 ? mode.seats[0] + ' 人局' : '';
+    : '房间最多 10 人，至少 4 人入座后由房主开始。';
   modal(`<h2 id="dialog-title">${heading}</h2>${hint ? '<p>' + hint + '</p>' : ''}
     <form id="room-form">${roomField}
       <label>你的昵称<input name="nickname" maxlength="16" autocomplete="nickname" placeholder="选填，默认使用${joining ? '访客' : '房主'}"></label>
       ${joining ? '' : '<div class="hero-pack-slot"></div>'}
       <p class="error" role="alert"></p>
-      <button class="cta ${joining ? 'secondary' : 'primary'}" type="submit" ${joining ? '' : 'disabled'}>${ai ? '开始对战' : title}</button>
+      <button class="cta ${joining ? 'secondary' : 'primary'}" type="submit" ${joining ? '' : 'disabled'}>${title}</button>
     </form>`);
   const form = $('#room-form');
   form.elements.nickname.value = safeName();
@@ -184,12 +177,10 @@ function entryForm({hostMode, code = '', ai = false} = {}) {
   (joining && !code ? form.elements.code : form.elements.nickname).focus();
   const submit = form.querySelector('[type=submit]');
   let picker;
-  const capacity = () => Number(form.elements.capacity?.value || mode?.seats[0]);
   if (!joining) {
     mountHeroPacks(form.querySelector('.hero-pack-slot'), {
-      mode:hostMode, capacity:capacity(), onChange:state => {submit.disabled = !state.valid || entering;},
-    }, value => {picker = value; picker.setCapacity(capacity());});
-    if (form.elements.capacity) form.elements.capacity.onchange = () => picker?.setCapacity(capacity());
+      mode:hostMode, capacity:4, onChange:state => {submit.disabled = !state.valid || entering;},
+    }, value => {picker = value;});
   }
   let lastIntent = '', requestId = '';
   form.onsubmit = (event) => {
@@ -199,7 +190,7 @@ function entryForm({hostMode, code = '', ai = false} = {}) {
     const nickname = form.elements.nickname.value.trim();
     const name = nickname || (joining ? '访客' : '房主');
     const path = joining ? '/api/rooms/' + roomCode + '/join' : '/api/rooms';
-    const data = joining ? {name} : {name, mode:hostMode, capacity:capacity(), heroPacks:picker.read().ids, ...(ai ? {ai:true} : {})};
+    const data = joining ? {name} : {name, mode:hostMode, heroPacks:picker.read().ids};
     const intent = path + JSON.stringify(data);
     if (lastIntent !== intent) { lastIntent = intent; requestId = key(); }
     return enterRoom(submit, path, data, requestId, nickname);
@@ -209,7 +200,7 @@ function entryForm({hostMode, code = '', ai = false} = {}) {
 function editHeroPacks() {
   if (currentView?.status !== 'waiting' || currentView.seat !== 0) return;
   const view = currentView;
-  modal('<h2 id="dialog-title">选择武将包</h2><p>开局选将从所选包中抽取，人数到齐后锁定。</p><form class="room-pack-editor"><div class="hero-pack-slot"></div><p class="error" role="alert"></p><button type="button" class="pack-shortcut" data-reload hidden>载入最新设置</button><button class="cta primary" type="submit" disabled>保存设置</button></form>');
+  modal('<h2 id="dialog-title">选择武将包</h2><p>开局选将从所选包中抽取。开始前会按实际人数检查候选是否足够。</p><form class="room-pack-editor"><div class="hero-pack-slot"></div><p class="error" role="alert"></p><button type="button" class="pack-shortcut" data-reload hidden>载入最新设置</button><button class="cta primary" type="submit" disabled>保存设置</button></form>');
   const form = content.querySelector('form');
   const submit = form.querySelector('[type=submit]');
   const error = form.querySelector('.error');
@@ -217,7 +208,7 @@ function editHeroPacks() {
   reload.onclick = editHeroPacks;
   let picker, saving = false, stale = false;
   mountHeroPacks(form.querySelector('.hero-pack-slot'), {
-    selected:view.heroPacks, mode:view.mode, capacity:view.capacity, expanded:true,
+    selected:view.heroPacks, mode:view.mode, capacity:4, expanded:true,
     onChange:state => {submit.disabled = !state.valid || saving || stale;},
   }, value => {picker = value;});
   form.onsubmit = async event => {
@@ -275,12 +266,12 @@ function draw(view) {
   currentView = view;
   if (view.status !== 'waiting' && dialog.open && content.querySelector('.room-pack-editor')) {
     dialog.close();
-    if (view.status === 'playing') notify('人数已齐，武将包已锁定。');
+    if (view.status === 'playing') notify('牌局已开始，武将包已锁定。');
   }
   document.body.classList.toggle('in-battle', !!view.game && view.status !== 'closed');
   $('#lobby').hidden = true;
   $('#table').hidden = false;
-  document.title = view.ai ? '三国杀 · ' + modes[view.mode].name + ' · 对战 AI' : '三国杀 · 房间 ' + view.code;
+  document.title = '三国杀 · 房间 ' + view.code;
   renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog, packs:editHeroPacks}, previous);
   syncTurnClock($('#table .turn-clock-slot'),view.game,refresh);
   if (view.status !== 'waiting') {
@@ -352,10 +343,9 @@ function confirmLeave(invitedRoom = '') {
   const onlyVacate = currentView?.status === 'waiting' && currentView?.seat !== 0;
   const consequence = onlyVacate ? '你的座位将重新开放。' : '离开后房间将关闭。';
   const title = nextRoom ? '前往房间 ' + nextRoom + '？' : '离开牌桌？';
-  const explanation = currentView.ai ? '离开后将结束当前 AI 对战。'
-    : nextRoom ? '你当前在房间 ' + currentView.code + '。' + consequence
+  const explanation = nextRoom ? '你当前在房间 ' + currentView.code + '。' + consequence
     : consequence + '刷新原标签页即可保留座位。';
-  const leaveLabel = nextRoom ? '离开并前往' : currentView.ai ? '返回大厅' : '离开房间';
+  const leaveLabel = nextRoom ? '离开并前往' : '离开房间';
   modal('<h2 id="dialog-title">' + title + '</h2><p>' + explanation + '</p><div class="dialog-actions"><button type="button" class="cta secondary" data-dismiss>留在牌桌</button><button type="button" class="cta primary" id="confirm-leave">' + leaveLabel + '</button></div>');
   $('#confirm-leave').onclick = () => { dialog.close(); void action({type:'leave', onlyVacate}, nextRoom); };
 }
@@ -420,9 +410,7 @@ if (session) {
   entryForm({code:startupInvite});
   startupInvite = '';
 }
-// While the AI is moving, refresh often enough to show consecutive plays.
 setTimeout(function poll() {
   if (!document.hidden) refresh();
-  const waitingForAI = currentView?.ai && currentView.status === 'playing' && !currentView.game.options.length;
-  setTimeout(poll, waitingForAI && !document.hidden ? 350 : 850);
+  setTimeout(poll, 850);
 }, 850);

@@ -1,6 +1,6 @@
 import { battleView } from './battle.js';
 
-const modes = { identity: '身份场', landlord: '斗地主', duel: '1V1' };
+const modes = { identity: '身份场' };
 const renders = new WeakMap();
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -35,7 +35,7 @@ function titleBar(view, hooks) {
   return head;
 }
 
-function waiting(view, hooks) {
+function waiting(view, hooks, send) {
   const panel = el('section', 'sgt-wait');
   const invite = el('div', 'sgt-invite');
   const count = view.names.filter(Boolean).length;
@@ -65,7 +65,16 @@ function waiting(view, hooks) {
     if (seat === 0 && view.names[seat]) row.append(el('span', 'sgt-small-tag', '房主'));
     list.append(row);
   }
-  roster.append(list, el('p', 'sgt-help', '坐满后自动开局。'));
+  const controls = el('div', 'sgt-wait-controls');
+  const help = view.startError || (view.seat === 0 ? `将以当前 ${count} 人开始，开局后停止加入。` : '等待房主开始，支持 4—10 人。');
+  controls.append(el('p', 'sgt-help', help));
+  if (view.seat === 0) {
+    const start = button('开始游戏' + (count >= 4 ? ` · ${count} 人` : ''), () => send({type:'start'}), 'sgt-primary');
+    start.disabled = !view.canStart;
+    start.dataset.control = 'start-room';
+    controls.append(start);
+  }
+  roster.append(list, controls);
   panel.append(invite, roster);
   return panel;
 }
@@ -73,7 +82,7 @@ function waiting(view, hooks) {
 function results(view, send) {
   const panel = el('section', 'sgt-result');
   const winners = view.game.winners;
-  const agreed = !view.ai && view.rematch[view.seat];
+  const agreed = view.rematch[view.seat];
   panel.append(
     el('h2', '', winners.length ? (winners.includes(view.seat) ? '此战告捷' : '此战惜败') : '本局平局'),
     el('p', '', winners.length ? '胜方 · ' + winners.map(seat => playerLabel(view, seat)).join('、') : '本局无人获胜。'),
@@ -82,7 +91,7 @@ function results(view, send) {
   const again = button(agreed ? '已同意再战' : '再战一局', () => send({ type: 'rematch' }), 'sgt-primary');
   again.disabled = agreed;
   controls.append(again);
-  if (!view.ai) controls.append(el('span', '', '已同意 ' + view.rematch.filter(Boolean).length + ' / ' + view.capacity));
+  controls.append(el('span', '', '已同意 ' + view.rematch.filter(Boolean).length + ' / ' + view.capacity));
   panel.append(controls);
   return panel;
 }
@@ -139,7 +148,7 @@ export function renderTable(container, view, hooks, previous) {
     }
     root.append(table.node);
   } else {
-    root.append(titleBar(view, hooks), waiting(view, hooks));
+    root.append(titleBar(view, hooks), waiting(view, hooks, send));
   }
   root.append(error);
   container.replaceChildren(root);
