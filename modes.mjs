@@ -1,16 +1,9 @@
 import { randomInt } from 'node:crypto';
 import { HEROES, generalName, skillAvailableForRole } from './wujiang/index.mjs';
-import { heroIdsForPacks, identityDraftChoices } from './wujiang/selection.mjs';
+import { heroIdsForPacks } from './wujiang/selection.mjs';
+import { identityRoles, identitySizes, nonLordChoices } from './identity.mjs';
 
-export const identityRoles = Object.freeze(Object.fromEntries(Object.entries({
-  4: ['主公', '忠臣', '反贼', '内奸'],
-  5: ['主公', '忠臣', '反贼', '反贼', '内奸'],
-  6: ['主公', '忠臣', '反贼', '反贼', '反贼', '内奸'],
-  7: ['主公', '忠臣', '忠臣', '反贼', '反贼', '反贼', '内奸'],
-  8: ['主公', '忠臣', '忠臣', '反贼', '反贼', '反贼', '反贼', '内奸'],
-  9: ['主公', '忠臣', '忠臣', '忠臣', '反贼', '反贼', '反贼', '反贼', '内奸'],
-  10: ['主公', '忠臣', '忠臣', '忠臣', '反贼', '反贼', '反贼', '反贼', '内奸', '内奸'],
-}).map(([count,roles])=>[count,Object.freeze(roles)])));
+export { identityRoles };
 const sovereigns = ['曹操', '刘备', '孙权'];
 
 function shuffled(values) {
@@ -62,7 +55,7 @@ function* heroDraft(ctx, seats, candidates, stage) {
 export function* setup(ctx) {
   const g = ctx.g;
   const seats = g.players.length;
-  if (g.mode !== 'identity' || !identityRoles[seats]) throw new Error('身份场支持4至10人。');
+  if (g.mode !== 'identity' || !identityRoles[seats]) throw new Error(`身份场支持${identitySizes[0]}至${identitySizes.at(-1)}人。`);
   for (const player of g.players) player.alive = true;
   let pool = shuffled(heroIdsForPacks(g.heroPacks));
   const roles = shuffled(identityRoles[seats]);
@@ -80,7 +73,7 @@ export function* setup(ctx) {
   const name = ctx.p(leader).hero;
   pool = shuffled(pool.filter(other => other !== name));
   ctx.log('主公选定' + generalName(name) + '。');
-  yield* heroDraft(ctx, draftOrder, () => pool.splice(0, identityDraftChoices(seats)), 'simultaneous');
+  yield* heroDraft(ctx, draftOrder, () => pool.splice(0, nonLordChoices), 'simultaneous');
   g.setupStage = 'kingdom';
   for (const seat of ctx.order(g.first)) {
     const player = ctx.p(seat);
@@ -109,8 +102,6 @@ export function checkVictory(ctx,target) {
   const alive = ctx.alive();
   if (role === '主公') {
     const loneSpy = alive.length === 1 && ctx.p(alive[0]).role === '内奸';
-    // Multiple spies are independent: a dead spy does not share another
-    // spy's solo victory, and two surviving spies cannot win together.
     finish(ctx, ['反贼'], loneSpy ? [alive[0]] : undefined);
     return true;
   }

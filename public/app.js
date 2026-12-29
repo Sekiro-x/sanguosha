@@ -91,7 +91,7 @@ const modes = {
 
 function openMode(mode) {
   modal(`<h2 id="dialog-title">${modes[mode].name}</h2>
-    <p>4—10 人，按实际入座人数开始。</p>
+    <p>4—8 人，按实际入座人数开始。</p>
     <div class="dialog-actions">
       <button class="cta primary" type="button" id="host">创建房间</button>
       <button class="cta secondary" type="button" id="join">加入房间</button>
@@ -164,7 +164,7 @@ function entryForm({hostMode, code = ''} = {}) {
   }
   const heading = joining ? title : mode.name + ' · ' + title;
   const hint = joining ? '连接房主所在的局域网，输入六位房间号入座。'
-    : '房间最多 10 人，至少 4 人入座后由房主开始。';
+    : '房间最多 8 人，至少 4 人入座后由房主开始。';
   modal(`<h2 id="dialog-title">${heading}</h2>${hint ? '<p>' + hint + '</p>' : ''}
     <form id="room-form">${roomField}
       <label>你的昵称<input name="nickname" maxlength="16" autocomplete="nickname" placeholder="选填，默认使用${joining ? '访客' : '房主'}"></label>

@@ -1,4 +1,5 @@
 import { HEROES } from './roster.mjs';
+import { identitySizes, nonLordChoices } from '../identity.mjs';
 
 const seriesDefinitions = [
   ['biaozhun','标准'], ['shenhuazailin','神话再临'], ['yijiangchengming','一将成名'],
@@ -45,11 +46,7 @@ const packOrder=[...packs.keys()].sort((a,b)=>{
 export const DEFAULT_HERO_PACKS = Object.freeze(packOrder.filter(id=>
   id.startsWith('biaozhun/') || id.startsWith('shenhuazailin/') || /^yijiangchengming\/201[1-5]$/.test(id)
 ));
-export function identityDraftChoices(playerCount) {
-  return playerCount === 10 ? 2 : 3;
-}
-
-const minimumHeroes = {identity:Object.fromEntries([4,5,6,7,8,9,10].map(count=>[count,1+identityDraftChoices(count)*(count-1)]))};
+const minimumHeroes = {identity:Object.fromEntries(identitySizes.map(count=>[count,1+nonLordChoices*(count-1)]))};
 
 export function heroPackCatalog() {
   return {

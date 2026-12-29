@@ -4,9 +4,9 @@ import {publicCardFace} from './battle-cards.js';
 import {galleryClassicId, portraitImage} from './local-media.js';
 
 const rules = [
-  '房间最多十人，至少四人入座后由房主开始，以实际入座人数分配身份。只有主公公开身份，主公从随机座位中产生，并从主公开始行动。',
-  '主公先从五名候选中选一名，立即亮将。其余玩家看到主公的武将后，同时选将：四至九人局三选一，十人局二选一，全员确认后一起亮将。候选只从房主选定的武将包中抽取。四人局主公不额外增加体力；五至十人局，主公体力和上限各加一。',
-  '主公与忠臣消灭所有反贼和内奸获胜。主公阵亡时，若只剩一名内奸，该内奸独自获胜；否则反贼阵营获胜。十人局两名内奸各自为战，不能共同获胜。击败反贼摸三张牌；主公误杀忠臣，弃置所有手牌和装备。',
+  '房间最多八人，至少四人入座后由房主开始。系统按实际入座人数分配身份，随机选出主公。只有主公公开身份并率先行动。',
+  '主公先从五名候选中选一名，立即亮将。其余玩家看到主公的武将后，同时从各自的三名候选中选一名，全员确认后一起亮将。候选只从房主选定的武将包中抽取。四人局主公不额外增加体力。五至八人局，主公体力和上限各加一。',
+  '主公与忠臣消灭所有反贼和内奸获胜。主公阵亡时，若内奸是唯一存活的角色，则内奸独自获胜，否则反贼阵营获胜。击败反贼摸三张牌。主公误杀忠臣，弃置所有手牌和装备。',
   '使用军争牌堆，每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段。体力降到零或更低时，从当前回合角色开始依次求桃。'
 ];
 
@@ -160,7 +160,7 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
     if (page !== 'heroes') {
       filters.className = 'guide-mode-bar';
       const label = document.createElement('span');
-      label.textContent = '身份场 · 4—10 人';
+      label.textContent = '身份场 · 4—8 人';
       filters.append(label);
       if (page === 'deck') {
         const rulesButton = document.createElement('button');

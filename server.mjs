@@ -73,7 +73,7 @@ function roomSettings(body) {
     throw new RequestError(400, '当前仅开放身份场');
   }
   if (body.capacity !== undefined && body.capacity !== maximumPlayers) {
-    throw new RequestError(400, '房间最多容纳10人，开局人数由实际入座玩家数确定，无需预选人数');
+    throw new RequestError(400, `房间最多容纳${maximumPlayers}人，开局人数由实际入座玩家数确定，无需预选人数`);
   }
   if (body.ai !== undefined && body.ai !== false) {
     throw new RequestError(400, '身份场暂不开放对战 AI，请邀请玩家加入');
@@ -138,8 +138,8 @@ function authenticate(room, token) {
 }
 
 function startProblem(room, playerCount) {
-  if (playerCount < minimumPlayers) return '身份场至少需要4名玩家，当前有'+playerCount+'人';
-  if (playerCount > maximumPlayers) return '身份场最多支持10名玩家';
+  if (playerCount < minimumPlayers) return `身份场至少需要${minimumPlayers}名玩家，当前有${playerCount}人`;
+  if (playerCount > maximumPlayers) return `身份场最多支持${maximumPlayers}名玩家`;
   try { heroPackSettings(room.mode,playerCount,room.heroPacks); }
   catch(error) { return error.message; }
   return null;
@@ -474,7 +474,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
         return json(res, 200, grant(room, joined.seat));
       }
       if (room.status !== 'waiting') throw new RequestError(409, '对局已开始或房间已关闭，不能加入');
-      if (room.tokens.every(Boolean)) throw new RequestError(409, '房间已满，最多容纳10名玩家');
+      if (room.tokens.every(Boolean)) throw new RequestError(409, `房间已满，最多容纳${room.capacity}名玩家`);
       const seat = body.seat === undefined ? room.tokens.indexOf(null) : body.seat;
       if (!Number.isInteger(seat) || seat < 1 || seat >= room.capacity) {
         throw new RequestError(400, '请选择房间内的空闲客席');

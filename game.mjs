@@ -7,8 +7,9 @@ import { HEROES, generalName, activeSkills, useSkill, heroHook, skillAvailableFo
 import { hasSkin } from './wujiang/pifu/index.mjs';
 import { heroPackSettings } from './wujiang/selection.mjs';
 import { setup, onDeath, checkVictory } from './modes.mjs';
+import { identitySizes } from './identity.mjs';
 
-export const modeSizes = Object.freeze({identity:Object.freeze([4,5,6,7,8,9,10])});
+export const modeSizes = Object.freeze({identity:identitySizes});
 const closed = Symbol('对局结束');
 const voiceLabels = new Set(['阵亡',...Object.values(skillTexts).map(text=>text.split('：')[0])]);
 const sessions = new WeakMap();

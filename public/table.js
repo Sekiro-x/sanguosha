@@ -66,10 +66,10 @@ function waiting(view, hooks, send) {
     list.append(row);
   }
   const controls = el('div', 'sgt-wait-controls');
-  const help = view.startError || (view.seat === 0 ? `将以当前 ${count} 人开始，开局后停止加入。` : '等待房主开始，支持 4—10 人。');
+  const help = view.startError || (view.seat === 0 ? `将以当前 ${count} 人开始，开局后停止加入。` : `等待房主开始，支持 ${view.minPlayers}—${view.maxPlayers} 人。`);
   controls.append(el('p', 'sgt-help', help));
   if (view.seat === 0) {
-    const start = button('开始游戏' + (count >= 4 ? ` · ${count} 人` : ''), () => send({type:'start'}), 'sgt-primary');
+    const start = button('开始游戏' + (count >= view.minPlayers ? ` · ${count} 人` : ''), () => send({type:'start'}), 'sgt-primary');
     start.disabled = !view.canStart;
     start.dataset.control = 'start-room';
     controls.append(start);
