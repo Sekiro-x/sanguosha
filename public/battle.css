@@ -96,6 +96,7 @@
 .battlefield[data-seats="7"] {--columns:6;grid-template-areas:". s5 s4 s3 s2 ." "s6 desk desk desk desk s1"}
 .battlefield[data-seats="8"] {grid-template-areas:"s6 s5 s4 s3 s2" "s7 desk desk desk s1"}
 .opponent-slot,.center-space {display:grid;min-width:0;min-height:0;place-items:center;container-type:size}
+.opponent-slot {grid-area:var(--seat-area)}
 .opponent-slot>.fighter {width:min(94cqw,76cqh,226px)}
 .center-space {grid-area:desk}
 
@@ -711,4 +712,64 @@ button.fighter-equip-row[aria-pressed=true] {
   .public-play .bcard-type {display:none}
   .public-play .bcard-corner {font-size:9px}
   .public-play figcaption {flex-direction:column;gap:0}
+}
+
+/* 手机横屏按牌桌尺寸排座，兼容竖握时旋转后的牌桌。两侧座位跨到操作栏和手牌两旁。 */
+@media (pointer:coarse) {
+  @supports (grid-template-rows:subgrid) {
+    @container board (max-height:530px) and (min-aspect-ratio:5/4) {
+      .battle-view:not(.is-drafting) {
+        --wing:min(15cqw,32cqh);
+        --battle-card-width:clamp(40px,min(7.65dvmax,16.2cqh),84px);
+        --dock-height:calc(var(--battle-card-width) * 1.54 + 28px);
+        grid-template-rows:auto minmax(0,7fr) minmax(0,3fr) minmax(41px,auto) var(--dock-height);
+      }
+      .battlefield[data-seats] {
+        grid-area:2 / 1 / -1;display:grid;gap:0;padding:0;
+        grid-template-columns:var(--wing) repeat(6,minmax(0,1fr)) var(--wing);
+        grid-template-rows:subgrid;
+        grid-template-areas:var(--top-seats) ". desk desk desk desk desk desk .";
+      }
+      .battlefield[data-seats="4"] {--top-seats:". . . s2 s2 . . ."}
+      .battlefield[data-seats="5"] {--top-seats:". desk desk desk desk desk desk ."}
+      .battlefield[data-seats="6"] {--top-seats:". . . s3 s3 . . ."}
+      .battlefield[data-seats="7"] {--top-seats:". . s4 s4 s3 s3 . ."}
+      .battlefield[data-seats="8"] {--top-seats:". s5 s5 s4 s4 s3 s3 ."}
+      .battlefield[data-seats] .opponent-slot {height:auto;padding:5px 6px}
+      /* 两边各自平分整列，不随提示或操作按钮换行而移动。 */
+      .battlefield[data-seats] [data-flank] {grid-area:1 / -2 / -1;height:50%;align-self:center}
+      .opponent-slot.left-half[data-flank] {grid-column:1}
+      .battlefield[data-seats] [data-flank=top] {align-self:start}
+      .battlefield[data-seats] [data-flank=bottom] {align-self:end}
+      .battlefield[data-seats] .center-space {height:auto}
+      .battle-view:has(.sgt-result) .command-bar {display:none}
+      .battlefield .center-space:has(.sgt-result) {grid-row-end:-2}
+      .command-bar,.hand-dock {grid-column:1;margin-inline:var(--wing)}
+      .command-bar {grid-row:4;min-width:0;gap:5px;padding-inline:4px;flex-wrap:nowrap;justify-content:center}
+      .command-state {flex:0 1 auto;max-height:20cqh;overflow:auto}
+      .command-bar:not(:has(.selection-option)) :is(.card-planning,.command-options) {
+        flex-shrink:0;max-width:calc(100% - 136px);
+      }
+      .card-planning .plan-use {padding-inline:4px;font-size:.75rem}
+      .card-planning :is([data-control="confirm-card"],[data-control="cancel-card"]) {min-width:54px}
+      .hand-dock {
+        grid-row:5;grid-template-columns:minmax(0,1fr) clamp(55px,8.5cqw,84px) auto;
+        gap:4px;padding-inline:5px;border-inline:1px solid #a88d5c;border-radius:7px 7px 0 0;
+      }
+      .skill-button {min-width:0;min-height:clamp(25px,7.6cqh,36px)}
+      .hand-row {--gap:6px;--max-overlap:.46}
+      @container (max-width:46px) {
+        .hand-row .bcard-corner {font-size:11px}
+      }
+      @container (max-width:359px) {
+        .center-space .sgt-result {
+          display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;padding:3px 6px;
+        }
+        .center-space .sgt-result h2 {font-size:1rem}
+        .center-space .sgt-result p {padding:0;font-size:.72rem;line-height:1.25;max-height:2.5em;overflow:auto}
+        .center-space .sgt-result-actions {grid-area:1/2/3;flex-direction:column;gap:0;margin:0}
+        .center-space .sgt-result-actions button {min-height:30px;padding:2px 7px;font-size:.8rem}
+      }
+    }
+  }
 }

@@ -691,7 +691,11 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
     for (let offset=1; offset<game.players.length; offset++) {
       const seat = seatOrder[(ownIndex + offset) % seatOrder.length];
       const slot = el('div','opponent-slot');
-      slot.style.gridArea = 's' + offset;
+      slot.style.setProperty('--seat-area','s' + offset);
+      // The nearest seats flank the local hand on phones. Keep the opposite seat above it.
+      const distance = Math.min(offset,seatOrder.length - offset);
+      if (distance === 1) slot.dataset.flank = seatOrder.length === 4 ? 'middle' : 'bottom';
+      else if (distance === 2 && seatOrder.length > 4) slot.dataset.flank = 'top';
       if (offset * 2 >= seatOrder.length) slot.classList.add('left-half');
       slot.append(fighter(view,game.players[seat],selection,inspector.open));
       field.append(slot);
