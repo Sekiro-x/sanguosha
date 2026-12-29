@@ -5,18 +5,11 @@ body > svg.card-use-effects {
 .card-use-effects .use-trail {
   fill:#ffed97;stroke:#b23b12;stroke-width:1.7;paint-order:stroke;
 }
-.card-use-effects .use-origin {
-  fill:#fffae0;stroke:#d86910;stroke-width:2;
-}
 .card-use-effects .use-head {
   fill:#ffc244;stroke:#8b1806;stroke-width:2;
   filter:drop-shadow(0 0 3px #ff8218);
 }
 .card-use-effects .use-tip {fill:#fff8cc;stroke:none}
-.card-use-effects .use-impact {
-  fill:none;stroke:#ffedab;stroke-width:2.5;
-  filter:drop-shadow(0 0 3px #ff7300);
-}
 @media (prefers-reduced-motion:reduce) {
   body > svg.card-use-effects {display:none}
 }

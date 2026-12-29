@@ -73,12 +73,10 @@ function addArrow(arrow) {
   layer ??= svg('svg', document.body, {class:'card-use-effects', 'aria-hidden':'true', focusable:'false'});
   const group = svg('g', layer, {'data-source':arrow.source, 'data-target':arrow.target});
   const tail = svg('path', group, {class:'use-trail'});
-  const origin = svg('circle', group, {class:'use-origin', r:0});
   const head = svg('g', group, {class:'use-head', transform:'scale(0)'});
   svg('path', head, {d:'M0 0 -30 -11 -23 0 -30 11 Z'});
   svg('path', head, {class:'use-tip', d:'M-3 0 -25 -8 -20 0 Z'});
-  const impact = svg('circle', group, {class:'use-impact', r:0});
-  Object.assign(arrow,{group,tail,origin,head,impact});
+  Object.assign(arrow,{group,tail,head});
 }
 
 function center(node) {
@@ -103,15 +101,10 @@ function placeArrows() {
     }
     const dx = to.x - from.x, dy = to.y - from.y;
     arrow.path = {from,dx,dy,angle:Math.atan2(dy,dx),scale};
-    arrow.origin.setAttribute('cx',from.x);
-    arrow.origin.setAttribute('cy',from.y);
-    arrow.origin.setAttribute('r',scale*4);
-    arrow.impact.setAttribute('cx',to.x);
-    arrow.impact.setAttribute('cy',to.y);
   }
 }
 
-function paint({group,tail,head,impact,path:{from,dx,dy,angle,scale}}, age) {
+function paint({group,tail,head,path:{from,dx,dy,angle,scale}}, age) {
   const t = 1 - (1 - Math.min(1,age/travel)) ** 2;
   const x = from.x + t*dx, y = from.y + t*dy;
   const size = scale * Math.min(1,age/90);
@@ -120,7 +113,6 @@ function paint({group,tail,head,impact,path:{from,dx,dy,angle,scale}}, age) {
   head.setAttribute('transform',`translate(${x} ${y}) rotate(${angle*180/Math.PI}) scale(${size})`);
   if (age >= travel) {
     const p = (age-travel)/(lifetime-travel);
-    impact.setAttribute('r',scale*(4+32*Math.sqrt(p)));
     group.style.opacity = Math.min(1,(1-p)*1.45);
   }
 }
