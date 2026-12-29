@@ -373,6 +373,9 @@ export function* slash(ctx,source,target,card,opts={}) {
   if(data.cancelled || !ctx.p(target).alive)return;
   yield* hook(ctx,'beforeSlashTarget',target,data);
   if(data.cancelled || !ctx.p(data.target).alive) return;
+  if(data.target!==target && opts.cardUseEventId!=null) {
+    ctx.recordCardUse?.(source,card,[data.target],{redirectOf:opts.cardUseEventId,redirectFrom:target});
+  }
   target=data.target;
   yield* hook(ctx,'slashTarget',source,data);
   if(data.cancelled || !ctx.p(target).alive) return;
@@ -912,7 +915,7 @@ export function* useCard(ctx,seat,card,opts={}) {
     }
     if(kind==='sha' && !opts.noLimit && p.turnMarks.sha>=1 && !ctx.freeSlash?.(seat,card) &&
       (has(ctx,seat,'paoxiao') || has(ctx,seat,'jiePaoxiao'))) ctx.voice?.(seat,'咆哮');
-    const declaration={card,targets,source:seat,damageSource:seat,ineffectiveTargets:[],fromHand,handCountBefore,responseTo:card.responseTo,effectCount:1,extraTargetEffects:{}};
+    const declaration={card,targets,source:seat,damageSource:seat,hideTargets:!!announcement.hideTargets,ineffectiveTargets:[],fromHand,handCountBefore,responseTo:card.responseTo,effectCount:1,extraTargetEffects:{}};
     // Wine present at declaration belongs to this slash. Wine obtained while
     // its use triggers resolve belongs to the next slash instead.
     const drank=kind==='sha' ? p.turnMarks.drunk||0 : 0;
@@ -926,6 +929,7 @@ export function* useCard(ctx,seat,card,opts={}) {
     yield* hook(ctx,'targetsSpecified',seat,declaration);
     targets=declaration.targets;
     const user=declaration.source ?? seat;
+    const cardUseEventId=ctx.cardUseEventId?.(declaration);
     const repetitions=target=>effectRepetitions(declaration,target);
     const replacement=target=>{
       const next=declaration.targetEffectCards?.[target]??declaration.effectCard;
@@ -950,7 +954,7 @@ export function* useCard(ctx,seat,card,opts={}) {
       const announced=new Set();
       for(const target of resolutionOrder(ctx,seat,targets,declaration,card))for(let repeat=0;repeat<repetitions(target)&&ctx.p(target).alive;repeat++){
         if(declaration.ineffectiveTargets.includes(target)){yield* hook(ctx,'cardNullified',user,{source:user,target,card});break;}
-        if(kind==='sha')yield* slash(ctx,user,target,card,{drunk:drank,announced,noResponse:declaration.noResponse,targets,effectCard:replacement(target),effectExtra:extra});
+        if(kind==='sha')yield* slash(ctx,user,target,card,{drunk:drank,announced,noResponse:declaration.noResponse,targets,effectCard:replacement(target),effectExtra:extra,cardUseEventId});
         else yield* resolveTrick(ctx,user,target,card,{...extra,effectKind:kinds.get(target)},targets);
       }
       return;
@@ -970,7 +974,7 @@ export function* useCard(ctx,seat,card,opts={}) {
           yield* hook(ctx,'cardNullified',user,{source:user,target,card});
           yield* hook(ctx,'cardTargetFinished',user,{source:user,target,card});break;
         }
-        yield* slash(ctx,user,target,card,{drunk:drank,announced,noResponse:declaration.noResponse,targets});
+        yield* slash(ctx,user,target,card,{drunk:drank,announced,noResponse:declaration.noResponse,targets,cardUseEventId});
       }
     } else if(kind==='tao') {
       for(const to of resolutionOrder(ctx,seat,targets,declaration,card))for(let repeat=0;repeat<repetitions(to);repeat++) if(ctx.p(to).alive && !declaration.ineffectiveTargets.includes(to)) {

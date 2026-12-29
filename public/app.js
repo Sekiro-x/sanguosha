@@ -5,6 +5,7 @@ import { renderTable } from './table.js';
 import { showGuide } from './guide.js';
 import { syncTurnClock } from './turn-clock.js';
 import { loadHeroPacks, heroPackPicker } from './hero-packs.js';
+import { syncCardUseEffects } from './card-use-effects.js';
 
 const $ = (selector) => document.querySelector(selector);
 const dialog = $('#dialog');
@@ -239,6 +240,7 @@ function editHeroPacks() {
 
 function lobby() {
   syncTurnClock(null,null);
+  syncCardUseEffects($('#table'), null);
   setMusicActive(false);
   updateCardVoice(null);
   resetBattleVoice();
@@ -259,6 +261,7 @@ function draw(view) {
   if (!session || view.code !== session.code || (currentView && currentView.revision > view.revision)) return;
   if (currentView?.revision === view.revision) {
     syncTurnClock($('#table .turn-clock-slot'),view.game,refresh);
+    syncCardUseEffects($('#table'), view.status === 'closed' ? null : view.game);
     if (view.game && view.status !== 'closed') updateCardVoice(view.game);
     return;
   }
@@ -274,6 +277,7 @@ function draw(view) {
   document.title = '三国杀 · 房间 ' + view.code;
   renderTable($('#table'), view, {action, leave:confirmLeave, back:lobby, copyInvite, rules:showRules, guide:openCatalog, packs:editHeroPacks}, previous);
   syncTurnClock($('#table .turn-clock-slot'),view.game,refresh);
+  syncCardUseEffects($('#table'), view.status === 'closed' ? null : view.game);
   if (view.status !== 'waiting') {
     const game = view.status === 'closed' ? null : view.game;
     setMusicActive(!!game);

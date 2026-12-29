@@ -102,6 +102,8 @@ export function makeContext(g) {
     sounds.push({id,kind,nature:kind === 'sha' ? nature ?? null : null});
     if (sounds.length > 32) sounds.shift();
   }
+  const declaredCardUses = new WeakSet();
+  const publishedCardUses = new WeakMap();
   let playPreparation = null;
   function commitPlayAction() {
     playPreparation = null;
@@ -330,6 +332,22 @@ export function makeContext(g) {
       });
       if (recent.length > 5) recent.pop();
     },
+    recordCardUse(source,card,targets,{hideTargets=false,redirectOf,redirectFrom}={}) {
+      if (hideTargets || !Number.isInteger(source) || !g.players[source] ||
+          !cards.cardInfo(card?.kind) || ['shan','wuxie'].includes(card.kind) || !Array.isArray(targets)) return null;
+      const publicTargets = [...new Set(targets.filter(target=>Number.isInteger(target) && g.players[target] && target!==source))];
+      if (!publicTargets.length) return null;
+      // Emit only the public declared face and seats, never physical IDs,
+      // converted materials, private choices, or a reference to mutable targets.
+      const events = g.cardUseEvents ??= [];
+      const id = g.cardUseSeq = (g.cardUseSeq ?? events.at(-1)?.id ?? 0) + 1;
+      events.push({id,source,targets:publicTargets,kind:card.kind,
+        nature:card.kind==='sha' ? card.nature ?? null : null,at:Date.now(),
+        ...(Number.isInteger(redirectOf) && Number.isInteger(redirectFrom) && g.players[redirectFrom] && {redirectOf,redirectFrom})});
+      if (events.length > 64) events.shift();
+      return id;
+    },
+    cardUseEventId: declaration=>publishedCardUses.get(declaration),
     finishDraw(message) {
       g.over = true;
       g.winners = [];
@@ -534,6 +552,12 @@ export function makeContext(g) {
       const previous=lossContext;
       lossContext=null;
       try {yield* heroHook(ctx, event, seat, data);} finally {lossContext=previous;}
+      if (event === 'useCard' && !data.supersededUse && !data.responseUse) declaredCardUses.add(data);
+      if (event === 'targetsSpecified' && declaredCardUses.has(data) && !publishedCardUses.has(data)) {
+        // Target/source-changing skills must finish before publishing. A paid
+        // use can later be nullified; that still counts as a publicly used card.
+        publishedCardUses.set(data,ctx.recordCardUse(data.source ?? seat,data.card,data.targets,{hideTargets:data.hideTargets}));
+      }
     },
     *withRuleResolution(task) {
       const scope={activations:[],active:null};resolutionScopes.push(scope);
@@ -1001,7 +1025,7 @@ export function createGame(mode='identity', capacity=8, {heroPacks}={}) {
   const players = Array.from({length:capacity},(_,seat) => ({
     seat, alive:true, hp:0, maxHp:0, hand:[], equip:[], judges:[], hero:null, skinId:'classic', role:null, linked:false, flipped:false, marks:{}, turnMarks:{}, piles:{}, extraSkills:[], disabledSkills:[]
   }));
-  const g = {mode,heroPacks:selected.heroPacks,players,voiceGameId:randomUUID(),deck:shuffle(createDeck(mode)),discard:[],turn:null,first:null,round:0,phase:phaseNames.setup,
+  const g = {mode,heroPacks:selected.heroPacks,players,voiceGameId:randomUUID(),cardUseEvents:[],cardUseSeq:0,deck:shuffle(createDeck(mode)),discard:[],turn:null,first:null,round:0,phase:phaseNames.setup,
     started:false,over:false,inPlay:false,winners:[],log:[],prompt:null};
   g.originals = new Map(g.deck.map(card => [card.id,card]));
   const ctx = makeContext(g);
@@ -1120,6 +1144,7 @@ export function gameView(g, seat) {
   const actor = ownOptions ? seat : g.prompt?.hideParticipants || pendingDecisionSeats(g).length > 1 ? null : g.prompt?.seat ?? null;
   return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.phase,setupStage:g.setupStage ?? null,draft,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
     cardSoundEvents:(g.cardSoundEvents || []).map(event => ({...event})),
+    cardUseEvents:(g.cardUseEvents || []).map(event => ({...event,targets:[...event.targets]})),
     players,seatOrder:ctx.tableOrder(),hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),promptId:g.prompt ? g.promptId : null,prompt:ownOptions ? g.prompt.prompt : null,
     promptKind:ownOptions ? g.prompt.kind : undefined, response:ownOptions ? g.prompt.response : undefined,
     cardSelection:ownOptions && g.prompt.cardSelection ? {...g.prompt.cardSelection} : undefined,
