@@ -1,4 +1,5 @@
 import { lowerMusic } from './battle-music.js';
+import { createVolume } from './audio-level.js';
 import { hasVoiceCatalog } from './local-media.js';
 
 const skinRequests = new Map();
@@ -17,18 +18,47 @@ export function loadSkin(hero,skinId = 'classic') {
   return skinRequests.get(query);
 }
 
-const soundKey = 'sanguosha.voice.enabled';
-let enabled = true;
-try { enabled = localStorage.getItem(soundKey) !== 'off'; } catch {}
 let blocked = false;
-let player, playback;
+let player, playback, voiceGain;
 let cardSpeaking = false;
+
+export const voiceVolume = createVolume('voice', 100, () => {
+  blocked = false;
+  if (playback?.mode !== 'battle') return;
+  if (voiceVolume.level) adjustVoice();
+  else stopAudio();
+});
+
+function prepareVoice() {
+  if (!player) {
+    player = new Audio();
+    // Some mobile browsers keep HTMLAudioElement.volume fixed at 1.
+    player.volume = 0.5;
+    if (player.volume === 1 && window.AudioContext) {
+      try {
+        const context = new AudioContext();
+        const gain = context.createGain();
+        context.createMediaElementSource(player).connect(gain);
+        gain.connect(context.destination);
+        voiceGain = gain;
+      } catch {}
+    }
+    player.volume = 1;
+  }
+  if (voiceGain?.context.state === 'suspended') voiceGain.context.resume().catch(() => {});
+}
+
+function adjustVoice() {
+  const level = playback.mode === 'battle' ? voiceVolume.gain * (cardSpeaking ? 0.35 : 1) : 1;
+  if (voiceGain) voiceGain.gain.value = level;
+  else player.volume = level;
+}
 
 export function setCardSpeaking(value) {
   if (cardSpeaking === value) return;
   cardSpeaking = value;
   lowerMusic(value, 'card');
-  if (playback?.mode === 'battle') player.volume = value ? 0.35 : 1;
+  if (playback?.mode === 'battle') adjustVoice();
 }
 
 let gameKey, cursor = 0;
@@ -46,14 +76,6 @@ function paint() {
     const frame = document.querySelector(`.fighter[data-seat="${current.seat}"] .fighter-frame`);
     if (frame && skillBadge.parentNode !== frame) frame.append(skillBadge);
   }
-  const toggle = document.querySelector('[data-control="tool-voice"]');
-  if (toggle) {
-    toggle.hidden = !hasVoiceCatalog;
-    const label = enabled && !blocked ? '语音开' : '语音关';
-    toggle.querySelector('span').textContent = label;
-    toggle.setAttribute('aria-pressed', String(enabled && !blocked));
-    toggle.title = enabled && !blocked ? '关闭武将语音' : '开启武将语音';
-  }
 }
 
 function stopAudio() {
@@ -69,7 +91,7 @@ function stopAudio() {
 
 function playClip(url, mode, finish) {
   stopAudio();
-  player ??= new Audio();
+  prepareVoice();
   const request = {mode,finish};
   playback = request;
   const complete = status => {
@@ -82,17 +104,20 @@ function playClip(url, mode, finish) {
   player.onplaying = () => lowerMusic(true);
   player.onended = () => complete('ended');
   player.onerror = () => complete('error');
-  player.volume = mode === 'battle' && cardSpeaking ? 0.35 : 1;
+  adjustVoice();
   player.src = url;
   player.play().catch(error => {
     if (playback !== request) return;
-    if (mode === 'battle' && error.name === 'NotAllowedError') {
-      blocked = true;
-      paint();
-    }
+    if (mode === 'battle' && error.name === 'NotAllowedError') blocked = true;
     complete('error');
   });
 }
+
+document.addEventListener('click', () => {
+  if (!gameKey || !voiceVolume.level) return;
+  blocked = false;
+  prepareVoice();
+}, true);
 
 export function stopPreview() {
   if (playback?.mode === 'preview') stopAudio();
@@ -124,7 +149,7 @@ function playCurrent() {
   paint();
   const cue = current;
   if (!cue) return;
-  if (!enabled || blocked || !cue.audio || playback?.mode === 'preview') {
+  if (!voiceVolume.level || blocked || !cue.audio || playback?.mode === 'preview') {
     timer = setTimeout(nextCue, skillDurationMs);
     return;
   }
@@ -135,13 +160,6 @@ function playCurrent() {
     clearTimeout(timer);
     timer = setTimeout(nextCue, status === 'ended' ? 300 : skillDurationMs);
   });
-}
-
-export function toggleBattleSound() {
-  enabled = !enabled || blocked;
-  blocked = false;
-  try { localStorage.setItem(soundKey, enabled ? 'on' : 'off'); } catch {}
-  playCurrent();
 }
 
 // All seats select the same alternate recording for a given public event.

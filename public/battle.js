@@ -1,9 +1,6 @@
 import { el, button, portrait, factions, icon, healthMeter, heroBanner } from './battle-ui.js';
 import { draftPanel } from './draft.js';
-import { toggleCardVoice } from './card-voice.js';
-import { toggleMusic } from './battle-music.js';
-import { toggleBattleSound } from './hero-media.js';
-import { cardImageUrl, hasVoiceCatalog, portraitImage, skinChoices } from './local-media.js';
+import { cardImageUrl, portraitImage, skinChoices } from './local-media.js';
 import { skinPicker } from './skin-picker.js';
 import { battleCard, publicCardFace } from './battle-cards.js';
 import { cardArtKey, compareCardFaces } from './card-art.js';
@@ -186,15 +183,9 @@ function header(view, hooks, inspect) {
   const buttons = el('div', 'battle-tools');
   const counts = el('div', 'deck-counts');
   counts.append(icon('cards'), el('span','','牌堆 ' + game.deckCount), el('span','','弃牌 ' + game.discardCount));
-  buttons.append(toolButton('背景音乐','music',toggleMusic), toolButton('卡牌语音和装备音效','sfx',toggleCardVoice));
-  if (hasVoiceCatalog) {
-    const voice = button(null, 'battle-tool', toggleBattleSound, 'tool-voice');
-    voice.hidden = true;
-    voice.setAttribute('aria-label','切换武将语音');
-    voice.append(icon('voice'),el('span','','语音开'));
-    buttons.append(voice);
-  }
-  buttons.append(toolButton('战报','scroll',()=>inspect('log')), toolButton('规则','book',hooks.rules), toolButton('离开','door',hooks.leave));
+  const settings = toolButton('设置','settings',hooks.settings);
+  settings.setAttribute('aria-haspopup','dialog');
+  buttons.append(settings, toolButton('战报','scroll',()=>inspect('log')), toolButton('规则','book',hooks.rules), toolButton('离开','door',hooks.leave));
   brand.append(el('span','room-no','房间 ' + view.code));
   bar.append(brand);
   if (game.round && !game.draft) {

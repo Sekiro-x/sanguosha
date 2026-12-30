@@ -1,4 +1,5 @@
 import { cardArtKey } from './card-art.js';
+import { createVolume } from './audio-level.js';
 import { setCardSpeaking } from './hero-media.js';
 
 // Offsets and lengths in seconds in baopai.mp3. Each face uses the same
@@ -59,21 +60,16 @@ const equipmentSounds = {
   hualiu: [43.65, 1.09], // 骅骝
 };
 
-const key = 'sanguosha.cardVoice.enabled';
-let enabled = true;
-try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
 let gameId, player;
 let cursor = 0;
 let failed = false;
 
-function paint() {
-  const button = document.querySelector('[data-control="tool-sfx"]');
-  if (!button) return;
-  const on = enabled && !failed;
-  button.setAttribute('aria-pressed',String(on));
-  button.querySelector('span').textContent = on ? '牌音开' : '牌音关';
-  button.title = failed ? '卡牌声音加载失败，点击重试' : (on ? '关闭' : '开启') + '卡牌语音和装备音效';
-}
+export const cardVolume = createVolume('cardVoice', 100, () => {
+  failed = false;
+  if (player) player.gain.gain.value = cardVolume.gain;
+  if (cardVolume.level) prepareCardVoice();
+  else stopClips();
+});
 
 function stopClips() {
   if (!player) return;
@@ -101,7 +97,7 @@ function playNext() {
   }
   const output = context.createGain();
   output.gain.value = 1 / Math.sqrt(Math.min(batch.length, 4));
-  output.connect(context.destination);
+  output.connect(player.gain);
   const start = context.currentTime;
   batch.forEach(([offset, duration], index) => {
     const source = context.createBufferSource();
@@ -126,22 +122,23 @@ async function loadClips(current) {
     if (player !== current) return;
     dispose();
     failed = true;
-    paint();
   }
 }
 
 // Unlock on the same user gesture as room entry, even if music is muted.
 export function prepareCardVoice() {
-  if (!enabled || failed || document.hidden) return;
+  if (!cardVolume.level || failed || document.hidden) return;
   if (!player) {
     try {
       const context = new AudioContext();
-      player = {context, queue:[], sources:new Set(), controller:new AbortController()};
+      const gain = context.createGain();
+      gain.gain.value = cardVolume.gain;
+      gain.connect(context.destination);
+      player = {context, gain, queue:[], sources:new Set(), controller:new AbortController()};
       context.onstatechange = playNext;
       loadClips(player);
     } catch {
       failed = true;
-      paint();
       return;
     }
   }
@@ -155,15 +152,6 @@ function dispose() {
   player.context.onstatechange = null;
   player.context.close().catch(() => {});
   player = null;
-}
-
-export function toggleCardVoice() {
-  enabled = !enabled || failed;
-  failed = false;
-  try { localStorage.setItem(key,enabled ? 'on' : 'off'); } catch {}
-  if (enabled) prepareCardVoice();
-  else stopClips();
-  paint();
 }
 
 export function updateCardVoice(game) {
@@ -181,12 +169,11 @@ export function updateCardVoice(game) {
     cursor = events.at(-1)?.id ?? 0;
     prepareCardVoice();
   }
-  paint();
   if (!events.length || events.at(-1).id <= cursor) return;
   for (const event of events) {
     if (event.id <= cursor) continue;
     cursor = event.id;
-    if (!enabled || document.hidden || !player || player.context.state !== 'running') continue;
+    if (!cardVolume.level || document.hidden || !player || player.context.state !== 'running') continue;
     const face = cardArtKey(event);
     if (voices[face] || equipmentSounds[face]) player.queue.push(face);
   }
@@ -199,8 +186,6 @@ document.addEventListener('visibilitychange', () => {
     stopClips();
   } else if (gameId) prepareCardVoice();
 });
-document.addEventListener('click', event => {
-  if (gameId && player?.context.state === 'suspended' && !event.target.closest('[data-control="tool-sfx"]')) {
-    prepareCardVoice();
-  }
+document.addEventListener('click', () => {
+  if (gameId && player?.context.state === 'suspended') prepareCardVoice();
 },true);

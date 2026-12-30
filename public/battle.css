@@ -16,7 +16,7 @@
     position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg);
     max-width:none;width:min(460px,100dvh - 26px);max-height:calc(100dvw - 24px);
   }
-  .in-battle .battle-inspect:modal {width:min(540px,100dvh - 26px)}
+  .in-battle .battle-inspect:modal,.in-battle dialog:modal:has(.audio-settings) {width:min(540px,100dvh - 26px)}
   body.in-battle #dialog:has(.guide-shell) {
     --guide-bar:54px;--guide-space:calc(100dvw - 2 * var(--guide-edge) - 2px);
     width:min(660px,100dvh - 2 * var(--guide-edge));max-height:var(--guide-space);
@@ -68,12 +68,6 @@
   min-height:36px;padding:4px 8px;font-size:.88rem;white-space:nowrap;
 }
 .battle-tool:hover {background:#a9864938;border-color:#a1885e}
-.battle-tool[aria-pressed=false] {color:#a2aeb9}
-.battle-tool[aria-pressed=false] svg {color:#8b99a5}
-.battle-tool:is([data-control="tool-music"],[data-control="tool-sfx"])[aria-pressed=false] {position:relative}
-.battle-tool:is([data-control="tool-music"],[data-control="tool-sfx"])[aria-pressed=false]::after {
-  content:"";position:absolute;width:1.45em;height:2px;left:50%;transform:translateX(-50%) rotate(45deg);background:#c8b99e;box-shadow:0 1px #162334;
-}
 .phase-track {position:absolute;left:50%;transform:translateX(-50%);gap:3px;align-self:stretch;inset-block:0;white-space:nowrap;color:#b2bcc6;font:500 .88rem/1.4 var(--serif)}
 .phase-track span {position:relative;display:grid;place-items:center;padding:0 clamp(5px,.68vw,13px);height:100%}
 .phase-track span+span::before {content:'';position:absolute;left:-3px;width:3px;height:3px;transform:rotate(45deg);background:#bc9e6978}
@@ -375,10 +369,53 @@ button.fighter-banner:is(:hover,:focus-visible) {
 }
 .center-space .sgt-result h2 {font:700 clamp(1.5rem,3vw,2.7rem)/1.15 var(--serif);color:#ffd58a}
 .center-space .sgt-result-actions {justify-content:center}
-.battle-inspect {
+.battle-inspect,dialog:has(.audio-settings) {
   width:min(540px,calc(100vw - 26px));max-height:min(85dvh,670px);
   border:1px solid var(--foil);background:linear-gradient(150deg,#1e3346,var(--ink) 50%,var(--ink-deep));
   color:#eee2c6;overscroll-behavior:contain;
+}
+#dialog:has(.audio-settings)::backdrop {background:#040b1475;backdrop-filter:blur(2px)}
+.dialog-wrap:has(.audio-settings) {padding:20px 26px 16px}
+.dialog-wrap:has(.audio-settings) h2 {
+  color:#ffe2ad;padding-bottom:12px;margin:0 0 6px;border-bottom:1px solid #d7b47770;
+}
+.dialog-wrap:has(.audio-settings) .close {width:42px;height:42px;color:var(--foil)}
+.audio-row {
+  display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em 44px;gap:14px;
+  align-items:center;min-height:66px;font-variant-numeric:tabular-nums;
+}
+.audio-row+.audio-row {border-top:1px solid #c1a5752b}
+.audio-row label {display:flex;align-items:center;gap:10px;margin:0;color:var(--ivory);font:700 1.05rem var(--serif)}
+.audio-row label svg {color:var(--foil)}
+.audio-row output {text-align:right;color:#ffdc9b}
+.audio-row:has([aria-checked=false]) :is(label,svg,output) {color:#9eacb6}
+.audio-row input[type=range] {
+  --thumb-size:18px;appearance:none;min-width:0;margin:0;padding:0;border:0;cursor:pointer;touch-action:none;
+  background:linear-gradient(90deg,#c99b53,#ffe2a1 var(--level),#465460 var(--level)) center / 100% 5px no-repeat;
+}
+.audio-row input::-webkit-slider-thumb {
+  appearance:none;width:var(--thumb-size);height:var(--thumb-size);border-radius:50%;background:#ffe3ac;
+  border:2px solid #b89054;box-shadow:0 1px 5px #000b;
+}
+.audio-row input::-moz-range-thumb {
+  box-sizing:border-box;width:var(--thumb-size);height:var(--thumb-size);border-radius:50%;background:#ffe3ac;
+  border:2px solid #b89054;box-shadow:0 1px 5px #000b;
+}
+.audio-row button {display:grid;place-items:center;position:relative;padding:0;border:0;background:none;height:44px}
+.audio-row button::before {
+  content:"";width:38px;height:20px;border-radius:20px;background:#273644;border:1px solid #71808b;
+}
+.audio-row button::after {
+  content:"";position:absolute;left:6px;width:16px;height:16px;border-radius:50%;background:#9cacb8;
+}
+.audio-row button[aria-checked=true]::before {background:#87632e;border-color:var(--foil)}
+.audio-row button[aria-checked=true]::after {left:22px;background:#ffe3ac;box-shadow:0 1px 3px #513202}
+@media (max-height:480px),(max-width:480px) {
+  .dialog-wrap:has(.audio-settings) {padding:10px 20px}
+  .dialog-wrap:has(.audio-settings) h2 {font-size:1.25rem;padding-bottom:6px;margin:0}
+  .dialog-wrap:has(.audio-settings) .close {top:4px;right:7px}
+  .audio-row {gap:9px;min-height:52px;font-size:.9rem}
+  .audio-row label {gap:6px;font-size:.94rem}
 }
 .inspect-sheet {position:relative;padding:22px 24px}
 .inspect-sheet h2 {font:700 2rem/1.3 var(--serif);padding-right:60px;padding-bottom:9px;border-bottom:1px solid #b3965e70}
@@ -417,9 +454,6 @@ button.fighter-banner:is(:hover,:focus-visible) {
   .battle-tool {padding-inline:5px;font-size:.81rem}
   .phase-track {gap:2px;font-size:.82rem}
   .phase-track span {padding-inline:6px}
-}
-@container board (min-width:1191px) {
-  .battle-tool:is([data-control="tool-music"],[data-control="tool-sfx"])[aria-pressed=false]::after {display:none}
 }
 @container board (max-width:1190px) {
   .battle-tools {gap:2px}

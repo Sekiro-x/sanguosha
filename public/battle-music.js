@@ -1,37 +1,31 @@
-const key = 'sanguosha.music.enabled';
+import { createVolume } from './audio-level.js';
+
+export const musicVolume = createVolume('music', 28, () => {
+  adjustVolume(true);
+  sync();
+});
+
 const theme = ['/music/sanguosha.mp3'];
 if (document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"')) {
   theme.unshift('/music/sanguosha.ogg');
 }
-let enabled = true;
-try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
 let active = false;
 const speakers = new Set();
 let player;
 
-function paint() {
-  const button = document.querySelector('[data-control="tool-music"]');
-  if (!button) return;
-  const on = enabled && player?.context.state === 'running';
-  button.setAttribute('aria-pressed', String(on));
-  button.querySelector('span').textContent = on ? '音乐开' : '音乐关';
-  button.title = on ? '关闭背景音乐' : '开启背景音乐';
-}
-
 // Unlock audio during the room button gesture, before waiting for the server.
 // The track itself isn't loaded until the table opens.
 export function prepareMusic() {
-  if (!enabled || document.hidden || !window.AudioContext) return;
+  if (!musicVolume.level || document.hidden || !window.AudioContext) return;
   if (!player) {
     try {
       const context = new AudioContext();
       const gain = context.createGain();
       gain.connect(context.destination);
-      context.onstatechange = paint;
       player = {context, gain, started:false, controller:new AbortController()};
     } catch { return; }
   }
-  player.context.resume().catch(paint);
+  player.context.resume().catch(() => {});
 }
 
 export function lowerMusic(value, channel = 'hero') {
@@ -40,11 +34,13 @@ export function lowerMusic(value, channel = 'hero') {
   adjustVolume();
 }
 
-function adjustVolume() {
+function adjustVolume(manual = false) {
   const speaking = speakers.size > 0;
   if (!player) return;
   const {context,gain} = player;
-  gain.gain.setTargetAtTime(speaking ? 0.08 : 0.28, context.currentTime, speaking ? 0.04 : 0.25);
+  // Keep the original 28% → 8% balance at every music level.
+  const target = musicVolume.gain * (speaking ? 2 / 7 : 1);
+  gain.gain.setTargetAtTime(target, context.currentTime, manual ? 0.015 : speaking ? 0.04 : 0.25);
 }
 
 async function playLoop(current) {
@@ -72,31 +68,22 @@ async function playLoop(current) {
     }
   }
   dispose();
-  paint();
 }
 
 function dispose() {
   if (!player) return;
   player.controller.abort();
-  player.context.onstatechange = null;
   player.context.close().catch(() => {});
   player = null;
 }
 
 function sync() {
-  if (active && enabled && !document.hidden) {
+  if (active && musicVolume.level && !document.hidden) {
     prepareMusic();
     if (player && !player.started) playLoop(player);
   } else {
     player?.context.suspend().catch(() => {});
   }
-  paint();
-}
-
-export function toggleMusic() {
-  enabled = !enabled || player?.context.state !== 'running';
-  try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
-  sync();
 }
 
 // Polling replaces the toolbar, but must not restart the loop.
@@ -105,10 +92,9 @@ export function setMusicActive(value) {
   active = value;
   if (!active) dispose();
   if (entering) sync();
-  else paint();
 }
 
 document.addEventListener('visibilitychange', () => { if (active) sync(); });
-document.addEventListener('click', event => {
-  if (active && enabled && player?.context.state === 'suspended' && !event.target.closest('[data-control="tool-music"]')) sync();
+document.addEventListener('click', () => {
+  if (active && musicVolume.level && player?.context.state === 'suspended') sync();
 }, true);
