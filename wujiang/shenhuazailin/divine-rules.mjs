@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { cardInfo, damage, isRed } from '../../cards.mjs';
+import { cardInfo, damage, isRed } from '../../src/game/cards/index.mjs';
 
 export {divineHeroes as yinHeroes} from './yin/roster.mjs';
 export {divineHeroes as thunderHeroes} from './lei/roster.mjs';

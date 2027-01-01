@@ -1,4 +1,4 @@
-import {cardInfo,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,face,give,others,own,pick,seat,virtual} from '../../qunyinghuicui/expansion-shared.mjs';
 
 // The god-Dian Wei weapon pool explicitly borrows these classic editions.

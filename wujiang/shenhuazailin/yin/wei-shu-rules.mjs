@@ -1,5 +1,5 @@
 import {randomInt} from 'node:crypto';
-import {cardInfo, damage} from '../../../cards.mjs';
+import {cardInfo, damage} from '../../../src/game/cards/index.mjs';
 import {weiShuHeroes as heroes} from './roster.mjs';
 
 export {heroes};

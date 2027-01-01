@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,damageCard,discard,face,gainRandom,give,many,manySeats,noResponse,others,own,owners,pick,seat,serial,show,suits,turn,virtual} from '../shared.mjs';
 export {heroes} from './roster.mjs';
 export const skillState={xhMinghui:[],xhJunxi:['turnMarks.xhJunxi'],xhJixian:['turnMarks.xhPlayCount','turnMarks.xhJixianUsed','turnMarks.xhJixianExtra'],xhBishi:['marks.xhBishiRound'],xhZhengting:[],xhChiguo:['turnMarks.xhChiguo']};

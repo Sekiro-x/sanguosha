@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { readCachedAsset, readMediaFile } from './cache.mjs';
-import { createBundledMediaReader } from '../../bundled-media.mjs';
+import { createBundledMediaReader } from '../../src/media/bundled-media.mjs';
 
 // A host can keep its v2.8 files. Match recordings by their credited source,
 // so replacing a skin or changing the order of its lines cannot mix voices.

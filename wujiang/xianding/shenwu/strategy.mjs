@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,gainRandom,give,loseSkill,many,manySeats,materials,others,own,owners,pick,rank,seat,serial,show,shuffle,turn,virtual} from '../shared.mjs';
 export const skillState={swTianren:['marks.swTianren'],swJiufa:['marks.swJiufa'],swPingxiang:['marks.swPingxiang'],swCangming:[],swChouxi:['marks.qyExpansionTurn.swChouxi'],swJichao:['marks.swJichaoDamage'],swLuansuo:[],swFengliao:['marks.swFengliaoYin'],swKunyu:[],swYizhao:['marks.swHuang'],swSanshou:[],swSijun:[],swTianjie:[]};
 const mingNames=c=>[...new Set(c.g.players.flatMap(p=>p.piles.swMing||[]).filter(k=>['basic','trick'].includes(cardInfo(k.kind)?.type)).map(k=>k.kind))];

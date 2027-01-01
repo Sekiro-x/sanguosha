@@ -1,4 +1,4 @@
-import { cardInfo, damage, isRed, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, damage, isRed, playable, useCard } from '../../../src/game/cards/index.mjs';
 import { active, ask, discard, field, give, many, others, own, owners, perTurn, pick, seat, show, slash, virtual, zone } from '../shared.mjs';
 
 const suits=['spade','heart','club','diamond'];

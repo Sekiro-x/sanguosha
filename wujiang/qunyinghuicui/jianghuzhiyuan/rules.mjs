@@ -1,4 +1,4 @@
-import {cardInfo,damage,equipmentSlot,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,equipmentSlot,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,many,manySeats,others,own,owners,perTurn,pick,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 import {dunshiOfficialPool} from './roster.mjs';
 const face=(c,s,k)=>c.cardFace(s,k,c.p(s).equip.includes(k)?'equip':'hand');

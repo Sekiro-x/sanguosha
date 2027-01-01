@@ -1,4 +1,4 @@
-import {damage,cardInfo,isRed,judge,playable,useCard} from '../../../cards.mjs';
+import {damage,cardInfo,isRed,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {
   personal, everyoneElse, face, ordered, stamp, held, materials, pile, type, basic,
   canDuel, ask, select, person, cards, one, zone, pitch, give, owners, shown

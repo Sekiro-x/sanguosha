@@ -1,4 +1,4 @@
-import { cardInfo, damage, isRed, judge, playable } from '../../../cards.mjs';
+import { cardInfo, damage, isRed, judge, playable } from '../../../src/game/cards/index.mjs';
 import { active, ask, discard, give, others, own, owners, pick, rank, seat } from '../../yijiangchengming/shared.mjs';
 export { heroes } from './roster.mjs';
 

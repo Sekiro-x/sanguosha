@@ -1,4 +1,4 @@
-import {cardInfo, isRed, judge, playable, useCard} from '../../../cards.mjs';
+import {cardInfo, isRed, judge, playable, useCard} from '../../../src/game/cards/index.mjs';
 import { 刘备 } from '../xianjunmingzhu/variants.mjs';
 import { 诸葛亮 } from '../lingxinhuixing/variants.mjs';
 import { 黄月英 } from '../guosetianxiang/variants.mjs';

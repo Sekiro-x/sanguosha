@@ -1,4 +1,4 @@
-import {cardInfo,damage,equipmentSlot,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,equipmentSlot,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {printedCardText} from '../../xianding/shenwu/card-texts.mjs';
 import {active,ask,category,discard,give,many,manySeats,others,own,owners,perTurn,pick,seat,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const damageNames=['sha','juedou','nanman','wanjian','huogong','shandian'];

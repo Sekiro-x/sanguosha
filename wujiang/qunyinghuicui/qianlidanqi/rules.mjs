@@ -1,4 +1,4 @@
-import { cardInfo, damage, isRed, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, damage, isRed, playable, useCard } from '../../../src/game/cards/index.mjs';
 import { active, ask, discard, give, many, others, own, owners, perTurn, pick, seat, show, virtual, zone } from '../../yijiangchengming/shared.mjs';
 import { longsongOfficialPool, heroes } from './roster.mjs';
 import * as classicLoans from './longsong-classic.mjs';

@@ -1,4 +1,4 @@
-import {cardInfo,cardNames,damage,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,cardNames,damage,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,inRange,many,manySeats,others,own,owners,perTurn,pick,rank,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const suits=['spade','heart','club','diamond'];
 const slots={weapon:'武器栏',armor:'防具栏',defhorse:'防御坐骑栏',offhorse:'进攻坐骑栏',treasure:'宝物栏'};

@@ -1,4 +1,4 @@
-import {cardInfo} from '../../../cards.mjs';
+import {cardInfo} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,face,gainRandom,gainSkill,give,loseSkill,many,materials,named,nonlocked,others,own,owners,pick,seat,serial,turn} from '../shared.mjs';
 import {huatuoPool} from './huatuo-pool.mjs';
 import {huandaoClassicPool} from './huandao-classic-pool.mjs';

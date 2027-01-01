@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,equipmentFromDeck,face,gainSkill,give,loseSkill,many,manySeats,materials,others,own,owners,pick,rank,rawHas,seat,serial,show,turn,virtual,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 export const extraSkillTexts={qyZuojian:'佐谏：出牌阶段结束时，若你本阶段使用的牌数不小于体力值，你可以选择一项：1.令所有装备区里牌数大于你的角色摸一张牌；2.弃置所有装备区里牌数小于你的角色一张手牌。'};

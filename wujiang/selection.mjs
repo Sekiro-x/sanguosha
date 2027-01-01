@@ -1,5 +1,5 @@
 import { HEROES } from './roster.mjs';
-import { identitySizes, nonLordChoices } from '../identity.mjs';
+import { identitySizes, nonLordChoices } from '../src/game/identity.mjs';
 
 const seriesDefinitions = [
   ['biaozhun','标准'], ['shenhuazailin','神话再临'], ['yijiangchengming','一将成名'],

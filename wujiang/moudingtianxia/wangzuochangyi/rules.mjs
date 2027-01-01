@@ -1,4 +1,4 @@
-import {cardInfo,damage,equipmentSlot,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,equipmentSlot,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,field,give,many,manySeats,others,own,owners,perTurn,pick,seat,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const face=(c,s,k)=>c.cardFace(s,k,c.p(s).equip.includes(k)?'equip':'hand');
 const damageCard=k=>['sha','juedou','nanman','wanjian','huogong','shandian'].includes(k.kind);

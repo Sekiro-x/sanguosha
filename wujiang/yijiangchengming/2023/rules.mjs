@@ -1,4 +1,4 @@
-import { cardInfo, isRed, playable, respond, useCard, useProvidedSlash } from '../../../cards.mjs';
+import { cardInfo, isRed, playable, respond, useCard, useProvidedSlash } from '../../../src/game/cards/index.mjs';
 import { heroes } from './roster.mjs';
 import { active, ask, category, discard, field, give, many, manySeats, others, own, owners, perTurn, pick, rank, seat, show, slash, virtual } from '../shared.mjs';
 

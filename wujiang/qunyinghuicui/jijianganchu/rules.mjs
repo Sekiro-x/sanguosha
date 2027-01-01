@@ -1,4 +1,4 @@
-import {cardInfo,cardNames,damage,isRed,playable,respond,useCard,useProvidedSlash} from '../../../cards.mjs';
+import {cardInfo,cardNames,damage,isRed,playable,respond,useCard,useProvidedSlash} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,inRange,many,manySeats,others,own,owners,perTurn,pick,seat,show,slash,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const suits=['spade','heart','club','diamond'];
 const suitNames={spade:'♠黑桃',heart:'♥红桃',club:'♣梅花',diamond:'♦方块'};

@@ -21,7 +21,7 @@ export const extraSkillTexts = {
   "swClassicShenduan": "慎断：当你的黑色基本牌因弃置而置入弃牌堆时，你可以将此牌当无距离限制的【兵粮寸断】使用。",
   "swClassicQianxi": "潜袭：准备阶段，你可以摸一张牌并弃置一张牌，令一名距离为1的其他角色本回合不能使用或打出与弃置牌颜色相同的牌。"
 };
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,adjustTargets,ask,category,color,discard,face,give,many,manySeats,materials,others,own,owners,pick,rank,seat,serial,show,turn,virtual,zone} from '../shared.mjs';
 export const skillState={swClassicZenhui:[],swClassicJiaojin:[],swClassicXiantu:[],swClassicQingxi:[],swClassicMieji:[],swClassicFencheng:['marks.swClassicFencheng'],swClassicAnxu:[],swClassicZhuiyi:[],swClassicJunxing:[],swClassicQiaoshui:['turnMarks.swClassicQiaoshuiWin','turnMarks.swClassicQiaoshuiBan'],swClassicZhiyu:[],swClassicQieting:[],swClassicXianzhou:['marks.swClassicXianzhou'],swClassicZongxuan:[],swClassicJigong:['turnMarks.swClassicJigong','turnMarks.swClassicJigongDamage'],swClassicJiaozhao:['marks.swClassicJiaozhaoLevel','turnMarks.swClassicJiaozhaoCard'],swClassicDanxin:['marks.swClassicJiaozhaoLevel'],swClassicHuomo:[],swClassicPindi:['marks.qyExpansionTurn.swClassicPindiTypes','marks.qyExpansionTurn.swClassicPindiTargets','marks.qyExpansionTurn.swClassicPindiCount'],swClassicShenduan:[],swClassicQianxi:[]};
 const costs=(c,s)=>own(c.p(s)).filter(k=>c.canDiscard(s,s,k));

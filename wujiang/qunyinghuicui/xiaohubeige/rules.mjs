@@ -1,4 +1,4 @@
-import {cardInfo,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,give,many,others,own,owners,pick,seat,virtual,zone} from '../../yijiangchengming/shared.mjs';
 export {heroes} from './roster.mjs';
 const face=(c,s,k)=>c.cardFace(s,k,c.p(s).equip.includes(k)?'equip':'hand');

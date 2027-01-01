@@ -1,4 +1,4 @@
-import {cardInfo,cardNames,damage,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,cardNames,damage,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,inRange,many,manySeats,others,own,owners,perTurn,pick,rank,seat,show,slash,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const damageKinds=['sha','juedou','nanman','wanjian','huogong','shandian'];
 const basicKinds=['sha','firesha','thundersha','shan','tao','jiu'];

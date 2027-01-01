@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,gainRandom,many,manySeats,materials,noResponse,nonlocked,others,own,owners,pick,rank,seat,serial,turn,virtual,zone} from '../shared.mjs';
 import {printedCardText} from './card-texts.mjs';
 export const skillState={swShouli:[],swHengwu:[],swZhengqing:[],swZhuangpo:[],swLieqiong:['marks.qyExpansionTurn.swLieqiong'],swZhanjue:['turnMarks.swZhanjue'],swShencai:[],swXunshi:['turnMarks.swShencaiCap']};

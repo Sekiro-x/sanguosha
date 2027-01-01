@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { cardInfo, playable, useCard } from '../../cards.mjs';
+import { cardInfo, playable, useCard } from '../../src/game/cards/index.mjs';
 
 export const own = (p) => [...p.hand, ...p.equip];
 export const others = (ctx, s) => ctx.alive().filter((i) => i !== s);

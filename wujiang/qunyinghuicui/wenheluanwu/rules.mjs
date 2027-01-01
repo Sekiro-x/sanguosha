@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,equipmentFromDeck,face,gainRandom,give,many,materials,ordinary,others,own,owners,pick,rank,seat,serial,show,slots,turn,virtual,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 function* kanggeStart(c,s){const p=c.p(s);if(p.marks.qyKanggeStarted)return;p.marks.qyKanggeStarted=true;const t=yield* seat(c,s,others(c,s),'抗歌 · 选择守护的角色');if(t!=null){c.voice(s,'qyKangge');p.marks.qyKangge=t;}}

@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,damageCard,discard,face,gainRandom,gainSkill,many,materials,noResponse,others,own,owners,pick,rank,rawHas,seat,turn,virtual} from './shared.mjs';
 export const extraSkillTexts={qyJige:'击格：①当你需要使用【闪】响应【杀】时，你可以弃置一张点数大于此【杀】的【杀】，视为使用一张【闪】；②当你对其他角色使用【杀】造成伤害时，你可以弃置你与其手牌中所有的【杀】，令伤害增加你比其多弃置的牌数。'};
 export const skillState={qyLiren:['marks.qyExpansionTurn.qyLiren'],qyJianchu:['marks.qyJianchu','marks.qyJianchuGained'],qyShifeng:['marks.qyExpansionTurn.qyShifeng1','marks.qyExpansionTurn.qyShifeng2'],qyJiandao:['marks.qyJiandaoCount','marks.qyJiandaoBonus','marks.qyJiandaoNext','marks.qyJiandaoFree']};

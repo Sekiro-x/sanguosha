@@ -1,5 +1,5 @@
 import {randomInt} from 'node:crypto';
-import {cardInfo, isRed, judge, playable, respond, useCard, useProvidedSlash} from '../../../cards.mjs';
+import {cardInfo, isRed, judge, playable, respond, useCard, useProvidedSlash} from '../../../src/game/cards/index.mjs';
 import {heroes, extraSkillTexts} from './roster.mjs';
 
 export {heroes, extraSkillTexts};

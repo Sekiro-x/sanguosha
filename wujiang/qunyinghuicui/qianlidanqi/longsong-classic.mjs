@@ -1,6 +1,6 @@
 // The official 龙诵 pool explicitly includes these classic versions, even
 // when the selectable character uses a later 界限突破 version.
-import {cardInfo,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,seat,virtual} from '../../yijiangchengming/shared.mjs';
 
 export const extraSkillTexts={

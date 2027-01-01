@@ -1,5 +1,5 @@
 import {randomInt} from 'node:crypto';
-import {cardInfo, damage, isRed, playable, useCard} from '../../../cards.mjs';
+import {cardInfo, damage, isRed, playable, useCard} from '../../../src/game/cards/index.mjs';
 
 const pass={value:'pass',label:'放弃'};
 const he=p=>[...p.hand,...p.equip];

@@ -1,4 +1,4 @@
-import { cardInfo, isRed, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, isRed, playable, useCard } from '../../../src/game/cards/index.mjs';
 import { active, ask, category, discard, field, give, inRange, many, others, own, owners, perTurn, pick, seat, show, slash, virtual, zone } from '../shared.mjs';
 
 const slots = {weapon:'武器栏',armor:'防具栏',offhorse:'进攻坐骑栏',defhorse:'防御坐骑栏',treasure:'宝物栏'};

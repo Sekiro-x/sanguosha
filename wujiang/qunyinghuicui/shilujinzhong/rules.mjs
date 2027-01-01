@@ -1,4 +1,4 @@
-import {cardInfo,damage} from '../../../cards.mjs';
+import {cardInfo,damage} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,face,give,many,materials,others,own,owners,pick,rank,rawHas,seat,serial,show,turn,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 function* zijue(c,s){const p=c.p(s),t=yield* seat(c,s,others(c,s),'赀爵 · 可令一名角色声明数字',true);if(t==null)return;p.turnMarks.qyZijue=true;c.voice(s,'qyZijue');const n=Number(yield* c.choose(t,'赀爵 · 声明2至4',[2,3,4].map(n=>({value:String(n),label:String(n)}))));if(own(p).length>=n&&(yield* ask(c,s,'赀爵 · 是否交给'+n+'张牌并获得加成？'))){const ks=yield* many(c,s,own(p),'赀爵 · 选择交给的牌',n,n);give(c,s,t,ks);p.marks.qyZijue=n;yield* c.flush();if(p.alive)yield* c.recover(s,1);}else{c.draw(s,n);yield* c.flush();}}

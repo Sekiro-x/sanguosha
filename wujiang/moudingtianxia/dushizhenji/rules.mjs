@@ -1,4 +1,4 @@
-import {cardInfo,equipmentSlot,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,equipmentSlot,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,many,others,own,owners,perTurn,pick,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const damageCard=k=>['sha','juedou','nanman','wanjian','huogong','shandian'].includes(k.kind);
 const mats=k=>k?.subcards||(k?.id?[k]:[]);

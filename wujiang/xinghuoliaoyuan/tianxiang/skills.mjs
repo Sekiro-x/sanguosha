@@ -1,4 +1,4 @@
-import {playable,useCard,cardInfo,isRed} from '../../../cards.mjs';
+import {playable,useCard,cardInfo,isRed} from '../../../src/game/cards/index.mjs';
 import {
   offer, kindsOf, held, others, face, voice, buttons, target, cardPick, selection,
   zoneChoice, give, materials

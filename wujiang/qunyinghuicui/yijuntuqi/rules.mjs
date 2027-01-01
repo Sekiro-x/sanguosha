@@ -1,4 +1,4 @@
-import {cardInfo,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,give,many,others,own,owners,pick,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 export {heroes} from './roster.mjs';
 export const extraSkillTexts={

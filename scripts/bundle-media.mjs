@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Worker} from 'node:worker_threads';
-import {wikiCards, clientAtlas} from '../card-image-sources.mjs';
+import {wikiCards, clientAtlas} from '../src/media/card-image-sources.mjs';
 import {cachedAsset, readMediaFile} from '../wujiang/pifu/cache.mjs';
 import {skinOptions, getSkin} from '../wujiang/pifu/index.mjs';
 
@@ -169,7 +169,7 @@ async function downloadSource({url, kind}) {
 
 function extractAtlas(filename, directory) {
   return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('../card-atlas.mjs', import.meta.url), {workerData: {filename, directory}});
+    const worker = new Worker(new URL('../src/media/card-atlas.mjs', import.meta.url), {workerData: {filename, directory}});
     worker.once('error', reject);
     worker.once('exit', code => code === 0 ? resolve() : reject(new Error('Card atlas worker exited with code ' + code)));
   });

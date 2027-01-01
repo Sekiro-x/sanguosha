@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,gainSkill,give,many,manySeats,others,own,owners,pick,rawHas,seat,show,turn,virtual} from '../expansion-shared.mjs';
 import {bookTexts,bookIds,bookActions,useBook,bookHook} from './books.mjs';
 export {heroes} from './roster.mjs';

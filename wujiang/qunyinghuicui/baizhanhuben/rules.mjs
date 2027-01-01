@@ -1,4 +1,4 @@
-import { cardInfo, damage, equipmentSlot, isRed, judge, playable, respond, useCard, useProvidedSlash } from '../../../cards.mjs';
+import { cardInfo, damage, equipmentSlot, isRed, judge, playable, respond, useCard, useProvidedSlash } from '../../../src/game/cards/index.mjs';
 import { active, ask, category, discard, field, give, inRange, many, manySeats, others, own, owners, perTurn, pick, rank, seat, show, virtual, zone } from '../../yijiangchengming/shared.mjs';
 
 const face = (c, s, card) => c.cardFace(s, card, c.p(s).equip.includes(card) ? 'equip' : c.p(s).judges.includes(card) ? 'judge' : 'hand');

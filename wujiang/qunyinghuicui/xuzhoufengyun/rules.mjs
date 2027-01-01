@@ -1,4 +1,4 @@
-import {cardInfo,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {ask,category,discard,give,many,others,own,owners,pick,seat,show} from '../../yijiangchengming/shared.mjs';
 export {heroes} from './roster.mjs';
 export const extraSkillTexts={qyZhangu:'战孤：锁定技，准备阶段，若你的手牌区或装备区里没有牌，且你的体力上限大于1，你减1点体力上限，从牌堆中随机获得三张类别不同的牌。'};

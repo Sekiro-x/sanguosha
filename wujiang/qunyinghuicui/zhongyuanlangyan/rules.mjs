@@ -1,4 +1,4 @@
-import {cardInfo,damage,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,face,give,manySeats,others,own,owners,pick,rawHas,seat,serial,slots,turn,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 function* xianwei(c,s){

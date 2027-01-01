@@ -1,4 +1,4 @@
-import {cardInfo,isRed,playable,respond,useCard,useProvidedSlash} from '../../../cards.mjs';
+import {cardInfo,isRed,playable,respond,useCard,useProvidedSlash} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,give,many,others,own,owners,pick,seat,virtual,zone} from '../../yijiangchengming/shared.mjs';
 export {heroes} from './roster.mjs';
 const serial=c=>c.g.turnSerial||0;

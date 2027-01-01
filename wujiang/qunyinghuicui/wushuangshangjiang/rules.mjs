@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,color,discard,face,gainRandom,gainSkill,give,loseSkill,many,manySeats,materials,others,own,owners,pick,rawHas,seat,serial,show,turn,virtual,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 const weapon=(c,s)=>c.p(s).equip.some(k=>(c.equipmentSlot?.(k)||cardInfo(k.kind)?.slot)==='weapon');

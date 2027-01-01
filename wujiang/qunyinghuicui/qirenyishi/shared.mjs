@@ -1,4 +1,4 @@
-import {cardInfo} from '../../../cards.mjs';
+import {cardInfo} from '../../../src/game/cards/index.mjs';
 import {pick,seat} from '../expansion-shared.mjs';
 export * from '../expansion-shared.mjs';
 export const damageCard=k=>['sha','juedou','huogong','nanman','wanjian','shandian'].includes(k?.kind);

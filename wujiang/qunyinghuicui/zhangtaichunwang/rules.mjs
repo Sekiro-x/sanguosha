@@ -80,7 +80,7 @@ function basePublicState(g, p) {
   };
 }
 
-import {cardInfo,cardNames,damage,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,cardNames,damage,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 const chapterSuits=['spade','heart','club','diamond'];
 const chapterTricks=Object.keys(cardNames).filter(k=>cardInfo(k)?.type==='trick');
 const chBlack=k=>k?.color==='black'||['spade','club'].includes(k?.suit);

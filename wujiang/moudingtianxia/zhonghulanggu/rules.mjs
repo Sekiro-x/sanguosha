@@ -1,4 +1,4 @@
-import {cardInfo,damage,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,field,give,many,others,own,owners,perTurn,pick,rank,seat,virtual} from '../../yijiangchengming/shared.mjs';
 const mats=k=>k?.subcards||(k?.id?[k]:[]);
 const name=k=>cardInfo(k.kind)?.name;

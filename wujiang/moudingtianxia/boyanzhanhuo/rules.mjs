@@ -1,4 +1,4 @@
-import {cardInfo,damage,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,field,give,many,others,own,owners,perTurn,pick,rank,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const face=(c,s,k)=>c.cardFace(s,k,c.p(s).equip.includes(k)?'equip':'hand');
 const color=k=>isRed(k)?'red':['spade','club'].includes(k.suit)||k.color==='black'?'black':null;

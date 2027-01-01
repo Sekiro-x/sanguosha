@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,fieldMoves,gainRandom,give,many,manySeats,materials,moveField,names,others,own,owners,pick,rank,seat,show,turn,virtual,zone} from './shared.mjs';
 export const skillState={qyXiangmian:['marks.qyXiangmianUsed'],qyYingbing:['marks.qyExpansionTurn.qyYingbing'],qyFanyin:['marks.qyExpansionTurn.qyFanyin'],qyGongtu:['marks.qyGongtu']};
 function* zhoufu(c,s){const p=c.p(s),t=yield* seat(c,s,others(c,s).filter(t=>!c.p(t).piles.qyZhou?.length),'咒缚 · 选择没有咒的角色'),k=yield* pick(c,s,p.hand,'咒缚 · 选择置为咒的手牌');p.turnMarks.qyZhoufu=true;c.voice(s,'qyZhoufu');c.toPile(t,'qyZhou',[k],s);yield* c.flush();}

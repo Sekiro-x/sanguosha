@@ -1,4 +1,4 @@
-import {cardInfo,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,face,gainSkill,give,loseSkill,many,manySeats,others,own,owners,pick,rank,recast,seat,serial,show,turn,virtual} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 export const extraSkillTexts={qyCanshi:'蚕食：①当一名其他角色使用基本牌或普通锦囊牌指定你为唯一目标时，若其有“傀”标记，你可以取消之，然后移去其的“傀”标记；②当你使用基本牌或普通锦囊牌指定一名角色为唯一目标时，你可以额外选择任意名有“傀”标记的其他角色为目标，然后移去这些角色的“傀”标记。'};

@@ -1,5 +1,5 @@
 import {pingjian, pingjianCandidates, pingjianHook} from './pingjian.mjs';
-import { cardInfo, isRed, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, isRed, playable, useCard } from '../../../src/game/cards/index.mjs';
 import { active, ask, give, others, own, owners, perTurn, pick, seat, virtual, zone, field } from '../../yijiangchengming/shared.mjs';
 export { heroes } from './roster.mjs';
 

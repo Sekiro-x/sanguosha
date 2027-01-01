@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,face,give,many,manySeats,others,own,owners,pick,seat,show,turn,virtual,zone} from '../expansion-shared.mjs';
 // Editions follow the identity column of 南华老仙技能池, rather than the current owner's edition.
 export const bookTexts={

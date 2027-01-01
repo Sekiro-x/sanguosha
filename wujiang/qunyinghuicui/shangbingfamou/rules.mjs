@@ -1,4 +1,4 @@
-import {cardInfo, damage, judge} from '../../../cards.mjs';
+import {cardInfo, damage, judge} from '../../../src/game/cards/index.mjs';
 import {active, ask, discard, give, inRange, many, others, own, owners, perTurn, pick, rank, seat, show} from '../../yijiangchengming/shared.mjs';
 const ready=(c,s,id)=>c.has(s,id)&&!c.p(s).turnMarks[id];
 function* jiyuan(c,s,t){if(t==null||!c.p(t).alive||!(yield* ask(c,s,'急援 · 令'+c.name(t)+'摸一张牌？')))return;c.voice(s,'yijiJiyuan');c.draw(t,1);yield* c.flush();}

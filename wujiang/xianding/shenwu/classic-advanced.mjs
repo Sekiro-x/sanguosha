@@ -16,7 +16,7 @@ export const extraSkillTexts = {
   "swClassicFuman": "抚蛮：出牌阶段每名角色限一次，你可以将一张【杀】交给一名其他角色，然后其于其下个回合结束前使用此【杀】时，你摸一张牌。",
   "swClassicZhenwei": "镇卫：当一名体力值小于你的其他角色成为另一名其他角色使用【杀】或黑色锦囊牌的唯一目标时，你可以弃置一张牌并选择一项：1.摸一张牌，将此牌转移给你；2.令此牌无效，然后使用者于当前回合结束时重新获得之。"
 };
-import {cardInfo,damage,isRed,playable,respond,useCard,useProvidedSlash} from '../../../cards.mjs';
+import {cardInfo,damage,isRed,playable,respond,useCard,useProvidedSlash} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,give,many,manySeats,materials,others,own,owners,pick,recast,seat,serial,show,turn,virtual,zone} from '../shared.mjs';
 export const skillState={swClassicXianzhen:['turnMarks.swClassicXianzhenResult'],swClassicLihuo:[],swClassicChunlao:[],swClassicXiansi:[],swClassicZhuikong:[],swClassicQiuyuan:[],swClassicSidi:[],swClassicYonglue:[],swClassicBenxi:['turnMarks.swClassicBenxi'],swClassicZhongyong:[],swClassicYanyu:['turnMarks.swClassicYanyuCount'],swClassicWurong:[],swClassicYingshi:[],swClassicLinglong:[],swClassicFuman:['turnMarks.swClassicFumanTargets'],swClassicZhenwei:[]};
 const wins=(c,s,t)=>c.p(s).turnMarks.swClassicXianzhenResult?.win&&c.p(s).turnMarks.swClassicXianzhenResult.target===t;

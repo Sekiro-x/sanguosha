@@ -1,4 +1,4 @@
-import {cardInfo,isRed,playable,respond,useCard,useProvidedSlash} from '../../cards.mjs';
+import {cardInfo,isRed,playable,respond,useCard,useProvidedSlash} from '../../src/game/cards/index.mjs';
 export * from '../yijiangchengming/shared.mjs';
 export const face=(c,s,k)=>c.cardFace(s,k,c.p(s).equip.includes(k)?'equip':c.p(s).judges.includes(k)?'judge':'hand');
 export const color=k=>isRed(k)?'red':['spade','club'].includes(k?.suit)||k?.color==='black'?'black':null;

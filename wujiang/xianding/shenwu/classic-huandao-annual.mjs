@@ -1,4 +1,4 @@
-import {cardInfo,damage,isRed,playable,respond,useCard,useProvidedSlash} from '../../../cards.mjs';
+import {cardInfo,damage,isRed,playable,respond,useCard,useProvidedSlash} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,inRange,largest,many,manySeats,others,own,owners,perTurn,pick,rank,seat,show,smallest,top,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const face=(c,s,k)=>c.cardFace(s,k,c.p(s).equip.includes(k)?'equip':'hand');
 const costs=(c,s)=>own(c.p(s)).filter(k=>c.canDiscard(s,s,k));

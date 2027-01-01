@@ -1,4 +1,4 @@
-import { cardInfo, damage, isRed, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, damage, isRed, playable, useCard } from '../../../src/game/cards/index.mjs';
 import { active, ask, category, discard, field, give, inRange, many, manySeats, others, own, owners, perTurn, pick, rank, seat, show, virtual, zone } from '../../yijiangchengming/shared.mjs';
 
 const evenSuits = (c, s) => new Set(c.p(s).hand.map(k => c.cardFace(s, k).suit).filter(Boolean)).size % 2 === 0;

@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto';
-import { cardInfo, damage, judge, playable, respond, useCard, useProvidedSlash } from '../../../cards.mjs';
+import { cardInfo, damage, judge, playable, respond, useCard, useProvidedSlash } from '../../../src/game/cards/index.mjs';
 import { randomInt as divineRandomInt } from 'node:crypto';
-import { cardInfo as divineCardInfo, damage as divineDamage } from '../../../cards.mjs';
+import { cardInfo as divineCardInfo, damage as divineDamage } from '../../../src/game/cards/index.mjs';
 
 export {heroes, divineHeroes} from './roster.mjs';
 

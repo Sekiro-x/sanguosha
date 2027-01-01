@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,color,discard,face,gainRandom,gainSkill,give,loseSkill,many,manySeats,materials,others,own,owners,pick,rank,seat,serial,turn,virtual,zone} from '../shared.mjs';
 export {heroes} from './roster.mjs';
 export const extraSkillTexts={ysShoutan:'手谈：转换技，出牌阶段限一次，阳：你可以弃置一张非黑色手牌；阴：你可以弃置一张黑色手牌。',ysYuyun:'玉殒：锁定技，出牌阶段开始时，你失去1点体力或减1点体力上限（体力上限至多减至1），然后选择至多X项（X为你已损失的体力值+1）：1.摸两张牌；2.对一名其他角色造成1点伤害，且本回合对其使用【杀】无距离和次数限制；3.本回合手牌上限无限；4.获得其他角色区域内的一张牌；5.令一名其他角色将手牌摸至体力上限（至多摸至五）。'};

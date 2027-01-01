@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { cardInfo, damage, isRed, judge, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, damage, isRed, judge, playable, useCard } from '../../../src/game/cards/index.mjs';
 import { active, ask, discard, drawOne, field, give, inRange, many, manySeats, others, own, owners, perTurn, pick, seat, show, smallest, top, virtual, zone } from '../shared.mjs';
 
 const choices = list => list.map(value=>({value,label:value}));

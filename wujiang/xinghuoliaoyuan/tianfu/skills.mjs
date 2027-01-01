@@ -1,5 +1,5 @@
 import {randomInt} from 'node:crypto';
-import {cardNames,damage,isRed,judge,playable,useCard} from '../../../cards.mjs';
+import {cardNames,damage,isRed,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {
   personal, everyoneElse, face, ordered, stamp, held, pile, type, basic, canDuel, ask,
   select, person, cards, one, zone, pitch, give, giveOne, owners, shown

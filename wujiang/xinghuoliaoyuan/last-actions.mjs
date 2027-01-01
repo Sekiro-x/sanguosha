@@ -1,4 +1,4 @@
-import {cardInfo,isRed} from '../../cards.mjs';
+import {cardInfo,isRed} from '../../src/game/cards/index.mjs';
 import {held,others,face,voice} from './last-helpers.mjs';
 import {guolun,juesi,jixu} from './tiantong/skills.mjs';
 import {canSum,duliang,ziyuan,fuman,duanfa,shanxi,kannan} from './tianxiang/skills.mjs';

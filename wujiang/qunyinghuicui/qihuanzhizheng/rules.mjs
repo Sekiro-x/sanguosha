@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,give,many,manySeats,materials,ordinary,others,own,owners,pick,rawHas,seat,serial,turn,virtual,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 const names=['sha','shan','tao','jiu','juedou','nanman','wanjian','wugu','taoyuan','wuzhong','guohe','shunshou','jiedao','wuxie','huogong','tiesuo'];

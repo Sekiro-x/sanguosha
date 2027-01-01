@@ -1,4 +1,4 @@
-import {cardInfo,damage,equipmentSlot,isRed,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,equipmentSlot,isRed,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,inRange,many,manySeats,others,own,owners,perTurn,pick,rank,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const face=(c,s,k)=>c.cardFace(s,k,c.p(s).equip.includes(k)?'equip':'hand');
 const mats=k=>k?.subcards||(k?.id?[k]:[]);

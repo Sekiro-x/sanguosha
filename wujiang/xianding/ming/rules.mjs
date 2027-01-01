@@ -1,4 +1,4 @@
-import {damage,playable,useCard} from '../../../cards.mjs';
+import {damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,color,discard,face,many,manySeats,others,own,owners,virtual} from '../../qunyinghuicui/expansion-shared.mjs';
 
 const phaseKey=c=>String(c.g.turnSerial||0)+':'+String(c.g.phaseId??c.g.phase??'initial');

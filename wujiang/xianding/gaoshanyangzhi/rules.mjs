@@ -1,4 +1,4 @@
-import {cardInfo} from '../../../cards.mjs';
+import {cardInfo} from '../../../src/game/cards/index.mjs';
 import {active,discard,many,manySeats,own,owners,perTurn,pick,rank,seat} from '../../yijiangchengming/shared.mjs';
 const costs=(c,s)=>own(c.p(s)).filter(k=>c.canDiscard(s,s,k));
 function knows(c,s,id){const p=c.p(s);return !p.disabledSkills?.includes(id)&&!!(c.heroes[p.hero]?.skills[id]||p.extraSkills?.includes(id));}

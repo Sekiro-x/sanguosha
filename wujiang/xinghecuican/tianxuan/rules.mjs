@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,gainSkill,give,many,manySeats,materials,noResponse,others,own,owners,pick,rank,recast,seat,serial,show,suits,turn,virtual,zone} from '../shared.mjs';
 export {heroes} from './roster.mjs';
 export const extraSkillTexts={xhChengfeng:'承奉：每回合限一次，当一张牌即将对你生效时，你可以将一张红色/黑色的“匡祚”当【闪】/【无懈可击】使用。然后若“匡祚”包含的颜色数小于2，你可以将牌堆顶的一张牌置入“匡祚”。',xhTongyin:'统荫：主公技，当你受到其他角色使用牌造成的伤害后，若其与你势力相同/不同，你可以将对你造成伤害的牌/该角色的一张牌置入“匡祚”。'};

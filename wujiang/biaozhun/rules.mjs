@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { cardInfo, damage, isRed, judge, playable, rescue, respond, useCard, useProvidedSlash } from '../../cards.mjs';
+import { cardInfo, damage, isRed, judge, playable, rescue, respond, useCard, useProvidedSlash } from '../../src/game/cards/index.mjs';
 import { HEROES, currentSkills } from '../roster.mjs';
 
 const pass = {value:'pass',label:'放弃'};

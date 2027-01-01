@@ -1,4 +1,4 @@
-import {cardInfo,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,give,many,others,own,owners,perTurn,pick,seat,virtual} from '../../yijiangchengming/shared.mjs';
 const damageCard=k=>['sha','juedou','nanman','wanjian','huogong','shandian'].includes(k.kind);
 const costs=(c,s)=>own(c.p(s)).filter(k=>c.canDiscard(s,s,k));

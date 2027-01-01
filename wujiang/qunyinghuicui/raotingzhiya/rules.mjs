@@ -1,4 +1,4 @@
-import {cardInfo,damage,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,inRange,many,manySeats,others,own,owners,perTurn,pick,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const face=(c,s,k)=>c.cardFace(s,k,c.p(s).equip.includes(k)?'equip':'hand');
 const costs=(c,s)=>own(c.p(s)).filter(k=>c.canDiscard(s,s,k));

@@ -1,4 +1,4 @@
-import {cardInfo, isRed, playable, useCard} from '../../../cards.mjs';
+import {cardInfo, isRed, playable, useCard} from '../../../src/game/cards/index.mjs';
 import { 孙权 } from '../xianjunmingzhu/variants.mjs';
 import { 吕蒙, 周瑜, 陆逊 } from '../lingxinhuixing/variants.mjs';
 import { 甘宁, 黄盖 } from '../yongguansanjun/variants.mjs';

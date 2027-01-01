@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,give,many,materials,noResponse,others,own,owners,pick,requestSlash,seat,serial,show,turn,virtual,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 function* juying(c,s){

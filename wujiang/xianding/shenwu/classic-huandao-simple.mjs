@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {ask,color,face,give,many,manySeats,owners,pick,seat,show} from '../../qunyinghuicui/expansion-shared.mjs';
 
 // Classic editions remain distinct when Huandao replaces a same-name hero's skill.

@@ -1,5 +1,5 @@
 import {randomInt} from 'node:crypto';
-import {cardInfo,cardNames,isRed,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,cardNames,isRed,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 
 const pass={value:'pass',label:'放弃'};
 const yes={value:'yes',label:'发动'};

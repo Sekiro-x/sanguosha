@@ -1,4 +1,4 @@
-import {cardInfo,damage,isRed,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,isRed,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {
   held, others, face, voice, offer, buttons, target, cardPick, selection, seats,
   zoneChoice, give, kindsOf, deactivate, extraTargets

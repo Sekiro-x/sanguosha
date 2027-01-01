@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,gainSkill,loseSkill,many,manySeats,materials,noResponse,nonlocked,others,own,owners,pick,rank,seat,serial,turn,virtual} from '../shared.mjs';
 export const extraSkillTexts={swCuixin:'摧心：当你对上家/下家使用牌结算结束后，若此牌不为以此法视为使用的牌，你可以视为对下家/上家使用一张与此牌牌名相同的牌。',swLishi:'立世：锁定技，结束阶段，若你没有“凛”，你受到1点雷电伤害；若你有“凛”，你失去任意个“凛”并选择等量选项令所有其他角色执行：1.下个准备和结束阶段非锁定技失效；2.下个判定阶段在【闪电】、【乐不思蜀】和【兵粮寸断】中选择两个并依次进行判定；3.下个摸牌阶段摸到的牌若颜色相同，则全部弃置；4.下个出牌阶段每种类型的牌仅能使用一张；5.下个弃牌阶段弃置的牌改为被你获得。'};
 export const skillState={swTuoyu:['marks.swAreas','marks.swAreaCards'],swXianjin:['marks.swXianjin','marks.swAreas'],swQijing:['marks.swQijing'],swCuixin:[],swLinjie:[],swDuzhang:['marks.qyExpansionTurn.swDuzhang'],swJianghuo:['marks.swJianghuo'],swLishi:[]};

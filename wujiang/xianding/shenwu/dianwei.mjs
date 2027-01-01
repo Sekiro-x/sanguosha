@@ -1,4 +1,4 @@
-import {cardInfo,damage} from '../../../cards.mjs';
+import {cardInfo,damage} from '../../../src/game/cards/index.mjs';
 import {active,ask,discard,gainSkill,many,named,others,own,pick,seat,turn} from '../shared.mjs';
 import {dianweiPool} from './dianwei-pool.mjs';
 export const skillState={swJuanjia:[],swQiexie:[],swCuijue:['marks.qyExpansionTurn.swCuijue']};

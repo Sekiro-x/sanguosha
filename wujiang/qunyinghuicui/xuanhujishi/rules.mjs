@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,gainSkill,give,loseSkill,many,noResponse,others,own,owners,pick,requestSlash,seat,serial,show,turn,virtual,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 export const extraSkillTexts={qyTaji:'踏寂：当你失去手牌时，若失去方式为：使用，你弃置一名其他角色的一张牌；打出，你摸一张牌；弃置，你回复1点体力；其他，你下一次对其他角色造成的伤害+1。',qyQinghuang:'青荒：出牌阶段开始时，你可以减1点体力上限，令你本阶段触发“踏寂”时随机额外执行一种效果。'};

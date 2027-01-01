@@ -1,4 +1,4 @@
-import { cardInfo, damage, isRed, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, damage, isRed, playable, useCard } from '../../../src/game/cards/index.mjs';
 import {
   own,
   others,

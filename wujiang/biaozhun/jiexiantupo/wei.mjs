@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { cardInfo, damage, isRed, judge, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, damage, isRed, judge, playable, useCard } from '../../../src/game/cards/index.mjs';
 import { 曹操 } from '../xianjunmingzhu/variants.mjs';
 import { 司马懿, 郭嘉, 华佗 } from '../lingxinhuixing/variants.mjs';
 import { 夏侯惇, 张辽, 许褚, 吕布, 华雄 } from '../yongguansanjun/variants.mjs';

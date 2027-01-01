@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge} from '../../../cards.mjs';
+import {cardInfo,damage,judge} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,gainRandom,manySeats,ordinary,others,own,pick,rank,seat,turn} from './shared.mjs';
 export const skillState={qyZhuren:[]};
 const weapons={spade:'qyhunduwanbi',club:'qyshuibojian',heart:'qyhongduanqiang',diamond:'qyliecuidao'};

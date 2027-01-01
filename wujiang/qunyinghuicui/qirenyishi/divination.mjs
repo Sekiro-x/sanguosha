@@ -1,4 +1,4 @@
-import {cardInfo,damage} from '../../../cards.mjs';
+import {cardInfo,damage} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,damageCard,discard,gainRandom,gainSkill,many,others,own,owners,pick,rank,reorder,seat,serial,suits,turn,zone} from './shared.mjs';
 export const extraSkillTexts={qyFanyinWu:'奋音：锁定技，你的回合内，当每种花色的牌本回合第一次进入弃牌堆时，你摸一张牌。'};
 export const skillState={qyWumei:['marks.qyWumeiRound'],qyZhanmeng:['marks.qyExpansionTurn.qyZhanmeng','marks.qyZhanmengPending'],qyYuyan:['marks.qyYuyan','marks.qyYuyanFenyin'],qyFanyinWu:['marks.qyYuyanFenyin','marks.qyExpansionTurn.qyFenyin'],qyTongguan:['marks.qyTongguanCounts']};

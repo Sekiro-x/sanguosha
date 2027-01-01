@@ -1,4 +1,4 @@
-import {cardInfo,damage,equipmentSlot,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,equipmentSlot,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,give,manySeats,others,own,owners,perTurn,pick,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const slots={weapon:'武器栏',armor:'防具栏',offhorse:'进攻坐骑栏',defhorse:'防御坐骑栏',treasure:'宝物栏'};
 const available=(c,s)=>Object.keys(slots).filter(slot=>c.slotAvailable(s,slot));

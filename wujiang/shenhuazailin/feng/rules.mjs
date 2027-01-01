@@ -1,4 +1,4 @@
-import { cardInfo, cardNames, damage, judge, playable, useCard } from '../../../cards.mjs';
+import { cardInfo, cardNames, damage, judge, playable, useCard } from '../../../src/game/cards/index.mjs';
 import {heroes, extraSkillTexts} from './roster.mjs';
 
 export {heroes, extraSkillTexts};

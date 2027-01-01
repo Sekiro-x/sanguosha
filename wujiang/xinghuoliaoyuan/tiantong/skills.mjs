@@ -1,5 +1,5 @@
 import {randomInt} from 'node:crypto';
-import {cardInfo,isRed,playable,useCard,canRescue} from '../../../cards.mjs';
+import {cardInfo,isRed,playable,useCard,canRescue} from '../../../src/game/cards/index.mjs';
 import {
   held, others, face, voice, offer, buttons, target, cardPick, selection, seats,
   zoneChoice, kindsOf, gainSkill, deactivate

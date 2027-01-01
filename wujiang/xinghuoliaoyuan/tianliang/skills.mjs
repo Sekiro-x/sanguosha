@@ -1,4 +1,4 @@
-import {isRed,respond,useCard,useProvidedSlash} from '../../../cards.mjs';
+import {isRed,respond,useCard,useProvidedSlash} from '../../../src/game/cards/index.mjs';
 import {
   personal, everyoneElse, face, stamp, held, inDiscard, pile, type, basic, ask,
   select, person, cards, one, pitch, give, giveOne, shown

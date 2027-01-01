@@ -1,4 +1,4 @@
-import {isRed,playable} from '../../cards.mjs';
+import {isRed,playable} from '../../src/game/cards/index.mjs';
 import {personal,everyoneElse,face,ordered,stamp,materials,pile,basic,owners} from './first-helpers.mjs';
 import {
   actionCount, qiangwu, dingpan, mizhao, fumian, kuangbi, tianming, shouxi, huimin,

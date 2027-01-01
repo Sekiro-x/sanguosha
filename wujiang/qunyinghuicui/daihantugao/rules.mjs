@@ -1,4 +1,4 @@
-import {cardInfo,damage,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,color,discard,face,gainRandom,give,many,materials,noResponse,ordinary,others,own,owners,pick,requestSlash,seat,serial,turn,virtual,zone} from '../expansion-shared.mjs';
 export {heroes} from './roster.mjs';
 function markShengdu(c,t,o,n=1){const m=c.p(t).marks.qyShengdu??={};m[o]=(m[o]||0)+n;}

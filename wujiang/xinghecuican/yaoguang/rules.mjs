@@ -1,4 +1,4 @@
-import {cardInfo,damage,judge,playable,respond,useCard,useProvidedSlash} from '../../../cards.mjs';
+import {cardInfo,damage,judge,playable,respond,useCard,useProvidedSlash} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,damageCard,discard,face,give,many,manySeats,ordinary,others,own,owners,pick,rank,requestSlash,seat,serial,show,turn,virtual} from '../shared.mjs';
 export {heroes} from './roster.mjs';
 export const skillState={xhDangchen:['turnMarks.xhDangchen'],xhSaying:['marks.xhSaying'],xhJizhan:['marks.qyExpansionTurn.xhFirstDamage','marks.qyExpansionTurn.xhNonDamage']};

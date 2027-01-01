@@ -1,4 +1,4 @@
-import {cardInfo,damage,isRed,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,damage,isRed,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,face,gainRandom,gainSkill,give,many,manySeats,materials,noResponse,others,own,owners,pick,seat,virtual,zone} from '../../qunyinghuicui/expansion-shared.mjs';
 import {fuhanPool} from './fuhan-pool.mjs';
 

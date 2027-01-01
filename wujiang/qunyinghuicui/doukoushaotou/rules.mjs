@@ -1,4 +1,4 @@
-import {cardInfo,cardNames,damage,isRed,judge,playable,useCard} from '../../../cards.mjs';
+import {cardInfo,cardNames,damage,isRed,judge,playable,useCard} from '../../../src/game/cards/index.mjs';
 import {active,ask,category,discard,field,give,inRange,many,manySeats,others,own,owners,perTurn,pick,seat,show,virtual,zone} from '../../yijiangchengming/shared.mjs';
 const suits=['spade','heart','club','diamond'],slots=['weapon','armor','defhorse','offhorse','treasure'];
 const black=k=>k?.color==='black'||['spade','club'].includes(k?.suit),color=k=>isRed(k)?'red':black(k)?'black':'none';
