@@ -189,6 +189,26 @@ export function renderHeroDetail(body,hero) {
 let lastSeries = '';
 let lastPack = '';
 
+function heroAvatar(hero) {
+  const frame = element('span');
+  frame.className = 'guide-avatar';
+  frame.setAttribute('aria-hidden','true');
+  function fallback() {
+    frame.replaceChildren(portraitImage(hero.portrait,{lazy:true}));
+  }
+  if (hero.avatar) {
+    const img = element('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.draggable = false;
+    img.onerror = fallback;
+    img.src = hero.avatar;
+    frame.append(img);
+  } else fallback();
+  return frame;
+}
+
 function filterFields(filters, availableKingdoms) {
   const fields = element('div');
   fields.className = 'guide-hero-fields';
@@ -244,7 +264,7 @@ export function renderHeroes(filters,body,heroes,openHero) {
     button.className = 'guide-hero';
     const name = element('span',hero.name);
     name.className = 'guide-hero-name';
-    button.append(portraitImage(hero.portrait,{skinId:galleryClassicId(hero.portrait),lazy:true}),name);
+    button.append(heroAvatar(hero),name);
     button.onclick = () => openHero(hero,button);
     grid.append(button);
     const skillNames = hero.skills.map(text => text.split('：',1)[0]);

@@ -18,6 +18,7 @@
   scrollbar-width: thin;
 }
 #dialog:has(.guide-shell[data-page="home"]) {width: min(880px, 100vw - 2 * var(--guide-edge))}
+#dialog:has(.guide-shell[data-page="heroes"]) {width: min(1180px, 100vw - 2 * var(--guide-edge))}
 #dialog:has(.guide-shell[data-page="rules"]) {width: min(660px, 100vw - 2 * var(--guide-edge))}
 #dialog:has(.guide-shell)::backdrop {background: #040911bb; backdrop-filter: blur(5px)}
 #dialog:has(.guide-shell) .dialog-wrap {padding: 0}

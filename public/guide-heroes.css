@@ -45,7 +45,8 @@
 #guide-reset:enabled:hover {text-decoration: underline}
 .guide-kingdoms {
   display: grid;
-  grid-template-columns: 1.55fr repeat(5, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 2px;
 }
 .guide-kingdoms button {padding: 0 12px; min-height: 32px}
@@ -66,9 +67,9 @@
 }
 .guide-hero-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(8px, 1.5vw, 18px) clamp(5px, 1.1vw, 14px);
+  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  align-items: stretch;
+  gap: 12px 10px;
   padding: 3px;
 }
 button.guide-hero {
@@ -76,35 +77,30 @@ button.guide-hero {
   position: relative;
   min-width: 0;
   padding: 0;
-  border: 1px solid #ac9162;
-  background: var(--guide-rise);
+  grid-template-rows: auto 1fr;
+  border: 1px solid #ac916280;
+  background: #101e2b;
   color: #f9e5b5;
-  box-shadow: 0 5px 10px #0004;
+  box-shadow: 0 2px 5px #0003;
 }
-.guide-hero > .hero-likeness {width: 100%}
-.guide-hero > .hero-likeness:not(.has-image), .guide-skin-frame .hero-likeness:not(.has-image) {aspect-ratio: 574/761}
-.guide-hero > .hero-likeness > img {height: auto; object-fit: contain}
+.guide-avatar {display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: #142432}
+.guide-avatar > img {display: block; width: 100%; height: 100%; object-fit: cover}
+.guide-avatar .hero-likeness {width: 100%; height: 100%}
+.guide-avatar .hero-likeness img {object-position: 50% 24%}
+.guide-skin-frame .hero-likeness:not(.has-image) {aspect-ratio: 574/761}
 .guide-hero-name {
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding: 7px 2px;
-  border-top: 1px solid #d4b075c4;
+  min-height: 2.7em;
+  padding: 5px 3px;
+  border-top: 1px solid #ac916250;
   text-align: center;
   overflow-wrap: anywhere;
   text-shadow: 0 2px 2px #0007;
-  font: 700 clamp(.82rem, 2.6vw, 1.55rem)/1.2 var(--serif);
+  font: 600 .94rem/1.35 var(--serif);
 }
-.guide-hero-name::before, .guide-hero-name::after {
-  content: '';
-  flex: 1;
-  max-width: 2rem;
-  height: 1px;
-  margin-inline: 7px;
-  background: linear-gradient(90deg, transparent, #b59a6d);
-}
-.guide-hero-name::after {transform: scaleX(-1)}
 .guide-hero-empty {margin: 18px 0; padding: 15px; color: #e1d4bc; text-align: center}
 button.guide-hero:is(:hover, :focus-visible) {border-color: #ffd797; background: var(--guide-red)}
 
@@ -233,8 +229,8 @@ button.guide-hero:is(:hover, :focus-visible) {border-color: #ffd797; background:
   .guide-result-bar [role="status"] {margin-left: 0}
   .guide-kingdoms {width: 100%}
   .guide-kingdoms button {padding: 0}
-  .guide-hero-name::before, .guide-hero-name::after {display: none}
-  .guide-hero-name {padding: 5px 1px}
+  .guide-hero-grid {grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 9px 8px}
+  .guide-hero-name {padding: 4px 2px; font-size: .83rem}
   .guide-hero-detail {grid-template-columns: minmax(0, 1fr); gap: 15px}
   .guide-hero-detail figure {position: static; gap: 9px}
   .guide-hero-detail .guide-skin-frame {justify-self: center; width: fit-content; min-width: 48%}
