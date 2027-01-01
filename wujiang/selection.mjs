@@ -46,7 +46,11 @@ const packOrder=[...packs.keys()].sort((a,b)=>{
 export const DEFAULT_HERO_PACKS = Object.freeze(packOrder.filter(id=>
   id.startsWith('biaozhun/') || id.startsWith('shenhuazailin/') || /^yijiangchengming\/201[1-5]$/.test(id)
 ));
-const minimumHeroes = {identity:Object.fromEntries(identitySizes.map(count=>[count,1+nonLordChoices*(count-1)]))};
+const minimumHeroes = {
+  identity:Object.fromEntries(identitySizes.map(count=>[count,1+nonLordChoices*(count-1)])),
+  landlord:{3:11},
+  duel:{2:6},
+};
 
 export function heroPackCatalog() {
   return {
@@ -82,7 +86,8 @@ export function heroPackSettings(mode,capacity,value) {
   const required = minimumHeroes[mode]?.[capacity];
   if (!required) throw new Error('模式与人数不匹配');
   if (heroCount < required) {
-    throw new Error(capacity+'人身份场至少需要'+required+'名候选武将，当前所选拓展包仅有'+heroCount+'名');
+    const label={duel:'1V1',landlord:'斗地主',identity:'身份场'}[mode];
+    throw new Error(capacity+'人'+label+'至少需要'+required+'名候选武将，当前所选拓展包仅有'+heroCount+'名');
   }
   return {heroPacks,heroCount};
 }

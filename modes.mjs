@@ -22,13 +22,35 @@ function heroOption(name, role) {
   return { value: name, pack, label: generalName(name) + ' · ' + kingdom + ' · ' + health, detail: available.join('　') };
 }
 
+function* auction(ctx, frames) {
+  const opener = randomInt(ctx.g.players.length);
+  let highest = 0;
+  let landlord = opener;
+  ctx.g.setupStage = 'bid';
+  for (const seat of ctx.order(opener)) {
+    const options = [{ value: '0', label: '不叫' }];
+    for (let score = highest + 1; score <= 3; score++) {
+      options.push({ value: String(score), label: '叫 ' + score + ' 分' });
+    }
+    const privateNames = frames[seat].map(generalName).join('、');
+    const score = Number(yield* ctx.choose(seat, '叫地主。你的备选武将有' + privateNames + '。', options, {timeoutValue:'0'}));
+    if (score) { landlord = seat; highest = score; }
+    ctx.log(ctx.name(seat) + (score ? ' 叫 ' + score + ' 分。' : ' 不叫。'));
+    if (score === 3) break;
+  }
+  ctx.g.bid = highest || 1;
+  ctx.g.first = landlord;
+  ctx.g.players.forEach((player, i) => { player.role = i === landlord ? '地主' : '农民'; });
+  ctx.log(ctx.name(landlord) + ' 以 ' + ctx.g.bid + ' 分成为地主，先行动。');
+}
+
 function setRoles(ctx, roles) {
   roles.forEach((role, i) => { ctx.p(i).role = role; });
 }
 
 function assignHero(player, name, playerCount) {
   const hero = HEROES[name];
-  const bonus = Number(player.role === '主公' && playerCount > 4);
+  const bonus = Number(player.role === '地主' || (player.role === '主公' && playerCount > 4));
   player.hero = name;
   player.maxHp = hero.hp + bonus;
   player.hp = Math.min(player.maxHp,(hero.startHp ?? hero.hp) + bonus);
@@ -55,25 +77,44 @@ function* heroDraft(ctx, seats, candidates, stage) {
 export function* setup(ctx) {
   const g = ctx.g;
   const seats = g.players.length;
-  if (g.mode !== 'identity' || !identityRoles[seats]) throw new Error(`身份场支持${identitySizes[0]}至${identitySizes.at(-1)}人。`);
   for (const player of g.players) player.alive = true;
   let pool = shuffled(heroIdsForPacks(g.heroPacks));
-  const roles = shuffled(identityRoles[seats]);
-  setRoles(ctx, roles);
-  g.first = roles.indexOf('主公');
-  ctx.log(ctx.name(g.first) + ' 亮出主公身份。');
+  let frames;
+  if (g.mode === 'landlord') {
+    if (seats !== 3) throw new Error('斗地主需要三位玩家。');
+    frames = g.players.map(() => pool.splice(0, 3));
+    yield* auction(ctx, frames);
+    frames[g.first].push(...pool.splice(0, 2));
+  } else if (g.mode === 'identity') {
+    if (!identityRoles[seats]) throw new Error(`身份场支持${identitySizes[0]}至${identitySizes.at(-1)}人。`);
+    const roles = shuffled(identityRoles[seats]);
+    setRoles(ctx, roles);
+    g.first = roles.indexOf('主公');
+    ctx.log(ctx.name(g.first) + ' 亮出主公身份。');
+  } else if (g.mode === 'duel') {
+    if (seats !== 2) throw new Error('1V1 需要两位玩家。');
+    setRoles(ctx, ['忠臣', '反贼']);
+    g.first = 0;
+  } else {
+    throw new Error('未知的玩法。');
+  }
 
   g.turn = g.first;
   g.setupStage = 'heroes';
   const draftOrder = ctx.order(g.first);
-  const leader = draftOrder.shift();
-  const eligibleSovereigns = sovereigns.filter(name=>pool.includes(name));
-  const candidates = [...eligibleSovereigns, ...pool.filter(name => !eligibleSovereigns.includes(name)).slice(0, 5-eligibleSovereigns.length)];
-  yield* heroDraft(ctx, [leader], () => candidates, 'leader');
-  const name = ctx.p(leader).hero;
-  pool = shuffled(pool.filter(other => other !== name));
-  ctx.log('主公选定' + generalName(name) + '。');
-  yield* heroDraft(ctx, draftOrder, () => pool.splice(0, nonLordChoices), 'simultaneous');
+  if (g.mode !== 'duel') {
+    const leader = draftOrder.shift();
+    const lord = g.mode === 'identity';
+    const eligibleSovereigns = sovereigns.filter(name=>pool.includes(name));
+    const candidates = lord
+      ? [...eligibleSovereigns, ...pool.filter(name => !eligibleSovereigns.includes(name)).slice(0, 5-eligibleSovereigns.length)]
+      : frames[leader];
+    yield* heroDraft(ctx, [leader], () => candidates, 'leader');
+    const name = ctx.p(leader).hero;
+    if (lord) pool = shuffled(pool.filter(other => other !== name));
+    ctx.log((lord ? '主公' : '地主') + '选定' + generalName(name) + '。');
+  }
+  yield* heroDraft(ctx, draftOrder, seat => frames ? frames[seat] : pool.splice(0, nonLordChoices), 'simultaneous');
   g.setupStage = 'kingdom';
   for (const seat of ctx.order(g.first)) {
     const player = ctx.p(seat);
@@ -92,14 +133,48 @@ export function* setup(ctx) {
   ctx.log('武将亮相，每名角色获得四张起始手牌。');
 }
 
+export function modeDrawBonus(ctx, seat) {
+  if (ctx.g.mode === 'duel' && ctx.g.round === 1 && !ctx.g.turnOptions?.extra && seat === ctx.g.first) return -1;
+  return modeShaBonus(ctx, seat);
+}
+
+export function modeShaBonus(ctx, seat) {
+  return Number(ctx.g.mode === 'landlord' && ctx.p(seat).role === '地主');
+}
+
+export function* modeJudge(ctx, seat) {
+  const owner = ctx.p(seat);
+  if (!modeShaBonus(ctx, seat) || !owner.judges.length) return;
+  const hand = owner.hand.filter(card => ctx.canDiscard(seat, seat, card));
+  if (hand.length < 2) return;
+  const accepted = yield* ctx.choose(seat, '飞扬：弃两张手牌，清空自己的判定区？', [
+    { value: 'no', label: '保留手牌' }, { value: 'yes', label: '发动飞扬' }
+  ]);
+  if (accepted !== 'yes') return;
+  const chosen = yield* ctx.chooseCards(seat, '飞扬 · 选择两张手牌弃置', hand, {min:2, max:2});
+  for (const card of [...chosen, ...owner.judges]) ctx.discard(card);
+  ctx.log(ctx.name(seat) + ' 发动飞扬，弃两张手牌并清空判定区。');
+}
+
 function finish(ctx, winningRoles, winningSeats) {
   ctx.g.over = true;
   ctx.g.winners = winningSeats ?? ctx.g.players.flatMap((player, i) => winningRoles.includes(player.role) ? [i] : []);
 }
 
 export function checkVictory(ctx,target) {
+  const mode = ctx.g.mode;
   const role = ctx.p(target).role;
   const alive = ctx.alive();
+  if (mode === 'duel') {
+    finish(ctx, [], [1 - target]);
+    return true;
+  }
+  if (mode === 'landlord') {
+    if (role === '地主') finish(ctx, ['农民']);
+    else if (alive.every(i => ctx.p(i).role === '地主')) finish(ctx, ['地主']);
+    return ctx.g.over;
+  }
+
   if (role === '主公') {
     const loneSpy = alive.length === 1 && ctx.p(alive[0]).role === '内奸';
     finish(ctx, ['反贼'], loneSpy ? [alive[0]] : undefined);

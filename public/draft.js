@@ -106,31 +106,36 @@ const goals = {
   主公: '消灭所有反贼和内奸',
   忠臣: '保护主公，消灭所有反贼和内奸',
   反贼: '合力击败主公，防止内奸独胜',
-  内奸: '除掉其他人，最后与主公单挑获胜'
+  内奸: '除掉其他人，最后与主公单挑获胜',
+  地主: '击败两名农民',
+  农民: '与队友合力击败地主'
 };
 
 function rolePanel(view, leader, inspect) {
-  const {game,seat} = view;
-  const {role} = game.players[seat];
+  const {mode,game,seat} = view;
+  const me = game.players[seat];
+  const duel = mode === 'duel';
+  const role = duel ? (me.position === 1 ? '先手' : '后手') : me.role;
   const side = el('aside','draft-context');
   side.dataset.role = role;
   const identity = el('div','draft-identity');
-  identity.append(el('span','','本局身份'), el('strong','',role));
+  identity.append(el('span','',duel ? '出牌顺序' : '本局身份'), el('strong','',role));
   const goal = el('div','draft-goal');
-  goal.append(el('b','','胜利条件'), el('p','',goals[role]));
+  goal.append(el('b','','胜利条件'), el('p','',duel ? '击败对手' : goals[role]));
   side.append(identity, goal);
   if (leader?.hero && leader.portrait) {
     side.append(draftPortrait(leader, '已公开的' + leader.role, true, inspect));
   } else {
-    const hint = el('p','draft-hint','你先选将，确认后立即亮将。');
-    if (game.players.length >= 5) hint.append(el('span','','开局体力和上限各加一。'));
+    const hint = el('p','draft-hint',duel ? '双方同时盲选，确认后一起亮将。' : '你先选将，确认后立即亮将。');
+    if (duel) hint.append(el('span','','先手首回合少摸一张牌。'));
+    else if (role === '地主' || game.players.length >= 5) hint.append(el('span','','开局体力和上限各加一。'));
     side.append(hint);
   }
   return side;
 }
 
 export function draftPanel(view,send,inspect) {
-  const {game,seat} = view;
+  const {game,mode,seat} = view;
   const {draft} = game;
   const choosing = game.options.length > 0;
   const me = game.players[seat];
@@ -143,21 +148,24 @@ export function draftPanel(view,send,inspect) {
     return panel;
   }
   const heading = el('div','draft-heading');
-  heading.append(el('h2','',draft.submitted ? '已选定武将' : '等待主公选将'));
+  const role = mode === 'identity' ? '主公' : '地主';
+  heading.append(el('h2','',draft.submitted ? '已选定武将' : '等待' + role + '选将'));
   const cards = el('div','draft-lineup');
-  if (leader?.hero && leader.portrait) cards.append(draftPortrait(leader,'已公开的主公',true,inspect));
+  if (leader?.hero && leader.portrait) cards.append(draftPortrait(leader,'已公开的' + role,true,inspect));
   if (draft.submitted && me.hero && me.portrait && me.seat !== leader?.seat) {
     cards.append(draftPortrait(me,'你的武将',false,inspect));
   }
   if (!draft.submitted) {
     const back = el('div','draft-back');
     back.setAttribute('aria-hidden','true');
-    back.append(el('span','','将'));
     cards.append(back);
   }
   const status = el('p','draft-status');
-  status.append(el('b','','你的身份 · ' + me.role),
-    draft.submitted ? '还有 ' + draft.pendingSeats.length + ' 人正在选将。' : '主公亮将后，你就可以选将。');
+  if (mode === 'duel') status.textContent = '等待对手确认后揭晓双方武将。';
+  else {
+    status.append(el('b','','你的身份 · ' + me.role),
+      draft.submitted ? '还有 ' + draft.pendingSeats.length + ' 人正在选将。' : role + '亮将后，你就可以选将。');
+  }
   panel.append(heading,cards,status);
   return panel;
 }

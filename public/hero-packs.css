@@ -1,4 +1,10 @@
 #dialog:has(.hero-pack-picker) {width:min(760px,calc(100vw - 32px))}
+#room-form:has([name=capacity]) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px 16px;margin-top:min(3dvh,14px)}
+#room-form:has([name=capacity])>label {margin:0}
+#room-form:has([name=capacity])>.hero-pack-slot {margin-top:0}
+#room-form:has([name=capacity])>:is(.error,.cta) {grid-column:1/-1}
+#room-form:has([name=capacity])>.cta {margin-top:6px}
+@media(max-width:480px){#room-form:has([name=capacity]) {grid-template-columns:1fr}}
 #room-form:has(.hero-pack-slot)>.error:empty,.room-pack-editor>.error:empty {display:none}
 .hero-pack-slot {grid-column:1/-1;min-width:0;margin-top:16px}
 .hero-pack-picker {border:1px solid #72715a;border-radius:2px;background:#15211c;min-width:0}

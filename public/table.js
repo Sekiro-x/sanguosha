@@ -1,6 +1,6 @@
 import { battleView } from './battle.js';
+import { modeNames } from './modes.js';
 
-const modes = { identity: '身份场' };
 const renders = new WeakMap();
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -28,7 +28,7 @@ function playerLabel(view, seat) {
 function titleBar(view, hooks) {
   const head = el('header', 'sgt-header');
   const title = el('div', 'sgt-title');
-  title.append(el('h1', '', modes[view.mode] || '三国牌桌'), el('span', 'sgt-room', '房间 ' + view.code));
+  title.append(el('h1', '', modeNames[view.mode]), el('span', 'sgt-room', '房间 ' + view.code));
   const actions = el('div', 'sgt-header-actions');
   actions.append(button('图鉴', hooks.guide, 'sgt-quiet'), button('离开房间', hooks.leave, 'sgt-quiet'));
   head.append(title, actions);
@@ -68,7 +68,7 @@ function waiting(view, hooks, send) {
   const controls = el('div', 'sgt-wait-controls');
   const help = view.startError || (view.seat === 0 ? `将以当前 ${count} 人开始，开局后停止加入。` : `等待房主开始，支持 ${view.minPlayers}—${view.maxPlayers} 人。`);
   controls.append(el('p', 'sgt-help', help));
-  if (view.seat === 0) {
+  if (view.seat === 0 && view.minPlayers !== view.maxPlayers) {
     const start = button('开始游戏' + (count >= view.minPlayers ? ` · ${count} 人` : ''), () => send({type:'start'}), 'sgt-primary');
     start.disabled = !view.canStart;
     start.dataset.control = 'start-room';
@@ -91,7 +91,7 @@ function results(view, send) {
   const again = button(agreed ? '已同意再战' : '再战一局', () => send({ type: 'rematch' }), 'sgt-primary');
   again.disabled = agreed;
   controls.append(again);
-  controls.append(el('span', '', '已同意 ' + view.rematch.filter(Boolean).length + ' / ' + view.capacity));
+  if (!view.ai) controls.append(el('span', '', '已同意 ' + view.rematch.filter(Boolean).length + ' / ' + view.capacity));
   panel.append(controls);
   return panel;
 }

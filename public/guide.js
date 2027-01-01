@@ -1,14 +1,27 @@
+import {modeNames} from './modes.js';
 import {renderHeroes, renderHeroDetail} from './guide-heroes.js';
 import {renderDeck} from './guide-deck.js';
 import {publicCardFace} from './battle-cards.js';
 import {galleryClassicId, portraitImage} from './local-media.js';
 
-const rules = [
-  '房间最多八人，至少四人入座后由房主开始。系统按实际入座人数分配身份，随机选出主公。只有主公公开身份并率先行动。',
-  '主公先从五名候选中选一名，立即亮将。其余玩家看到主公的武将后，同时从各自的三名候选中选一名，全员确认后一起亮将。候选只从房主选定的武将包中抽取。四人局主公不额外增加体力。五至八人局，主公体力和上限各加一。',
-  '主公与忠臣消灭所有反贼和内奸获胜。主公阵亡时，若内奸是唯一存活的角色，则内奸独自获胜，否则反贼阵营获胜。击败反贼摸三张牌。主公误杀忠臣，弃置所有手牌和装备。',
-  '使用军争牌堆，每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段。体力降到零或更低时，从当前回合角色开始依次求桃。'
-];
+const rules = {
+  identity:[
+    '房间最多八人，至少四人入座后由房主开始。系统按实际入座人数分配身份，随机选出主公。只有主公公开身份并率先行动。',
+    '主公先从五名候选中选一名，立即亮将。其余玩家看到主公的武将后，同时从各自的三名候选中选一名，全员确认后一起亮将。候选只从房主选定的武将包中抽取。四人局主公不额外增加体力。五至八人局，主公体力和上限各加一。',
+    '主公与忠臣消灭所有反贼和内奸获胜。主公阵亡时，若内奸是唯一存活的角色，则内奸独自获胜，否则反贼阵营获胜。击败反贼摸三张牌。主公误杀忠臣，弃置所有手牌和装备。'
+  ],
+  landlord:[
+    '三人依次竞叫地主，叫分最高者成为地主，另外两人为农民。叫到三分立即结束竞叫。若无人叫分，首位竞叫的玩家成为地主。',
+    '叫分时可查看自己的三名备选武将。地主额外获得两名候选，先从五人中选一人亮将。两名农民看到地主的武将后，同时从各自的三名候选中选将，确认后一起亮将。',
+    '地主先手，体力和上限各加一。飞扬允许地主在判定阶段弃两张手牌，清空自己的判定区。跋扈使地主摸牌阶段多摸一张，出牌阶段可多用一张杀。地主击败两名农民获胜，地主阵亡则两名农民共同获胜。'
+  ],
+  duel:[
+    '两人对战，一号位忠臣先手，二号位反贼后手。',
+    '双方同时盲选，各从三名候选中选择一位武将。先确认的一方等待对手，双方确认后才同时亮将。',
+    '先手的首个摸牌阶段少摸一张牌。击败对手即获胜。'
+  ]
+};
+const turnRules = '每名角色起手四张。回合依次经过准备、判定、摸牌、出牌、弃牌和结束阶段。体力降到零或更低时，从当前回合角色开始依次求桃。';
 
 const titles = {home:'图鉴', heroes:'武将', deck:'牌表', rules:'玩法规则'};
 let reference;
@@ -49,6 +62,7 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
   const back = shell.querySelector('.guide-back');
   const pageArea = shell.querySelector('.guide-page');
   const dialog = host.closest('dialog');
+  let mode = Object.hasOwn(modeNames,activeMode) ? activeMode : 'identity';
   let stopAudio;
   function cleanup() {
     stopAudio?.();
@@ -125,7 +139,9 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
       body.scrollTop = 0;
       if (page === 'rules') {
         const headings = ['人数与身份','选将与体力','对局与胜负','回合流程'];
-        body.replaceChildren(...rules.map((text,index) => {
+        const deck = mode === 'duel' ? '1V1 牌堆' : '军争牌堆';
+        const flow = '使用' + deck + '，共 ' + data.decks[mode].total + ' 张。' + turnRules;
+        body.replaceChildren(...[...rules[mode],flow].map((text,index) => {
           const section = document.createElement('section');
           const title = document.createElement('h3');
           title.textContent = headings[index];
@@ -134,6 +150,7 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
           section.append(title,paragraph);
           return section;
         }));
+        if (mode !== 'identity') return;
         const table = document.createElement('table');
         table.className = 'identity-role-table';
         const caption = table.createCaption();
@@ -151,7 +168,7 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
         }
         body.querySelector('section').append(table);
       } else if (data && page === 'deck') {
-        renderDeck(body,data.decks.identity);
+        renderDeck(body,data.decks[mode]);
       } else if (data) {
         renderHeroes(filters,body,data.heroes,openHero);
       }
@@ -159,9 +176,25 @@ export function showGuide(modal, request, activeMode, initialPage = 'home') {
 
     if (page !== 'heroes') {
       filters.className = 'guide-mode-bar';
-      const label = document.createElement('span');
-      label.textContent = '身份场 · 4—8 人';
-      filters.append(label);
+      const modeGroup = document.createElement('div');
+      modeGroup.className = 'guide-modes';
+      modeGroup.setAttribute('role','group');
+      modeGroup.setAttribute('aria-label','玩法');
+      filters.append(modeGroup);
+      for (const [id,name] of Object.entries(modeNames)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = name;
+        button.dataset.mode = id;
+        button.setAttribute('aria-pressed',String(id === mode));
+        button.onclick = () => {
+          if (mode === id) return;
+          mode = id;
+          for (const item of modeGroup.children) item.setAttribute('aria-pressed',String(item === button));
+          if (data) display();
+        };
+        modeGroup.append(button);
+      }
       if (page === 'deck') {
         const rulesButton = document.createElement('button');
         rulesButton.type = 'button';

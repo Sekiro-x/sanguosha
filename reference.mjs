@@ -9,7 +9,7 @@ let guide;
 export function referenceGuide() {
   if (guide) return guide;
   const decks = {};
-  for (const mode of ['identity']) {
+  for (const mode of ['identity','landlord','duel']) {
     const deck = createDeck(mode);
     const groups = new Map();
     for (const card of deck) {

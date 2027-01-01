@@ -1,3 +1,4 @@
+import { modeNames } from './modes.js';
 import { el, button, portrait, factions, icon, healthMeter, heroBanner } from './battle-ui.js';
 import { draftPanel } from './draft.js';
 import { cardImageUrl, portraitImage, skinChoices } from './local-media.js';
@@ -179,14 +180,14 @@ function header(view, hooks, inspect) {
   const {game} = view;
   const bar = el('header', 'battle-header');
   const brand = el('div', 'battle-brand');
-  brand.append(el('b', 'battle-seal', '杀'), el('h1','','身份场'), el('span','capacity', game.players.length + '人桌'));
+  brand.append(el('b', 'battle-seal', '杀'), el('h1','',modeNames[view.mode]), el('span','capacity', game.players.length + '人桌'));
   const buttons = el('div', 'battle-tools');
   const counts = el('div', 'deck-counts');
   counts.append(icon('cards'), el('span','','牌堆 ' + game.deckCount), el('span','','弃牌 ' + game.discardCount));
   const settings = toolButton('设置','settings',hooks.settings);
   settings.setAttribute('aria-haspopup','dialog');
   buttons.append(settings, toolButton('战报','scroll',()=>inspect('log')), toolButton('规则','book',hooks.rules), toolButton('离开','door',hooks.leave));
-  brand.append(el('span','room-no','房间 ' + view.code));
+  brand.append(el('span','room-no',view.ai ? 'AI 对战' : '房间 ' + view.code));
   bar.append(brand);
   if (game.round && !game.draft) {
     const phaseTrack = el('div','phase-track');
@@ -568,7 +569,7 @@ function commandBar(view, choices, hasTargets, inspect, send, selection) {
   const heading = el('h2','',status);
   if (game.cardSelection && !game.discardRequired) heading.setAttribute('aria-live','polite');
   state.append(heading);
-  if (active && game.prompt) {
+  if (active && game.prompt && game.setupStage !== 'bid') {
     const prompt = el('p','command-prompt',game.prompt);
     prompt.setAttribute('aria-live','polite');
     state.append(prompt);
@@ -685,7 +686,7 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
       slot.style.setProperty('--seat-area','s' + offset);
       // The nearest seats flank the local hand on phones. Keep the opposite seat above it.
       const distance = Math.min(offset,seatOrder.length - offset);
-      if (distance === 1) slot.dataset.flank = seatOrder.length === 4 ? 'middle' : 'bottom';
+      if (distance === 1 && seatOrder.length > 2) slot.dataset.flank = seatOrder.length <= 4 ? 'middle' : 'bottom';
       else if (distance === 2 && seatOrder.length > 4) slot.dataset.flank = 'top';
       if (offset * 2 >= seatOrder.length) slot.classList.add('left-half');
       slot.append(fighter(view,game.players[seat],selection,inspector.open));
@@ -694,8 +695,14 @@ export function battleView(view, hooks, submit, resultPanel, previousSelection) 
     const center = el('div','center-space');
     if (view.status === 'over') center.append(resultPanel(view,send));
     else if (!game.round) {
-      const setupLabel = game.setupStage === 'kingdom' ? '选择势力' : '准备开局';
-      center.append(el('strong','setup-idle',setupLabel));
+      const setupLabel = game.setupStage === 'bid' ? '竞叫地主' : game.setupStage === 'kingdom' ? '选择势力' : '准备开局';
+      const setup = el('strong','setup-idle',setupLabel);
+      if (game.setupStage === 'bid' && game.prompt) {
+        const candidates = el('span','bid-candidates',game.prompt.replace(/^叫地主。/,''));
+        candidates.setAttribute('aria-live','polite');
+        setup.append(candidates);
+      }
+      center.append(setup);
     } else if (game.recent?.length) center.append(recentPlays(view));
     field.append(center);
     container.append(field,commandBar(view,commands,byTarget.size > 0,inspector.open,send,selection),

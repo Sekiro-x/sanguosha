@@ -84,6 +84,9 @@
 }
 .battlefield.drafting {position:relative;min-height:0;min-width:0}
 /* 从自己的下家 s1 起，按座次从右往左排列。 */
+.battlefield[data-seats="2"] {--columns:3;grid-template-areas:". s1 ." "desk desk desk"}
+.battlefield[data-seats="3"] {--columns:4;grid-template-areas:"s2 s2 s1 s1" "desk desk desk desk"}
+.battlefield:is([data-seats="2"],[data-seats="3"]) {grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
 .battlefield[data-seats="4"] {grid-template-areas:". . s2 . ." "s3 desk desk desk s1"}
 .battlefield[data-seats="5"] {grid-template-areas:". s3 . s2 ." "s4 desk desk desk s1"}
 .battlefield[data-seats="6"] {grid-template-areas:". s4 s3 s2 ." "s5 desk desk desk s1"}
@@ -104,8 +107,8 @@
 .portrait-art {position:absolute;display:block;inset:0;overflow:hidden}
 .portrait-art>.hero-likeness,.portrait-art img {display:block;width:100%;height:100%}
 .portrait-art img {object-fit:cover;object-position:50% 29%}
-.portrait-art.concealed {display:grid;place-items:center;background:radial-gradient(ellipse,#324352,#122437)}
-.concealed>span {padding:4px 7px;border:3px double #93805d;color:#dfc691;font:700 1.7rem/1 var(--serif)}
+.portrait-art.concealed {background:#142738 url('/art/general-back.svg') center / 100% 100% no-repeat}
+.concealed>span {display:none}
 .battle-portrait-note.portrait-notice {position:static;display:block;padding:3px 4px;border-top:1px solid #766e51;background:#172634;color:#f0ddad;text-align:left;overflow-wrap:anywhere;font:500 .67rem/1.35 var(--sans)}
 .battle-portrait-note:empty {display:none}
 
@@ -179,9 +182,9 @@ button.fighter-banner:is(:hover,:focus-visible) {
 .fighter-name.long-name {font-size:11.5cqw;letter-spacing:0}
 .fighter-name .name-prefix {text-combine-upright:all;font-family:Georgia,var(--serif)}
 /* 选将身份牌和对局角标共用身份色。 */
-.battle-view [data-role="主公"] {--role:#b31e18}
-.battle-view [data-role="忠臣"] {--role:#af5100}
-.battle-view [data-role="反贼"] {--role:#127039}
+.battle-view :is([data-role="主公"],[data-role="地主"]) {--role:#b31e18}
+.battle-view :is([data-role="忠臣"],[data-role="先手"]) {--role:#af5100}
+.battle-view :is([data-role="反贼"],[data-role="农民"],[data-role="后手"]) {--role:#127039}
 .battle-view [data-role="内奸"] {--role:#204fab}
 .role-badge {
   top:2%;right:2%;display:grid;place-items:center;width:1.55em;height:1.55em;
@@ -259,7 +262,11 @@ button.fighter-banner:is(:hover,:focus-visible) {
 .public-play figcaption b {flex:none;color:#f3c981;font-weight:500}
 .setup-idle {
   padding:.2em 1em;color:#f5dfb6;background:#0c1927db;border-block:1px solid #b09c6f88;
-  font:700 clamp(1.4rem,4vw,2.7rem)/1.4 var(--serif);letter-spacing:.1em;
+  font:700 clamp(1.4rem,4vw,2.7rem)/1.4 var(--serif);letter-spacing:.1em;text-align:center;
+}
+.bid-candidates {
+  display:block;margin:.25em 0 .3em;letter-spacing:0;color:var(--ivory);
+  font:clamp(13px,3.4cqw,19px)/1.55 var(--sans);text-wrap:balance;
 }
 
 /* Actions stay close to the cards, including multi-use choices. */
@@ -764,6 +771,9 @@ button.fighter-equip-row[aria-pressed=true] {
         grid-template-rows:subgrid;
         grid-template-areas:var(--top-seats) ". desk desk desk desk desk desk .";
       }
+      .battle-view:has(.battlefield[data-seats="2"]) {--wing:min(6cqw,10cqh)}
+      .battlefield[data-seats="2"] {--top-seats:". . . s1 s1 . . ."}
+      .battlefield[data-seats="3"] {--top-seats:". desk desk desk desk desk desk ."}
       .battlefield[data-seats="4"] {--top-seats:". . . s2 s2 . . ."}
       .battlefield[data-seats="5"] {--top-seats:". desk desk desk desk desk desk ."}
       .battlefield[data-seats="6"] {--top-seats:". . . s3 s3 . . ."}

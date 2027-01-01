@@ -6,6 +6,7 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGame, gameView, act, modeSizes, decisionTimeoutMs, pendingHeroSeats, pendingDecisionSeats, timeoutChoice } from './game.mjs';
+import { chooseAI } from './ai.mjs';
 import { referenceGuide } from './reference.mjs';
 import { getSkin, skinDetails, skinOptions } from './wujiang/pifu/index.mjs';
 import { cardImageKeys, cardImageResolver } from './card-images.mjs';
@@ -14,8 +15,6 @@ import { heroPackCatalog, heroPackSettings, heroPackNames } from './wujiang/sele
 
 export { modeSizes };
 
-const minimumPlayers = modeSizes.identity[0];
-const maximumPlayers = modeSizes.identity.at(-1);
 const publicDirectory = fileURLToPath(new URL('./public/', import.meta.url));
 const roomLifetime = 24 * 60 * 60 * 1000;
 const contentTypes = {
@@ -68,20 +67,21 @@ function playerName(value) {
   return value.trim();
 }
 
-function roomSettings(body) {
-  if (body.mode !== undefined && body.mode !== 'identity') {
-    throw new RequestError(400, '当前仅开放身份场');
+function roomSettings({mode = 'identity', ai = false, capacity, heroPacks}) {
+  if (typeof mode !== 'string' || !Object.hasOwn(modeSizes, mode)) {
+    throw new RequestError(400, '请选择身份场、斗地主或 1V1');
   }
-  if (body.capacity !== undefined && body.capacity !== maximumPlayers) {
-    throw new RequestError(400, `房间最多容纳${maximumPlayers}人，开局人数由实际入座玩家数确定，无需预选人数`);
-  }
-  if (body.ai !== undefined && body.ai !== false) {
-    throw new RequestError(400, '身份场暂不开放对战 AI，请邀请玩家加入');
+  if (typeof ai !== 'boolean') throw new RequestError(400, 'AI 对战选项无效');
+  const sizes = modeSizes[mode];
+  if (capacity === undefined) capacity = ai ? sizes[0] : sizes.at(-1);
+  if (!sizes.includes(capacity)) throw new RequestError(400, '该模式支持的人数为 ' + sizes.join('、') + ' 人');
+  if (!ai && capacity !== sizes.at(-1)) {
+    throw new RequestError(400, '身份场按实际入座人数开局，无需预选人数');
   }
   let selected;
-  try { selected=heroPackSettings('identity',minimumPlayers,body.heroPacks); }
+  try { selected=heroPackSettings(mode,ai ? capacity : sizes[0],heroPacks); }
   catch(error) { throw new RequestError(400,error.message); }
-  return { mode:'identity', capacity:maximumPlayers, ai:false, ...selected };
+  return { mode, capacity, ai, ...selected };
 }
 
 function requestKey(req) {
@@ -111,11 +111,12 @@ function view(room, seat) {
     game.timer = timer ? { id: timer.id, seat: timer.seat, deadline: timer.deadline, durationMs: timer.durationMs } : null;
     game.serverNow = Date.now();
   }
-  const playerCount = room.tokens.filter(Boolean).length;
+  const sizes = modeSizes[room.mode];
+  const playerCount = room.names.filter(Boolean).length;
   const startError = room.status === 'waiting' ? startProblem(room,playerCount) : null;
   return {
     code: room.code, seat, mode: room.mode, capacity: room.capacity, ai: room.ai, names: room.names, status: room.status,
-    playerCount, minPlayers:minimumPlayers, maxPlayers:maximumPlayers,
+    playerCount, minPlayers:sizes[0], maxPlayers:sizes.at(-1),
     canStart:room.status === 'waiting' && seat === 0 && !startError, startError,
     heroPacks:[...room.heroPacks], heroPackNames:heroPackNames(room.heroPacks), heroCount:room.heroCount,
     game,
@@ -138,15 +139,18 @@ function authenticate(room, token) {
 }
 
 function startProblem(room, playerCount) {
-  if (playerCount < minimumPlayers) return `身份场至少需要${minimumPlayers}名玩家，当前有${playerCount}人`;
-  if (playerCount > maximumPlayers) return `身份场最多支持${maximumPlayers}名玩家`;
+  const sizes = modeSizes[room.mode];
+  if (playerCount < sizes[0]) return sizes.length === 1
+    ? `还需 ${sizes[0] - playerCount} 人入座，坐满后自动开始。`
+    : `身份场至少需要${sizes[0]}名玩家，当前有${playerCount}人`;
   try { heroPackSettings(room.mode,playerCount,room.heroPacks); }
   catch(error) { return error.message; }
   return null;
 }
 
 function startGame(room) {
-  const seats = room.tokens.flatMap((token,seat)=>token ? [seat] : []);
+  // AI seats have names but never receive credentials.
+  const seats = room.names.flatMap((name,seat)=>name ? [seat] : []);
   const problem = startProblem(room,seats.length);
   if (problem) throw new RequestError(409,problem);
   let game;
@@ -167,6 +171,7 @@ function startGame(room) {
   room.endRevision = null;
   room.rematch = Array(room.capacity).fill(false);
   room.skinRevisions = Array(room.capacity).fill(0);
+  if (room.ai) room.aiMemory = seats.map(() => ({}));
 }
 
 function applyAction(room, seat, action, context) {
@@ -192,7 +197,7 @@ function applyAction(room, seat, action, context) {
     if (room.status !== 'waiting') throw new RequestError(409,'对局已开始，不能更改武将拓展包');
     if (!Array.isArray(action.heroPacks)) throw new RequestError(400,'请选择要使用的武将拓展包');
     let selected;
-    try { selected=heroPackSettings(room.mode,minimumPlayers,action.heroPacks); }
+    try { selected=heroPackSettings(room.mode,modeSizes[room.mode][0],action.heroPacks); }
     catch(error) { throw new RequestError(400,error.message); }
     room.heroPacks=selected.heroPacks;
     room.heroCount=selected.heroCount;
@@ -237,23 +242,45 @@ function applyAction(room, seat, action, context) {
   if (room.game.over) {
     room.status = 'over';
     room.endRevision = room.revision + 1;
+    if (room.ai) room.rematch.fill(true, 1);
   }
 }
 
 function clearDecisionTimer(room) {
   if (!room.timer) return;
   clearTimeout(room.timer.handle);
+  clearTimeout(room.timer.aiHandle);
   room.timer = null;
+}
+
+// Seat zero is the human. Shared prompts can still need another AI answer
+// after a player has replied, without starting a second deadline.
+function scheduleAI(room, timer) {
+  if (!room.ai || timer.aiHandle || timer.expired) return;
+  const seat = timer.seat ?? pendingDecisionSeats(room.game).find(i => i !== 0);
+  if (!seat) return;
+  timer.aiHandle = setTimeout(() => {
+    timer.aiHandle = null;
+    if (room.timer !== timer || timer.expired) return;
+    if (Date.now() >= timer.deadline) return advanceExpiredDecision(room, Date.now());
+    try {
+      const action = chooseAI(gameView(room.game, seat), room.aiMemory[seat]);
+      commitAction(room, seat, action);
+    } catch (error) {
+      console.error('房间 ' + room.code + ' 的 AI 操作失败', error);
+      // The normal deadline remains armed if the strategy cannot answer.
+    }
+  }, 650).unref();
 }
 
 function syncDecisionTimer(room) {
   const prompt = room.status === 'playing' ? room.game.prompt : null;
   const current = room.timer;
-  if (prompt && current?.prompt === prompt) return;
+  if (prompt && current?.prompt === prompt) return scheduleAI(room, current);
   if (prompt?.clockGroup && current?.prompt.clockGroup === prompt.clockGroup) {
     current.prompt = prompt;
     current.startRevision = room.revision;
-    return;
+    return scheduleAI(room, current);
   }
   clearDecisionTimer(room);
   if (!prompt) return;
@@ -264,6 +291,7 @@ function syncDecisionTimer(room) {
   };
   room.timer = timer;
   scheduleDecisionTimer(room, timer, durationMs);
+  scheduleAI(room, timer);
 }
 
 function scheduleDecisionTimer(room, timer, delay) {
@@ -433,7 +461,7 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       const key = requestKey(req);
       const existing = key && created.get(key);
       if (existing) {
-        if (existing.names[0] !== name || existing.mode !== mode || existing.ai !== ai ||
+        if (existing.names[0] !== name || existing.mode !== mode || existing.ai !== ai || (ai && existing.capacity !== capacity) ||
             JSON.stringify(existing.creationHeroPacks)!==JSON.stringify(heroPacks)) {
           throw new RequestError(409, '请求标识已用于其他房间设置');
         }
@@ -452,6 +480,11 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       };
       room.names[0] = name;
       room.tokens[0] = randomBytes(32).toString('base64url');
+      if (ai) {
+        for (let i = 1; i < capacity; i++) room.names[i] = 'AI ' + i;
+        startGame(room);
+        syncDecisionTimer(room);
+      }
       rooms.set(code, room);
       if (key) created.set(key, room);
       return json(res, 201, grant(room, 0));
@@ -483,6 +516,13 @@ export function createAppServer({ maxOpenRooms = 128, cacheDir = path.resolve(pu
       const token = randomBytes(32).toString('base64url');
       room.names[seat] = name;
       room.tokens[seat] = token;
+      if (modeSizes[room.mode].length === 1 && room.tokens.every(Boolean)) {
+        try { startGame(room); }
+        catch (error) {
+          room.names[seat] = room.tokens[seat] = null;
+          throw error;
+        }
+      }
       if (key) room.joins.set(key, { name, seat, token, requestedSeat: body.seat });
       room.revision++;
       room.lastSeen = Date.now();

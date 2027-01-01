@@ -6,10 +6,10 @@ import * as cards from './cards.mjs';
 import { HEROES, generalName, activeSkills, useSkill, heroHook, skillAvailableForRole, currentSkills, skillTexts, rulesForHero, rememberInitialSkills, captureInitialSkillState, resetHeroSkills } from './wujiang/index.mjs';
 import { hasSkin } from './wujiang/pifu/index.mjs';
 import { heroPackSettings } from './wujiang/selection.mjs';
-import { setup, onDeath, checkVictory } from './modes.mjs';
+import { setup, onDeath, checkVictory, modeJudge, modeShaBonus, modeDrawBonus } from './modes.mjs';
 import { identitySizes } from './identity.mjs';
 
-export const modeSizes = Object.freeze({identity:identitySizes});
+export const modeSizes = Object.freeze({identity:identitySizes, landlord:Object.freeze([3]), duel:Object.freeze([2])});
 const closed = Symbol('对局结束');
 const voiceLabels = new Set(['阵亡',...Object.values(skillTexts).map(text=>text.split('：')[0])]);
 const sessions = new WeakMap();
@@ -372,7 +372,7 @@ export function makeContext(g) {
     shaLimit(seat) {
       if (ctx.has(seat,'paoxiao') || ctx.has(seat,'jiePaoxiao') || ctx.activeEquipment(seat).some(c => ['zhuge','zhugeliannu'].includes(c.kind))) return Infinity;
       const marks = ctx.p(seat).turnMarks;
-      return 1 + sumRules('shaLimitBonus',seat) + (marks.qimou || 0) + (g.inPlay && g.turn===seat ? (marks.zhajiang || 0)+(marks.jueyanSlash || 0) : 0) + Number(marks.tianyi === 'win') + Number(ctx.p(seat).marks?.raidCamp!=null);
+      return 1 + sumRules('shaLimitBonus',seat) + modeShaBonus(ctx,seat) + (marks.qimou || 0) + (g.inPlay && g.turn===seat ? (marks.zhajiang || 0)+(marks.jueyanSlash || 0) : 0) + Number(marks.tianyi === 'win') + Number(ctx.p(seat).marks?.raidCamp!=null);
     },
     inAttackRange(from,to) {return from!==to && !rulesets.some(r=>r.attackRangeExcludes?.(ctx,from,to)) && (ctx.distance(from,to)<=ctx.range(from)||rulesets.some(r=>r.attackRangeIncludes?.(ctx,from,to)));},
     range(seat) {
@@ -774,7 +774,7 @@ function* runDraw(ctx,seat,opts={}) {
     const drawStage = {phase:'draw',skip:!!(opts.skip)};
     if (!drawStage.skip) yield* ctx.hook('beforePhase',seat,drawStage);
     if (!drawStage.skip && p.alive) {
-      const stage = {reason:opts.reason,count:2,skip:false};
+      const stage = {reason:opts.reason,count:2 + modeDrawBonus(ctx,seat),skip:false};
       g.drawing=seat;
       try {
         yield* ctx.hook('drawPhase',seat,stage);
@@ -825,6 +825,9 @@ function* runTurn(ctx, seat,opts={}) {
   let skipped = {};
   if (!judgeStage.skip && p.alive) {
     yield* ctx.hook('judgePhaseStart',seat);
+    yield* ctx.flush();
+    if(!p.alive) return;
+    yield* modeJudge(ctx,seat);
     yield* ctx.flush();
     if(!p.alive) return;
     skipped = yield* cards.judgePhase(ctx,seat);
@@ -1020,7 +1023,7 @@ export function timeoutChoice(g, seat = g.prompt?.seat) {
   return values.find(value => value !== 'back' && value !== 'undo') ?? values[0];
 }
 
-export function createGame(mode='identity', capacity=8, {heroPacks}={}) {
+export function createGame(mode='identity', capacity=modeSizes[mode]?.at?.(-1), {heroPacks}={}) {
   if (!Object.hasOwn(modeSizes,mode) || !modeSizes[mode].includes(capacity)) throw new Error('模式与人数不匹配');
   const selected = heroPackSettings(mode,capacity,heroPacks);
   const players = Array.from({length:capacity},(_,seat) => ({
@@ -1131,19 +1134,20 @@ export function gameView(g, seat) {
   if (!g.players[seat]) throw new Error('座位无效');
   const ctx = sessions.get(g)?.ctx || makeContext(g);
   const players = g.players.map(p => {
-    const showRole = p.seat === seat || p.role === '主公' || !p.alive || g.over;
-    const showHero = g.started || g.setupStage === 'kingdom' || p.seat === seat || p.role === '主公';
+    const showRole = g.mode !== 'identity' || p.seat === seat || p.role === '主公' || !p.alive || g.over;
+    const showHero = g.started || g.setupStage === 'kingdom' || p.seat === seat || p.role === '主公' || p.role === '地主';
     const skills = showHero ? Object.entries(currentSkills(p)).filter(([id]) => skillAvailableForRole(id, p.role)).map(([,label]) => label) : [];
+    if (p.role === '地主') skills.push('飞扬：判定阶段可弃两张手牌，弃置判定区所有牌。','跋扈：摸牌阶段多摸一张，出牌阶段可多出一张杀。');
     const state = showHero ? publicGeneralState(g,p,seat) : {marks:[],piles:[]};
     return {...state,seat:p.seat,position:seatPosition(g,p.seat),hero:showHero?generalName(p.hero):null,portrait:showHero?p.hero:null,skinId:showHero && p.hero ? (p.skinId ?? 'classic') : null,kingdom:showHero?(p.kingdom || HEROES[p.hero]?.kingdom || null):null,role:showRole?p.role:null,skills,hp:showHero?p.hp:0,maxHp:showHero?p.maxHp:0,alive:p.alive,
       handCount:p.hand.length,equip:p.equip.map(visibleEquipment),judges:p.judges.map(visibleCard),linked:p.linked,flipped:p.flipped};
   });
   const ownOptions = optionsForSeat(g.prompt, seat);
   const pendingSeats = pendingHeroSeats(g);
-  const draft = pendingSeats.length ? {stage:g.prompt.stage, leader:g.first,
+  const draft = pendingSeats.length ? {stage:g.prompt.stage, leader:g.mode === 'duel' ? null : g.first,
     pendingSeats, submitted:!!g.players[seat].hero} : null;
   const actor = ownOptions ? seat : g.prompt?.hideParticipants || pendingDecisionSeats(g).length > 1 ? null : g.prompt?.seat ?? null;
-  return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.phase,setupStage:g.setupStage ?? null,draft,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
+  return {voiceGameId:g.voiceGameId,voiceEvents:(g.voiceEvents||[]).map(e=>({...e})),mode:g.mode,phase:g.setupStage === 'bid' ? '叫地主' : g.phase,setupStage:g.setupStage ?? null,draft,round:g.round,turn:g.turn,deckCount:g.deck.length,discardCount:g.discard.length,
     cardSoundEvents:(g.cardSoundEvents || []).map(event => ({...event})),
     cardUseEvents:(g.cardUseEvents || []).map(event => ({...event,targets:[...event.targets]})),
     players,seatOrder:ctx.tableOrder(),hand:g.players[seat].hand.map(c=>visibleCard(ctx.cardFace(seat,c,'hand'))),promptId:g.prompt ? g.promptId : null,prompt:ownOptions ? g.prompt.prompt : null,
